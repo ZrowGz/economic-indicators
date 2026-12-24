@@ -20,6 +20,13 @@
   {
    "text": "AI server demand is still outrunning supply: Dell booked $60.2 billion of AI orders in one quarter and holds a record $132.3 billion backlog.",
    "src": 3
+  },
+  {
+   "text": "The US and China extended their trade truce by six months, to July 10, 2027. Under it, China agrees not to block rare earth exports and the US agrees not to add technology limits. My read is that signing the export bill would strain that bargain, and China has already warned of countermeasures.",
+   "src": [
+    76,
+    77
+   ]
   }
  ],
  "headwinds": [
@@ -45,8 +52,11 @@
  ],
  "watch": [
   {
-   "text": "Signature of the export bill, then the list of restricted equipment and factories, which Commerce and State would owe by about March 2027; Lam got 35% of its September-quarter sales from China.",
-   "src": 8
+   "text": "Signature of the export bill, due by about January 2, and China's response; then the list of restricted equipment and factories, which Commerce and State would owe by about March 2027; Lam got 35% of its September-quarter sales from China.",
+   "src": [
+    8,
+    78
+   ]
   },
   {
    "text": "DRAM contract prices for January to March: TrendForce expects a slight further rise, so an outright fall would show the turn has spread from NAND to the larger memory market.",
@@ -212,6 +222,15 @@
    "title": "Micron dividend record date ($0.15 a share)",
    "detail": "Holders on this date are paid on January 13; most calendars also list it as the ex-dividend date.",
    "src": 46
+  },
+  {
+   "date": "2027-01-02",
+   "exact": false,
+   "ticker": null,
+   "type": "policy",
+   "title": "Deadline to sign or veto the chip export bill",
+   "detail": "President Trump said on December 24 that he will sign it; reports differ on whether the last day is January 1 or 2.",
+   "src": 78
   },
   {
    "date": "2027-01-05",
@@ -410,6 +429,15 @@
    "title": "Micron fiscal Q2 results",
    "detail": "Guided to about $68 billion of sales; a lower next-quarter guide would be the clearest sign the memory cycle has turned; date is an estimate.",
    "src": 67
+  },
+  {
+   "date": "2027-07-10",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "US-China trade truce ends unless extended",
+   "detail": "A lapse could bring back higher tariffs and limits on rare earths, which chip and electronics makers need.",
+   "src": 76
   }
  ],
  "flags": [
@@ -842,6 +870,21 @@
    "title": "FourWeekMBA: TrendForce on NAND contract and spot prices",
    "url": "https://fourweekmba.com/ai-trendforce-nand-prices-turn-down-in-q1-after-an-8-13-rise/",
    "date": "2026-11"
+  },
+  {
+   "title": "ABC News / AP: US and China agree to extend their trade truce for 6 months",
+   "url": "https://abcnews.com/US/wireStory/trump-administration-us-china-agreed-extend-trade-truce-139154848",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "UPI: China, United States extend trade truce by six months",
+   "url": "https://www.upi.com/Top_News/US/2026/12/23/china-agree-to-extend-trade-truce/2741798064945",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "The Inference: Trump has until January 2 to sign or veto the export controls bill",
+   "url": "https://theinference.org/article/trump-has-until-january-2-to-act-on-the-331-0-ai-chip-export-bill",
+   "date": "2026-12"
   }
  ]
 }

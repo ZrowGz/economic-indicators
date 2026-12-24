@@ -86,8 +86,11 @@
  },
  "companies": {
   "NEE": {
-   "line": "Adjusted profit rose about 10% to $1.24 a share and it targets 8% or better yearly growth through 2032. Virginia must rule on its purchase of Dominion by January 15.",
-   "src": 15
+   "line": "Adjusted profit rose about 10% to $1.24 a share and it targets 8% or better yearly growth through 2032. Virginia must rule on its purchase of Dominion by January 15. An Ares fund agreed on December 24 to buy XPLR, NextEra's wind and solar affiliate, for $11 a unit; NextEra keeps about 30% of the operating business and still runs the plants.",
+   "src": [
+    15,
+    29
+   ]
   },
   "SO": {
    "line": "Has signed 21 gigawatts of contracts with large users across 33 projects, and data center electricity use jumped 59% last quarter. It raised 2026 guidance to $4.70 a share.",
@@ -414,6 +417,11 @@
    "title": "Utility Dive: Dominion and NextEra make final pitch on merger to Virginia regulators",
    "url": "https://www.utilitydive.com/news/dominion-nextera-make-final-pitch-merger-virginia-scc/875885/",
    "date": "2026-12"
+  },
+  {
+   "title": "PR Newswire: XPLR Infrastructure to be acquired by Ares for $11.00 per common unit in cash",
+   "url": "https://www.prnewswire.com/news-releases/xplr-infrastructure-to-be-acquired-by-ares-for-11-00-per-common-unit-in-cash-302974781.html",
+   "date": "2026-12-24"
   }
  ]
 }

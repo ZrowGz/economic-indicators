@@ -171,12 +171,12 @@
  "events": [
   {
    "date": "2026-12-30",
-   "exact": true,
+   "exact": false,
    "ticker": "COGT",
    "type": "fda",
-   "title": "FDA decision: Cogent's bezuclastinib, non-advanced mastocytosis",
-   "detail": "For this rare immune-cell disease, approval would add a second use for a drug first cleared for a digestive-tract tumor in November; a third decision, for the advanced form, is due June 29.",
-   "src": 34
+   "title": "FDA date for Cogent's bezuclastinib, expected to be postponed",
+   "detail": "Cogent said on December 7 that the FDA will require a safety program over liver risk before any approval in non-advanced mastocytosis, a rare immune-cell disease, and that it expects this date to be extended. No new date has been given.",
+   "src": 79
   },
   {
    "date": "2027-01-01",
@@ -930,6 +930,11 @@
    "title": "24/7 Wall St.: UnitedHealth sees 2027 earnings above $23.50",
    "url": "https://247wallst.com/investing/2026/12/16/unitedhealth-sees-2027-earnings-above-23-50-ahead-of-wall-street/",
    "date": "2026-12-16"
+  },
+  {
+   "title": "Cogent Biosciences: FDA update on review of bezuclastinib (safety program required, delay expected)",
+   "url": "https://www.globenewswire.com/news-release/2026/12/07/3416860/0/en/cogent-biosciences-announces-fda-update-on-ongoing-review-of-bezuclastinib-nda-for-nonadvanced-systemic-mastocytosis-patients.html",
+   "date": "2026-12-07"
   }
  ]
 }
