@@ -122,24 +122,26 @@ for i, s in S.items():
     if s["freq"] in "DW":
         t = dt.date.fromisoformat(d); prev = at(x, (t-dt.timedelta(days=30)).isoformat())
     else: prev = x[-2]
-    since = [q for q in x if q[0] >= "2006"]; f = lambda q: round(q, s["dec"]) + 0.0
+    since = [q for q in x if q[0] >= "2006"]
+    k = 1000 if s["unit"] == "k" else 1          # series kept in thousands are written out in full, and shown as 181k
+    f = lambda q: round(q, s["dec"])*k + 0.0
     second = list(s["lines"].values())[1][-1][1] if len(s["lines"]) > 1 else None
     b = round(b, 2)
     latest.append(dict(id=i, group=s["group"], indicator=s["name"], unit=s["unit"], latest=f(v), previous=f(prev[1]),
         year_ago=f(at(x, yago(d))[1]), signal="Calm" if ok(b) else "Stress" if bad(b) else "Watch", basis=basis,
-        second=None if second is None else round(second, s["dec"]), high_1y=f(max(q for e, q in x if e >= yago(d))),
+        second=None if second is None else f(second), high_1y=f(max(q for e, q in x if e >= yago(d))),
         pct_rank=round(100*sum(q < v for _, q in since)/len(since)), rank_since=since[0][0][:4], as_of=d, freq=s["freq"],
         decimals=s["dec"], calm_if=calm, stress_if=stress, fred_series=s["src"],
         late=(TODAY-dt.date.fromisoformat(d)).days > MAX_AGE[s["freq"]]))
 hist = []
-def push(k, x, freq):
+def push(k, x, freq, times=1):
     if freq == "D":          # one point a week keeps the file small: the week's last reading
         w = {}
         for d, v in x: w[dt.date.fromisoformat(d).isocalendar()[:2]] = (d, v)
         x = sorted(w.values())
-    hist.extend(dict(s=k, d=d, v=round(v, 3)) for d, v in x if d >= "2006")
+    hist.extend(dict(s=k, d=d, v=round(v*times, 3)) for d, v in x if d >= "2006")
 for s in S.values():
-    for k, x in s["lines"].items(): push(k, x, s["freq"])
+    for k, x in s["lines"].items(): push(k, x, s["freq"], 1000 if s["unit"] == "k" else 1)
 for k, x in gy.items(): push(k, x, "M")
 push("rec", load("USREC"), "M")
 

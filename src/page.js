@@ -7,7 +7,7 @@ const $ = (q) => document.querySelectorAll('.ei ' + q);
 const find = (src, key, val) => { const d = dash.data(src); return d.status === 'ok' ? d.data.find((r) => r[key] === val) : null; };
 const fmt = (v, unit, dec) => {
   if (v === null || v === undefined || v === '') return '—';
-  const s = Math.abs(+v).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+  const s = Math.abs(unit === 'k' ? v / 1000 : +v).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
   const sign = +v < 0 ? '-' : '';
   return sign + (unit[0] === '$' ? '$' : '') + s + (unit === '%' ? '%' : unit === 'k' ? 'k' : unit === 'pts' ? ' pts' : '');
 };
@@ -79,7 +79,7 @@ dash.draw('chart', (el) => {
     const rec = (all.get('rec') || []).filter((d) => d.v && d3.utcMonth.offset(d.t, 1) > start);
     svg.append('g').selectAll('rect').data(rec).join('rect').attr('x', (d) => Math.max(m.l, x(d.t))).attr('width', (d) => x(d3.utcMonth.offset(d.t, 1)) - Math.max(m.l, x(d.t)) + .5)
       .attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'var(--cds-chart-grid)').style('opacity', .6);
-    const yt = y.ticks(4), tf = (v) => (info.unit === 'k' && Math.abs(hi) >= 1000 ? (v ? +(v / 1000).toFixed(2) + 'M' : '0') : Math.abs(v) >= 1000 ? d3.format('.3~s')(v) : String(+v.toFixed(2))).replace('−', '-');
+    const yt = y.ticks(4), tf = (v) => (info.unit === 'k' ? (!v ? '0' : Math.abs(hi) >= 1e6 ? +(v / 1e6).toFixed(2) + 'M' : v / 1000 + 'k') : Math.abs(v) >= 1000 ? d3.format('.3~s')(v) : String(+v.toFixed(2))).replace('−', '-');
     const g = svg.append('g').selectAll('g').data(yt).join('g');
     g.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--cds-chart-grid)');
     g.append('text').attr('x', m.l - 8).attr('y', (v) => y(v)).attr('dy', '.32em').attr('text-anchor', 'end').text(tf);

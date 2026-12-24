@@ -13,7 +13,8 @@ def pick(*pairs):
     return next(text for test, text in pairs if test)
 
 def write(L, F):
-    v = lambda i, f="latest": L[i][f]
+    def v(i, f="latest"):          # the rules below read counts in thousands
+        x = L[i][f]; return x/1000 if L[i]["unit"] == "k" and f in ("latest", "previous", "year_ago") else x
     gdp, now, cf = v("gdp"), v("gdpnow"), v("cfnai")
     newer = v("gdpnow", "as_of") > v("gdp", "as_of")      # is GDPNow about a quarter GDP hasn't covered yet?
     q, nq = quarter(v("gdp", "as_of")), quarter(v("gdpnow", "as_of"))

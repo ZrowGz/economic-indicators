@@ -3,10 +3,11 @@ import copy, json, pathlib, re, sys, itertools
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "src"))
 import narrative
 L0 = {r["id"]: r for r in json.load(open(ROOT / "out/latest.json"))["rows"]}; F0 = json.load(open(ROOT / "out/facts.json"))
+K = lambda i: 1000 if L0[i]["unit"] == "k" else 1
 def world(vals=(), prev=(), **facts):
     L, F = copy.deepcopy(L0), dict(F0, **facts)
-    for k, v in dict(vals).items(): L[k]["latest"] = v
-    for k, v in dict(prev).items(): L[k]["year_ago"] = v
+    for k, v in dict(vals).items(): L[k]["latest"] = v*K(k)
+    for k, v in dict(prev).items(): L[k]["year_ago"] = v*K(k)
     return narrative.write(L, F)
 cases = {
  "today": world(),
@@ -30,6 +31,6 @@ grid = dict(gdp=(-2, .5, 2, 4), gdpnow=(-1, 1, 3), pce=(1.8, 2.4, 3.4), claims=(
 for combo in itertools.product(*grid.values()):
     for pay, fed in ((-100, -.5), (50, 0), (200, .5)):
         LL = {k: dict(r) for k, r in L0.items()}
-        for k, v in zip(grid, combo): LL[k]["latest"] = v
+        for k, v in zip(grid, combo): LL[k]["latest"] = v*K(k)
         check(narrative.write(LL, dict(F0, payroll_3m=pay, fed_change_6m=fed))); n += 1
 print(n, "combinations checked")
