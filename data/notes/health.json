@@ -483,6 +483,15 @@
    "title": "FDA decision: Moderna and Merck's intismeran, melanoma",
    "detail": "It would be the first approved mRNA cancer treatment, and most of Moderna's roughly eightfold stock gain in 2026 rests on it.",
    "src": 65
+  },
+  {
+   "date": "2027-06-29",
+   "exact": true,
+   "ticker": "COGT",
+   "type": "fda",
+   "title": "FDA decision: Cogent's bezuclastinib, advanced mastocytosis",
+   "detail": "A separate application from the delayed one, for the more severe form of this rare immune-cell disease; the drug was first cleared for a digestive-tract tumor in November.",
+   "src": 34
   }
  ],
  "flags": [
