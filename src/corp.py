@@ -43,6 +43,14 @@ def place(p, m):
     far = lambda k: p[k]/(sum(t)/len(t))-1 if k in p and len(t := [p[k-i] for i in range(36) if k-i in p]) >= 30 else None
     now = far(m); past = sorted(v for k in p if k < m and (v := far(k)) is not None)
     return "Hot" if now is not None and now > .15 and (now > .35 if len(past) < 36 else now >= past[int(.9*len(past))]) else "Rising"
+def phase(p, m):
+    """Where a price index is on a clock face, in degrees clockwise from the top. The top is a peak and the bottom a trough: turning up runs from 180 to 270, rising 270 to 360, turning down 0 to 90 and falling 90 to 180. It uses the same two facts as place(): the gap to the ten-month average, and which way that average points."""
+    w = [p.get(m-i) for i in range(13)]
+    if None in w: return None
+    avg, before = sum(w[:10])/10, sum(w[3:13])/10; gap, slope = w[0]/avg-1, avg/before-1
+    if w[0] >= avg and gap == 0: gap = 1e-9                                                   # exactly on the average counts as above it, as in place()
+    if slope == 0: slope = 1e-9
+    return round(-math.degrees(math.atan2(gap/.05, slope/.02)) % 360, 1), round(min(1, math.hypot(gap/.05, slope/.02)/3), 2)       # the angle, and how far from the middle: 0 is right on a flat trend
 ORDER = ["Turning up", "Rising", "Hot", "Turning down", "Falling"]
 def moves(x):
     ds = [d for d, _ in x]; v = x[-1][1]
@@ -163,7 +171,7 @@ def build():
     biz = {n: business(rs) for n, rs in groups.items()}; close = {n: p for n, p in price.items() if INDUSTRIES[n][2]}
     ev = evidence(close, {n: b for n, b in biz.items() if n in close}, market)
     def summary(n, p, x, b):
-        m = max(p); s, before = place(p, m), place(p, m-1); mv = moves(x); r = dict(stage=s, stage_before=before, changed=s != before, **mv, vs_market_3m=round(mv["m3"]-mk["m3"], 1), vs_market_12m=None if mv["m12"] is None else round(mv["m12"]-mk["m12"], 1))
+        m = max(p); s, before = place(p, m), place(p, m-1); mv = moves(x); r = dict(stage=s, stage_before=before, changed=s != before, phase=(phase(p, m) or (None, None))[0], pull=(phase(p, m) or (None, None))[1], phase_before=(phase(p, m-3) or (None, None))[0], **mv, vs_market_3m=round(mv["m3"]-mk["m3"], 1), vs_market_12m=None if mv["m12"] is None else round(mv["m12"]-mk["m12"], 1))
         c = max((q for q in b if b[q]["n"] >= max(1, .6*len(groups[n]))), default=None) if b else None; k = condition(b, c) if c else None
         g = lambda q, f: None if q not in b or b[q][f] is None else round(100*b[q][f], 1)
         r.update(business=k["state"] if k else None, margin_rank=round(100*k["rank"]) if k else None, growth=g(c, "growth") if c else None, growth_before=g(c-2, "growth") if c else None, margin=g(c, "margin") if c else None, margin_year_ago=g(c-4, "margin") if c else None, stock_growth=g(c, "stock") if c else None, quarter=f"Q{c%4+1} {c//4}" if c else None)

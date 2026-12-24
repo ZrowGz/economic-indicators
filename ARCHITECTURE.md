@@ -1,0 +1,77 @@
+# How this project fits together
+
+For anyone, person or model, picking the project up cold. The README says what the dashboard is; this says how it is built and what has bitten before.
+
+## The flow
+
+```
+data sources ──▶ src/fetch.py ──▶ raw/ (not kept) ──▶ src/build_data.py ──▶ out/tables.json, out/history.json
+                                                         ▲      ▲                      │
+        data/notes/*.json (written by Claude) ───────────┘      │                      ▼
+        data/trends/series.json (saved by the build) ───────────┘            src/build_page.py ──▶ out/index.html, page.js, page.css
+                                                                                       │
+                                                                 site/index.html (one self-contained file for GitHub Pages)
+```
+
+- `python build.py` runs fetch, build_data and build_page. `--offline` reuses `raw/`.
+- Python is standard library only. D3 v7 is vendored. Nothing to install.
+- **Two kinds of content.** Numbers, stages and rule-based text are recomputed at every build. Judgment (reads, company notes, theme notes, confirmed dates, news-based flags) lives in `data/notes/` and is kept by a scheduled Claude session that follows `UPDATE.md`.
+
+## Where things are decided
+
+| Question | File |
+|---|---|
+| Which indicators, their Calm/Watch/Stress cut-offs | `src/build_data.py` |
+| Risk score, the 12 recession models, the portfolio test | `src/risk.py` |
+| Rule-based headlines and commentary | `src/narrative.py` |
+| Sectors, industries, cycle stages, options, forecasts, rule-based flags | `src/corp.py` |
+| Turning SEC filings into quarterly figures | `src/company.py` |
+| Themes: fetching measures, stage rules, IPO pipeline | `src/trends.py` |
+| Page text and layout | `src/build_page.py` |
+| Drawing: economy pages, company pages, trend pages | `src/page.js`, `src/corp.js`, `src/trends.js` |
+
+`build_data.py` merges everything into `tables` (name → rows) and `hist` (chart lines). Every table becomes a data set on the page with the same name.
+
+## The page
+
+- One HTML page with sections (`<section class="ei-page" id="...">`). Navigation is two rows: sections on top, their pages below. `show(id)` in `page.js` switches pages.
+- **Static text is in the HTML. Anything that depends on data is drawn into an element with `data-draw="name"`** by a function registered with `dash.draw('name', fn)`. Don't write data-dependent text into the HTML, and don't let two draw functions write the same element.
+- `dash` is provided by Claude's dashboard runtime on claude.ai. On GitHub Pages, `src/standalone.js` stands in for it, so the same page code runs in both places. A new draw function that depends on width must be added to the resize list in `standalone.js`.
+- Loader functions passed to `dash.loader` are run in isolation on Claude: they can't use anything defined outside themselves.
+- Nested values (lists, objects) inside a row can arrive as JSON text on Claude. Read them with `J(value)`.
+- Charts follow the range buttons (1Y to All) through `plot()` in `page.js`. No chart has two y-axes; use small multiples.
+- Colors come from the host's tokens (`--color-ok`, `--color-warn`, `--color-bad`, and the `--k-*` set for the dark strips). Status colors are never used as series colors.
+
+## The copy on Claude
+
+The same page is published as a Claude artifact made from the Dashboard type. Its content is database documents, not a file:
+
+- `files/index.html`, `files/page.js`, `files/page.css`: the page. **A document can't exceed 256 KB**; `index.html` is around 210 KB, so move bulk into data, not markup.
+- `datasets/<name>`: one small document per table, pointing at an uploaded copy of `tables.json` or `history.json`. `src/claude_docs.py` writes them all into `out/claude/plan.json`; its `INFO` must have an entry for every table or the page shows a missing data set.
+- The artifact is public, so every write must state that (`shared_live: "public"`, plus the artifact's title where a tool asks).
+- Refresh order: upload the two files, run `claude_docs.py` with the new ids, write every document in the plan, then delete the two old uploads.
+
+## Automation
+
+- `.github/workflows/update.yml` builds on every push and on a timer (about 4:50 a.m., 9:50 a.m. and 5:20 p.m. New York time; each time is listed twice for summer and winter, and a first job skips the wrong one). It fetches new trend measures, builds, runs the tests, saves `data/trends/series.json` back to the repository, and deploys to Pages.
+- A scheduled Claude session updates `data/notes/` on weekday mornings and evenings, pushes, and refreshes the Claude copy. Its routine may edit only `data/notes/` and `data/calendar.csv`, which is why the theme list lives at `data/notes/themes.json`.
+- The trend fetch is allowed to fail without stopping the build. Everything in `src/fetch.py` is required: a failed download stops the build so a broken page never replaces a good one.
+
+## Sources that work, and ones that don't
+
+- **Work without a key:** FRED's CSV endpoint (plain `urllib` user agent; made-up browser agents get dropped), the Philadelphia Fed's survey files, the World Bank, SEC `data.sec.gov` (company facts and submissions) and SEC full-text search at `efts.sec.gov/LATEST/search-index`, ClinicalTrials.gov, Wikimedia page views, GDELT.
+- **Blocked for automated use; don't disguise requests to get around it:** Cboe's delayed quotes, Nasdaq's API, and SEC filing documents under `www.sec.gov/Archives` unless the user agent declares a contact address (needs the owner's say-so).
+- So there are no single-stock prices, valuations or option chains here. Industry prices are Nasdaq US Benchmark indexes on FRED; option-implied moves are the Cboe volatility indexes on FRED.
+- SEC full-text search is slow (about a second a request) and limited to 10 requests a second. `trends.py` keeps every month it has fetched and saves as it goes.
+
+## Tests
+
+`tests/test_narrative.py` (commentary over thousands of combinations of readings), `test_risk.py` and `test_corp.py` (sums, ranges, and no look-ahead: delete later data and nothing earlier may change), `test_notes.py` (form and sources of the written notes; it also runs `test_trends.py`), `test_trends.py` (theme list, stage rules, no look-ahead).
+
+## House rules
+
+- No secrets in code or in anything written to `out/` or `site/`. Keys are read from environment variables: `.env` locally, repository secrets on GitHub.
+- Plain words on the page. Every claim that isn't computed here carries a link to its source.
+- No analyst ratings or price targets anywhere.
+- When a test of an idea shows it doesn't work, the page says so (see "Does the stage tell you what happens next?" and the Track record page).
+- Honest labels: "expected" for estimated dates, "Found by rule" against "Claude's judgment" for flags, "By the numbers" against "Claude's view" for themes.

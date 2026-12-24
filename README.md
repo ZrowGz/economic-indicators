@@ -6,6 +6,7 @@ A dashboard that answers four questions: how is the economy doing, how are its c
 
 - **Overview:** the downturn risk score, the most important flags, a written read of the whole picture, and the key numbers.
 - **Companies:** 11 sectors, 52 industries and 101 leading companies. Where each is in its price and business cycle, what is helping and hurting, what options markets and economists expect, and a six-month calendar of results, drug decisions, dividends and policy dates.
+- **Trends:** about 40 themes, from obesity drugs to oil reserves, each measured the same way: how much companies say about it in SEC filings, how much the public looks it up, and whether funds and IPOs are being launched on it. A list of companies that have just filed to go public. Past themes replayed through the same rules.
 - **Flags:** anything that is turning, looks risky or doesn't add up, found by rule or by Claude and marked as such.
 - **Downturn risk:** 25 indicators weighted by how well each has warned of recessions, each opening to its own history.
 - **Recession models:** 12 simple rules in three stages (early warning, turning point, confirmation) with their records since 1967, false alarms included.
@@ -40,6 +41,17 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 - **Dates:** "expected" means estimated from last year's date or from guidance. A date is shown as fixed only when a source gives it.
 - **Not included:** single-stock prices, valuations and option prices, because the free sources don't allow automated use. See [ROADMAP.md](ROADMAP.md).
 
+## How the trend section works
+
+- **Company filings:** annual, quarterly and current reports that use a theme's phrase, counted by month with the SEC's full-text search. Businesses writing about something is slower than chatter, and harder to fake.
+- **Public attention:** Wikipedia page views and news coverage, scored from 0 to 100 against the theme's own past three years. Posts on X are added when a key is set (below).
+- **Heat:** fund registrations and IPO documents that use the phrase. Products get launched when buyers are keen, which tends to be late.
+- **Stage:** Early means filings are up at least 25% on a year ago while attention is under 60. Crowded means attention is 85 or more. Fading means attention has dropped 30 points from a peak of 80 or more. `src/trends.py` has the exact rules, and `tests/test_trends.py` checks that no reading uses later data.
+- **Limits:** a phrase is a rough net, a theme nobody ends up caring about looks "early" too, and the past-theme test is a handful of famous cases. Claude's view of each theme is a separate judgment and is labeled as such.
+- **The list changes:** Claude adds and retires themes in `data/notes/themes.json`, following [UPDATE.md](UPDATE.md).
+
+**Posts on X (optional).** Create a developer account at console.x.com, buy credits, and add the bearer token as a repository secret named `X_BEARER_TOKEN` under **Settings → Secrets and variables → Actions**. The build then counts posts for each theme every other day, about $0.005 a request, and stops for the month at $25, or at the amount in a repository variable named `X_MONTHLY_CAP_USD`. Only counts are stored, never posts.
+
 ## Files
 
 | File | Does |
@@ -50,6 +62,9 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 | `src/company.py` | Turns SEC filings into quarterly sales, profit and inventories. |
 | `src/corp.py` | Sectors, industries, cycle stages, options and forecasts, and the rules that raise flags. |
 | `data/companies.csv` | The companies followed. Add a row with a ticker, SEC number, sector and industry to follow another. |
+| `src/trends.py`, `src/trends.js` | Fetches and reads the trend measures; draws the trend pages. |
+| `data/notes/themes.json` | The themes followed, with the search words for each. |
+| `data/trends/series.json` | The measures by month, saved by the build so each run only fetches what is new. |
 | `data/notes/` | Written reads, notes, events and flags, each with its sources. |
 | `src/build_data.py` | The 43 indicators and their Calm, Watch and Stress cut-offs. Writes the two data files. |
 | `src/narrative.py` | The rules that choose the headlines and commentary. |
@@ -69,7 +84,7 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 
 ## Secrets
 
-The project uses none. If you add a data source that needs a key, read it from an environment variable: keep it in `.env` on your computer (ignored by git) and under **Settings → Secrets and variables → Actions** on GitHub. Never put it in the code or in anything written to `out/` or `site/`, since the page is published.
+The project needs none. The one optional key is `X_BEARER_TOKEN`, described above. If you add a data source that needs a key, read it from an environment variable: keep it in `.env` on your computer (ignored by git) and under **Settings → Secrets and variables → Actions** on GitHub. Never put it in the code or in anything written to `out/` or `site/`, since the page is published.
 
 ## Data terms
 

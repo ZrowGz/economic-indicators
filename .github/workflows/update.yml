@@ -11,7 +11,7 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: read
+  contents: write      # only to save data/trends/series.json, the record of trend measures
   pages: read
 concurrency:
   group: update
@@ -42,11 +42,27 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: { python-version: "3.13" }
+      - name: Fetch new trend measures (never stops the build)
+        if: hashFiles('data/trends/series.json') != ''      # the first, long download is done by hand: python src/trends.py
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+          X_MONTHLY_CAP_USD: ${{ vars.X_MONTHLY_CAP_USD }}
+        run: python src/trends.py
       - run: python build.py
       - run: python tests/test_narrative.py
       - run: python tests/test_risk.py
       - run: python tests/test_notes.py
       - run: python tests/test_corp.py
+      - run: python tests/test_trends.py
+      - name: Save the trend measures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/trends/series.json ] || exit 0
+          git add data/trends/series.json
+          git diff --cached --quiet || (git commit -q -m "Update trend measures" && git pull -q --rebase origin main && git push -q origin HEAD:main)
       - uses: actions/upload-artifact@v7
         with: { name: economic-indicators, path: site/index.html, retention-days: 30 }
       - id: pages

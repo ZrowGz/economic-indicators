@@ -1,0 +1,2258 @@
+{
+ "written": "2026-12-24",
+ "read": "Three things stand out. First, the loudest themes of the past two years are now crowded or fading: power for AI, humanoid robots, quantum computing, space and obesity drugs. Their prices move on headlines more than on new evidence. Second, the freshest themes come out of the war and the rate rises: refilling drained oil reserves, pipelines that avoid the Strait of Hormuz, Japanese money going home now that bonds there pay, and a tanker order boom that could end in a glut. Few investors discuss them yet. Third, in medicine and technology the early signs are in company filings, not headlines. Reports that mention cell therapy made inside the body went from 21 to 82 in a year, and solid-state transformers from 4 to 27. The call you keep hearing, one last rally and then a fall in 2027, is real but split on timing, and it isn't how most professionals are positioned. These measures are new here, so treat the stage readings as provisional for the first few weeks.",
+ "picks": [
+  "in-vivo-cart",
+  "reserve-refill",
+  "japan-money-home",
+  "ai-funding",
+  "solid-state-transformers"
+ ],
+ "themes": {
+  "nuclear": {
+   "read": "The stocks and the building work have parted ways. Speculative reactor developers have collapsed, while old plants are being brought back and government loans are lined up. No small modular reactor is running commercially in the West yet. My read is that the first hype wave is over; the next one needs signed orders, not plans.",
+   "view": "fading",
+   "confirm": "A firm, financed order for new large reactors, or a power contract that commits a buyer to a specific small reactor design.",
+   "deny": "Restarts slip again and more customers walk away, as Romania's Nuclearelectrica did from its NuScale-based project in December.",
+   "plays": [
+    "Restart owners: Constellation (CEG), Holtec",
+    "Reactor suppliers: Cameco/Westinghouse, GE Vernova, BWX Technologies",
+    "Small-reactor developers: NuScale (SMR), Oklo, X-energy (XE)"
+   ],
+   "watch": [
+    "Palisades restart date (none set)",
+    "Constellation's Crane (Three Mile Island 1) restart, targeted for 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-24",
+     "text": "NuScale rose about 6% on the day but was still down 79% for 2026.",
+     "src": 0
+    },
+    {
+     "date": "2026-11-19",
+     "text": "X-energy raised $1.02 billion in April at $23 a share; a quote page showed it at $10.50 in mid-November, before a December bounce.",
+     "src": 1
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Michigan's Palisades plant finished loading fuel and moved to cold shutdown, a step toward restarting a closed reactor; no restart date was given.",
+     "src": 2
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Nuclear and uranium funds lost a net $186 million in the month to December 8, by one fund tracker's count.",
+     "src": 3
+    }
+   ]
+  },
+  "uranium": {
+   "read": "The price in long-term supply contracts was about $97 a pound at the end of October, by Sprott's count, above the daily market price near $90. Reports conflict on how much utilities are signing: one industry source counts far more than last year, while a bank analyst says buyers are balking at the price. Uranium stocks and funds have been sold along with other nuclear names. My read is that this is mid-cycle: the metal is firm while investors have cooled, which is healthier than a crowd.",
+   "view": "building",
+   "confirm": "The long-term contract price goes through $100 a pound and utilities keep signing at a faster pace than last year.",
+   "deny": "The daily price falls well below $85 while contracting dries up, showing utilities feel no hurry.",
+   "plays": [
+    "Uranium metal: Sprott Physical Uranium Trust",
+    "Miners: Cameco (CCJ), Kazatomprom, Energy Fuels (UUUU)",
+    "Funds: URA, URNM"
+   ],
+   "watch": [
+    "Full-year 2026 utility contracting totals, early 2027",
+    "Kazatomprom's 2027 output plan, which depends on sulfuric acid supply (not yet set)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-10",
+     "text": "Sprott put the long-term contract price at $97 a pound at the end of October, with the daily price at $92.74.",
+     "src": 143
+    },
+    {
+     "date": "2026-12-19",
+     "text": "The daily market price was $90.71 a pound, little changed through the month.",
+     "src": 4
+    },
+    {
+     "date": "2026",
+     "text": "Utilities had signed contracts for more than 83 million pounds so far in 2026, against about 48 million by the end of October 2025, according to a uranium explorer (an interested party).",
+     "src": 5
+    }
+   ]
+  },
+  "oil-hormuz": {
+   "read": "The strait is still mostly blocked and ships are still being hit, so oil is back near $90. But the world energy agency expects more oil than the world needs in 2027. Refilling the stocks used up this year could take until 2028, which would soak up some of it. My read is that the price spike is an old, well-known story; the less noticed part is how long the rebuilding takes.",
+   "view": "crowded",
+   "confirm": "Ship traffic stays far below normal into spring and stockpiles keep falling.",
+   "deny": "A deal with Iran reopens the strait and the 2027 surplus shows up in rising stockpiles.",
+   "plays": [
+    "Crude oil: Brent, WTI, USO",
+    "Producers: Exxon (XOM), Chevron (CVX), XLE",
+    "Refiners: Valero (VLO), Marathon Petroleum (MPC)",
+    "Tankers: Frontline (FRO), International Seaways (INSW)"
+   ],
+   "watch": [
+    "Next IEA oil report, January 20, 2027",
+    "Any US-Iran talks or strikes (undated)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "text": "Brent crude traded near $93 after a jump of about 4% on new tanker attacks.",
+     "src": 6
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Only about 174 ships crossed in the week to December 16, roughly 80% below pre-war levels.",
+     "src": 7
+    },
+    {
+     "date": "2026-12",
+     "text": "The International Energy Agency cut its 2027 surplus forecast to 2.5 million barrels a day from 3.8 million.",
+     "src": 8
+    },
+    {
+     "date": "2026-12",
+     "text": "The agency said restoring crude stocks drawn down in 2026 could take until 2028.",
+     "src": 9
+    }
+   ]
+  },
+  "lng": {
+   "read": "Two different gas markets now exist. Asia and Europe are short because Qatar's plants were damaged, while American gas is cheap. US exporters are shipping record amounts into that gap. My read is that the shortage is well known and prices abroad have already come off their October high; the slower story, Qatar's missing supply until 2029, has longer to run.",
+   "view": "building",
+   "confirm": "US export volumes keep setting records while European storage ends winter very low.",
+   "deny": "Qatari cargoes return faster than expected and overseas prices fall toward US prices.",
+   "plays": [
+    "US exporters: Cheniere (LNG), Venture Global (VG)",
+    "US gas producers: EQT, Expand Energy (EXE)",
+    "Natural gas futures: Henry Hub, Europe's TTF",
+    "LNG shipping"
+   ],
+   "watch": [
+    "European storage level at the end of winter, around March 31, 2027",
+    "Pace of Qatari loadings through the strait, monthly"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-01",
+     "text": "US exports hit a record 12.06 million tonnes in November, and about 77% went to Europe.",
+     "src": 10
+    },
+    {
+     "date": "2026-12",
+     "text": "Qatar expects two damaged production units to be back only by 2029.",
+     "src": 11
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Asian LNG averaged about $20.90 per million BTU, a four-month low, while US gas was under $3.50.",
+     "src": 12
+    },
+    {
+     "date": "2026-12-18",
+     "text": "European gas storage was only 55.87% full early in winter.",
+     "src": 12
+    }
+   ]
+  },
+  "gold": {
+   "read": "Gold is well below its January record even though central banks are still buying heavily. Higher interest rates and a strong dollar have outweighed them, because gold pays no interest. My read is that the popular trade has been washed out while the slow buyers stayed. That is a more interesting setup than a year ago, but the price has not proved it yet.",
+   "view": "fading",
+   "confirm": "Gold stops falling on days when interest rates rise, and fund money returns.",
+   "deny": "Central bank buying drops sharply in the fourth-quarter data.",
+   "plays": [
+    "Gold: GLD, IAU",
+    "Large miners: Newmont (NEM), Agnico Eagle (AEM), GDX",
+    "Silver and platinum"
+   ],
+   "watch": [
+    "World Gold Council fourth-quarter demand report, early February 2027",
+    "Federal Reserve meeting, late January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12",
+     "text": "Gold fell to $3,426 an ounce, a 15-month low, before recovering, according to an early-December report.",
+     "src": 13
+    },
+    {
+     "date": "2026-09",
+     "text": "Central banks bought a net 321 tonnes in the third quarter, up 42% from a year earlier.",
+     "src": 14
+    },
+    {
+     "date": "2026-11",
+     "text": "Gold funds lost $1.6 billion in November, ending four months of inflows.",
+     "src": 15
+    },
+    {
+     "date": "2026-12-15",
+     "text": "A record 33% of fund managers in the Bank of America survey called gold undervalued, according to a summary posted on X.",
+     "src": 16
+    }
+   ]
+  },
+  "copper": {
+   "read": "Copper hit a one-year low in mid-December, then bounced to about $12,000 a tonne. There is a real shortage of ore: smelters earn nothing on this year's yearly contract for processing it. But finished metal is plentiful, and a huge pile sits in US warehouses because traders expected a tariff. My read is that the popular shortage story has cracked for now; the ore shortage underneath is real but slow.",
+   "view": "fading",
+   "confirm": "The US stockpile shrinks without the price falling, showing real demand is absorbing it.",
+   "deny": "Washington rules out a tariff on refined copper and the US pile floods back onto the world market.",
+   "plays": [
+    "Copper futures, CPER",
+    "Miners: Freeport-McMoRan (FCX), Southern Copper (SCCO), Antofagasta, COPX",
+    "Smelters (squeezed side)"
+   ],
+   "watch": [
+    "US decision on a refined copper tariff (undated; traders had braced for 2027)",
+    "2027 smelter fee settlement, possibly the first below zero"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "text": "The London price touched $11,490.50 a tonne, its lowest in 12 months, before recovering to about $12,039 on December 22.",
+     "src": 17
+    },
+    {
+     "date": "2026-12",
+     "text": "Copper in US exchange warehouses passed 1 million tonnes in early December, with no tariff decision published.",
+     "src": 18
+    },
+    {
+     "date": "2026-10",
+     "text": "The industry's study group sees a surplus of refined copper growing from 104,000 tonnes in 2026 to 368,000 in 2027.",
+     "src": 19
+    },
+    {
+     "date": "2026-12",
+     "text": "The yearly fee miners pay smelters fell from $88 a tonne in 2023 to zero in 2026, a sign that ore is scarce.",
+     "src": 20
+    }
+   ]
+  },
+  "rare-earths": {
+   "read": "In one week China was reported to be weighing a total export ban, and then a trade truce was extended. The stocks jumped, then sank. The dependence is real: China supplies nearly all of Europe's rare earth magnets. My read is that the problem will last for years but the shares now trade on headlines, which is a mark of a crowded theme.",
+   "view": "crowded",
+   "confirm": "China carries out new limits, or Western buyers sign long contracts at guaranteed prices.",
+   "deny": "The truce holds and licenses flow normally, so buyers stop paying extra for non-Chinese supply.",
+   "plays": [
+    "Producers: MP Materials (MP), Lynas, USA Rare Earth (USAR)",
+    "Fund: REMX",
+    "Magnet users: carmakers, defense, robotics"
+   ],
+   "watch": [
+    "Whether the president signs the chip export bill passed by Congress in December",
+    "Trade truce expiry, July 10, 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "text": "Reuters reported that Beijing was weighing broader curbs, possibly a full ban, if a US chip export bill becomes law.",
+     "src": 21
+    },
+    {
+     "date": "2026-12",
+     "text": "Washington announced an extension of the trade truce to July 10, 2027, and China's wider October 2025 controls stay suspended.",
+     "src": 22
+    },
+    {
+     "date": "2026-12",
+     "text": "After the extension, MP Materials fell about 5% and USA Rare Earth about 8% in early trading.",
+     "src": 23
+    },
+    {
+     "date": "2026-12-18",
+     "text": "China supplied nearly 94% of the European Union's rare earth magnets in 2025, a European Commission report found.",
+     "src": 24
+    }
+   ]
+  },
+  "reshoring": {
+   "read": "The talk is louder than the building. Spending on new US factories is about a third below its 2024 peak, mostly because the big chip plants are being finished. Factories themselves are busy and starting to hire, and new project starts have picked up. My read is that the first wave, built on chip subsidies, is fading and a second, broader wave is possible but unproven.",
+   "view": "fading",
+   "confirm": "Factory construction spending turns up again on the back of the recent rise in new projects.",
+   "deny": "Spending keeps falling through mid-2027 and even fewer companies say they plan to move work home.",
+   "plays": [
+    "Automation: Rockwell (ROK), Emerson (EMR)",
+    "Electrical gear: Eaton (ETN)",
+    "Construction and materials: Vulcan (VMC), Nucor (NUE)",
+    "Industrial property and Mexican factories"
+   ],
+   "watch": [
+    "Next Census construction spending report, January 4, 2027",
+    "Outcome of trade probes and new tariffs, 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-02",
+     "text": "Factory construction ran at a $166.3 billion yearly pace in October, down 17.5% from a year earlier and the lowest since 2022.",
+     "src": 25
+    },
+    {
+     "date": "2026-12",
+     "text": "New factory projects started rose 52.9% over the 12 months through October, even as spending on work under way fell.",
+     "src": 26
+    },
+    {
+     "date": "2026-12",
+     "text": "The share of manufacturers considering moving production to the US within six months fell to 6.7% from 18% a year ago.",
+     "src": 27
+    },
+    {
+     "date": "2026-12-01",
+     "text": "The main US factory survey read 55.4 in November, its 11th month of growth (above 50 means growth).",
+     "src": 28
+    }
+   ]
+  },
+  "defense": {
+   "read": "Governments are spending more and order books are at records, but many of the famous shares have been hit hard. Rheinmetall lost nearly half its value this year after missing targets, while others such as Lockheed and Saab rose. My read is that the easy phase, when every defense stock went up, is over. From here it depends on who can deliver.",
+   "view": "fading",
+   "confirm": "Companies turn record orders into sales and cash on schedule during 2027.",
+   "deny": "Budgets are cut or big programs cancelled, as Germany did with a frigate program in June.",
+   "plays": [
+    "US primes: Lockheed (LMT), RTX, Northrop (NOC)",
+    "Europe: Rheinmetall, BAE Systems, Saab, Leonardo",
+    "Munitions and missile makers",
+    "Funds: ITA, SHLD, EUAD"
+   ],
+   "watch": [
+    "US defense bill expires if not passed by January 3, 2027",
+    "Temporary US defense funding ends March 19, 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "text": "Rheinmetall fell 46.6% in 2026 through December 15, while Saab and BAE Systems gained.",
+     "src": 29
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Rheinmetall's order backlog reached 78.0 billion euros, up from 56.7 billion a year earlier.",
+     "src": 29
+    },
+    {
+     "date": "2026-12",
+     "text": "The final US defense policy bill was set near $1.14 trillion, well short of the $1.5 trillion first requested.",
+     "src": 30
+    },
+    {
+     "date": "2026-12-23",
+     "text": "That bill was stuck in the Senate, where a vote to move ahead failed.",
+     "src": 31
+    }
+   ]
+  },
+  "china": {
+   "read": "China is exporting more than ever, even to the US, and is on course for a record trade surplus. High-tech goods such as chips and electric cars are leading. At the same time Congress has passed a tougher chip export bill, and Beijing is threatening to answer. My read is that the truce hides a contest that is still growing, and that Europe may be the next place it turns into tariffs.",
+   "view": "building",
+   "confirm": "China's exports of chips, cars and machines keep growing fast while more countries put up barriers.",
+   "deny": "The truce becomes a lasting deal, or China's exports slump as foreign demand weakens.",
+   "plays": [
+    "Chinese shares: FXI, KWEB, MCHI",
+    "Chinese carmakers and battery makers: BYD, CATL",
+    "Chip equipment makers with China sales: Applied Materials (AMAT), Lam (LRCX)",
+    "Rare earths"
+   ],
+   "watch": [
+    "China's full-year 2026 trade figures, mid-January 2027",
+    "Trade truce expiry, July 10, 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-07",
+     "text": "China's exports rose 30.2% in November from a year earlier.",
+     "src": 32
+    },
+    {
+     "date": "2026-12-07",
+     "text": "The surplus for January to November was about $1.16 trillion, close to the record of about $1.19 trillion for all of 2025.",
+     "src": 33
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Congress passed a bill tightening chip export controls, with a 331-0 House vote; the president had not signed it.",
+     "src": 21
+    }
+   ]
+  },
+  "us-debt": {
+   "read": "Long-term US borrowing costs are above 5%, a little below October's levels, and total debt has passed $40 trillion. Yet the latest 30-year bond sale went well, so buyers do exist at these prices. China keeps cutting its holdings. My read is that worry about US debt is widely held and largely in the price; the turning point will come from inflation or the Fed, not from the debt total itself.",
+   "view": "crowded",
+   "confirm": "A run of weak bond auctions, or yields rising on bad economic news.",
+   "deny": "Inflation cools and the 30-year yield falls below 5% without a recession.",
+   "plays": [
+    "Long bonds: TLT, 30-year Treasury futures",
+    "Short bills: BIL, SGOV",
+    "Banks, homebuilders and utilities (rate-sensitive)",
+    "Gold"
+   ],
+   "watch": [
+    "Next report on foreign holdings, January 19, 2027",
+    "New Congress and budget fights, January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-10",
+     "text": "The Treasury sold $22 billion of 30-year bonds at 5.30%, with $2.57 bid for every $1 sold.",
+     "src": 34
+    },
+    {
+     "date": "2026-12-21",
+     "text": "The 30-year yield was 5.41%.",
+     "src": 35
+    },
+    {
+     "date": "2026-12",
+     "text": "The government ended its budget year with a deficit of about $2 trillion and debt above $40 trillion.",
+     "src": 36
+    },
+    {
+     "date": "2026-10",
+     "text": "China's Treasury holdings fell to $558.7 billion, the lowest since 2008.",
+     "src": 37
+    }
+   ]
+  },
+  "dollar": {
+   "read": "Two opposite things are true. Central banks hold a smaller share of their reserves in dollars than at any time in 27 years, but traders love the dollar right now. It is the most crowded bet in Bank of America's survey for the first time since January 2023. My read is that the slow decline is real but very slow, and the current rally is the crowded side.",
+   "view": "crowded",
+   "confirm": "The reserve share keeps slipping by half a point a quarter even while the dollar is strong.",
+   "deny": "The share steadies or rises over the next few quarters.",
+   "plays": [
+    "Dollar index: UUP",
+    "Emerging market shares and bonds: EEM, EMLC",
+    "Gold",
+    "Yen and euro: FXY, FXE"
+   ],
+   "watch": [
+    "Next IMF reserve data, around late March 2027",
+    "Federal Reserve meeting, late January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-21",
+     "text": "The dollar's share of world reserves was 56.33% in the third quarter, down from 56.82%; the IMF said price moves explained only a fifth of the drop.",
+     "src": 38
+    },
+    {
+     "date": "2026-12-21",
+     "text": "The IMF said about two-thirds of the fall in total reserves came from Japan's intervention to support the yen, so part of this is one-off.",
+     "src": 38
+    },
+    {
+     "date": "2026-12-15",
+     "text": "25% of fund managers named betting on the dollar as the most crowded trade.",
+     "src": 39
+    },
+    {
+     "date": "2026-12-22",
+     "text": "The dollar index was near 106 after an eight-week winning streak ended.",
+     "src": 40
+    }
+   ]
+  },
+  "yen": {
+   "read": "Japan raised rates to 1.5% and the yen hardly moved. It is still near 161 to 162 per dollar, even after Japan and the US stepped in together last summer. Borrowing cheap yen to buy higher-paying assets elsewhere (the carry trade) still pays, because the US raised rates too. My read is that this is a quiet risk: traders who bet on a stronger yen have just been giving up, so a sharp rise would catch many off guard.",
+   "view": "quiet",
+   "confirm": "The yen strengthens quickly after a rate move or intervention, forcing traders to sell other assets.",
+   "deny": "The gap between US and Japanese rates stays wide and the yen drifts weaker without stress.",
+   "plays": [
+    "Yen: FXY",
+    "Japanese banks and insurers",
+    "Japanese shares: EWJ, DXJ",
+    "Volatility and US tech shares (exposed if the trade unwinds)"
+   ],
+   "watch": [
+    "Bank of Japan and Federal Reserve meetings in January 2027",
+    "New intervention if the yen weakens past recent lows (undated)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "text": "The Bank of Japan raised its rate to 1.5% from 1.25%, and the yen ended about 0.1% stronger at 161.29 per dollar.",
+     "src": 41
+    },
+    {
+     "date": "2026-07-31",
+     "text": "Japan spent an estimated $87 billion buying yen over the last two days of July, with the US joining in.",
+     "src": 42
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Futures traders were only slightly short the yen, by about 4,800 contracts, as yen buyers cut back and the dollar passed 162 yen.",
+     "src": 43
+    }
+   ]
+  },
+  "stagflation": {
+   "read": "Stagflation means weak growth with high inflation. Investors talk about it a lot, but the numbers show only half of it: inflation is too high, while the economy grew at a fast 4.3% pace last quarter. One soft jobs report is the main sign of weakness. My read is that the word is overused; what the US has now looks more like overheating.",
+   "view": "crowded",
+   "confirm": "Job losses continue for several months while core inflation stays above 3%.",
+   "deny": "Inflation keeps easing while growth stays above 2%.",
+   "plays": [
+    "Inflation-protected bonds: TIP, STIP",
+    "Commodities: DBC, energy shares",
+    "Gold",
+    "Consumer staples and health care"
+   ],
+   "watch": [
+    "December jobs report, January 8, 2027",
+    "December inflation reports, January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-10",
+     "text": "49% of fund managers expect stagflation over the next 12 months, against 39% who expect a boom.",
+     "src": 44
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Core inflation was 3.4% in November from a year earlier, above the 3.3% expected, and third-quarter growth was confirmed at a 4.3% yearly pace.",
+     "src": 45
+    },
+    {
+     "date": "2026-12-09",
+     "text": "The Fed's own forecast is for core inflation of 2.7% and growth of 2.5% in 2027, which is not stagflation.",
+     "src": 46
+    },
+    {
+     "date": "2026-12-04",
+     "text": "The US lost 6,000 jobs in November, though unemployment fell to 4.0%.",
+     "src": 47
+    }
+   ]
+  },
+  "market-top": {
+   "read": "A 'last rally, then a fall in 2027' is a real and popular view among independent commentators, though they disagree on timing. Felix Zulauf said in November that he expects further gains first, then a fall of 30% or more in 2027. Capital Economics expects the S&P 500 to drop back to 6,500 by the end of 2027. Big banks mostly don't share it: Barclays' 2027 target is 8,800. I found no measure of how widespread the view is on X. My read is that the warning is loud online but isn't how most professionals are positioned: fund managers hold little cash and almost none expect a hard landing.",
+   "view": "crowded",
+   "confirm": "Stocks make a new high in early 2027 on fewer rising shares while cash stays very low and borrowing to buy stocks climbs again.",
+   "deny": "The market falls hard before any final rally, or simply keeps rising past mid-2027 with broad participation.",
+   "plays": [
+    "S&P 500 and Nasdaq: SPY, QQQ",
+    "Volatility: VIX",
+    "Defensive shares: health care, staples, utilities",
+    "Treasury bonds and cash"
+   ],
+   "watch": [
+    "Results season from mid-January, the first test of the rally half of the call",
+    "Bank of America's next fund manager survey, mid-January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-04",
+     "text": "Zulauf expects one last rally to above 8,000 on the S&P 500 by late first or early second quarter of 2027, then a panic decline.",
+     "src": 48
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Fund managers held only 3.5% in cash, a level Bank of America treats as a sell signal, and just 4% expected a hard landing.",
+     "src": 50
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Small investors were split: 39.2% bullish and 40.2% bearish, with bears above their average for 46 straight weeks.",
+     "src": 51
+    }
+   ]
+  },
+  "recession": {
+   "read": "Most forecasters do not expect a recession, though the odds have edged up. Goldman Sachs raised its estimate to 20% after the Fed's rate increases and the fall in stocks. Hiring has stalled, but few people are being laid off. My read is that this is an under-owned worry: almost no fund manager expects a hard landing, so bad jobs data would come as a surprise.",
+   "view": "quiet",
+   "confirm": "Two or three more months of job losses, with new unemployment claims climbing.",
+   "deny": "Hiring picks up and the Fed stops raising rates without a rise in unemployment.",
+   "plays": [
+    "Treasury bonds: IEF, TLT",
+    "Defensive shares: XLV, XLP, XLU",
+    "Economically sensitive shares: small companies (IWM), banks (KRE), retailers"
+   ],
+   "watch": [
+    "December jobs report, January 8, 2027",
+    "Fourth-quarter growth report, late January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-14",
+     "text": "Goldman Sachs raised its 12-month recession odds to 20% from 15%, while betting markets put a 2027 recession at 27% to 34%.",
+     "src": 52
+    },
+    {
+     "date": "2026-12-04",
+     "text": "The US lost 6,000 jobs in November, and earlier months were cut by a combined 78,000.",
+     "src": 47
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Only 4% of fund managers expect a hard landing, while 59% expect a soft one.",
+     "src": 50
+    },
+    {
+     "date": "2026-12-23",
+     "text": "The economy grew at a 4.3% yearly pace in the third quarter.",
+     "src": 45
+    }
+   ]
+  },
+  "hormuz-bypass": {
+   "read": "Gulf countries are building ways around the strait so this cannot happen again. The UAE has a second pipeline to its outer coast under way, Saudi Arabia wants to widen its line to the Red Sea, and Iraq is planning routes north and west. Investors watch the daily oil price far more than this building program. My read is early: the spending will outlast the war, whoever wins it.",
+   "view": "early",
+   "confirm": "Signed construction contracts for the Saudi and Iraqi lines, and first oil through the UAE's new line in 2027.",
+   "deny": "A peace deal removes the urgency and the Saudi and Iraqi plans stay on paper.",
+   "plays": [
+    "Pipe and valve makers: Tenaris (TS), Vallourec",
+    "Engineering contractors: Saipem, Technip Energies",
+    "Oilfield services: SLB, Baker Hughes (BKR)",
+    "Ports at Fujairah and Yanbu"
+   ],
+   "watch": [
+    "Start-up of the UAE's second line, planned for 2027",
+    "Saudi go-ahead on the East-West expansion (undated)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-05",
+     "text": "The UAE's second pipeline to Fujairah was nearly 50% complete, with a 2027 finish planned.",
+     "src": 53
+    },
+    {
+     "date": "2026-07",
+     "text": "Saudi Arabia was weighing a 2 million barrel a day expansion of its East-West line to the Red Sea.",
+     "src": 54
+    },
+    {
+     "date": "2026-12",
+     "text": "Iraq, Saudi Arabia and the UAE together aim for 7 to 8 million barrels a day of export capacity outside the strait by 2028.",
+     "src": 55
+    }
+   ]
+  },
+  "reserve-refill": {
+   "read": "Governments drained emergency oil stocks to fight the price spike, and the US reserve is at its lowest since records began in 1982. That oil has to be bought or returned some day. It would put steady buying under the oil market just as forecasters expect a glut. My read is early, and it depends on politics: official US forecasts still show the reserve falling, and we found conflicting numbers on when it refills.",
+   "view": "early",
+   "confirm": "The US and other governments announce dated purchase or return schedules, and stocks begin rising in 2027.",
+   "deny": "Congress or the White House decides to live with a smaller reserve, or prices stay too high to buy.",
+   "plays": [
+    "Crude oil, especially contracts for later delivery",
+    "Storage and pipeline owners: Enterprise Products (EPD), Energy Transfer (ET)",
+    "US Gulf Coast producers"
+   ],
+   "watch": [
+    "Weekly US reserve figures from the Energy Information Administration",
+    "First scheduled oil returns, 2027 (dates not confirmed)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "text": "The US reserve fell to 263.1 million barrels.",
+     "src": 56
+    },
+    {
+     "date": "2026-09-29",
+     "text": "Much of the 2026 release was an exchange, meaning companies borrowed the oil and must give it back.",
+     "src": 57
+    },
+    {
+     "date": "2026-12",
+     "text": "The International Energy Agency said rebuilding world crude stocks could take until 2028.",
+     "src": 9
+    }
+   ]
+  },
+  "el-nino": {
+   "read": "The World Meteorological Organization calls this the strongest El Nino, a warming of the Pacific that shifts rainfall, since records began in 1950. Food prices usually react six to nine months later, so the main effect would land in 2027. Rice and sugar are already well up on the year, while palm oil has not followed. My read is that the weather is front-page news but the price effect is still building.",
+   "view": "building",
+   "confirm": "Harvest cuts in Indonesia, India, Thailand or West Africa show up in official crop reports and prices.",
+   "deny": "The event fades quickly by spring and harvests come in near normal.",
+   "plays": [
+    "Farm commodities: DBA, sugar, rice, cocoa, palm oil",
+    "Growers and traders: Bunge (BG), ADM, Wilmar",
+    "Shipping delayed at the Panama Canal",
+    "Food-importing emerging markets"
+   ],
+   "watch": [
+    "Panama Canal draft cut, December 27, 2026",
+    "World Meteorological Organization updates through March 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-03",
+     "text": "The World Meteorological Organization declared it the strongest since modern records began in 1950.",
+     "src": 58
+    },
+    {
+     "date": "2026-11",
+     "text": "Thai rice averaged about $512 a ton in November, up 20.8% from a year earlier.",
+     "src": 59
+    },
+    {
+     "date": "2026-12",
+     "text": "Panama's canal will cut the depth allowed for its largest ships to 49 feet from December 27, after a record-dry November.",
+     "src": 60
+    }
+   ]
+  },
+  "coal-revival": {
+   "read": "With gas short, Asian utilities have gone back to coal, and prices are at a three-year high. Japan, South Korea and Taiwan are buying more of it as insurance against losing gas shipments. Many Western investors still avoid the industry. My read is that the price move is well along, but the change in attitude, coal as a security fuel, is less noticed. Analysts expect prices to ease by spring.",
+   "view": "building",
+   "confirm": "Asian buyers sign multi-year coal contracts and prices hold above $120 a ton after winter.",
+   "deny": "Gas from Qatar returns and coal falls back quickly once the cold passes.",
+   "plays": [
+    "Thermal coal producers: Whitehaven, New Hope, Yancoal, Glencore",
+    "US producers: Peabody (BTU), Core Natural Resources (CNR)",
+    "Newcastle coal futures"
+   ],
+   "watch": [
+    "Indonesia's 2027 output quotas, early 2027",
+    "Asian prices after winter, March to April 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-15",
+     "text": "Asia's main coal price reached $160.65 a ton, the highest since September 2023 and up nearly 50% this year.",
+     "src": 61
+    },
+    {
+     "date": "2026-12",
+     "text": "Westpac said Japan, South Korea and Taiwan are buying more coal as a hedge against lost gas supply.",
+     "src": 62
+    },
+    {
+     "date": "2026-12",
+     "text": "Wood Mackenzie expects prices above $140 a ton through January, then easing toward $120 by April.",
+     "src": 63
+    }
+   ]
+  },
+  "japan-money-home": {
+   "read": "Japanese insurers manage about $2.5 trillion, about a quarter of it abroad. Japanese 10-year bonds now pay them more than US bonds do once the cost of protecting against currency moves is included. They are slowly letting foreign bonds mature and buying at home. My read is early and gradual: experts expect a drip, not a rush, but it removes a steady buyer of US and European debt.",
+   "view": "early",
+   "confirm": "Japan's monthly figures show insurers and pension funds as steady net sellers of foreign bonds.",
+   "deny": "Japanese yields fall back, or US yields rise enough to draw the money out again.",
+   "plays": [
+    "Japanese government bonds",
+    "Japanese life insurers and banks: Dai-ichi Life, MUFG",
+    "US long bonds: TLT",
+    "Yen: FXY"
+   ],
+   "watch": [
+    "Next US report on foreign holdings, January 19, 2027",
+    "Insurers' investment plans for the new fiscal year, around April 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-10-15",
+     "text": "Japan's 10-year yield had passed what US Treasuries pay after currency protection, a Japanese fund manager told Reuters.",
+     "src": 64
+    },
+    {
+     "date": "2026-10-15",
+     "text": "Japanese investors sold more than 5 trillion yen of foreign bonds this year, but life insurers were only about 289 billion yen of that.",
+     "src": 64
+    },
+    {
+     "date": "2026-10",
+     "text": "Pointing the other way, Japan's total US Treasury holdings rose by about $31 billion in October to $1.094 trillion.",
+     "src": 65
+    }
+   ]
+  },
+  "tanker-glut": {
+   "read": "Tanker owners earned extraordinary sums this year because the war stretched voyages and trapped ships. They have used the money to order a record number of new ones. If trade returns to normal, those ships arrive into a weaker market. My read is that high earnings are crowded and the coming oversupply is the early part of the story; it is a warning theme rather than a growth theme.",
+   "view": "early",
+   "confirm": "Daily earnings keep falling in 2027 while new ships are delivered on schedule.",
+   "deny": "The disruption lasts for years or old ships are scrapped fast enough to make room.",
+   "plays": [
+    "Tanker owners: Frontline (FRO), DHT, International Seaways (INSW)",
+    "Shipbuilders: HD Hyundai, Hanwha Ocean",
+    "Fund: BWET"
+   ],
+   "watch": [
+    "Fourth-quarter results and new orders, February 2027",
+    "First large wave of deliveries, 2027 to 2028"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12",
+     "text": "Earnings on the Gulf-to-China route fell about 15% in a week but were still about $717,000 a day.",
+     "src": 66
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Tankers on order equal 28.9% of the existing fleet, up from 16.7% a year ago, by one analyst's count.",
+     "src": 67
+    },
+    {
+     "date": "2026-11-27",
+     "text": "The largest crude carriers on order equal about 33% of the current fleet, shipowner CMB.Tech said.",
+     "src": 68
+    }
+   ]
+  },
+  "ai-power": {
+   "read": "Electricity supply is still short even though AI stocks have fallen. The largest US grid operator, PJM, just failed again to buy enough future supply, and its price hit the legal ceiling. My read is that the shortage is real but well known: most announced on-site power has not been built, so the risk is cancelled plans, not a lack of attention.",
+   "view": "crowded",
+   "confirm": "Turbine reservations keep turning into firm orders and announced on-site plants start running.",
+   "deny": "Cloud companies cut 2027 spending and turbine buyers give up their reserved slots.",
+   "plays": [
+    "Gas turbines (GEV, Siemens Energy)",
+    "Independent power producers (VST, CEG, TLN)",
+    "Natural gas",
+    "Grid equipment (ETN)"
+   ],
+   "watch": [
+    "GE Vernova's fourth-quarter results and 2027 guidance, early 2027",
+    "2027 spending plans from the big cloud companies, late January to February 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "text": "PJM's auction for June 2029 to May 2030 came up 16,313 megawatts short, and the price hit the cap of $337.83 per megawatt-day.",
+     "src": 74
+    },
+    {
+     "date": "2026-10-28",
+     "text": "GE Vernova's gas turbine orders plus paid slot reservations grew from 116 to 122 gigawatts in one quarter.",
+     "src": 75
+    },
+    {
+     "date": "2026",
+     "text": "About 90 gigawatts of on-site data-center power has been announced in the US, but only about 2 gigawatts is running, by research firm Cleanview's count.",
+     "src": 76
+    }
+   ]
+  },
+  "ai-funding": {
+   "read": "The AI build-out has outgrown the cash flow of the companies paying for it, so they borrowed heavily in 2026. Since November bond buyers have become choosier, and issuers are turning to shares and convertible bonds (debt that can become stock). My read is that this stress is still building: it is the most direct threat to every other AI theme.",
+   "view": "building",
+   "confirm": "Extra yield demanded on data-center debt keeps rising and a large project is delayed for lack of money.",
+   "deny": "Bond sales reopen at lower rates in early 2027 and cloud companies' free cash flow turns up.",
+   "plays": [
+    "Oracle (ORCL)",
+    "CoreWeave (CRWV)",
+    "Investment-grade corporate bonds",
+    "Convertible bonds",
+    "Data-center project debt"
+   ],
+   "watch": [
+    "January 2027 bond issuance after the holiday lull",
+    "Fourth-quarter earnings from the big cloud companies, late January to February 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12",
+     "text": "Five large tech companies sold about $279 billion of bonds in 2026 by early December, against $109 billion in all of 2025.",
+     "src": 77
+    },
+    {
+     "date": "2026-12",
+     "text": "The extra yield on data-center project bonds widened by a median of 1.18 percentage points in three months.",
+     "src": 77
+    },
+    {
+     "date": "2026-12-12",
+     "text": "The only bond deal from a big cloud company in the prior month appeared to be a convertible from Amazon.",
+     "src": 78
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Oracle's free cash flow was minus $24.4 billion in the quarter that ended November 30.",
+     "src": 79
+    }
+   ]
+  },
+  "memory": {
+   "read": "Memory makers are reporting record results while the stocks fall, which is typical of a cycle near its top. Flash storage (NAND) prices have started to drop; working memory (DRAM) prices are still rising, but more slowly. My read is that this is late: the shares peaked in June, before prices did.",
+   "view": "fading",
+   "confirm": "DRAM contract prices keep rising through mid-2027 while buyers sign longer contracts.",
+   "deny": "DRAM contract prices fall before late 2027, or Chinese maker CXMT wins server customers.",
+   "plays": [
+    "Micron (MU)",
+    "SK Hynix",
+    "Samsung Electronics",
+    "SanDisk (SNDK)",
+    "Chip equipment"
+   ],
+   "watch": [
+    "TrendForce's monthly contract prices, end of December and end of January",
+    "Samsung and SK Hynix fourth-quarter results, January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-11",
+     "text": "The contract price of a mainstream NAND flash chip fell 8% in November, the first drop in 23 months.",
+     "src": 82
+    },
+    {
+     "date": "2026-11",
+     "text": "Research firm TrendForce expects NAND contract prices to fall in the first quarter of 2027 and DRAM prices to start falling in 2028.",
+     "src": 83
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Micron reported record quarterly revenue of $63.61 billion, above the top of its own forecast.",
+     "src": 81
+    },
+    {
+     "date": "2026-12-15",
+     "text": "Micron's shares were about 40% below their June peak, partly on worry about CXMT.",
+     "src": 84
+    }
+   ]
+  },
+  "ai-agents": {
+   "read": "AI agents are programs that carry out tasks on their own, and investors fear companies will need fewer paid software seats. The damage shows more in share prices and slower growth than in falling revenue so far. My read is that the 'AI kills software' trade is crowded, while the evidence on who wins is still thin.",
+   "view": "crowded",
+   "confirm": "Large software and outsourcing companies report shrinking seat counts or falling revenue, not just slower growth.",
+   "deny": "Seat-based software growth steadies through 2027 while agent revenue is added on top.",
+   "plays": [
+    "Seat-based software (CRM, NOW, ADBE)",
+    "Data software (SNOW)",
+    "IT outsourcing (INFY, ACN)",
+    "Anthropic"
+   ],
+   "watch": [
+    "Salesforce's fourth-quarter results, around late February 2027",
+    "Infosys and TCS December-quarter results, January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-02",
+     "text": "Salesforce posted record revenue of $11.6 billion but stopped reporting annual recurring revenue for Agentforce, its agent product.",
+     "src": 85
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Salesforce shares fell about 11% after the report, while data company Snowflake rose 8% to 10%.",
+     "src": 86
+    },
+    {
+     "date": "2026-10",
+     "text": "Infosys cut its forecast for yearly growth to 1% to 2%, even as AI work reached 10.5% of revenue.",
+     "src": 87
+    },
+    {
+     "date": "2026-12-11",
+     "text": "OpenAI's annualized revenue was reported flat at about $50 billion, while newly public Anthropic was valued near $1.5 trillion.",
+     "src": 80
+    }
+   ]
+  },
+  "humanoids": {
+   "read": "Shipments are growing fast from a tiny base, and almost all come from China. Unitree's August listing in Shanghai became a mania and then a slump. My read is that prices are far ahead of useful work: the theme is crowded, though the technology itself is early.",
+   "view": "crowded",
+   "confirm": "Factories place repeat orders for thousands of robots, with proof that they replace labor at a profit.",
+   "deny": "Shipments stall once research labs, schools and showrooms have bought theirs.",
+   "plays": [
+    "Unitree (Shanghai: 688836)",
+    "Tesla (TSLA)",
+    "UBTech",
+    "Precision gears (Harmonic Drive)",
+    "Humanoid robot ETFs (KOID, HUMN)"
+   ],
+   "watch": [
+    "China's robot export licenses start December 29, 2026",
+    "Tesla's update on Optimus output with fourth-quarter results, January 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-06",
+     "text": "About 19,100 humanoids shipped worldwide in the first half of 2026, up 272%, with Chinese makers supplying over 97%.",
+     "src": 88
+    },
+    {
+     "date": "2026-08-19",
+     "text": "Unitree's market value briefly reached 444.9 billion yuan on its first trading day, then fell to 192.9 billion by September 11.",
+     "src": 90
+    },
+    {
+     "date": "2026-12-23",
+     "text": "Unitree closed at 669.99 yuan, about 39% below its first-day high of 1,100.",
+     "src": 89
+    },
+    {
+     "date": "2026-11-30",
+     "text": "China announced that exporters of certain advanced legged robots, joints and software will need licenses from December 29.",
+     "src": 91
+    }
+   ]
+  },
+  "quantum": {
+   "read": "The science and government support both moved forward in 2026: machines ran larger error-protected calculations, and Washington took stakes in quantum companies. Revenue is still small, and much of the growth is bought through acquisitions. My read is that the technology is early but the stocks are crowded, because they jump by double digits on headlines that bring no orders.",
+   "view": "crowded",
+   "confirm": "Paying customers use quantum machines for work ordinary computers cannot do, and orders grow without acquisitions.",
+   "deny": "Government money slows, or bookings fail to turn into revenue during 2027.",
+   "plays": [
+    "IonQ (IONQ)",
+    "Quantinuum (QNT)",
+    "Rigetti (RGTI)",
+    "D-Wave (QBTS)",
+    "IBM"
+   ],
+   "watch": [
+    "Full-year 2026 results and 2027 forecasts, February to March 2027",
+    "Final terms for the remaining US government stakes (no date found)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-18",
+     "text": "IonQ's third-quarter revenue was $173.8 million, but $83.5 million of it came from its newly bought chip factory business, SkyWater.",
+     "src": 92
+    },
+    {
+     "date": "2026-05-21",
+     "text": "The US Commerce Department planned about $2 billion of support for nine quantum companies in exchange for equity stakes.",
+     "src": 93
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Quantinuum jumped about 28% after a National Security Agency encryption warning, yet stayed below its $60 June IPO price.",
+     "src": 94
+    },
+    {
+     "date": "2026-07-30",
+     "text": "IBM and the University of Chicago reported a calculation on error-protected circuits that they say shows an advantage over ordinary computers.",
+     "src": 95
+    }
+   ]
+  },
+  "space": {
+   "read": "SpaceX went public in June and set off a wave of new funds, the usual sign of a crowd. The business evidence is also strong: Starship's two stages were both recovered for the first time this week, and Rocket Lab's order book jumped. My read is that it is crowded in the big names, with real progress underneath.",
+   "view": "crowded",
+   "confirm": "Reusable Starship flights become routine and launch costs to customers fall.",
+   "deny": "Launch delays pile up and early SpaceX holders keep selling as restrictions end.",
+   "plays": [
+    "SpaceX (SPCX)",
+    "Rocket Lab (RKLB)",
+    "AST SpaceMobile (ASTS)",
+    "Space ETFs (NASA, ARKX)"
+   ],
+   "watch": [
+    "Rocket Lab's first Neutron launch, now expected in 2027",
+    "SpaceX's next quarterly results, early 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "text": "SpaceX shares rose 3% to $154.91 in the first full session after both Starship stages were recovered.",
+     "src": 96
+    },
+    {
+     "date": "2026-11-09",
+     "text": "Rocket Lab's order backlog reached about $3.57 billion, up 52% in one quarter.",
+     "src": 97
+    },
+    {
+     "date": "2026-05-30",
+     "text": "A space ETF with the ticker NASA, launched in late March, gathered about $2.6 billion in two months.",
+     "src": 98
+    },
+    {
+     "date": "2026-06-15",
+     "text": "Ten SpaceX-linked ETFs launched as the stock began trading.",
+     "src": 99
+    }
+   ]
+  },
+  "private-credit": {
+   "read": "Private credit means loans made by funds instead of banks. The rush of investors asking for their money back has eased, and the default rate dipped, but more borrowers are paying interest with extra debt instead of cash. My read is that the panic has passed its peak while the slow damage has not, so this has moved from headlines to a grind.",
+   "view": "fading",
+   "confirm": "Withdrawal requests rise again or defaults climb back above 6%.",
+   "deny": "Fewer borrowers pay with extra debt, and funds meet withdrawal requests in full.",
+   "plays": [
+    "Asset managers (APO, ARES, OWL, BX)",
+    "Business development companies (ARCC, OBDC)",
+    "Life insurers",
+    "Software company loans"
+   ],
+   "watch": [
+    "First-quarter 2027 withdrawal requests, around March",
+    "Fourth-quarter loan marks from listed lenders, February 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-11",
+     "text": "Fitch's 12-month US private-credit default rate fell to 5.8% in November from 6.2% in October.",
+     "src": 100
+    },
+    {
+     "date": "2026-12",
+     "text": "Requests to leave Apollo's main fund fell to 13.3% of shares from 14.7%, still well above its usual 5% limit.",
+     "src": 100
+    },
+    {
+     "date": "2026-09",
+     "text": "Fifty borrowers with $2.93 billion of loans moved to paying at least part of their interest in extra debt in the third quarter, up from 32 with $1.34 billion in the first.",
+     "src": 100
+    }
+   ]
+  },
+  "stablecoins": {
+   "read": "Stablecoins are digital tokens meant to stay worth one dollar. Total supply has shrunk since May with the crypto market, but usage and the legal framework are both growing, and Wall Street's main clearing house now issues tokenized securities. My read is that the plumbing is still building even though the coin supply is not.",
+   "view": "building",
+   "confirm": "Supply grows again without a crypto rally, led by payments and settlement.",
+   "deny": "Supply keeps shrinking after the US rules take effect, and banks' own tokens take the business.",
+   "plays": [
+    "Circle (CRCL)",
+    "Coinbase (COIN)",
+    "Visa and Mastercard (V, MA)",
+    "Short-term US Treasuries"
+   ],
+   "watch": [
+    "The US stablecoin law (GENIUS Act) takes effect January 18, 2027",
+    "Circle's fourth-quarter results, around February to March 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-08",
+     "text": "Dollar stablecoins totaled about $279 billion, down from a peak of about $312 billion in May.",
+     "src": 101
+    },
+    {
+     "date": "2026-11-04",
+     "text": "Transactions in Circle's USDC coin rose 49% to $13.9 trillion in the third quarter, while average coins outstanding rose only 8%.",
+     "src": 102
+    },
+    {
+     "date": "2026-11-30",
+     "text": "Tokenized real-world assets, not counting stablecoins, reached about $41.6 billion, led by about $14 billion of US Treasuries.",
+     "src": 103
+    },
+    {
+     "date": "2026-10-29",
+     "text": "The US clearing house DTCC started its tokenized securities service with 20 participants.",
+     "src": 104
+    }
+   ]
+  },
+  "bitcoin-treasury": {
+   "read": "Companies that sold stock and debt to buy bitcoin were a hit of 2024-25. Bitcoin has now fallen more than 60% from its October 2025 record, and Strategy, the largest corporate holder, hit its lowest price since early 2024. My read is that this is well past its peak; the open question is whether anyone is forced to sell.",
+   "view": "fading",
+   "confirm": "Bitcoin funds draw steady inflows again and Strategy can raise money without diluting holders.",
+   "deny": "A large holder is forced to sell coins to pay debts or dividends.",
+   "plays": [
+    "Strategy (MSTR)",
+    "Bitcoin ETFs (IBIT)",
+    "Bitcoin miners",
+    "BitMine (BMNR)"
+   ],
+   "watch": [
+    "Strategy's fourth-quarter results, around early February 2027",
+    "Year-end tax selling and January fund flows"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-23",
+     "text": "Bitcoin traded near $46,800, about 63% below its October 2025 record.",
+     "src": 106
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Strategy held 853,500 bitcoin, and its shares had closed at $56.76, the lowest since February 2024.",
+     "src": 105
+    },
+    {
+     "date": "2026-12-21",
+     "text": "US bitcoin funds had lost about $7.67 billion in 2026 after withdrawals.",
+     "src": 107
+    }
+   ]
+  },
+  "glp1": {
+   "read": "Obesity drugs are still growing, helped by pills and by Medicare coverage that began in July. The fight has moved from who can make enough to who charges less. My read is that demand is real but everyone knows it: the theme is crowded, and falling prices are the main test.",
+   "view": "crowded",
+   "confirm": "The number of patients grows faster than prices fall.",
+   "deny": "Revenue shrinks in 2027 even as prescriptions rise.",
+   "plays": [
+    "Eli Lilly (LLY)",
+    "Novo Nordisk (NVO)",
+    "Obesity pill developers",
+    "Telehealth (HIMS)",
+    "Food and snack makers"
+   ],
+   "watch": [
+    "Novo's price cuts start January 1, 2027",
+    "Lilly's retatrutide filing, planned for the first quarter of 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12",
+     "text": "Novo's Wegovy pill hit a weekly record of about 187,000 US prescriptions, against 69,189 for Lilly's Foundayo.",
+     "src": 108
+    },
+    {
+     "date": "2026-11-04",
+     "text": "The Wegovy pill brought in 5.39 billion kroner (about $811 million) in the third quarter, and Novo raised its forecast for the third time.",
+     "src": 109
+    },
+    {
+     "date": "2026-02-24",
+     "text": "Novo said it will cut the US list price of Wegovy and Ozempic to $675 a month from January 1, 2027.",
+     "src": 110
+    },
+    {
+     "date": "2026",
+     "text": "Lilly plans to file its stronger next drug, retatrutide, with the FDA in early 2027.",
+     "src": 111
+    }
+   ]
+  },
+  "biotech": {
+   "read": "Biotech is having its best year since 2021. Large drugmakers are buying to replace medicines that will lose patent protection, and the market for new listings has reopened. My read is that it is building and no longer early: the number of IPOs is the thing to watch for excess.",
+   "view": "building",
+   "confirm": "Takeovers continue in early 2027 and new listings trade above their offer prices.",
+   "deny": "Weak companies start going public in bulk, or big buyers go quiet for a full quarter.",
+   "plays": [
+    "Biotech ETFs (XBI, IBB)",
+    "Mid-size companies with approved drugs",
+    "Large drugmakers needing new products",
+    "Contract research and lab suppliers"
+   ],
+   "watch": [
+    "J.P. Morgan Healthcare Conference, January 2027 (often a stage for deals)",
+    "The first IPOs of 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-11",
+     "text": "Announced drug-company takeovers neared $170 billion for the year, a seven-year high, though the second half was slower.",
+     "src": 112
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Thirty biotechs had gone public in 2026, raising about $8.2 billion, against 11 in 2025.",
+     "src": 112
+    },
+    {
+     "date": "2026-11",
+     "text": "Sanofi agreed to buy Insmed for $41 billion.",
+     "src": 112
+    },
+    {
+     "date": "2026-12",
+     "text": "Even so, 19 biotechs shut down during 2026.",
+     "src": 113
+    }
+   ]
+  },
+  "drug-pricing": {
+   "read": "The threat that hung over drug stocks has mostly turned into signed deals. Drugmakers agreed to match lower foreign prices in some programs, in return for relief from tariffs. My read is that this fear is fading, but a second Medicare rule and a new Congress could revive it.",
+   "view": "fading",
+   "confirm": "The remaining Medicare rule for pharmacy drugs (GUARD) is finalized in a broad form, or Congress writes foreign-price matching into law.",
+   "deny": "The rule is dropped or narrowed and the company deals stay limited to small programs.",
+   "plays": [
+    "Large drugmakers (PFE, MRK, LLY)",
+    "Drug distributors (MCK, COR)",
+    "Pharmacy benefit managers (CVS, CI)",
+    "Biotech"
+   ],
+   "watch": [
+    "The GLOBE Medicare model starts January 1, 2027",
+    "A decision on the GUARD rule (no date set)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-10",
+     "text": "Medicare's final rule for clinic-given drugs (GLOBE) is expected to save $440 million over seven years, against $11.9 billion in the first draft.",
+     "src": 114
+    },
+    {
+     "date": "2026-09-01",
+     "text": "Pricing deals were reported to cover 89% of the US market for branded drugs.",
+     "src": 115
+    },
+    {
+     "date": "2026-11",
+     "text": "The matching rule for pharmacy drugs, GUARD, had not been finalized.",
+     "src": 116
+    }
+   ]
+  },
+  "in-vivo-cart": {
+   "read": "CAR-T reprograms a patient's immune cells to attack disease, but today the cells are taken out and rebuilt in a lab for each person. The new approach does it with an injection. That could open a costly hospital treatment to many more cancer and autoimmune patients. My read is early: buyers are paying billions on data from a few dozen patients.",
+   "view": "early",
+   "confirm": "Larger trials show that responses last a year or more without serious side effects.",
+   "deny": "Responses fade within months, or a safety problem halts trials.",
+   "plays": [
+    "Eli Lilly (LLY)",
+    "Johnson & Johnson (JNJ)",
+    "AbbVie (ABBV)",
+    "Lipid nanoparticle and viral delivery suppliers",
+    "Conventional CAR-T makers (at risk)"
+   ],
+   "watch": [
+    "Longer follow-up data at medical meetings in mid-2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-04-20",
+     "text": "Lilly agreed to buy Kelonia for $3.25 billion upfront and up to $7 billion in total.",
+     "src": 117
+    },
+    {
+     "date": "2026-06",
+     "text": "Kelonia's treatment produced a response in all 18 blood cancer patients in an early trial.",
+     "src": 118
+    },
+    {
+     "date": "2026-12-13",
+     "text": "IASO Bio said the engineered cells expanded in 10 of 11 lymphoma patients after one infusion.",
+     "src": 119
+    },
+    {
+     "date": "2026-07",
+     "text": "J&J took an option worth up to $2.58 billion to buy Sail Biomedicines, which targets autoimmune disease.",
+     "src": 120
+    }
+   ]
+  },
+  "solid-state-transformers": {
+   "read": "AI racks use so much power that data centers plan to switch to 800-volt direct current. Solid-state transformers use power chips to do the work of bulky conventional transformers, which are in short supply. My read is early: there are many launches and few orders, and real volume looks like 2028.",
+   "view": "early",
+   "confirm": "A big cloud company places a named, multi-site order.",
+   "deny": "New data centers stay with conventional transformers because the new ones cost too much or fail too often.",
+   "plays": [
+    "Delta Electronics",
+    "Eaton (ETN)",
+    "Vertiv (VRT)",
+    "Silicon carbide and gallium nitride chips (WOLF, NVTS)",
+    "Conventional transformer makers (at risk)"
+   ],
+   "watch": [
+    "Nvidia's next 800-volt rack systems, planned for 2027",
+    "Supplier order disclosures in February 2027 earnings"
+   ],
+   "evidence": [
+    {
+     "date": "2026-10-15",
+     "text": "Taiwan's Delta Electronics expects to ship 100 units by the end of 2026, with a bigger ramp in 2028.",
+     "src": 121
+    },
+    {
+     "date": "2026-12-01",
+     "text": "A BloombergNEF analyst was reported as saying nearly every major supplier has launched a product but very few are running in real facilities.",
+     "src": 122
+    },
+    {
+     "date": "2026-12",
+     "text": "Startups have stepped up investment, and Heron Power raised $140 million in February.",
+     "src": 123
+    }
+   ]
+  },
+  "compute-futures": {
+   "read": "Exchanges want to let companies lock in the price of renting AI chips, as airlines do with fuel. That would give lenders a way to value AI data centers, and give the public a daily price for AI demand. My read is early: the contracts were still under regulatory review when last reported, but chip rents have risen while AI stocks fell, and company filings that mention renting these chips went from 1 to 26 in a year.",
+   "view": "early",
+   "confirm": "The contracts are approved and big cloud or lending companies use them.",
+   "deny": "Regulators block them, or they trade so thinly that nobody relies on the price.",
+   "plays": [
+    "CME Group (CME)",
+    "Intercontinental Exchange (ICE)",
+    "Rental cloud companies (CRWV, NBIS)",
+    "Data-center lenders"
+   ],
+   "watch": [
+    "The US futures regulator's review of CME's contracts, reported to run to January 8, 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-11",
+     "text": "The US futures regulator extended its review of CME's two chip-rental contracts to January 8, 2027.",
+     "src": 124
+    },
+    {
+     "date": "2026-08-11",
+     "text": "CME had planned to launch the contracts, tied to Nvidia H100 and B200 rental prices, on October 5.",
+     "src": 125
+    },
+    {
+     "date": "2026-12-05",
+     "text": "Renting an Nvidia H100 chip cost about $3.18 an hour, up 61% in a year, by Silicon Data's index.",
+     "src": 126
+    }
+   ]
+  },
+  "psychedelic-medicine": {
+   "read": "Compass Pathways has asked the FDA to approve psilocybin, the active substance in magic mushrooms, for depression that other drugs do not help. Lilly has already agreed to buy a rival, so big companies now take this seriously. My read is building: the stocks jumped in April, but few investors follow the approval calendar.",
+   "view": "building",
+   "confirm": "Approval comes in the first half of 2027 and the drug is quickly moved off the most restricted list.",
+   "deny": "The FDA rejects it, or clinics cannot make supervised sessions pay.",
+   "plays": [
+    "Compass Pathways (CMPS)",
+    "Definium Therapeutics",
+    "GH Research (GHRS)",
+    "Eli Lilly (LLY)",
+    "Specialist mental health clinics"
+   ],
+   "watch": [
+    "The FDA's decision on COMP360, reported as due by July 4, 2027",
+    "Federal rescheduling after any approval"
+   ],
+   "evidence": [
+    {
+     "date": "2026-11-09",
+     "text": "Compass finished its application to the FDA on November 9 and holds a voucher for a faster review. One report says the FDA accepted it on December 23 with a decision due by July 4, 2027; I couldn't confirm that date.",
+     "src": 127
+    },
+    {
+     "date": "2026-07-15",
+     "text": "Lilly agreed to buy AtaiBeckley for $6.75 a share in cash plus up to $2.50 a share if goals are met.",
+     "src": 128
+    },
+    {
+     "date": "2026-04-20",
+     "text": "AtaiBeckley shares rose about 25% after a presidential order to speed up research and review.",
+     "src": 129
+    }
+   ]
+  },
+  "offshore-reinsurance": {
+   "read": "US life insurers pass annuity promises to related companies in places such as the Cayman Islands, where they can hold less capital against private loans. Regulators now want US insurers to set aside more. My read is early: it is debated by insurance lawyers, not the public, and it is where private credit trouble could reach ordinary savers.",
+   "view": "early",
+   "confirm": "The charge is adopted for year-end 2027 and insurers bring business back or raise capital.",
+   "deny": "The proposal is dropped or watered down and no insurer has trouble.",
+   "plays": [
+    "Annuity sellers (APO/Athene, KKR, BAM)",
+    "Life insurers (LNC, BHF, CRBG)",
+    "Life reinsurers (RGA)",
+    "Private credit funds"
+   ],
+   "watch": [
+    "Regulators take up the comments in early 2027",
+    "Insurers' annual filings, around March 2027"
+   ],
+   "evidence": [
+    {
+     "date": "2026-11-15",
+     "text": "State regulators put forward a capital charge on life policies ceded to certain offshore jurisdictions, aimed at year-end 2027.",
+     "src": 130
+    },
+    {
+     "date": "2025",
+     "text": "Bermuda took 39.9% of the reserves US life insurers passed on in 2025, and Cayman 2.3% but growing.",
+     "src": 131
+    },
+    {
+     "date": "2026-11-23",
+     "text": "Policyholders sued three advisory firms over a failed Bermuda insurer, claiming about $223 million in losses.",
+     "src": 132
+    }
+   ]
+  },
+  "peptide-clinics": {
+   "read": "Peptides are short protein fragments that people inject for healing, sleep or fitness, often bought from gray-market sellers. Washington is now letting licensed pharmacies make some of them, and Hims & Hers has started a peptide business. My read is building: consumer interest runs well ahead of the medical evidence, so policy could reverse after a safety scare.",
+   "view": "building",
+   "confirm": "Telehealth companies report real peptide sales in 2027 and the FDA makes access permanent.",
+   "deny": "A safety signal or court case ends the policy.",
+   "plays": [
+    "Hims & Hers (HIMS)",
+    "Compounding pharmacies",
+    "Peptide ingredient makers",
+    "Medical spas and longevity clinics"
+   ],
+   "watch": [
+    "Hims & Hers fourth-quarter results, around February 2027",
+    "FDA rulemaking on permanent access (no date set)"
+   ],
+   "evidence": [
+    {
+     "date": "2026-12-22",
+     "text": "The US health department finalized a policy letting state-licensed pharmacies compound six unapproved peptides under set conditions.",
+     "src": 133
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Hims & Hers launched peptide treatments while saying there is more to learn about how well they work.",
+     "src": 134
+    },
+    {
+     "date": "2026-07",
+     "text": "An FDA advisory panel only narrowly backed allowing the peptides.",
+     "src": 135
+    }
+   ]
+  }
+ },
+ "past": {
+  "p-metaverse": {
+   "peak": "2021-09",
+   "what": "Meta shares peaked at $384.33 in September 2021 and had fallen 77% by November 2022.",
+   "src": 136
+  },
+  "p-nft": {
+   "peak": "2022-01",
+   "what": "Monthly NFT trading volume peaked near $17 billion in January 2022 and was down 97%, to $466 million, by September 2022.",
+   "src": 137
+  },
+  "p-spac": {
+   "peak": "2021-02",
+   "what": "An index of companies that listed through SPAC mergers peaked in February 2021 and had lost about 70% when Bloomberg reported on it in 2022.",
+   "src": 138
+  },
+  "p-cannabis": {
+   "peak": "2018-09",
+   "what": "The MJ cannabis ETF set its all-time high in September 2018; a second, lower peak came in February 2021, and it has since lost more than 90% from the 2018 high (price sites disagree on the exact split-adjusted peak).",
+   "src": 139
+  },
+  "p-blockchain": {
+   "peak": "2017-12",
+   "what": "Bitcoin peaked at $19,665 in mid-December 2017 and fell 84% to $3,164 a year later.",
+   "src": 140
+  },
+  "p-genai": {
+   "peak": "2026-06",
+   "what": "The main US chip stock index (SOX), used here as a stand-in for AI, set its record close on June 22, 2026 and was 34% lower on December 22.",
+   "src": 141
+  },
+  "p-esg": {
+   "peak": "2021-03",
+   "what": "Global sustainable funds took in a record $185.3 billion in the first quarter of 2021, and inflows slowed afterwards.",
+   "src": 142
+  }
+ },
+ "sources": [
+  {
+   "title": "24/7 Wall St.: NuScale Power Is Climbing 6% Today but Remains Down 79% This Year",
+   "url": "https://247wallst.com/investing/2026/12/24/nuscale-power-is-climbing-6-today-but-remains-down-79-this-year-what-will-it-take-to-get-smr-stock-back-to-4",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Massive: X-Energy IPO (XE) price and first-day trading",
+   "url": "https://massive.com/quote/xe/ipo",
+   "date": "2026-11"
+  },
+  {
+   "title": "95.3 MNC: Palisades takes another step toward restarting",
+   "url": "https://www.953mnc.com/2026/12/02/palisades-takes-another-step-toward-restarting/",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "ETFIQ: Uranium and nuclear ETFs by net assets and flows",
+   "url": "https://etfiq.com/themes/nuclear",
+   "date": "2026-12"
+  },
+  {
+   "title": "Yellowcake Analytics: Uranium Spot Price Today",
+   "url": "https://www.yellowcakeanalytics.com/spot-price",
+   "date": "2026-12"
+  },
+  {
+   "title": "Purepoint Uranium: Utility Contracting Has Already Outrun Last Year's Pace",
+   "url": "https://purepoint.ca/utility-contracting-has-already-outrun-last-years-pace/",
+   "date": ""
+  },
+  {
+   "title": "Eastern Herald: Brent Holds Near $93 After 4% Jump as Hormuz and Houthi Attacks Continue",
+   "url": "https://easternherald.com/market/oil-prices-today-brent-near-93-hormuz-houthi-attacks/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Straits.live: Strait of Hormuz Restricted, Day 297",
+   "url": "https://straits.live/",
+   "date": "2026-12"
+  },
+  {
+   "title": "CTV News/Reuters: World oil market to see smaller surplus in 2027, IEA says",
+   "url": "https://www.ctvnews.ca/business/article/world-oil-market-to-see-smaller-surplus-in-2027-iea-says/",
+   "date": "2026-12"
+  },
+  {
+   "title": "IEA: Oil Market Report, December 2026",
+   "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "BOE Report/Reuters: US LNG exports reach record as Europe draws cargoes from Asia",
+   "url": "https://boereport.com/2026/12/01/us-lng-exports-reach-record-as-europe-draws-cargoes-from-asia/",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "CrudeQuant: Qatar Sees LNG Trains 4 and 6 Back by 2029; U.S. Exports Hit 12.06M Tons",
+   "url": "https://crudequant.com/news/qatar-lng-repairs-stretched-2029-us-exports-hit-12-06m-tons/",
+   "date": "2026-12"
+  },
+  {
+   "title": "ETI: Gas and LNG Price Note, 21 December 2026",
+   "url": "https://etint.substack.com/p/eti-gas-and-lng-price-note-21-december",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Yahoo Finance: Why Gold Fell While Central Banks Kept Buying",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/why-gold-fell-while-central-134505699.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "Yahoo Finance: Who's Buying Gold in 2026? The World Gold Council's New Data Has an Answer",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/buying-gold-2026-world-gold-053014283.html",
+   "date": ""
+  },
+  {
+   "title": "World Gold Council: Gold ETF flows, November outflows end buying streak",
+   "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
+   "date": "2026-12"
+  },
+  {
+   "title": "Markets Today on X: BofA December 2026 fund manager survey summary",
+   "url": "https://x.com/marketsday/status/2132764687020539930",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Admiral Markets: Copper Price Today, $12,000 Is Back After a 1-Year Low",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/copper-price-today-december-2026",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Energy News: Refined copper stocks swell in the United States without a tariff decision",
+   "url": "https://energynews.pro/en/refined-copper-stocks-swell-in-the-united-states-without-a-tariff-decision-from-washington",
+   "date": "2026-12"
+  },
+  {
+   "title": "IndexBox: Refined Copper Surplus to Hit 368,000 Tonnes in 2027, ICSG Forecast",
+   "url": "https://www.indexbox.io/blog/global-refined-copper-surplus-to-widen-to-368000-tonnes-by-2027-icsg-says/",
+   "date": "2026-10"
+  },
+  {
+   "title": "Halberg Mining: Copper treatment charges have fallen to zero",
+   "url": "https://halbergmining.com/insights/copper-without-a-treatment-charge",
+   "date": "2026-12"
+  },
+  {
+   "title": "Reuters via WHBL: China weighs broader rare earth export curbs in showdown over US chip bill",
+   "url": "https://whbl.com/2026/12/23/exclusive-china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Asia Times: US-China trade truce extension dispels fears of rare earth ban",
+   "url": "https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Yahoo Finance: Rare earth stocks sink as US-China trade truce extension eases worries",
+   "url": "https://finance.yahoo.com/markets/article/rare-earths-stocks-sink-as-us-china-agree-to-extend-trade-truce-135143195.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "Mining See: China weighs rare earth export ban, raising stakes for Europe's magnet users",
+   "url": "https://www.miningsee.eu/china-weighs-rare-earth-export-ban-as-us-chip-bill-raises-stakes-for-europes-magnet-users/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Wisevoter: US Factory Construction Spending Falls to Lowest Since 2022",
+   "url": "https://wisevoter.com/world/us/2026/12/02/us-factory-construction-spending-falls-lowest-since-2022",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Econ Shift Industry: October 2026 Construction Spending, Factories and Data Centers",
+   "url": "https://econshiftindustry.com/october-2026-construction-spending-manufacturing-data-centers/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Advanced Manufacturing: ISM Report, Manufacturing Outlook Improves for 2027",
+   "url": "https://www.advancedmanufacturing.org/news-desk/ism-report-manufacturing-outlook-improves-for-2027/article_f5bd4b75-2527-40bd-a4e7-3f7498d9ecd0.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "ISM via PR Newswire: November 2026 Manufacturing PMI Report",
+   "url": "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Invezz: Review 2026, European defence stocks split after a year of war and rearmament",
+   "url": "https://invezz.com/news/2026/12/16/european-defence-stocks-2026/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "House Armed Services Committee Democrats: FY27 NDAA Final Summary",
+   "url": "https://democrats-armedservices.house.gov/imo/media/doc/fy27_ndaa_final_summary.pdf",
+   "date": "2026-12"
+  },
+  {
+   "title": "NDAA.ai: NDAA 2027 Timeline, What Happens Next",
+   "url": "https://ndaa.ai/guides/fy2027-ndaa-status",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Clash Report: China Trade Surplus Hits Record $1.16 Trillion as AI Exports Surge",
+   "url": "https://clashreport.com/world/articles/china-trade-surplus-record-1-16-trillion-9dn3tgwd11m",
+   "date": "2026-12"
+  },
+  {
+   "title": "US News/AP: China's Trade Surplus Edges Closer to Last Year's Record as November Exports Soar",
+   "url": "https://www.usnews.com/news/business/articles/2026-12-07/chinas-trade-surplus-edges-closer-to-last-years-record-as-november-exports-soar",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Wisevoter: US Treasury Sells $22 Billion in 30-Year Bonds at 5.300% High Yield",
+   "url": "https://wisevoter.com/world/us/2026/12/10/treasury-sells-22-billion-30-year-bonds",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Crowdfunded Wealth: 30-Year Treasury Yield History, 5.41% on Dec 21, 2026",
+   "url": "https://www.crowdfundedwealth.com/articles/30-year-treasury-yield-history-annual-monthly-1977-2026",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "StockMarketWatch: Treasury Yields and Bond Market, Monthly Report December 2026",
+   "url": "https://stockmarketwatch.com/bonds/reports/december-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "CBNC: China Cuts Its U.S. Treasury Holdings to an 18-Year Low of $558.7 Billion",
+   "url": "https://cbnc.com/china-cuts-us-treasury-holdings-18-year-low-558-7-billion/",
+   "date": "2026-12"
+  },
+  {
+   "title": "IMF Data Brief: Currency Composition of Official Foreign Exchange Reserves",
+   "url": "https://data.imf.org/en/news/imf%20data%20brief%20december%2021",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "The Company Chronicle: The dollar is now Wall Street's most crowded trade for the first time since 2023",
+   "url": "https://thecompanychronicle.com/story/bofa-fund-manager-survey-long-dollar-most-crowded-trade-december-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "GetLeveraged: Financial Market Review, 22 December 2026",
+   "url": "https://getleveraged.com/reviews/22-12-26/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "NAI500: Tokyo's rate hike barely moved yen or stocks",
+   "url": "https://nai500.com/blog/2026/12/tokyo-s-rate-hike-barely-moved-yen-or-stocks/",
+   "date": "2026-12"
+  },
+  {
+   "title": "PIIE: In trying to prop up the yen, the US wants to have its cake and eat it too",
+   "url": "https://www.piie.com/blogs/realtime-economics/2026/trying-prop-yen-us-wants-have-its-cake-and-eat-it-too",
+   "date": "2026-08"
+  },
+  {
+   "title": "FXStreet: CFTC Report, JPY bulls head for the exit as CAD shorts deepen",
+   "url": "https://www.fxstreet.com/analysis/cftc-report-jpy-bulls-head-for-the-exit-as-cad-shorts-deepen-202612191629",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Atranica Capital: December 2026 Bank of America Global Fund Manager Survey",
+   "url": "https://atranicapital.substack.com/p/december-2026-bank-of-america-global",
+   "date": "2026-12"
+  },
+  {
+   "title": "Admiral Markets: US PCE Inflation, Core Surprises at 3.4%",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/us-pce-inflation-november-2026-result",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Federal Reserve: December 9, 2026 FOMC Projections materials",
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "FinChannel: U.S. jobs report shows payrolls down 6,000 as unemployment dips to 4%",
+   "url": "https://finchannel.com/u-s-jobs-report-shows-payrolls-down-6000-as-unemployment-dips-to-4/144199/americas/2026/12/",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "CMG Private Wealth: Lose the Least, Buffett's Lessons and Zulauf's 2027 Roadmap",
+   "url": "https://www.cmgprivatewealth.com/omr/dec42026",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Hedgeweek: Hedge funds turn most defensive since 2009; vol veteran sees 25% fall",
+   "url": "https://hedgeweek.com/news/wednesday-intel-hedge-funds-turn-most-defensive-since-2009-vol-veteran-sees-25-fall",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "24/7 Wall St.: 59% of Fund Managers Now Expect a Soft Landing",
+   "url": "https://247wallst.com/investing/2026/12/23/59-of-fund-managers-now-expect-a-soft-landing-bank-of-america-thinks-thats-a-reason-to-worry/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "AAII: Investor Sentiment Survey",
+   "url": "https://www.aaii.com/sentimentsurvey",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "AOL/The Motley Fool: Recession Odds in 2027 Are Increasing",
+   "url": "https://www.aol.com/articles/recession-odds-2027-increasing-heres-112002000.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "Gulf News: UAE Hormuz bypass pipeline nearly 50% complete, ADNOC CEO says",
+   "url": "https://gulfnews.com/business/energy/adnoc-ceo-says-hormuz-bypass-pipeline-nearly-50-complete-1.500547573",
+   "date": "2026-05"
+  },
+  {
+   "title": "Pipeline & Gas Journal: Saudi Arabia Weighs 2-MMbpd Expansion of East-West Oil Pipeline",
+   "url": "https://pgjonline.com/news/2026/july/saudi-arabia-weighs-2-mmbpd-expansion-of-east-west-oil-pipeline",
+   "date": "2026-07"
+  },
+  {
+   "title": "Iraqi News: Iraq, Saudi Arabia, and UAE expand oil pipelines to bypass Strait of Hormuz",
+   "url": "https://www.iraqinews.com/iraq/iraq-saudi-arabia-uae-expand-oil-pipelines-bypass-strait-of-hormuz-2028-december-2026/",
+   "date": "2026-12"
+  },
+  {
+   "title": "The Vault Report: Strategic Petroleum Reserve Level 263.1M bbl (Dec 11, 2026)",
+   "url": "https://thevaultreport.com/oil/spr",
+   "date": "2026-12"
+  },
+  {
+   "title": "24/7 Wall St.: Trump Promised to Refill the Strategic Petroleum Reserve. It's Now at a Nearly 44-Year Low",
+   "url": "https://247wallst.com/investing/2026/09/29/trump-promised-to-refill-the-strategic-petroleum-reserve-its-now-at-a-nearly-44-year-low/",
+   "date": "2026-09-29"
+  },
+  {
+   "title": "Tempo: Strongest El Nino on Record Could Threaten Global Food Supplies Through 2027",
+   "url": "https://en.tempo.co/read/2126263/strongest-el-nino-on-record-could-threaten-global-food-supplies-through-2027",
+   "date": "2026-12"
+  },
+  {
+   "title": "Invezz: Review 2026, El Nino, food prices and the World Bank's commodity shock",
+   "url": "https://invezz.com/sg/news/2026/12/17/review-2026-el-nino-food-prices-and-the-world-banks-commodity-shock/",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "gCaptain: Panama Canal Cuts Draft Limit After Record-Low November Rainfall",
+   "url": "https://gcaptain.com/panama-canal-cuts-draft-limit-after-record-low-november-rainfall/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Bloomberg: Asian Coal Hits Three-Year High as China Cold Snap Boosts Demand",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-16/asian-coal-hits-three-year-high-as-china-cold-snap-boosts-demand",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Westpac IQ: Commodities Update December 2026",
+   "url": "https://www.westpaciq.com.au/economics/2026/12/commodities-update-december-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "Wood Mackenzie: Global thermal coal short-term outlook December 2026",
+   "url": "https://www.woodmac.com/reports/coal-global-thermal-short-term-outlook-december-2026-150532384",
+   "date": "2026-12"
+  },
+  {
+   "title": "US News/Reuters: Japanese Insurers Are Poised to Bring Money Back Home, Gradually",
+   "url": "https://money.usnews.com/investing/news/articles/2026-10-15/analysis-japanese-insurers-are-poised-to-bring-money-back-home-gradually",
+   "date": "2026-10-15"
+  },
+  {
+   "title": "Lapaas Voice: Foreign Holdings of US Treasuries Hit $9.33 Trillion as Japan Adds $31 Billion",
+   "url": "https://lapaasvoice.com/foreign-holdings-of-us-treasuries-hit-9-33-trillion-as-japan-adds-31-billion",
+   "date": "2026-12"
+  },
+  {
+   "title": "Seatrade Maritime: Tanker and bulk carrier rates ease as year-end approaches",
+   "url": "https://www.seatrade-maritime.com/tankers/tanker-and-bulk-carrier-rates-ease-as-year-end-approaches",
+   "date": "2026-12"
+  },
+  {
+   "title": "Nortilus: Tankers, Sector Overview",
+   "url": "https://nortilus.substack.com/p/tankers-sector-overview",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "S&P Global: Strong crude tanker rates meet a growing shipyard orderbook",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/refined-products/112726-strong-crude-tanker-rates-meet-a-growing-shipyard-orderbook",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Henrik Zeberg on X: Insane BlowOffTop",
+   "url": "https://x.com/HenrikZeberg/status/2124774434984628485",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Simplicity Finance: The 2027 Melt-Up Will be the Largest in History (David Hunter)",
+   "url": "https://www.simplicity.finance/episode/the-2027-melt-up-will-be-the-largest-in-history-david-hunter-efad4f54-bdc2-45e9-937b-f655bdf861cc",
+   "date": ""
+  },
+  {
+   "title": "Adam Taggart: Crisis Is Coming In Early 2027 (Cem Karsan interview)",
+   "url": "https://adamtaggart.substack.com/p/crisis-is-coming-in-early-2027-cem",
+   "date": ""
+  },
+  {
+   "title": "TLDR Daily News: 2027 Market Outlooks Split, Bulls Target 9,000, Bears Warn of 15% Drop",
+   "url": "https://tldrdailynews.com/news/business/finance/2027-market-outlooks-split-bulls-target-9000-bears-warn-of-15percent-drop-fktjldo3lx",
+   "date": "2026-12"
+  },
+  {
+   "title": "The Motley Fool: Wall Street's $1.4 Trillion Bubble (margin debt)",
+   "url": "https://www.fool.com/investing/2026/11/24/wall-street-s-usd1-4-trillion-bubble-may-be-on-the-verge-of-bursting-but-it-s-not-artificial-intelligence-ai/",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "MLQ.ai: PJM capacity auction falls 16,313 MW short as prices hit the cap again",
+   "url": "https://mlq.ai/news/pjm-capacity-auction-falls-16313-mw-short-as-prices-hit-the-cap-again/",
+   "date": "2026-12"
+  },
+  {
+   "title": "GE Vernova: third-quarter 2026 results (Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gev3q2026form8-k10282026.pdf",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Open Factory: Behind the Meter, In Front of the Queue: 90 GW Announced, 2 GW Running",
+   "url": "https://open-factory.com/articles/behind-meter-90gw/",
+   "date": ""
+  },
+  {
+   "title": "Crypto Briefing: Hyperscaler AI bond surge slows as borrowing costs climb",
+   "url": "https://cryptobriefing.com/hyperscaler-ai-bond-issuance-stalls/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Fortune: The AI boom's debt bonanza is drying up amid Fed rate hikes",
+   "url": "https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Oracle: fiscal 2027 second-quarter results",
+   "url": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Motley Fool: OpenAI's annualized revenue just went flat",
+   "url": "https://www.fool.com/investing/2026/12/11/openai-s-annualized-revenue-just-went-flat-here-s-what-it-means-for-anthropic-s-usd1-5-trillion-valuation/",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Truthsayer: Micron earnings: record sales, steady margins",
+   "url": "https://www.truthsayer.com/insights/micron-earnings-memory-growth-december-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "The Inference: NAND contract prices fell 8% in November, the first drop in 23 months",
+   "url": "https://theinference.org/article/nand-contract-prices-fell-8-in-november-the-first-drop-in-23-months-and-bnp-paribas-cuts-micron-s-target",
+   "date": "2026-12"
+  },
+  {
+   "title": "Volt Grid News: TrendForce sees NAND falling in 1Q27, DRAM in 2028",
+   "url": "https://voltgridnews.com/story/trendforce-sees-nand-falling-in-1q27-dram-in-2028-kb-sees-40-rise",
+   "date": "2026-11"
+  },
+  {
+   "title": "Inside AI News: Micron stock falls 40% as AI memory boom faces peak pricing and CXMT threat",
+   "url": "https://insideai.news/news/ai-hardware-infrastructure/micron-ai-memory-prices-cxmt/17103/",
+   "date": "2026-12"
+  },
+  {
+   "title": "The Bay Area Brief: Salesforce drops Agentforce ARR metric; stock falls",
+   "url": "https://thebayareabrief.com/articles/salesforce-q3-fiscal-2027-stops-reporting-agentforce-arr-agentic-work-units-guidance-stock-falls-dec-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "StockWireX: Software stocks and AI: why Salesforce fell, Snowflake rose",
+   "url": "https://stockwirex.com/analysis/software-stocks-ai-winners-losers-december-2026/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Infosys: second-quarter fiscal 2027 results (Form 6-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001067491/000106749126000044/exv99w01.htm",
+   "date": "2026-10"
+  },
+  {
+   "title": "Startup Fortune: China's humanoid robot shipments hit 97% of the world as Tesla stalls",
+   "url": "https://startupfortune.com/chinas-humanoid-robot-shipments-hit-97-of-the-world-as-tesla-stalls/",
+   "date": ""
+  },
+  {
+   "title": "East Money: Unitree Robotics (688836) quote page",
+   "url": "https://quote.eastmoney.com/concept/sh688836.html",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Sichuan Observer (cbgc): Unitree's market value from 444.9bn to 192.9bn yuan in under a month",
+   "url": "https://cbgc.scol.com.cn/news/7946034",
+   "date": "2026-09"
+  },
+  {
+   "title": "MLQ.ai: China puts legged robots, robot software under export controls from Dec. 29",
+   "url": "https://mlq.ai/news/china-puts-legged-robots-robot-software-under-export-controls-from-dec-29/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Yahoo Finance: IonQ soars 9%, Quantinuum and Rigetti up 14% as quantum stocks rally",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-soars-9-quantinuum-rigetti-194142982.html",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "CNBC: Quantum stocks soar as U.S. plans $2 billion funding incentives and equity stakes",
+   "url": "https://www.cnbc.com/2026/05/21/quantum-stocks--us-taking-equity-stakes.html",
+   "date": "2026-05-21"
+  },
+  {
+   "title": "Startup Fortune: Quantinuum stock jumps 28% on NSA quantum warning but still trades below its $60 IPO price",
+   "url": "https://startupfortune.com/quantinuum-stock-jumps-28-on-nsa-quantum-warning-but-still-trades-below-its-60-ipo-price/",
+   "date": "2026-12"
+  },
+  {
+   "title": "IBM: IBM and the University of Chicago demonstrate quantum advantage on logical circuits",
+   "url": "https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits",
+   "date": "2026-07-30"
+  },
+  {
+   "title": "HeyGoTrade: SpaceX stock (SPCX) rises 3.0% after Starship double catch",
+   "url": "https://www.heygotrade.com/en/news/spacex-spcx-stock-news-december-24-2026/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Rocket Lab: third-quarter 2026 results (Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000073/rklb-11092026ex991.htm",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "CNBC: How the NASA ETF turned SpaceX IPO access into a hot retail trade",
+   "url": "https://www.cnbc.com/2026/05/30/spacex-ipo-invest.html",
+   "date": "2026-05-30"
+  },
+  {
+   "title": "ETF Database: Ten SpaceX ETFs launch as SPCX hits market",
+   "url": "https://etfdb.com/news/2026/06/15/10-spacex-etfs-launch-spcx-arrives/",
+   "date": "2026-06-15"
+  },
+  {
+   "title": "Reuters via KELO: Private credit roundup: as 2026 closes, redemptions ease and loan stress rises",
+   "url": "https://kelo.com/2026/12/24/private-credit-roundup-as-2026-closes-redemptions-ease-and-loan-stress-rises/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Gilaver: Stablecoin market cap, December 2026: $279bn, USDT 61%",
+   "url": "https://gilaver.com/research/stablecoins-usdt-usdc-december-2026",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Circle: third-quarter 2026 results",
+   "url": "https://www.nasdaq.com/press-release/circle-reports-third-quarter-2026-results-2026-11-04",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "FXStreet: On-chain capital markets 2026: rise of tokenized real-world assets",
+   "url": "https://www.fxstreet.com/cryptocurrencies/news/on-chain-capital-markets-2026-rise-of-tokenized-real-world-assets-202612080900",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Tech Times: Wall Street goes on-chain: DTCC activates tokenized securities with 20 banks",
+   "url": "https://www.techtimes.com/articles/329659/20261029/wall-street-goes-chain-dtcc-activates-tokenized-securities-20-banks.htm",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "CoinDesk: Strategy's (MSTR) bitcoin 'floor' falls to $16,152 after STRC buybacks",
+   "url": "https://www.coindesk.com/markets/2026/12/16/strategy-cut-its-bitcoin-floor-price-to-usd16-152-through-strc-buybacks",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "CryptoTicker: Bitcoin price on Christmas: every year since 2016",
+   "url": "https://cryptoticker.io/en/bitcoin-price-christmas-history/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "crypto.news: Bitcoin price risks first back-to-back annual losses as ETF outflows hit $7.67 billion",
+   "url": "https://crypto.news/bitcoin-price-historic-annual-loss-etf-outflows/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Fierce Pharma: The Oral GLP-1 Tracker: Wegovy pill hits new record as Foundayo scripts hover below 70K",
+   "url": "https://www.fiercepharma.com/pharma/oral-glp-1-tracker-launch-trajectories-lilly-foundayo-novo-wegovy-pill",
+   "date": "2026-12"
+  },
+  {
+   "title": "Tech Times: Wegovy pill outperforms Foundayo as Medicare drives Novo's third guidance lift",
+   "url": "https://www.techtimes.com/articles/330053/20261104/wegovy-pill-outperforms-foundayo-medicare-drives-novos-third-guidance-lift.htm",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Mercer: Novo Nordisk's GLP-1 list price cut. What to watch next",
+   "url": "https://www.mercer.com/en-us/insights/us-health-news/novo-nordisks-glp-1-list-price-cut-what-to-watch-next/",
+   "date": "2026"
+  },
+  {
+   "title": "Medical Daily: Retatrutide will not reach the FDA until early 2027",
+   "url": "https://www.medicaldaily.com/retatrutide-fda-filing-2027-cost-coverage-questions-476937",
+   "date": "2026"
+  },
+  {
+   "title": "BioPharma Dive: This week in charts: the year in biotech M&A and IPOs",
+   "url": "https://www.biopharmadive.com/news/biotech-charts-2026-deals-ipos-mergers-acquisitions/876598/",
+   "date": "2026-12"
+  },
+  {
+   "title": "BioSpace via NewsBreak: 19 biotechs closed up shop in 2026 despite industry rebound",
+   "url": "https://www.newsbreak.com/biospace-321438774/5084448686656-19-biotechs-closed-up-shop-in-2026-despite-industry-rebound",
+   "date": "2026-12"
+  },
+  {
+   "title": "Sidley: GLOBE most-favored-nation drug pricing for Medicare Part B significantly narrowed in final rule",
+   "url": "https://www.sidley.com/en/insights/newsupdates/2026/10/most-favored-nation-drug-pricing-for-medicare-part-b-significantly-narrowed-in-final-rule",
+   "date": "2026-10"
+  },
+  {
+   "title": "RedState: Trump's drug pricing push now covers 89 percent of branded market",
+   "url": "https://redstate.com/ben-smith/2026/09/01/trumps-drug-pricing-push-now-covers-89-percent-of-branded-market-n2206325",
+   "date": "2026-09-01"
+  },
+  {
+   "title": "Covington: CMS issues final rule for the IRA Medicare Drug Price Negotiation Program",
+   "url": "https://www.cov.com/en/news-and-insights/insights/2026/11/cms-issues-final-rule-for-the-ira-medicare-drug-price-negotiation-program",
+   "date": "2026-11"
+  },
+  {
+   "title": "Eli Lilly: Lilly to acquire Kelonia Therapeutics to advance in vivo CAR-T cell therapies",
+   "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-acquire-kelonia-therapeutics-advance-vivo-car-t-cell",
+   "date": "2026-04-20"
+  },
+  {
+   "title": "BioSpace: Most impactful biopharma M&A deals of 2026",
+   "url": "https://biospace.com/business/most-impactful-biopharma-m-a-deals-of-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "IASO Bio (PR Newswire Asia): first clinical data of IASO208, a CD20-targeted in vivo CAR-T",
+   "url": "https://en.prnasia.com/releases/global/2026-ash-iaso-bio-presented-first-clinical-data-of-iaso208-a-cd20-targeted-in-vivo-car-t-cell-therapy-560407.shtml",
+   "date": "2026-12"
+  },
+  {
+   "title": "BioXconomy: J&J bags $2.58bn option to buy in vivo CAR T firm Sail",
+   "url": "https://www.bioxconomy.com/partnering/j-j-secures-2-58bn-option-to-buy-in-vivo-car-t-firm-sail-biomedicines",
+   "date": "2026-07"
+  },
+  {
+   "title": "Taipei Times: Delta forecasts increases in solid-state transformer shipments for data centers",
+   "url": "https://www.taipeitimes.com/News/biz/archives/2026/10/15/2003865972",
+   "date": "2026-10-15"
+  },
+  {
+   "title": "Wayne Research: Are solid-state transformers ready for 800 VDC data centers?",
+   "url": "https://wayneresearch.com/research/solid-state-transformers-800-vdc/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Energy-Storage.news: AI data centre boom fuels interest in solid-state transformers, BNEF panel hears",
+   "url": "https://www.energy-storage.news/ai-data-centre-boom-fuels-interest-in-emerging-solid-state-transformer-technologies-bnef-panel-hears/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Startup Fortune: CME's Nvidia GPU rental futures delayed again as CFTC extends review to January",
+   "url": "https://startupfortune.com/cmes-nvidia-gpu-rental-futures-delayed-again-as-cftc-extends-review-to-january/",
+   "date": "2026-11"
+  },
+  {
+   "title": "CME Group: CME Group and Silicon Data to launch compute futures on October 5",
+   "url": "https://www.cmegroup.com/media-room/press-releases/2026/8/11/cme-group-and-silicondatatolaunchcomputefuturesonoctober5tounloc",
+   "date": "2026-08-11"
+  },
+  {
+   "title": "Silicon Data: Anthropic's S-1 compute commitments and OpenAI's stall",
+   "url": "https://www.silicondata.com/blog/anthropic-s1-openai-compute-commitments",
+   "date": "2026-12"
+  },
+  {
+   "title": "Compass Pathways (Business Wire via Yahoo): FDA acceptance of COMP360 New Drug Application",
+   "url": "https://finance.yahoo.com/healthcare/articles/compass-pathways-announces-fda-acceptance-113000706.html",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "AtaiBeckley: merger proxy, acquisition by Eli Lilly (DEFM14A)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002081043/000114036126031922/ny20078129x2_defm14a.htm",
+   "date": "2026"
+  },
+  {
+   "title": "CNBC: Three psychedelics stocks surge after Trump executive order",
+   "url": "https://www.cnbc.com/2026/04/20/psychedelic-trump-order-oppenheimer-.html",
+   "date": "2026-04-20"
+  },
+  {
+   "title": "Mayer Brown: NAIC advances a new capital charge for cessions to reinsurers in non-reciprocal jurisdictions",
+   "url": "https://www.mayerbrown.com/en/insights/publications/2026/11/naic-advances-development-of-a-new-rbc-charge-for-life-insurers-ceding-risks-to-reinsurers-domiciled-in-non-reciprocal-jurisdictions",
+   "date": "2026-11"
+  },
+  {
+   "title": "The Royal Gazette: Cayman gains ground on Bermuda in offshore life reinsurance",
+   "url": "https://www.royalgazette.com/reinsurance/business/article/20260820/cayman-gains-ground-on-bermuda-in-offshore-life-reinsurance/",
+   "date": "2026-08-20"
+  },
+  {
+   "title": "The Royal Gazette: Three firms sued over reinsurer failure that cost investors $223m",
+   "url": "https://www.royalgazette.com/reinsurance/business/article/20261130/three-firms-sued-over-reinsurer-failure-that-cost-investors-223m/",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Quartz: HHS finalizes policy letting pharmacies compound six peptides",
+   "url": "https://qz.com/hhs-finalizes-peptide-compounding-policy-pharmacies-122326",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "CNBC: Hims & Hers launches new peptide treatments, while admitting there's more to learn about efficacy",
+   "url": "https://www.cnbc.com/2026/11/18/hims-hers-peptides-plus-treatments.html",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Yahoo Finance: FDA panel narrowly backs four peptides, Hims & Hers stock in the spotlight",
+   "url": "https://finance.yahoo.com/healthcare/articles/fda-panel-narrowly-backs-four-100116556.html",
+   "date": "2026-07"
+  },
+  {
+   "title": "Forbes Australia: Meta stock sets record high: how it emerged from 77% plunge and metaverse fiasco",
+   "url": "https://www.forbes.com.au/news/billionaires/how-meta-stock-emerged-from-77-plunge-and-metaverse-fiasco/",
+   "date": "2024-01"
+  },
+  {
+   "title": "Bloomberg: NFT volumes tumble 97% from 2022 highs as frenzy fades",
+   "url": "https://www.bloomberg.com/news/articles/2022-09-28/nft-volumes-tumble-97-from-2022-highs-as-frenzy-fades-chart",
+   "date": "2022-09-28"
+  },
+  {
+   "title": "The Wealth Advisor (Bloomberg): Four SPAC offerings aborted as investors flee from blank checks",
+   "url": "https://www.thewealthadvisor.com/article/four-spac-offerings-aborted-investors-flee-blank-checks",
+   "date": "2022"
+  },
+  {
+   "title": "TradingView: MJ ETF price and chart",
+   "url": "https://www.tradingview.com/symbols/AMEX-MJ/",
+   "date": ""
+  },
+  {
+   "title": "Fortune: Is bitcoin a bubble? Will it crash again? A history",
+   "url": "https://fortune.com/2021/01/02/is-bitcoin-a-bubble-will-it-crash-again-history/",
+   "date": "2021-01-02"
+  },
+  {
+   "title": "TheStreet Pro: Stock Market Today: December 23, 2026",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-23",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Morningstar UK: Sustainable fund flows hit new record",
+   "url": "https://morningstar.co.uk/uk/news/211923/sustainable-fund-flows-hit-new-record.aspx",
+   "date": "2021-04"
+  },
+  {
+   "title": "Northern Miner: Uranium gains ground as battery metals diverge",
+   "url": "https://www.northernminer.com/analysis/uranium-gains-ground-as-battery-metals-diverge/1003898657/",
+   "date": "2026-11"
+  },
+  {
+   "title": "Eli Lilly: Lilly to acquire Kelonia Therapeutics to advance in vivo CAR-T cell therapies",
+   "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-acquire-kelonia-therapeutics-advance-vivo-car-t-cell",
+   "date": "2026-04-20"
+  },
+  {
+   "title": "AOL / Business Insider: The stock market will surge before it 'collapses under its own weight' in 2027, research firm says",
+   "url": "https://www.aol.com/articles/stock-market-surge-collapses-under-154119602.html",
+   "date": ""
+  }
+ ],
+ "flags": [
+  {
+   "kind": "opportunity",
+   "weight": 7.6,
+   "title": "Cell therapy made inside the body: filings quadrupled, few are watching",
+   "detail": "Lilly agreed in April to pay up to $7.0 billion, $3.25 billion of it up front, for Kelonia and a treatment still in its first human trial. It was Lilly's second purchase of this kind in 2026. Company reports that mention the approach went from 21 to 82 in a year. The tests are results from larger trials and whether other big drugmakers follow.",
+   "src": 144
+  },
+  {
+   "kind": "disagree",
+   "weight": 7.2,
+   "title": "A popular call: one last rally, then a fall in 2027",
+   "detail": "Felix Zulauf expects further gains and then a fall of 30% or more in 2027, and Capital Economics sees the S&P 500 back at 6,500 by the end of 2027. Barclays targets 8,800, and fund managers hold only 3.5% in cash. So the warning is loud among independent voices and absent from how most professionals are positioned. The results season from mid-January is the first test.",
+   "src": 145
+  }
+ ]
+}

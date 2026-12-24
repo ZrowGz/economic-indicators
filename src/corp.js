@@ -14,6 +14,30 @@ const strip = (cells, cls) => h('dl', 'ei-strip ' + (cls || ''), ...cells.map(([
 const goTo = (id, text) => { const b = h('button', 'ei-open', text); b.type = 'button'; b.addEventListener('click', () => show(id, true)); return b; };
 const pageFor = (p) => document.getElementById(p) ? p : document.getElementById('s-' + p) ? 's-' + p : 'companies';
 const cellR = (t) => h('td', 'r', t);
+// A clock for the share-price cycle: the top is a peak, the bottom a trough, and time runs clockwise. The faint mark is where it stood three months ago.
+const QUADS = [['Turning down', 0, 'warn'], ['Falling', 90, 'bad'], ['Turning up', 180, 'ok'], ['Rising', 270, 'ok']];
+const polar = (r, deg) => [r * Math.sin(deg * Math.PI / 180), -r * Math.cos(deg * Math.PI / 180)];
+const dial = (phase, before, size = 44, stage = '') => {
+  if (phase === null || phase === undefined) return null;
+  const R = size / 2 - 2, w = Math.max(3, size / 9), s = d3.create('svg').attr('class', 'ei-dial').attr('width', size).attr('height', size).attr('viewBox', `${-size / 2} ${-size / 2} ${size} ${size}`).attr('role', 'img')
+    .attr('aria-label', `Share-price cycle: ${stage || QUADS.find((q) => phase >= q[1] && phase < q[1] + 90)[0]}. The needle is at ${Math.round(phase / 30) || 12} o’clock; 12 is a peak and 6 a trough.`);
+  const arc = d3.arc().innerRadius(R - w).outerRadius(R).cornerRadius(1.5);
+  for (const [name, a, tone] of QUADS) s.append('path').attr('d', arc({startAngle: (a + 3) * Math.PI / 180, endAngle: (a + 87) * Math.PI / 180})).attr('class', 'q-' + tone).style('opacity', phase >= a && phase < a + 90 ? 1 : .28).append('title').text(name);
+  if (before !== null && before !== undefined) { const [x1, y1] = polar(R - w - 1, before), [x2, y2] = polar(R + 1, before); s.append('line').attr('class', 'was').attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2); }
+  const [nx, ny] = polar(R - w - 2, phase); s.append('line').attr('class', 'needle').attr('x1', 0).attr('y1', 0).attr('x2', nx).attr('y2', ny); s.append('circle').attr('class', 'hub').attr('r', Math.max(2, size / 16));
+  return s.node();
+};
+// A half-circle meter with a needle, for one number from 0 to 100. zones: [[from, to, tone], ...]
+const meter = (v, zones, size = 56, label = '') => {
+  if (v === null || v === undefined) return null;
+  const R = size / 2 - 2, w = Math.max(3, size / 10), H = size / 2 + 4, ang = (p) => (-90 + 1.8 * p) * Math.PI / 180, s = d3.create('svg').attr('class', 'ei-dial').attr('width', size).attr('height', H).attr('viewBox', `${-size / 2} ${-size / 2} ${size} ${H}`).attr('role', 'img').attr('aria-label', `${label}: ${Math.round(v)} out of 100`);
+  const arc = d3.arc().innerRadius(R - w).outerRadius(R).cornerRadius(1.5);
+  for (const [a, b, tone] of zones) s.append('path').attr('d', arc({startAngle: ang(a) + .03, endAngle: ang(b) - .03})).attr('class', 'q-' + tone).style('opacity', v >= a && (v < b || b === 100) ? 1 : .28);
+  const t = ang(v), r = R - w - 2; s.append('line').attr('class', 'needle').attr('x1', 0).attr('y1', 0).attr('x2', r * Math.sin(t)).attr('y2', -r * Math.cos(t)); s.append('circle').attr('class', 'hub').attr('r', Math.max(2, size / 18));
+  return s.node();
+};
+const marginZones = [[0, 15, 'bad'], [15, 85, 'flat'], [85, 100, 'warn']], crowdZones = [[0, 60, 'ok'], [60, 85, 'warn'], [85, 100, 'bad']];
+const withDial = (d, ...rest) => h('span', 'ei-withdial', d, h('span', '', ...rest));
 
 // Flags: what is worth noticing, most important first
 const kindWord = {risk: 'Risk', opportunity: 'Possible opportunity', turning: 'Turning', disagree: 'Doesn’t add up'};
@@ -42,9 +66,9 @@ dash.draw('brief', (el) => {
 dash.draw('board', (el) => {
   const rows = ready(el, 'sectors'), ev = dash.data('events'); if (!rows) return;
   el.replaceChildren(...rows.map((r) => {
-    const next = ev.data.find((e) => e.sector === r.id && e.type === 'earnings'), b = h('button', 'ei-textbtn', r.name); b.type = 'button'; b.addEventListener('click', () => show('s-' + r.id, true));
+    const next = ev.data.find((e) => e.sector === r.id && e.type === 'earnings' && !e.past), b = h('button', 'ei-textbtn', r.name); b.type = 'button'; b.addEventListener('click', () => show('s-' + r.id, true));
     const bar = h('span', 'ei-range2'), dot = h('i'); dot.style.left = (r.margin_rank ?? 0) + '%'; bar.append(dot); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `Margin is higher than ${r.margin_rank}% of its own past`);
-    const t = h('tr', '', h('th', '', b), h('td', '', pill(r.stage, stageTone), r.changed ? h('small', 'ei-new', 'new this month') : null), cellR(pct(r.m3)), cellR(pct(r.m12)), cellR(pct(r.off_high)), h('td', '', pill(r.business, bizTone)), cellR(pct(r.growth)), h('td', '', bar), h('td', '', next ? `${next.name}, ${dayOf(next.date)}${next.exact ? '' : ' (expected)'}` : '—')); t.dataset.key = r.id; t.firstChild.scope = 'row'; return t;
+    const t = h('tr', '', h('th', '', b), h('td', '', withDial(dial(r.phase, r.phase_before, 36, r.stage), pill(r.stage, stageTone), r.changed ? h('small', 'ei-new', 'new this month') : null)), cellR(pct(r.m3)), cellR(pct(r.m12)), cellR(pct(r.off_high)), h('td', '', pill(r.business, bizTone)), cellR(pct(r.growth)), h('td', '', bar), h('td', '', next ? `${next.name}, ${dayOf(next.date)}${next.exact ? '' : ' (expected)'}` : '—')); t.dataset.key = r.id; t.firstChild.scope = 'row'; return t;
   }));
 });
 
@@ -58,6 +82,26 @@ const columns = (el, order, key, tones, notes) => {
 dash.draw('stages', (el) => columns(el, ['Turning up', 'Rising', 'Hot', 'Turning down', 'Falling'], 'stage', stageTone, {'Turning up': 'Just back above trend, and the trend still points down.', Rising: 'Above a rising trend.', Hot: 'Rising, and unusually far above its three-year average.', 'Turning down': 'Slipped below a trend that was rising.', Falling: 'Below a falling trend.'}));
 dash.draw('bizstages', (el) => columns(el, ['Recovering', 'Improving', 'Steady', 'Peak profits', 'Weakening', 'Depressed'], 'business', bizTone, {Recovering: 'Margins low, sales trend improving.', Improving: 'Growth speeding up, margins rising.', Steady: 'No clear change.', 'Peak profits': 'Margins near the top of their own range.', Weakening: 'Growth slowing, margins falling.', Depressed: 'Margins near the bottom of their range.'}));
 body('record', 'stage_record', (rows) => rows.map((r) => tr(r.id, [[r.stage], [r.kind === 'price' ? 'Share prices' : 'Business results'], [r.beat + '%', 'r'], [(r.beat_early ?? '—') + '%', 'r'], [(r.beat_late ?? '—') + '%', 'r'], [pct(r.typical, 1), 'r'], [r.bad + '%', 'r'], [d3.format(',')(r.cases), 'r']])), 8);
+
+// Every industry on one clock face: the angle is where it is in its price cycle, and the distance from the middle is how strong the move is
+dash.draw('wheel', (el) => {
+  const inds = ready(el, 'industries'), secs = dash.data('sectors').data; if (!inds) return; el.replaceChildren();
+  const W = Math.max(280, el.clientWidth), size = Math.min(W, 540), H = size, R = size / 2 - (W < 420 ? 58 : 40), cx = W / 2, cy = H / 2, at = (r) => { const [x, y] = polar(R * (.22 + .72 * (r.pull ?? .5)), r.phase); return [cx + x, cy + y]; };
+  const pts = [...inds.filter((r) => r.own_index && r.phase !== null).map((r) => ({...r, big: false, page: 's-' + r.sector})), ...secs.filter((r) => r.phase !== null).map((r) => ({...r, big: true, page: 's-' + r.id}))];
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Sectors and industries on a clock of the share-price cycle. ' + pts.filter((p) => p.big).map((p) => `${p.name}: ${p.stage}`).join('. '));
+  const arc = d3.arc().innerRadius(R + 6).outerRadius(R + 14).cornerRadius(2), g0 = svg.append('g').attr('transform', `translate(${cx},${cy})`).attr('class', 'ei-dial');
+  for (const [name, a, tone] of QUADS) { g0.append('path').attr('d', arc({startAngle: (a + 1.5) * Math.PI / 180, endAngle: (a + 88.5) * Math.PI / 180})).attr('class', 'q-' + tone).style('opacity', .75); const [lx, ly] = polar(R + 24, a + 45); g0.append('text').attr('class', 'ei-quadname').attr('x', lx).attr('y', ly + (ly > 0 ? 12 : -4)).attr('text-anchor', lx > 0 ? 'start' : 'end').text(name); }
+  g0.append('circle').attr('r', R).style('fill', 'none').style('stroke', 'var(--color-border-line)'); g0.append('circle').attr('r', R * .22).style('fill', 'none').style('stroke', 'var(--color-border-line)').style('stroke-dasharray', '2 4');
+  g0.append('line').attr('y1', -R).attr('y2', R).style('stroke', 'var(--color-border-line)'); g0.append('line').attr('x1', -R).attr('x2', R).style('stroke', 'var(--color-border-line)');
+  svg.append('text').attr('x', cx).attr('y', cy - R - 20).attr('text-anchor', 'middle').text('Peak'); svg.append('text').attr('x', cx).attr('y', cy + R + 29).attr('text-anchor', 'middle').text('Trough');
+  const tip = tipFor(el), g = svg.append('g').selectAll('g').data(pts).join('g').style('cursor', 'pointer');
+  g.append('circle').attr('cx', (p) => at(p)[0]).attr('cy', (p) => at(p)[1]).attr('r', (p) => p.big ? 6.5 : 4).style('fill', (p) => p.big ? 'var(--color-fg)' : dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 1.5).style('opacity', (p) => p.big ? 1 : .8);
+  const placed = [], labels = g.filter((p) => p.big).append('text').attr('class', 'ei-rotname').text((p) => p.name);
+  labels.each(function (p) { const w = this.getComputedTextLength() || 80, [px, py] = at(p); let best = null; for (const [dx, dy] of [[9, 4], [-9 - w, 4], [-w / 2, -11], [-w / 2, 19], [9, -9], [9, 17], [-9 - w, -9], [-9 - w, 17]]) { const b = {x0: px + dx, x1: px + dx + w, y0: py + dy - 11, y1: py + dy + 3}; if (b.x0 < 2 || b.x1 > W - 2) continue; const bad = placed.reduce((s, q) => s + Math.max(0, Math.min(b.x1, q.x1) - Math.max(b.x0, q.x0)) * Math.max(0, Math.min(b.y1, q.y1) - Math.max(b.y0, q.y0)), 0) + pts.reduce((s, e) => { const [ex, ey] = at(e); return s + (e !== p && e.big && ex > b.x0 - 6 && ex < b.x1 + 6 && ey > b.y0 - 4 && ey < b.y1 + 4 ? 60 : 0); }, 0); if (!best || bad < best.bad) best = {...b, bad}; if (!bad) break; } if (best) { placed.push(best); d3.select(this).attr('x', best.x0).attr('y', best.y1 - 3); } });
+  halo(labels);
+  g.on('pointerenter pointerdown', function (ev, p) { g.style('opacity', (e) => e === p ? 1 : .35); const [px, py] = at(p); tip.attr('hidden', null).selectAll('*').remove(); tip.append('div').text(`${p.name} · ${p.stage}`); tip.append('div').text(`${pct(p.m3)} in 3 months, ${pct(p.off_high)} from its high`); place(tip, W, px, Math.max(0, py - 60)); })
+    .on('pointerleave', () => { g.style('opacity', 1); tip.attr('hidden', ''); }).on('click', (ev, p) => show(p.page, true));
+});
 
 // Which sectors are gaining on the market, and which are losing ground
 const rot = {pick: null};
@@ -86,17 +130,22 @@ body('forecasts', 'forecasts', (rows) => rows.map((r) => tr(r.id, [[r.what], ...
 
 // Calendar
 const typeWord = {earnings: 'Results', dividend: 'Dividend', fda: 'FDA', trial: 'Trial data', investor: 'Investor event', product: 'Product', policy: 'Policy', economy: 'Economy', other: 'Other'};
-const calPick = {now: 'all'};
-const evRow = (e, sector) => { const t = h('li', 'ei-event', h('time', '', h('b', '', dayOf(e.date, '%b %-d')), h('small', '', e.exact ? dayOf(e.date, '%a') : 'expected')), h('div', '', h('p', '', h('span', 'ei-type', typeWord[e.type] || e.type), h('strong', '', e.title)), e.detail ? h('p', 'ei-muted', e.detail) : null, h('p', 'ei-evfoot', e.options_move ? h('span', 'ei-move', `Options imply ±${fmt(e.options_move, '%', 1)}`) : null, sector && document.getElementById('s-' + e.sector) ? goTo('s-' + e.sector, names[e.sector] || 'Sector') : null, src(e.url)))); t.dataset.type = e.type; return t; };
+const calPick = {now: 'all', when: 'ahead', from: '', to: ''};
+const iso = (d) => d.toISOString().slice(0, 10), plus = (d, n) => d3.utcDay.offset(d, n);
+const span = (today) => { const mon = d3.utcMonday(today), w = calPick.when; return w === 'last' ? [plus(mon, -7), plus(mon, -1)] : w === 'this' ? [mon, plus(mon, 6)] : w === 'next' ? [plus(mon, 7), plus(mon, 13)] : w === 'two' ? [today, plus(today, 14)] : w === 'month' ? [today, plus(today, 30)] : w === 'quarter' ? [today, plus(today, 91)] : w === 'custom' ? [calPick.from ? new Date(calPick.from) : plus(today, -21), calPick.to ? new Date(calPick.to) : plus(today, 200)] : [today, plus(today, 200)]; };
+const evRow = (e, sector) => { const t = h('li', 'ei-event', h('time', '', h('b', '', dayOf(e.date, '%b %-d')), h('small', '', e.exact ? dayOf(e.date, '%a') : 'expected')), h('div', '', h('p', '', h('span', 'ei-type', typeWord[e.type] || e.type), h('strong', '', e.title)), e.detail ? h('p', 'ei-muted', e.detail) : null, e.outcome ? h('p', 'ei-outcome', h('b', '', 'What happened: '), e.outcome) : null, h('p', 'ei-evfoot', e.options_move ? h('span', 'ei-move', `Options imply ±${fmt(e.options_move, '%', 1)}`) : null, sector && document.getElementById('s-' + e.sector) ? goTo('s-' + e.sector, names[e.sector] || 'Sector') : null, src(e.url)))); t.dataset.type = e.type; if (e.past) t.dataset.past = ''; return t; };
 dash.draw('events', (el) => {
   const all = ready(el, 'events'), sc = dash.data('sectors').data; if (!all) return; sc.forEach((s) => { names[s.id] = s.name; });
   const {scope} = el.dataset, pick = calPick.now, today = new Date(find('risk', 'id', 'now')?.built || all[0]?.date), wk = d3.utcMonday(today);
-  if (scope !== 'all') { const mine = all.filter((e) => e.sector === scope).slice(0, 14); return el.replaceChildren(mine.length ? h('ul', 'ei-events', ...mine.map((e) => evRow(e))) : h('p', 'ei-hint', 'Nothing scheduled yet.')); }
-  const rows = all.filter((e) => pick === 'all' || (pick === 'medicine' ? ['fda', 'trial'].includes(e.type) : pick === 'other' ? ['investor', 'product', 'policy', 'other'].includes(e.type) : e.type === pick));
-  const label = (d) => { const n = d3.utcWeek.count(wk, d3.utcMonday(d)); return n <= 0 ? 'This week' : n === 1 ? 'Next week' : 'Week of ' + dayOf(d3.utcMonday(d).toISOString()); };
+  if (scope !== 'all') { const mine = all.filter((e) => e.sector === scope && !e.past).slice(0, 14); return el.replaceChildren(mine.length ? h('ul', 'ei-events', ...mine.map((e) => evRow(e))) : h('p', 'ei-hint', 'Nothing scheduled yet.')); }
+  const [d0, d1] = span(today).map(iso), rows = all.filter((e) => e.date >= d0 && e.date <= d1).filter((e) => pick === 'all' || (pick === 'medicine' ? ['fda', 'trial'].includes(e.type) : pick === 'other' ? ['investor', 'product', 'policy', 'other'].includes(e.type) : e.type === pick));
+  const label = (d) => { const n = Math.round((d3.utcMonday(d) - wk) / 6048e5); return n < -1 ? 'Week of ' + dayOf(d3.utcMonday(d).toISOString()) : n === -1 ? 'Last week' : n === 0 ? 'This week' : n === 1 ? 'Next week' : 'Week of ' + dayOf(d3.utcMonday(d).toISOString()); };
   const groups = d3.groups(rows, (e) => { const d = new Date(e.date); return d3.utcDay.count(today, d) < 60 ? label(d) : d3.utcFormat('%B %Y')(d); });
-  el.replaceChildren(...(rows.length ? groups.flatMap(([g, es]) => [h('h3', 'ei-week', g), h('ul', 'ei-events', ...es.map((e) => evRow(e, true)))]) : [h('p', 'ei-hint', 'Nothing of this kind is scheduled yet.')]));
+  el.replaceChildren(...(rows.length ? groups.flatMap(([g, es]) => [h('h3', 'ei-week', g), h('ul', 'ei-events', ...es.map((e) => evRow(e, true)))]) : [h('p', 'ei-hint', 'Nothing of this kind in these dates.')]));
+  const note = document.getElementById('cal-note'); if (note) note.textContent = `${dayOf(d0, '%b %-d, %Y')} to ${dayOf(d1, '%b %-d, %Y')} · ${rows.length} ${rows.length === 1 ? 'item' : 'items'}`;
 });
+$('[data-when]').forEach((b) => b.addEventListener('click', () => { calPick.when = b.dataset.when; $('[data-when]').forEach((c) => c.setAttribute('aria-pressed', c === b)); const box = document.getElementById('cal-custom'); if (box) box.hidden = calPick.when !== 'custom'; dash.draw('events'); }));
+$('#cal-from, #cal-to').forEach((i) => i.addEventListener('change', () => { calPick[i.id === 'cal-from' ? 'from' : 'to'] = i.value; dash.draw('events'); }));
 $('[data-cal]').forEach((b) => b.addEventListener('click', () => { calPick.now = b.dataset.cal; $('[data-cal]').forEach((c) => c.setAttribute('aria-pressed', c === b)); dash.draw('events'); }));
 
 // A sector's page
@@ -105,7 +154,7 @@ const spark = (vals) => { const v = J(vals), W = 74, H = 26, max = Math.max(8, .
   s.selectAll('rect').data(v).join('rect').attr('x', (q, i) => i * bw + 1).attr('width', bw - 3).attr('y', (q) => q >= 0 ? zero - Math.max(1, Math.min(150, q) / max * (zero - 1)) : zero).attr('height', (q) => q === null ? 0 : Math.max(1, Math.min(150, Math.abs(q)) / max * (q >= 0 ? zero - 1 : H - zero - 1))).attr('rx', 1).style('fill', (q) => q < 0 ? 'var(--color-bad)' : dash.colors[0]); return s.node(); };
 const later2 = [];
 const industryCard = (r) => {
-  const c = h('article', 'ei-card', h('div', 'ei-top', h('h3', '', r.name)), h('div', 'ei-dials', h('div', '', h('small', '', 'Shares'), pill(r.stage, stageTone)), r.business ? h('div', '', h('small', '', 'Business'), pill(r.business, bizTone)) : null, r.view ? h('div', '', h('small', '', 'Claude’s view'), h('span', 'ei-view', r.view[0].toUpperCase() + r.view.slice(1))) : null));
+  const c = h('article', 'ei-card', h('div', 'ei-top', h('h3', '', r.name)), h('div', 'ei-dials', h('div', '', h('small', '', 'Shares'), withDial(dial(r.phase, r.phase_before, 44, r.stage), pill(r.stage, stageTone))), r.business ? h('div', '', h('small', '', 'Business'), withDial(meter(r.margin_rank, marginZones, 50, 'Margin against its own past'), pill(r.business, bizTone))) : null, r.view ? h('div', '', h('small', '', 'Claude’s view'), h('span', 'ei-view', r.view[0].toUpperCase() + r.view.slice(1))) : null));
   c.id = 'ind-' + r.id.toLowerCase().replace(/[^a-z]+/g, '-');
   c.append(strip([['3 months', pct(r.m3), r.m3 < -10 ? 'Red' : r.m3 > 10 ? 'Green' : ''], ['12 months', pct(r.m12)], ['From high', pct(r.off_high), r.off_high <= -25 ? 'Red' : ''], ...(r.growth !== null ? [['Sales growth', pct(r.growth)], ['Profit margin', fmt(r.margin, '%', 0)], ['Margin vs own past', r.margin_rank === null ? '—' : r.margin_rank + ' / 100', r.margin_rank >= 85 ? 'Amber' : r.margin_rank <= 15 ? 'Red' : '']] : [])], 'six'));
   if (r.why) c.append(h('p', 'ei-gap', r.why, ' ', src(r.url)));
@@ -119,7 +168,7 @@ const companyRow = (r) => { const bar = h('span', 'ei-range2'), dot = h('i'); if
 dash.draw('sectorhead', (el) => {
   const id = el.dataset.key, s = find('sectors', 'id', id), n = find('notes', 'id', id); if (!s) return;
   el.replaceChildren(h('p', 'ei-q', s.name), h('h2', 'ei-lead', n?.headline || s.name),
-    strip([['Shares', pill(s.stage, stageTone)], ['Business', pill(s.business, bizTone)], ['3 months', pct(s.m3)], ['12 months', pct(s.m12)], ['Sales growth', pct(s.growth)], ['Margin vs own past', s.margin_rank === null ? '—' : s.margin_rank + ' / 100']], 'hero'),
+    strip([['Shares', withDial(dial(s.phase, s.phase_before, 46, s.stage), pill(s.stage, stageTone))], ['Business', pill(s.business, bizTone)], ['3 months', pct(s.m3)], ['12 months', pct(s.m12)], ['Sales growth', pct(s.growth)], ['Margin vs own past', s.margin_rank === null ? '—' : withDial(meter(s.margin_rank, marginZones, 54, 'Margin against its own past'), s.margin_rank + ' / 100')]], 'hero'),
     n ? h('div', 'ei-read', h('p', 'ei-cap ei-by', 'Claude’s read · ' + written(n.written)), h('p', '', n.read)) : null);
 });
 dash.draw('sector', (el) => {

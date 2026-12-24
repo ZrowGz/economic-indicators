@@ -36,7 +36,12 @@ INFO = dict(     # dataset: (title, description, link)
     notes=("Sector write-ups", "Claude’s reads, tailwinds, headwinds and sources.", None),
     events=("Calendar", "Company results, drug decisions, dividends and policy dates.", None),
     flags=("Flags", "Risks, possible opportunities and turning points, by rule and by Claude.", None),
-    brief=("Claude’s read", "The overview and one read for each page.", None))
+    brief=("Claude’s read", "The overview and one read for each page.", None),
+    trends=("Trend section facts", "The dates and counts the trend pages quote.", None),
+    themes=("Themes", "Each theme’s stage, attention, filings and Claude’s notes.", "https://efts.sec.gov/LATEST/search-index"),
+    past_themes=("Past themes", "Earlier themes run through the same rules.", None),
+    ipo_industries=("IPO filings by industry", "S-1 and F-1 documents in the last 90 days against a year earlier.", "https://www.sec.gov/edgar/search/"),
+    ipo_filers=("New IPO filers", "First filings by companies that aren’t listed yet.", "https://www.sec.gov/edgar/search/"))
 ids = dict(a.split("=", 1) for a in sys.argv[1:]); assert set(ids) == {"tables", "history"}, "need tables=<id> and history=<id>"
 now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); plan = []
 def put(path, name, data): f = TO / name; f.write_text(json.dumps(data, ensure_ascii=False)); plan.append(dict(path=path, file_path=str(f)))

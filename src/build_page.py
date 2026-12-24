@@ -143,8 +143,9 @@ BOARD = f'''<div class="ei-scroll"><table class="ei-t ei-all ei-board" data-sour
 def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" data-scope="{scope}" data-source="drivers"></div>'
 
 SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models")]+[(g[0], g[1]) for g in G]),
-       ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]), ("portfolio", "What to do", [])]
-first = {"economy": "risk", "companies-all": "companies"}
+       ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
+       ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]), ("portfolio", "What to do", [])]
+first = {"economy": "risk", "companies-all": "companies", "trends-all": "trends"}
 tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="false">{b}</button>'
 nav = '<div class="ei-tabs ei-main">'+"".join(f'<button type="button" class="ei-tab" data-section="{i}" data-go="{first.get(i, i)}" aria-pressed="{"true" if i == "overview" else "false"}">{n}</button>' for i, n, _ in SEC)+"</div>"
 nav += "".join(f'<div class="ei-tabs ei-sub-tabs" data-of="{i}" hidden>{"".join(tab(a, b) for a, b in ps)}</div>' for i, _, ps in SEC if ps)
@@ -290,7 +291,7 @@ company_pages = f'''<section class="ei-page" id="companies" hidden>
 {READ("companies")}
 <h2 id="h-cflags">Flags</h2>{flags_("companies", 8)}
 <h2 id="h-board">Sectors</h2>
-<p class="ei-p">“Shares” is where prices are in their cycle. “Business” is what the leading companies’ sales and margins are doing. When the two disagree, it’s worth a closer look.</p>
+<p class="ei-p">“Shares” is where prices are in their cycle. The small clock shows where the share price is in its cycle: the top is a peak, the bottom a trough, and the needle moves clockwise. “Business” is what the leading companies’ sales and margins are doing. When the two disagree, it’s worth a closer look.</p>
 {BOARD}
 <h2 id="h-rotation">Who is leading, and who is fading</h2>
 <p class="ei-p">Each dot is a sector. Right means it has been beating the market, up means its lead is growing. Sectors often move clockwise: they gain, lead, fade and fall behind. The tail shows the last four months, smoothed. Select one to open it.</p>
@@ -305,6 +306,10 @@ company_pages = f'''<section class="ei-page" id="companies" hidden>
 <section class="ei-page" id="cycles" hidden>
 <h2 class="ei-lead">Where every industry is in its cycle</h2>
 <p class="ei-p">Two cycles run side by side. Share prices move first and often wrongly; business results move later and tell you what is really happening. A dot marks an industry that changed stage this month.</p>
+<p class="ei-p"><strong>Reading the dials.</strong> Each sector and industry has a small clock for its share price. The top is a peak and the bottom a trough, and the needle moves clockwise: up the left side as prices recover and rise, down the right side as they turn and fall. The faint mark shows where the needle was three months ago. The half-circle meter beside it shows where profit margins sit against their own past ten years.</p>
+<h2 id="h-wheel">The cycle clock</h2>
+<p class="ei-p">Every sector (dark, named) and industry (blue) on one clock. Dots near the edge are moving strongly; dots near the middle are close to a flat trend and could go either way. Watch the top right for industries that have just turned down, and the bottom left for ones turning up. Select a dot to open its sector.</p>
+<div class="ei-card"><div class="ei-chart ei-tall" data-draw="wheel" data-source="industries sectors"></div></div>
 <h2 id="h-stages">Share prices</h2><div class="ei-stagegrid" data-draw="stages" data-source="industries"></div><p class="ei-src ei-gap">The figure is the change over three months.</p>
 <h2 id="h-biz">Business results</h2><div class="ei-stagegrid six" data-draw="bizstages" data-source="industries"></div><p class="ei-src ei-gap">The figure is sales growth on a year ago. Only industries whose leading companies are tracked here.</p>
 <h2 id="h-record">Does the stage tell you what happens next?</h2>
@@ -314,12 +319,51 @@ company_pages = f'''<section class="ei-page" id="companies" hidden>
 </section>
 <section class="ei-page" id="calendar" hidden>
 <h2 class="ei-lead">What’s coming up</h2>
-<p class="ei-p">Company results, drug decisions, economic reports and other dated events for the next six months. “Expected” dates are estimated from past years or from company guidance, and can move.</p>
+<p class="ei-p">Company results, drug decisions, economic reports and other dated events for the next six months, and the last three weeks to look back on. “Expected” dates are estimated from past years or from company guidance, and can move.</p>
+<div class="ei-mix"><div class="ei-range" role="group" aria-label="Dates">{"".join(f'<button type="button" data-when="{k}" aria-pressed="{"true" if k == "ahead" else "false"}">{t}</button>' for k, t in (("ahead", "All upcoming"), ("last", "Last week"), ("this", "This week"), ("next", "Next week"), ("two", "Next 2 weeks"), ("month", "Next month"), ("quarter", "Next quarter"), ("custom", "Custom")))}</div></div>
+<div class="ei-mix ei-dates" id="cal-custom" hidden><label>From <input type="date" id="cal-from"></label><label>To <input type="date" id="cal-to"></label></div>
 <div class="ei-mix"><div class="ei-range" role="group" aria-label="Kind of event">{"".join(f'<button type="button" data-cal="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in (("all", "Everything"), ("earnings", "Results"), ("medicine", "FDA and trials"), ("economy", "Economy"), ("dividend", "Dividends"), ("other", "Other")))}</div></div>
+<p class="ei-src" id="cal-note"></p>
 <div data-draw="events" data-scope="all" data-source="events"></div>
 </section>'''+"".join(f'''<section class="ei-page" id="s-{i}" hidden><div data-draw="sectorhead" data-key="{i}" data-source="sectors notes"></div>
 <h2 id="h-flags-{i}">Flags</h2>{flags_(i, 6)}<div class="ei-sector" data-draw="sector" data-key="{i}" data-source="industries companies notes history"></div>
 <h2 id="h-events-{i}">Coming up</h2><div data-draw="events" data-scope="{i}" data-source="events"></div></section>''' for i in corp.SECTORS)
+
+# ---- Trends
+trend_pages = f'''<section class="ei-page" id="trends" hidden>
+<h2 class="ei-lead">What is starting to get talked about</h2>
+<p class="ei-p">The aim is to notice a theme while the people who know the field are discussing it and before everyone else is. Each theme is measured the same way: how much companies say about it in their filings, how much the public looks it up, and whether funds and IPOs are being launched on it. <span data-draw="trendinfo" data-source="trends"></span></p>
+{READ("trends")}
+<h2 id="h-tflags">Flags</h2>{flags_("trends", 6)}
+<h2 id="h-tmap">Loud or early?</h2>
+<p class="ei-p">Each dot is a theme. Up means companies mention it in more filings than a year ago. Right means the public is paying more attention than usual. The top left is where early themes sit: businesses are talking, the crowd isn’t. Select a dot to open the theme.</p>
+<div class="ei-card"><div class="ei-chart ei-tall" data-draw="thememap" data-source="themes"></div></div>
+<h2 id="h-ttable">Every theme</h2>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="themes" data-row-key="id"><thead><tr>{th("name", "Theme")}{th("stage", "By the numbers")}{th("view", "Claude’s view")}{th("crowd", "Public attention")}{th("filings_yoy", "Company filings", "r")}{th("heat", "Fund and IPO filings", "r")}{th("heat_yoy", "On a year ago", "r")}{th("price_12m", "Price, 12 months", "r")}{th("price_name", "Measured by")}</tr></thead><tbody data-draw="themes"></tbody></table></div>
+<p class="ei-src ei-gap">“By the numbers” is set by rule from the measures. “Claude’s view” is a judgment from reading the news and filings, and the two can disagree. Public attention runs from 0 to 100: where the last three months sit against the theme’s own past three years. Company filings: annual, quarterly and current reports that use the theme’s phrase in the last three months, against the same months a year earlier. Fund and IPO filings: fund registrations and IPO documents that use it in the last six months.</p>
+</section>
+<section class="ei-page" id="themes" hidden>
+<h2 class="ei-lead">Themes, one by one</h2>
+<p class="ei-p">Open a theme for its evidence, what would confirm or end it, and its charts. The list changes: Claude adds themes as they appear and drops ones that have gone nowhere. Tell Claude about a hunch and it is added that day, so its record starts from when you had it.</p>
+<div class="ei-mix"><div class="ei-range" role="group" aria-label="Stage">{"".join(f'<button type="button" data-stage="{k}" aria-pressed="{"true" if k == "All" else "false"}">{k}</button>' for k in ("All", "Early", "Building", "Crowded", "Fading", "Quiet"))}</div></div>
+<div class="ei-grid ei-wide" data-draw="themecards" data-source="themes history"></div>
+</section>
+<section class="ei-page" id="pipeline" hidden>
+<h2 class="ei-lead">Who is coming to market</h2>
+<p class="ei-p">Companies must file with the SEC before they can sell shares to the public, so these documents show what is about to be listed before the marketing starts. A rush of listings in one industry is a sign of heat: owners sell when buyers are keen. <span data-draw="ipoinfo" data-source="trends"></span></p>
+<h2 id="h-ipoind">Which industries are filing</h2>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="ipo_industries" data-row-key="id"><thead><tr>{th("industry", "Industry")}{th("now", "Last 90 days", "r")}{th("before", "A year earlier", "r")}{th("change", "Change", "r")}</tr></thead><tbody data-draw="ipoind"></tbody></table></div>
+<p class="ei-src ei-gap">Counts are S-1 and F-1 documents, including amended ones, so a single listing can count several times. Blank-check companies are shells that raise money to buy a business later.</p>
+<h2 id="h-ipofilers">First filings by companies that aren’t listed yet</h2>
+<p class="ei-p">From the last 45 days, newest first. Some are small or will never list; the filing itself has the details. Drafts that companies file in confidence aren’t public and don’t appear here.</p>
+<div data-draw="ipofilers" data-source="ipo_filers"></div>
+</section>
+<section class="ei-page" id="themecheck" hidden>
+<h2 class="ei-lead">Would this have worked before?</h2>
+<p class="ei-p">These are past themes run through the same rules, month by month, using only what was known at the time. It is a small sample of famous cases, picked knowing how they ended, so read it as a sanity check and not as proof. Wikipedia’s counts start in 2015, so earlier themes can’t be tested.</p>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="past_themes" data-row-key="id"><thead><tr>{th("name", "Theme")}{th("early", "First “early”")}{th("building", "First “building”")}{th("crowded", "First “crowded”")}{th("fading", "First “fading” after that")}{th("filings_peak", "Company filings peaked")}{th("launches_peak", "Fund and IPO filings peaked")}{th("price_peak", "Price peaked")}{th("what", "What peaked")}</tr></thead><tbody data-draw="pastthemes"></tbody></table></div>
+<p class="ei-src ei-gap">A dash means the rules never gave that reading, or the attention measure isn’t available yet. From here on, every theme’s stage is saved each day, so this page can later show how the calls made in real time turned out.</p>
+</section>'''
 
 # ---- extra cards for the area pages
 Q = F["gdp_quarters"]; ql = lambda d: f"Q{(int(d[5:7])-1)//3+1} {d[:4]}"
@@ -345,7 +389,7 @@ wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual fig
 pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text())
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"trends.js").read_text())
 SETS = {n: n.replace("_", " ").capitalize() for n in TABLES["tables"]}
 loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
 js = loaders + "\n" + js
@@ -354,7 +398,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{portfolio_page}{pages}{company_pages}
+{ov}{risk_page}{models_page}{portfolio_page}{pages}{company_pages}{trend_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''

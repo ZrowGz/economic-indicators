@@ -23,6 +23,16 @@ A copy of the economy and company sections for the rest of the world, as its own
 - A daily scan of company announcements for FDA dates, buyouts, guidance changes and executive departures.
 - What large funds bought and sold each quarter.
 
+## Trends, next steps
+
+- **Read trusted accounts on X:** pull the day's original posts from a short list of specialists (about $0.005 a post) so Claude reads what they are discussing, not just how many posts a theme gets. Post text can't be stored in a public repository.
+- **Who is posting:** for a theme that is heating up, sample its posts and measure the share from small accounts. A flood of new small accounts is a late sign.
+- **Score the calls:** the build saves each theme's stage as it changes (`log` in `data/trends/series.json`). Show what happened to price 3, 6 and 12 months after each "early" and "crowded" reading, and after each of the reader's own hunches.
+- **More attention measures:** Google Trends (its API is by application), Reddit, YouTube, podcast and newsletter mentions, app-store ranks.
+- **More hard evidence:** job postings, patent filings, clinical trial starts, capital spending by theme, shipping and customs data.
+- **New fund names:** fund filings name the trust, not the new fund, so new themed ETFs are counted by phrase only. Reading the filings themselves needs a contact address on file with the SEC.
+- **A price for every theme:** most themes have no clean price here. A market data provider would allow a basket per theme.
+
 ## Can be built with what is here
 
 - **Alerts:** a message when a flag appears, a stage changes or the risk level moves.

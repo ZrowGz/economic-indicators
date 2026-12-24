@@ -52,3 +52,6 @@ else:
 for w in warn: print("::warning::"+w)
 if bad: sys.exit("Notes need fixing:\n  "+"\n  ".join(bad))
 print(f"notes for {len(corp.SECTORS)} sectors and the economy are well formed")
+
+# The theme list and its notes live in data/notes too, so they are checked with the rest
+import runpy; runpy.run_path(str(ROOT / "tests/test_trends.py"))

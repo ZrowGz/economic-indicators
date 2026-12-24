@@ -168,3 +168,14 @@
 @media (max-width:760px){.ei-cohead{grid-template-columns:repeat(2,minmax(0,1fr))}.ei-coname{grid-column:1/-1}.ei-big-read{padding:16px 16px 18px}.ei-read{padding-left:14px}}
 @media (max-width:640px){.ei-event{grid-template-columns:62px minmax(0,1fr);gap:4px 12px}.ei-type{display:block}}
 @media (max-width:480px){.ei-main .ei-tab{padding:8px 8px}.ei-stagecol>p{min-height:0}}
+.ei-dial{flex:none;overflow:visible}.ei-dial .q-ok{fill:var(--color-ok)}.ei-dial .q-warn{fill:var(--color-warn)}.ei-dial .q-bad{fill:var(--color-bad)}.ei-dial .q-flat{fill:var(--color-fg-muted)}
+.ei-dial .needle{stroke:var(--color-fg);stroke-width:2;stroke-linecap:round}.ei-dial .hub{fill:var(--color-fg)}.ei-dial .was{stroke:var(--color-fg-muted);stroke-width:1.5;stroke-linecap:round}
+.ei-strip .ei-dial .q-ok{fill:var(--k-green)}.ei-strip .ei-dial .q-warn{fill:var(--k-amber)}.ei-strip .ei-dial .q-bad{fill:var(--k-red)}.ei-strip .ei-dial .q-flat{fill:var(--k-dim)}.ei-strip .ei-dial .needle{stroke:var(--k-fg)}.ei-strip .ei-dial .hub{fill:var(--k-fg)}.ei-strip .ei-dial .was{stroke:var(--k-dim)}
+.ei-withdial{display:inline-flex;align-items:center;gap:9px;vertical-align:middle}.ei-withdial>span{display:inline-flex;flex-direction:column;gap:1px}.ei-withdial b{font-variant-numeric:tabular-nums}
+.ei-dates{gap:14px;margin-top:8px}.ei-dates label{display:inline-flex;gap:8px;align-items:center;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}.ei-dates input{font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:5px 8px;min-height:34px;color-scheme:light dark}
+.ei-event[data-past]{opacity:.78}.ei-outcome{font-size:14px;max-width:80ch}.ei-outcome b{font-weight:var(--cds-font-weight-medium)}
+.ei-badge{font-family:var(--ei-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--color-border-line);border-radius:999px;padding:2px 8px;white-space:nowrap;color:var(--color-fg-muted)}
+.ei-theme h4{font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);margin:14px 0 2px}.ei-themebody{padding-top:4px}
+.ei-notes{margin:12px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:14px}.ei-notes dt{color:var(--color-fg-muted)}.ei-notes dd{margin:0}
+.ei-minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px 18px;margin-top:12px}
+@media (max-width:640px){.ei-notes{grid-template-columns:1fr;gap:2px}.ei-notes dd{margin-bottom:8px}}

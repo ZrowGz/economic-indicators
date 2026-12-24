@@ -1,0 +1,876 @@
+{
+ "note": "Themes followed on the Trends pages. Kept by Claude: see UPDATE.md.",
+ "themes": [
+  {
+   "id": "ai-power",
+   "name": "Power for AI data centers",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"data center\" \"power demand\"",
+    "wiki": [
+     "Data center",
+     "Electric power transmission"
+    ],
+    "x": "(\"data center\" OR datacenter) (power OR grid OR gigawatt)"
+   },
+   "proxy": {
+    "industry": "Power producers"
+   }
+  },
+  {
+   "id": "ai-funding",
+   "name": "Who pays for the AI build-out",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"AI infrastructure\"",
+    "wiki": [
+     "AI bubble",
+     "Hyperscale computing"
+    ],
+    "x": "\"AI capex\" OR \"AI bubble\" OR \"AI spending\""
+   },
+   "proxy": {
+    "industry": "AI chips"
+   }
+  },
+  {
+   "id": "memory",
+   "name": "Memory chip cycle",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"DRAM\" OR \"NAND\"",
+    "wiki": [
+     "Dynamic random-access memory",
+     "Flash memory"
+    ],
+    "x": "DRAM OR NAND OR \"memory prices\""
+   },
+   "proxy": {
+    "industry": "Memory and storage"
+   }
+  },
+  {
+   "id": "ai-agents",
+   "name": "AI agents replacing software and services",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"AI agents\" OR \"agentic AI\"",
+    "wiki": [
+     "Intelligent agent",
+     "Agentic AI"
+    ],
+    "x": "\"AI agents\" OR \"agentic AI\""
+   },
+   "proxy": {
+    "industry": "Software"
+   }
+  },
+  {
+   "id": "humanoids",
+   "name": "Humanoid robots",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"humanoid\"",
+    "wiki": [
+     "Humanoid robot"
+    ],
+    "x": "\"humanoid robot\" OR \"humanoid robots\" OR humanoids"
+   },
+   "proxy": null
+  },
+  {
+   "id": "quantum",
+   "name": "Quantum computing",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"quantum computing\"",
+    "wiki": [
+     "Quantum computing"
+    ],
+    "x": "\"quantum computing\""
+   },
+   "proxy": null
+  },
+  {
+   "id": "space",
+   "name": "Space and satellites",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"low Earth orbit\"",
+    "wiki": [
+     "SpaceX",
+     "Starlink",
+     "Satellite internet constellation"
+    ],
+    "x": "SpaceX OR Starlink OR \"space economy\""
+   },
+   "proxy": null
+  },
+  {
+   "id": "nuclear",
+   "name": "Nuclear power revival",
+   "kind": "energy",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"small modular reactor\" OR \"nuclear renaissance\"",
+    "wiki": [
+     "Small modular reactor",
+     "Nuclear power"
+    ],
+    "x": "\"nuclear energy\" OR \"small modular reactor\" OR SMR"
+   },
+   "proxy": {
+    "industry": "Power producers"
+   }
+  },
+  {
+   "id": "uranium",
+   "name": "Uranium",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"uranium\"",
+    "wiki": [
+     "Uranium market",
+     "Uranium mining"
+    ],
+    "x": "uranium"
+   },
+   "proxy": null
+  },
+  {
+   "id": "oil-hormuz",
+   "name": "Oil and the Gulf war",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"Strait of Hormuz\"",
+    "wiki": [
+     "Strait of Hormuz",
+     "Price of oil"
+    ],
+    "x": "Hormuz OR \"oil prices\" OR \"crude oil\""
+   },
+   "proxy": {
+    "industry": "Integrated oil"
+   }
+  },
+  {
+   "id": "lng",
+   "name": "Natural gas and LNG",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"LNG export\"",
+    "wiki": [
+     "Liquefied natural gas"
+    ],
+    "x": "LNG OR \"natural gas prices\""
+   },
+   "proxy": {
+    "industry": "Pipelines"
+   }
+  },
+  {
+   "id": "gold",
+   "name": "Gold and central bank buying",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"gold price\"",
+    "wiki": [
+     "Gold as an investment",
+     "Gold"
+    ],
+    "x": "gold (price OR ounce OR \"central banks\")"
+   },
+   "proxy": {
+    "industry": "Gold"
+   }
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"copper price\" OR \"copper prices\"",
+    "wiki": [
+     "Copper",
+     "Copper mining"
+    ],
+    "x": "copper (price OR supply OR tariff)"
+   },
+   "proxy": {
+    "industry": "Copper"
+   }
+  },
+  {
+   "id": "rare-earths",
+   "name": "Rare earths and export controls",
+   "kind": "geopolitics",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"rare earth\"",
+    "wiki": [
+     "Rare-earth element",
+     "Export control"
+    ],
+    "x": "\"rare earths\" OR \"rare earth\" OR \"export controls\""
+   },
+   "proxy": null
+  },
+  {
+   "id": "reshoring",
+   "name": "Deglobalization and reshoring",
+   "kind": "geopolitics",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"reshoring\" OR \"nearshoring\"",
+    "wiki": [
+     "Deglobalization",
+     "Offshoring",
+     "Tariff"
+    ],
+    "x": "reshoring OR deglobalization OR tariffs"
+   },
+   "proxy": {
+    "industry": "Machinery"
+   }
+  },
+  {
+   "id": "defense",
+   "name": "Rearmament",
+   "kind": "geopolitics",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"defense spending\"",
+    "wiki": [
+     "Arms industry",
+     "Military budget"
+    ],
+    "x": "\"defense spending\" OR rearmament OR \"defense stocks\""
+   },
+   "proxy": {
+    "industry": "Aerospace and defense"
+   }
+  },
+  {
+   "id": "china",
+   "name": "China's rise and the US-China contest",
+   "kind": "geopolitics",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"China\" \"export controls\"",
+    "wiki": [
+     "China–United States trade war",
+     "Economy of China"
+    ],
+    "x": "China (stimulus OR \"trade war\" OR truce OR yuan)"
+   },
+   "proxy": null
+  },
+  {
+   "id": "us-debt",
+   "name": "US debt and long-term yields",
+   "kind": "macro",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"federal deficit\" OR \"national debt\"",
+    "wiki": [
+     "National debt of the United States",
+     "Term premium",
+     "Bond vigilante"
+    ],
+    "x": "\"term premium\" OR \"bond vigilantes\" OR \"fiscal dominance\" OR \"US debt\""
+   },
+   "proxy": {
+    "series": "y10"
+   }
+  },
+  {
+   "id": "dollar",
+   "name": "The dollar's standing",
+   "kind": "macro",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"de-dollarization\" OR \"reserve currency\"",
+    "wiki": [
+     "Dedollarisation",
+     "Reserve currency"
+    ],
+    "x": "dedollarization OR \"reserve currency\" OR \"dollar index\""
+   },
+   "proxy": {
+    "series": "dollar"
+   }
+  },
+  {
+   "id": "yen",
+   "name": "The yen and the carry trade",
+   "kind": "macro",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"carry trade\"",
+    "wiki": [
+     "Carry (investment)",
+     "Japanese yen"
+    ],
+    "x": "yen (carry OR intervention OR BOJ)"
+   },
+   "proxy": {
+    "series": "yen"
+   }
+  },
+  {
+   "id": "stagflation",
+   "name": "Stagflation",
+   "kind": "macro",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"stagflation\"",
+    "wiki": [
+     "Stagflation"
+    ],
+    "x": "stagflation"
+   },
+   "proxy": null
+  },
+  {
+   "id": "market-top",
+   "name": "Calls for a market top",
+   "kind": "sentiment",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"market correction\"",
+    "wiki": [
+     "Stock market crash",
+     "Stock market bubble",
+     "Bear market"
+    ],
+    "x": "\"blow-off top\" OR \"melt-up\" OR \"market top\" OR \"final leg\""
+   },
+   "proxy": {
+    "series": "spx"
+   }
+  },
+  {
+   "id": "recession",
+   "name": "Recession worry",
+   "kind": "sentiment",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"recession\"",
+    "wiki": [
+     "Recession"
+    ],
+    "x": "recession"
+   },
+   "proxy": null
+  },
+  {
+   "id": "private-credit",
+   "name": "Private credit stress",
+   "kind": "finance",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"private credit\"",
+    "wiki": [
+     "Private credit",
+     "Business development company"
+    ],
+    "x": "\"private credit\""
+   },
+   "proxy": {
+    "industry": "Asset managers and brokers"
+   }
+  },
+  {
+   "id": "stablecoins",
+   "name": "Stablecoins and tokenized money",
+   "kind": "finance",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"stablecoin\"",
+    "wiki": [
+     "Stablecoin"
+    ],
+    "x": "stablecoin OR stablecoins OR tokenization"
+   },
+   "proxy": null
+  },
+  {
+   "id": "bitcoin-treasury",
+   "name": "Bitcoin and corporate crypto treasuries",
+   "kind": "finance",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"bitcoin treasury\" OR \"digital asset treasury\"",
+    "wiki": [
+     "Bitcoin",
+     "Strategy (company)"
+    ],
+    "x": "bitcoin"
+   },
+   "proxy": null
+  },
+  {
+   "id": "glp1",
+   "name": "Obesity drugs",
+   "kind": "health",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"GLP-1\"",
+    "wiki": [
+     "GLP-1 receptor agonist",
+     "Semaglutide",
+     "Tirzepatide"
+    ],
+    "x": "\"GLP-1\" OR Ozempic OR Zepbound OR retatrutide"
+   },
+   "proxy": {
+    "industry": "Drugmakers"
+   }
+  },
+  {
+   "id": "biotech",
+   "name": "Biotech revival and takeovers",
+   "kind": "health",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"biotechnology\" \"merger agreement\"",
+    "wiki": [
+     "Biotechnology",
+     "Pharmaceutical industry"
+    ],
+    "x": "biotech (M&A OR buyout OR acquisition OR XBI)"
+   },
+   "proxy": {
+    "industry": "Biotech"
+   }
+  },
+  {
+   "id": "drug-pricing",
+   "name": "US drug pricing deals",
+   "kind": "health",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"most favored nation\"",
+    "wiki": [
+     "Prescription drug prices in the United States"
+    ],
+    "x": "\"drug pricing\" OR \"most favored nation\" OR TrumpRx"
+   },
+   "proxy": {
+    "industry": "Drugmakers"
+   }
+  },
+  {
+   "id": "hormuz-bypass",
+   "name": "Pipelines around Hormuz",
+   "kind": "energy",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"Strait of Hormuz\" bypass",
+    "wiki": [
+     "Habshan–Fujairah oil pipeline",
+     "East–West Crude Oil Pipeline",
+     "Strait of Hormuz"
+    ],
+    "x": "Hormuz bypass pipeline"
+   },
+   "proxy": null,
+   "why": "After ten months of a mostly blocked strait, bypass routes have moved from idea to construction, led by the UAE line due in 2027."
+  },
+  {
+   "id": "reserve-refill",
+   "name": "Refilling oil reserves",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"Strategic Petroleum Reserve\"",
+    "wiki": [
+     "Strategic Petroleum Reserve (United States)",
+     "Global strategic petroleum reserves"
+    ],
+    "x": "SPR refill"
+   },
+   "proxy": {
+    "series": "oil"
+   },
+   "why": "Stocks hit a record low in December while the 2027 surplus forecast shrank, so refilling could absorb much of the expected glut."
+  },
+  {
+   "id": "el-nino",
+   "name": "Record El Niño",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"El Nino\"",
+    "wiki": [
+     "El Niño–Southern Oscillation",
+     "El Niño"
+    ],
+    "x": "El Nino crop prices"
+   },
+   "proxy": null,
+   "why": "A record event is peaking around the turn of the year, and price effects usually follow six to nine months later."
+  },
+  {
+   "id": "coal-revival",
+   "name": "Coal as security fuel",
+   "kind": "energy",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"thermal coal\"",
+    "wiki": [
+     "Coal-fired power station",
+     "Coal"
+    ],
+    "x": "Newcastle coal price"
+   },
+   "proxy": null,
+   "why": "The gas shortage pushed Asian coal to a three-year high in mid-December and made energy security a reason to keep buying."
+  },
+  {
+   "id": "japan-money-home",
+   "name": "Japanese money going home",
+   "kind": "macro",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"Japanese government bonds\"",
+    "wiki": [
+     "Government bond",
+     "Carry (investment)"
+    ],
+    "x": "Japan repatriation JGB"
+   },
+   "proxy": {
+    "series": "yen"
+   },
+   "why": "The Bank of Japan raised rates three times in 2026, so home bonds finally compete with foreign ones."
+  },
+  {
+   "id": "tanker-glut",
+   "name": "Tanker building boom",
+   "kind": "commodity",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"newbuilding\" tanker",
+    "wiki": [
+     "Tanker (ship)",
+     "Oil tanker"
+    ],
+    "x": "VLCC orderbook"
+   },
+   "proxy": null,
+   "why": "Rates are starting to slide from record highs just as the order book has reached multi-decade highs."
+  },
+  {
+   "id": "in-vivo-cart",
+   "name": "Cell therapy made inside the body",
+   "kind": "health",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"in vivo CAR-T\"",
+    "wiki": [
+     "CAR T cell",
+     "Gene therapy"
+    ],
+    "x": "\"in vivo CAR-T\""
+   },
+   "proxy": {
+    "industry": "Biotech"
+   },
+   "why": "The first small human results arrived in 2026, and Lilly and J&J signed deals worth billions."
+  },
+  {
+   "id": "solid-state-transformers",
+   "name": "Solid-state transformers",
+   "kind": "technology",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"solid-state transformer\"",
+    "wiki": [
+     "Solid-state transformer",
+     "High-voltage direct current"
+    ],
+    "x": "\"solid-state transformer\" data center"
+   },
+   "proxy": {
+    "industry": "Power equipment"
+   },
+   "why": "Almost every large supplier launched a product in the past year, but very few units are running."
+  },
+  {
+   "id": "compute-futures",
+   "name": "Computing power as a commodity",
+   "kind": "finance",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"GPU rental\"",
+    "wiki": [
+     "Futures contract",
+     "GPU cluster"
+    ],
+    "x": "\"compute futures\" OR \"GPU futures\""
+   },
+   "proxy": null,
+   "why": "Regulators must decide by January 8, 2027 whether the first US futures on AI chip rental prices can trade."
+  },
+  {
+   "id": "psychedelic-medicine",
+   "name": "Psychedelic medicines",
+   "kind": "health",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"psilocybin\"",
+    "wiki": [
+     "Psilocybin",
+     "Psilocybin therapy"
+    ],
+    "x": "psilocybin FDA OR COMP360"
+   },
+   "proxy": null,
+   "why": "On December 23 the FDA accepted the first application for a classic psychedelic, with a faster review."
+  },
+  {
+   "id": "offshore-reinsurance",
+   "name": "Offshore life insurance risk",
+   "kind": "finance",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"offshore reinsurance\" OR \"non-reciprocal jurisdiction\"",
+    "wiki": [
+     "Reinsurance",
+     "Life annuity"
+    ],
+    "x": "offshore reinsurance Cayman annuity"
+   },
+   "proxy": {
+    "industry": "Insurance"
+   },
+   "why": "US regulators closed comments on December 15 on a new capital charge for policies moved offshore."
+  },
+  {
+   "id": "peptide-clinics",
+   "name": "Peptide injections go mainstream",
+   "kind": "health",
+   "status": "active",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"peptide\" compounding",
+    "wiki": [
+     "BPC-157",
+     "Peptide therapeutics",
+     "Compounding"
+    ],
+    "x": "peptides BPC-157 HHS OR Hims"
+   },
+   "proxy": null,
+   "why": "On December 22 the US health department said pharmacies may make six unapproved peptides without facing enforcement."
+  },
+  {
+   "id": "p-metaverse",
+   "name": "Metaverse",
+   "kind": "past",
+   "status": "past",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"metaverse\"",
+    "wiki": [
+     "Metaverse"
+    ],
+    "x": null
+   },
+   "proxy": null
+  },
+  {
+   "id": "p-nft",
+   "name": "NFTs",
+   "kind": "past",
+   "status": "past",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"non-fungible token\" OR \"NFT\"",
+    "wiki": [
+     "Non-fungible token"
+    ],
+    "x": null
+   },
+   "proxy": null
+  },
+  {
+   "id": "p-spac",
+   "name": "SPACs",
+   "kind": "past",
+   "status": "past",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"special purpose acquisition company\"",
+    "wiki": [
+     "Special-purpose acquisition company"
+    ],
+    "x": null
+   },
+   "proxy": null
+  },
+  {
+   "id": "p-cannabis",
+   "name": "Cannabis",
+   "kind": "past",
+   "status": "past",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"cannabis\"",
+    "wiki": [
+     "Cannabis industry",
+     "Legality of cannabis by U.S. jurisdiction"
+    ],
+    "x": null
+   },
+   "proxy": null
+  },
+  {
+   "id": "p-blockchain",
+   "name": "Blockchain",
+   "kind": "past",
+   "status": "past",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"blockchain\"",
+    "wiki": [
+     "Blockchain"
+    ],
+    "x": null
+   },
+   "proxy": null
+  },
+  {
+   "id": "p-genai",
+   "name": "Generative AI",
+   "kind": "past",
+   "status": "past",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"generative AI\"",
+    "wiki": [
+     "Generative artificial intelligence",
+     "ChatGPT"
+    ],
+    "x": null
+   },
+   "proxy": null
+  },
+  {
+   "id": "p-esg",
+   "name": "ESG investing",
+   "kind": "past",
+   "status": "past",
+   "added": "2026-12-24",
+   "origin": "Claude",
+   "terms": {
+    "filings": "\"ESG\"",
+    "wiki": [
+     "Environmental, social, and governance"
+    ],
+    "x": null
+   },
+   "proxy": null
+  }
+ ]
+}

@@ -10,8 +10,8 @@ Instructions for Claude, run on weekday mornings (ready before 5 a.m. New York t
    - **Evening:** results and guidance released since this morning from tracked companies, FDA decisions, trial results, deals, Fed and policy news.
    - **Morning:** overnight and foreign market moves, results due before the open, economic reports due today, and anything last evening's run marked as unconfirmed.
    - **Mondays:** also check each sector for anything stale, and look for newly announced results dates, dividends and FDA dates for the next six months.
-4. Edit only the files in `data/notes/` that need it (and `data/calendar.csv` when official release dates come out). Set `written` to today in each file you change, after checking that the rest of that file is still true.
-5. Run every test: `for t in narrative risk notes corp; do python tests/test_$t.py; done`.
+4. Edit only the files in `data/notes/` that need it (the theme list, `data/notes/themes.json`, is one of them: see Trends below), and `data/calendar.csv` when official release dates come out. Set `written` to today in each file you change, after checking that the rest of that file is still true.
+5. Run every test: `for t in narrative risk notes corp; do python tests/test_$t.py; done`. The notes test also checks the theme list.
 6. Read `git diff`. Commit `data/notes` and `data/calendar.csv` only, and push to `main`. The push rebuilds the website. If nothing important changed, change nothing.
 7. Refresh the copy on Claude. The scheduled prompt has its address and the steps.
 
@@ -22,11 +22,23 @@ Instructions for Claude, run on weekday mornings (ready before 5 a.m. New York t
 - **Be exact about what a number covers.** One product's price isn't the whole market's. A spot price isn't a contract price. Reported profit isn't adjusted profit.
 - **Say what is known and what is your view.** Views are written as "my read is".
 - **`exact` is true only when the company or agency has given the date.** Otherwise it is false.
-- **Remove what is over.** Delete past events, and drop or rewrite a flag once its question is answered. In the sector's read, say how it turned out.
+- **Close what is over.** When an event has happened, add an `outcome` to it: one sentence on what happened, with the number. Delete events more than three weeks old. Drop or rewrite a flag once its question is answered. In the sector's read, say how it turned out.
 - **Flags are for things worth acting on:** a turn, a risk, or a gap between price and facts. No more than five a sector. `weight` runs from 5 to 10; use 8 or more only for what belongs on the front page, and never more than six of those.
 - **No analyst ratings or price targets.** Forecasts of the economy, sales, profit and commodity prices are fine.
 - **Say plainly when a flag was wrong.**
 - **Plain words,** short sentences, no jargon without its meaning, no filler. `overview` has at most six parts.
+
+## Trends
+
+The Trends pages try to catch a theme while specialists discuss it and before the crowd does. The measures (company filings, fund and IPO filings, page views, posts) are fetched by the website's build and kept in `data/trends/series.json`; don't edit that file. Your part is the judgment.
+
+- **Each run:** in `data/notes/trends.json`, update the `read`, `view` and `evidence` of any theme with real news, and the overall `read` when the picture changes. Compare your `view` with the measured `stage` in `out/tables.json`; where they disagree, say why in the theme's read.
+- **Mondays, and whenever something new keeps coming up:** look for themes that aren't on the list. Good places: what specialists in a field are discussing, phrases newly common in company filings, the New listings page (industries with a rush of IPO filings), new fund filings on a theme, and anything the reader has asked about. Early and little-discussed is worth more than famous.
+- **To add a theme:** add it to `data/notes/themes.json` with `status` "active", today's date in `added`, `origin` "Claude" (or "You" when the reader suggested it), a `filings` phrase, `wiki` article titles, an `x` query and, where one fits, a `proxy` (an industry on the Cycles page, or an indicator id). The filings phrase must be an exact phrase in double quotes that companies would actually write; check on the SEC's full-text search that it gets at least about 20 hits a year and isn't swamped by another meaning. Then write its notes.
+- **To retire a theme:** set `status` to "retired" when it has been quiet for three months and nothing is pending, and remove its notes. Keep the list under about 45 active themes.
+- **Picks:** `picks` holds at most five themes worth looking at now. Prefer themes with hard evidence that the crowd hasn't reached. Change a pick when a better one appears or when its question is answered, and say in the overall read what changed and why.
+- **`view`** is one of early, building, crowded, fading, quiet. Signs of a crowd count as evidence: new funds on the theme, a rush of IPOs, magazine covers, retail frenzy.
+- **People's forecasts:** name a person only for something they said in public that you found in a source, and link it.
 
 ## Safety
 

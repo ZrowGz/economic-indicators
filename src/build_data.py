@@ -1,6 +1,6 @@
 """Turns the downloads in raw/ into out/tables.json and out/history.json, which the page reads, and out/facts.json for the commentary."""
 import csv, json, re, bisect, datetime as dt
-import risk, corp
+import risk, corp, trends
 from series import ROOT, R, O, TODAY, load, mi, iso, NOW
 O.mkdir(exist_ok=True)
 MAX_AGE = dict(D=14, W=21, M=165, Q=270)   # days since the reading's own date before it is flagged as late
@@ -225,7 +225,7 @@ for i in corp.SECTORS:
         if r["sector"] == i and r["name"] in n["cycle"]: c = n["cycle"][r["name"]]; r.update(view=c["stage"], why=c["why"], url=link(src, c.get("src")))
     for r in ctables["companies"]:
         if r["sector"] == i and r["id"] in n["companies"]: c = n["companies"][r["id"]]; r.update(line=c["line"], url=link(src, c.get("src")))
-    for e in n["events"]: events.append(dict(date=e["date"], exact=bool(e.get("exact")), ticker=e.get("ticker"), name=who(e), sector=i, type=e["type"], title=e["title"], detail=e.get("detail", ""), options_move=e.get("options_move"), url=link(src, e.get("src")), origin="Checked"))
+    for e in n["events"]: events.append(dict(date=e["date"], exact=bool(e.get("exact")), ticker=e.get("ticker"), name=who(e), sector=i, type=e["type"], title=e["title"], detail=e.get("detail", ""), options_move=e.get("options_move"), url=link(src, e.get("src")), origin="Checked", outcome=e.get("outcome") or None))
     for g in n["flags"]: flags.append(dict(id=f"n-{i}-{len(flags)}", kind=g["kind"], page=i, weight=g.get("weight", 7), title=g["title"], detail=g["detail"], source="Claude", url=link(src, g.get("src"))))
 for r in ctables["industries"]: [r.setdefault(k, None) for k in ("view", "why", "url")]
 for r in ctables["companies"]: [r.setdefault(k, None) for k in ("line", "url")]
@@ -236,8 +236,9 @@ for r in ctables["companies"]:                                                  
     else:
         r["next_exact"] = False
         if r["next_report"]: events.append(dict(date=r["next_report"], exact=False, ticker=r["id"], name=r["name"], sector=r["sector"], type="earnings", title=f"{r['name']} results", detail=r["industry"], options_move=None, url=None, origin="Estimate"))
-for c in cal: events.append(dict(date=c["date"], exact=True, ticker=None, name=None, sector="economy", type="economy", title=c["event"], detail=c["why"], options_move=None, url=None, origin="Checked"))
-events = sorted((e for e in events if TODAY.isoformat() <= e["date"] <= (TODAY+dt.timedelta(days=200)).isoformat()), key=lambda e: (e["date"], e["type"], e["title"]))
+for c in csv.DictReader(open(ROOT / "data/calendar.csv")): events.append(dict(date=c["date"], exact=True, ticker=None, name=None, sector="economy", type="economy", title=c["event"], detail=c["why"], options_move=None, url=None, origin="Checked", outcome=c.get("outcome") or None))
+for e in events: e.setdefault("outcome", None); e["past"] = e["date"] < TODAY.isoformat()
+events = sorted((e for e in events if (TODAY-dt.timedelta(days=21)).isoformat() <= e["date"] <= (TODAY+dt.timedelta(days=200)).isoformat() and not (e["past"] and e["origin"] == "Estimate")), key=lambda e: (e["date"], e["type"], e["title"]))   # the last three weeks stay, to look back on
 events = [dict(id=f"e{j}", **e) for j, e in enumerate(events)]
 E_ = typeset(json.load(open(NOTES / "economy.json"))) if (NOTES / "economy.json").exists() else dict(written=None, overview=dict(headline="", parts=[], watch=[]), areas={}, flags=[])
 brief = [dict(id="overview", written=E_["written"], headline=E_["overview"]["headline"], parts=E_["overview"]["parts"], watch=E_["overview"]["watch"], text="")] + [dict(id=k, written=E_["written"], headline="", parts=[], watch=[], text=v) for k, v in E_["areas"].items()]
@@ -258,8 +259,18 @@ g1, g2 = val["gdpnow"]["latest"], K["gdp_implied"]
 if abs(g1-g2) >= 1.5: flag("disagree", "growth", 6, "Two growth trackers disagree", f"The Atlanta Fed’s estimate for this quarter is {g1:.1f}%, while jobs, income, spending and output so far imply about {g2:.1f}%. The gap is usually trade or inventories, which swing back. If the monthly data starts to fall toward the lower figure, take the slowdown seriously.")
 said = [(g["page"], (g["title"]+g["detail"]).lower()) for g in flags if g["source"] == "Claude"]     # a written flag replaces a rule's flag on the same industry
 flags = [g for g in flags if g["source"] == "Claude" or not (":" in g["title"] and any(p == g["page"] and g["title"].split(":")[0].lower() in t for p, t in said))]
-flags.sort(key=lambda g: -g["weight"])
-ctables.update(notes=notes, events=events, flags=flags, brief=brief)
+# Themes: measured from filings, page views and posts (src/trends.py), with Claude's notes on each from data/notes/trends.json
+TN = typeset(json.load(open(NOTES / "trends.json"))) if (NOTES / "trends.json").exists() else dict(written=None, read="", picks=[], themes={}, past={}, flags=[], sources=[])
+tsrc = TN.get("sources", []); peaks = {k: dict(peak=v.get("peak"), what=v.get("what"), url=link(tsrc, v.get("src"))) for k, v in TN.get("past", {}).items()}
+ttables, thist = trends.build(ctables["industries"], latest, peaks)
+for k, x in thist.items(): push(k, x)
+for r in ttables["themes"]:
+    n = TN["themes"].get(r["id"], {}); r.update(read=n.get("read"), view=n.get("view"), confirm=n.get("confirm"), deny=n.get("deny"), plays=n.get("plays", []), watch=n.get("watch", []), pick=r["id"] in TN.get("picks", []),
+        evidence=[dict(date=e.get("date", ""), text=e["text"], url=link(tsrc, e.get("src"))) for e in n.get("evidence", [])], written=TN.get("written"))
+if TN.get("read"): brief.append(dict(id="trends", written=TN["written"], headline="", parts=[], watch=[], text=TN["read"]))
+for g in TN.get("flags", []): flags.append(dict(id=f"n-tr-{len(flags)}", kind=g["kind"], page="trends", weight=g.get("weight", 7), title=g["title"], detail=g["detail"], source="Claude", url=link(tsrc, g.get("src"))))
+flags += trends.flags(ttables["themes"]); flags.sort(key=lambda g: -g["weight"])
+ctables.update(notes=notes, events=events, flags=flags, brief=brief, **ttables)
 
 code = dict(label="Code", value="github.com/ZrowGz/economic-indicators, src/build_data.py and src/risk.py")
 fred = [dict(label="Input", value=f"FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org), downloaded {TODAY}"), code]
