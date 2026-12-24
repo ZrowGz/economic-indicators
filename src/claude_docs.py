@@ -1,23 +1,36 @@
-"""Prepares the documents for the copy of the dashboard on Claude, after its data files are uploaded.
+"""Prepares the copy of the dashboard on Claude, after its two data files are uploaded.
 
-python src/claude_docs.py latest=<asset id> history=<id> world=<id> calendar=<id> fedproj=<id>
-Writes out/claude/<name>.json for datasets/<name>, and out/claude/index.json for files/index.html.
+python src/claude_docs.py tables=<asset id> history=<asset id>
+Writes out/claude/plan.json, which lists each document to write as {"path", "file_path"}.
 """
 import datetime as dt, json, pathlib, sys
 OUT = pathlib.Path(__file__).resolve().parent.parent / "out"; TO = OUT / "claude"; TO.mkdir(exist_ok=True)
 FRED = "https://fred.stlouisfed.org"
-INFO = dict(
-    latest=("Latest readings", "The newest value of each indicator from FRED, with its previous and year-ago values and its signal.", FRED),
-    history=("Indicator history since 2006", "FRED series behind the charts, with daily series thinned to one point a week.", FRED),
+INFO = dict(     # dataset: (title, description, link)
+    history=("Chart history since 1967", "Every line on the charts. Daily series are thinned to one point a week.", FRED),
+    latest=("Latest readings", "The newest value of each indicator, with earlier values and its signal.", FRED),
+    risk=("Downturn risk score", "Today’s risk score, the odds that go with it and the two portfolio keys.", None),
+    drivers=("Indicators in the risk score", "The 25 weighted indicators behind the score.", FRED),
+    models=("Recession models", "The 12 rule-based models and their records.", FRED),
+    episodes=("Every model signal", "When each model turned on and off since 1967.", None),
+    bands=("What followed each level", "How often a recession followed each risk level since 1978.", None),
+    summary=("Combined records", "The record of five or more models firing together.", None),
+    cycle=("This cycle against earlier ones", "The current expansion lined up with earlier ones.", None),
+    rules=("Two-key rule results", "What the portfolio rule would have returned since 1978.", None),
+    states=("Results by case", "Stock returns in each of the four cases.", None),
+    falls=("Largest falls", "Falls of 15% or more since 1978, with and without the rule.", None),
+    gdpparts=("Parts of GDP", "What each part added to growth in the last five quarters.", FRED),
+    shape=("Treasury yields by maturity", "The yield curve now, three months ago and a year ago.", FRED),
     world=("Major economies, World Bank", "Annual growth, inflation and unemployment for the two latest years.", None),
     calendar=("Next release dates", "Upcoming US releases and Fed decisions, kept by hand from published calendars.", None),
-    fedproj=("Fed rate projections", "Median federal funds rate projected by Fed officials, from FRED.", FRED))
-ids = dict(a.split("=", 1) for a in sys.argv[1:]); assert set(ids) == set(INFO), f"need an id for each of {', '.join(INFO)}"
-now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    fedproj=("Fed rate projections", "Median federal funds rate projected by Fed officials.", FRED))
+ids = dict(a.split("=", 1) for a in sys.argv[1:]); assert set(ids) == {"tables", "history"}, "need tables=<id> and history=<id>"
+now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); plan = []
+def put(path, name, data): f = TO / name; f.write_text(json.dumps(data, ensure_ascii=False)); plan.append(dict(path=path, file_path=str(f)))
 for n, (title, desc, link) in INFO.items():
-    d = dict(title=title, description=desc, source=dict(kind="file", url=f"/_blob/{ids[n]}", name=f"{n}.json", format="json"),
-             updated=dict(at=now, by="Claude"), schedule="Weekdays, by a scheduled task", staleAfterHours=120)
-    if link: d["link"] = link
-    (TO / f"{n}.json").write_text(json.dumps(d))
-(TO / "index.json").write_text(json.dumps(dict(text=(OUT / "index.html").read_text())))
-print("wrote", TO)
+    f = "history" if n == "history" else "tables"
+    d = dict(title=title, description=desc, source=dict(kind="file", url=f"/_blob/{ids[f]}", name=f"{f}.json", format="json"), updated=dict(at=now, by="Claude"), schedule="Weekdays, by a scheduled task", staleAfterHours=120)
+    put(f"datasets/{n}", f"{n}.json", d | (dict(link=link) if link else {}))
+for n in ("page.css", "page.js", "index.html"): put(f"files/{n}", f"file-{n}.json", dict(text=(OUT / n).read_text()))
+(TO / "plan.json").write_text(json.dumps(plan, indent=1))
+print("\n".join(f"{p['path']}  {pathlib.Path(p['file_path']).stat().st_size//1024} KB" for p in plan))

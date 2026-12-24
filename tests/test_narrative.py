@@ -2,7 +2,7 @@
 import copy, json, pathlib, re, sys, itertools
 ROOT = pathlib.Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "src"))
 import narrative
-L0 = {r["id"]: r for r in json.load(open(ROOT / "out/latest.json"))["rows"]}; F0 = json.load(open(ROOT / "out/facts.json"))
+L0 = {r["id"]: r for r in json.load(open(ROOT / "out/tables.json"))["tables"]["latest"]}; F0 = json.load(open(ROOT / "out/facts.json"))
 K = lambda i: 1000 if L0[i]["unit"] == "k" else 1
 def world(vals=(), prev=(), **facts):
     L, F = copy.deepcopy(L0), dict(F0, **facts)
@@ -21,8 +21,9 @@ n = 0
 def check(out):
     texts = [t for k, g in out.items() for t in (g[:3] if k == "overview" else g)] + [c for r in out["overview"][3] for c in r]
     for t in texts:
-        assert t and not re.search(r"\bNone\b|\bnan\b|  |\{\{|\}\}|\.\.", t), t
+        assert t and not re.search(r"\bNone\b(?! of)|\bnan\b|  |\{\{|\}\}|\.\.", t), t
         for i, f in re.findall(r"(?<![:\w]){(\w+)(?:\.(\w+))?}", t): assert i in L0 and (not f or f in L0[i]), t
+        for f in re.findall(r"{risk:(\w+)%?}", t): assert f in F0["risk"], t
 for name, out in cases.items():
     check(out)
     print(f"{name}: " + " | ".join(out[k][0] for k in ("overview", "growth", "inflation", "labor", "households", "rates", "markets", "world")))
@@ -33,4 +34,13 @@ for combo in itertools.product(*grid.values()):
         LL = {k: dict(r) for k, r in L0.items()}
         for k, v in zip(grid, combo): LL[k]["latest"] = v*K(k)
         check(narrative.write(LL, dict(F0, payroll_3m=pay, fed_change_6m=fed))); n += 1
+for level in range(1, 6):                                          # every risk level, with none, one and many indicators flashing
+    for case in ("calm-up", "calm-down", "raised-up", "raised-down"):
+        for hot in (0, 1, 3, 25):
+            D = [dict(d, color="Red" if j < hot//2 else "Amber" if j < hot else "Green") for j, d in enumerate(F0["drivers"])]
+            for on in (0, 1, 7):
+                M = [dict(m, state="Signal" if j < on else "Clear") for j, m in enumerate(F0["models"])]
+                out = narrative.write(L0, dict(F0, drivers=D, models=M, risk=dict(F0["risk"], level_no=level, state=case, models_on=on, score=level*18, close_gap=level)))
+                check(out); n += 1
+        if "-v" in sys.argv and case == "raised-down": print(level, " | ".join(out["risk"]), "|", out["portfolio"][0])
 print(n, "combinations checked")

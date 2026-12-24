@@ -23,6 +23,7 @@ jobs:
         with: { python-version: "3.13" }
       - run: python build.py
       - run: python tests/test_narrative.py
+      - run: python tests/test_risk.py
       - uses: actions/upload-artifact@v7
         with: { name: economic-indicators, path: site/index.html, retention-days: 30 }
       - id: pages

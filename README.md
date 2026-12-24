@@ -1,34 +1,55 @@
 # US economic indicators
 
-A dashboard of 38 indicators in seven areas: growth, inflation, labor, households and housing, the Fed and interest rates, credit and markets, and the world. Each has a chart and a note on what it means for the economy and for markets.
+A dashboard that answers three questions: how is the economy doing, how close does a downturn look, and what should a portfolio do about it?
 
-It rebuilds itself on weekdays from [FRED](https://fred.stlouisfed.org) and the [World Bank](https://data.worldbank.org). No API keys, packages or servers are needed. The numbers, signals and commentary all come from the data at each rebuild.
+**Live page:** https://zrowgz.github.io/economic-indicators/
 
-## See it
+- **Overview:** the downturn risk score, what's behind it by color, and the key numbers.
+- **Downturn risk:** 25 indicators weighted by how well each has warned of recessions, each opening to its own history.
+- **Recession models:** 12 simple rules in three stages (early warning, turning point, confirmation) with their records since 1967, false alarms included.
+- **What to do:** a two-key rule for portfolios, with an honest test of what it would have done since 1978.
+- **Seven areas:** 43 indicators with charts and a note on what each means for the economy and for markets.
 
-- **Latest build:** open the newest run under **Actions → Update dashboard** and download `economic-indicators` at the bottom of the page. It is one HTML file that opens in any browser.
-- **As a website:** go to **Settings → Pages** and set **Source** to **GitHub Actions**, then run the workflow again. GitHub needs a paid plan to do this from a private repository. The website itself is public even when the repository is private, on every plan except Enterprise.
+It rebuilds itself on weekdays from [FRED](https://fred.stlouisfed.org), the [World Bank](https://data.worldbank.org) and the [Philadelphia Fed](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters). No API keys, packages or servers are needed. The numbers, signals and commentary all come from the data at each rebuild.
+
+## Run it
+
+- **As a website:** go to **Settings → Pages**, set **Source** to **GitHub Actions**, then run the workflow once. "Deploy from a branch" shows this README instead of the dashboard.
 - **On your computer:** run `python build.py` (Python 3.12 or later), then open `site/index.html`. Add `--offline` to reuse the last download.
+- **Download a build:** open a run under **Actions → Update dashboard** and take `economic-indicators` from the bottom of its Summary page.
 
-## How it works
+## How the risk score works
+
+1. Each indicator's reading becomes a chance of recession within six months, using a logistic curve fitted to history.
+2. The score is the weighted average of those chances. Weights are in proportion to skill: how often a reading from before a recession looked worse than one from a calm time. Related indicators share a group weight, so many similar series can't outvote the rest.
+3. Every past score uses only data that had been published by then and a model refitted each January on outcomes already known. `tests/test_risk.py` proves it by deleting later data and checking that nothing changes.
+
+**Limits:** the data is today's revised version, there have only been eight recessions since 1967, and the indicators and cut-offs were chosen knowing when those were. The score gave no warning in 2020 and a long false alarm in 2022 and 2023.
+
+The methods are standard and public: logistic models of the yield curve (Estrella and Mishkin; Estrella and Trubin), forecast averaging, the Sahm rule, the Chicago Fed's own marker for its activity index, Hamilton's oil price shocks, and the monthly series the NBER lists for dating recessions.
+
+## Files
 
 | File | Does |
 |---|---|
 | `src/fetch.py` | Downloads every series into `raw/`. Stops with an error if one fails, so a broken build never replaces a good one. |
-| `src/build_data.py` | The list of indicators, their calculations and the Calm, Watch and Stress cut-offs. |
+| `src/series.py` | Shared tools for reading and reshaping the downloads. |
+| `src/risk.py` | The risk score, the 12 models, the cycle comparison and the portfolio test. |
+| `src/build_data.py` | The 43 indicators and their Calm, Watch and Stress cut-offs. Writes the two data files. |
 | `src/narrative.py` | The rules that choose the headlines and commentary. |
-| `src/build_page.py` | Card explanations and page layout. Writes `site/index.html`. |
-| `src/page.js`, `src/page.css` | Charts and styles. |
+| `src/build_page.py` | Explanations and page layout. Writes `site/index.html`. |
+| `src/page.js`, `src/page.css` | Charts, controls and styles. |
 | `src/standalone.js`, `src/site.css` | What the page needs to run outside Claude. |
 | `src/claude_docs.py` | Prepares the copy of the dashboard on Claude. |
-| `tests/test_narrative.py` | Runs the commentary rules through thousands of combinations of readings. |
+| `tests/` | Commentary checked over thousands of combinations of readings; the risk score checked for look-ahead. |
 
-**To add an indicator:** add an `add(...)` line and a `RULE` in `build_data.py`, then its text in `C` and its id in `G` in `build_page.py`. The download list follows by itself.
+**To add an indicator card:** add an `add(...)` line and a `RULE` in `build_data.py`, then its text in `C` and its id in `G` in `build_page.py`. **To add one to the risk score:** add an entry to `C` in `risk.py`; its weight is worked out for you.
 
 ## What needs a person
 
 - **`data/calendar.csv`** lists upcoming releases by hand. Fed meetings are in for 2027, but jobs and CPI dates only for January. Past dates drop off, and the build warns when few are left.
 - **Late series:** the build warns, and the card says so, when a series has had no new data for unusually long.
+- **`data/fallback/`** holds saved copies of the two inputs that aren't on FRED or the World Bank. They are used, with a warning, if the live ones can't be reached. Refresh them once a year or so.
 
 ## Secrets
 
@@ -36,6 +57,4 @@ The project uses none. If you add a data source that needs a key, read it from a
 
 ## Data terms
 
-Some FRED series belong to other companies, including the S&P 500, VIX, ICE BofA high-yield spread, Case-Shiller home prices and University of Michigan sentiment. Check their terms on FRED before publishing the page.
-
-D3 is included under its ISC license (`vendor/d3-LICENSE`).
+Some FRED series belong to other companies, including the S&P 500, VIX, ICE BofA high-yield spread, Moody's bond yields, Case-Shiller home prices and University of Michigan sentiment. Check their terms on FRED before reusing the data. Long-run S&P 500 prices and dividends come from Robert Shiller's data, through the [datasets project](https://github.com/datasets/s-and-p-500). D3 is included under its ISC license (`vendor/d3-LICENSE`).

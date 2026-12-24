@@ -1,7 +1,17 @@
 """Downloads every input into raw/. Exits with an error naming any series that could not be fetched."""
-import concurrent.futures as cf, json, pathlib, re, sys, time, urllib.request
+import concurrent.futures as cf, json, pathlib, re, shutil, sys, time, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent; RAW = ROOT / "raw"
-EXTRA = "USREC FEDTARMD FEDTARMDLR IRLTLT01DEM156N IRLTLT01GBM156N IRLTLT01JPM156N IRLTLT01CAM156N".split()
+EXTRA = """USREC FEDTARMD FEDTARMDLR IRLTLT01DEM156N IRLTLT01GBM156N IRLTLT01JPM156N IRLTLT01CAM156N
+  DTB3 DGS1 DGS3 DGS5 DGS6MO DGS7 DGS20 DGS30 DGS3MO DGS2 DFF GS10 TB3MS BAA DBAA BAA10Y BAA10YM NASDAQCOM SPASTT01USM661N
+  CCSA AWHMAN TEMPHELPS CE16OV PERMIT HSN1F W875RX1 DPCERA3M086SBEA CMRMTSPL CFNAI M2REAL WTISPLC GDPC1 A261RX1Q020SBEA
+  DDURRY2Q224SBEA DNDGRY2Q224SBEA DSERRY2Q224SBEA A009RY2Q224SBEA Y033RY2Q224SBEA Y001RY2Q224SBEA A011RY2Q224SBEA
+  A014RY2Q224SBEA A020RY2Q224SBEA A021RY2Q224SBEA A822RY2Q224SBEA""".split()
+CLI = "USA CAN MEX BRA GBR DEU FRA ITA ESP TUR ZAF CHN IND JPN KOR IDN AUS".split()      # OECD leading indicators, by country
+EXTRA += [f"{c}LOLITOAASTSAM" for c in CLI]
+OTHER = {   # not on FRED. A copy in data/ stands in if one of these can't be reached
+    "spf_recess.xlsx": ("https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/data-files/files/Mean_RECESS_Level.xlsx", lambda b: b[:2] == b"PK"),
+    "shiller.csv": ("https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv", lambda b: b.startswith(b"Date,SP500,Dividend")),
+}
 WB = ("NY.GDP.MKTP.KD.ZG", "FP.CPI.TOTL.ZG", "SL.UEM.TOTL.ZS")
 ECONOMIES = "USA;CHN;EMU;DEU;JPN;IND;GBR;FRA;BRA;WLD"
 
@@ -28,9 +38,13 @@ def is_wb(b): d = json.loads(b); return len(d) == 2 and len(d[1]) > 10
 
 def main():
     RAW.mkdir(exist_ok=True); year = time.gmtime().tm_year
-    jobs = [(f"{s}.csv", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=2005-01-01", is_csv) for s in fred_ids()]
+    jobs = [(f"{s}.csv", f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=1945-01-01", is_csv) for s in fred_ids()]
     jobs += [(f"wb_{i}.json", f"https://api.worldbank.org/v2/country/{ECONOMIES}/indicator/{i}?format=json&per_page=500&date={year-4}:{year}", is_wb) for i in WB]
-    with cf.ThreadPoolExecutor(6) as ex: bad = [e for e in ex.map(get, jobs) if e]
+    other = [(n, u, ok) for n, (u, ok) in OTHER.items()]
+    with cf.ThreadPoolExecutor(8) as ex: results = list(ex.map(get, jobs + other))
+    bad = [e for e in results[:len(jobs)] if e]
+    for (name, *_), e in zip(other, results[len(jobs):]):
+        if e: shutil.copy(ROOT / "data/fallback" / name, RAW / name); print(f"::warning::Using the saved copy of {e}")
     print(f"{len(jobs)-len(bad)} of {len(jobs)} inputs downloaded")
     if bad: sys.exit("Could not download:\n  " + "\n  ".join(bad))
 if __name__ == "__main__": main()

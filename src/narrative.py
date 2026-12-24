@@ -122,6 +122,27 @@ def write(L, F):
     if v("yen") > 150: mk += " The weak yen is the main thing to watch: a sharp reversal could force selling across markets."
     out["world"] = (head, text, mk)
 
+    # Downturn risk, and what to do about it
+    R, D = F["risk"], F["drivers"]; lv = R["level_no"]
+    names = lambda ds: (lambda q: q[0] if len(q) == 1 else ", ".join(q[:-1]) + " and " + q[-1])([d["indicator"] if d["indicator"].startswith("Fed") else d["indicator"][0].lower() + d["indicator"][1:] for d in ds])
+    warm = [d for d in D if d["color"] != "Green"]; reds = [d for d in warm if d["color"] == "Red"]; cool = sorted((d for d in D if d["color"] == "Green"), key=lambda d: d["points"]-d["weight"]*.2)
+    step = R["score"] - R["three_months_ago"]
+    head = ["Low risk of a downturn right now", "Some warning signs, but no clear downturn", "Warning signs are building", "A downturn looks close, or may have begun", "The economy looks like it is in a downturn"][lv-1]
+    text = "The risk score is {risk:score} out of 100, " + pick((abs(step) <= 1, "about the same as three months ago. "), (step > 0, "up from {risk:three_months_ago} three months ago. "), (True, "down from {risk:three_months_ago} three months ago. "))
+    text += "In the 100 past months most like this one, a recession was under way or began within six months {risk:chance_6m%} of the time. "
+    if warm: text += f"The {'main warnings come' if len(warm) > 1 else 'only warning comes'} from {names((reds + [d for d in warm if d not in reds])[:4])}. "
+    if cool: text += f"The strongest reassurance comes from {names(cool[:3])}."
+    on = R["models_on"]; early = [m["model"].lower() for m in F["models"] if m["state"] == "Signal"]
+    mhead = pick((on == 0, "None of the 12 recession models is signaling"), (on == 1, f"One of the 12 recession models is signaling: {''.join(early)}"), (True, f"{on} of the 12 recession models are signaling"))
+    out["risk"] = (head, text, mhead)
+    case = R["state"]
+    out["portfolio"] = ({"calm-up": "Nothing to change: stay invested", "calm-down": "Prices are soft, but there’s no recession case for selling", "raised-up": "Prepare, but don’t sell yet", "raised-down": "Both keys are on: time to be defensive"}[case],
+        {"calm-up": "Recession risk is low and the market is above its trend. Keep your normal mix.",
+         "calm-down": "The S&P 500’s average this month is below its ten-month average, but recession risk is low at {risk:score}. Since 1978, stocks have done well after months like this. The rule says hold your normal mix.",
+         "raised-up": "Recession risk is raised at {risk:score}, but the market is still above its trend. Since 1978, selling at this point has cost more than it saved. Use the time to reduce debt and your weakest holdings.",
+         "raised-down": "Recession risk is raised at {risk:score} and the market is below its trend. Since 1978 this is where most of the damage has been done. Move to your defensive mix until either key turns off."}[case]
+        + pick((R["close_gap"] < 1.5, " The trend key is close to turning, so check it again at the end of the month."), (True, "")))
+
     # Overview
     soft = (now if newer else gdp) < 1 and pay3 < 0
     A = pick((sahm >= .5 or cf < -.7, "The economy is showing recession signals"), (soft, "Growth and jobs are both weakening"), (gdp >= 1.5 and pay3 >= 0 and sahm < .3, "Growth and jobs are holding up"), (True, "The economy is sending mixed signals"))

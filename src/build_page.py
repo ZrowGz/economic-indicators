@@ -2,14 +2,23 @@
 import json, pathlib, re, html
 import narrative
 SRC = pathlib.Path(__file__).resolve().parent; ROOT = SRC.parent; OUT = ROOT / "out"
-rows = lambda n: json.load(open(OUT / f"{n}.json"))["rows"]
+TABLES = json.load(open(OUT / "tables.json")); rows = lambda n: TABLES["tables"][n]
 L = {r["id"]: r for r in rows("latest")}
 F = json.load(open(OUT / "facts.json")); Y = F["wb_year"]
-N = narrative.write(L, F)
+N = narrative.write(L, F); K = rows("risk")[0]
 def n(i, f="latest"): return f'<b class="ei-n" data-draw="num" data-id="{i}" data-f="{f}" data-source="latest" data-field="{f}" data-where="id={i}">—</b>'
 def w(e, f): return f'<b class="ei-n" data-draw="wnum" data-e="{e}" data-f="{f}" data-source="world" data-field="{f}" data-where="economy={e}">—</b>'
 def fp(h): return f'<b class="ei-n" data-draw="fp" data-h="{h}" data-source="fedproj" data-field="median" data-where="horizon={h}">—</b>'
+def cell(src, key, val, f, unit=None, dec=0, tag="b"):
+    """One number from a table: which table, which row, which column."""
+    u = "" if unit is None else f' data-u="{unit}" data-dec="{dec}"'
+    return f'<{tag} class="ei-n" data-draw="cell" data-src="{src}" data-key="{key}" data-val="{val}" data-f="{f}"{u} data-source="{src}" data-field="{f}" data-where="{key}={val}">—</{tag}>'
+def rk(f, unit="", dec=0): return cell("risk", "id", "now", f, unit, dec, "span")
+def strip(cells, cls=""):
+    """The dark data strip: small label over a figure. Each cell is (label, figure) or (label, figure, tone)."""
+    return f'<dl class="ei-strip {cls}">' + "".join(f'<div{f" data-tone={c[2]}" if len(c) > 2 and c[2] else ""}><dt>{c[0]}</dt><dd>{c[1]}</dd></div>' for c in cells) + "</dl>"
 def fill(t):
+    t = re.sub(r"\{risk:(\w+)([%]?)\}", lambda m: cell("risk", "id", "now", m[1], m[2], 1 if m[1] in ("gdp_implied", "trend_gap", "close_gap") else 0), t)
     t = re.sub(r"\{w:([^:}]+):(\w+)\}", lambda m: w(m[1], m[2]), t)
     t = re.sub(r"\{fp:([^}]+)\}", lambda m: fp(m[1]), t)
     return re.sub(r"\{(\w+)(?:\.(\w+))?\}", lambda m: n(m[1], m[2] or "latest"), t)
@@ -21,6 +30,7 @@ C = {
 "cfnai": ("Chicago Fed index of 85 monthly indicators, 3-month average; 0 is trend growth", "Below -0.70 after an expansion has signaled a rising chance of recession. Well above zero for long periods points to building inflation.", "One number for “is growth above or below trend?” Cyclical stocks tend to do better while it is rising.", dict(ref=-.7, reft="Recession marker")),
 "indpro": ("Output of factories, mines and utilities, 12-month change", "Factories feel a turn in demand early. A fall over 12 months has gone with most recessions, though also with some slowdowns that stayed mild.", "Matters most for industrials, materials, energy and transport companies.", dict(ref=0)),
 "retail": ("Store and online sales after inflation, 12-month change", "Consumer spending is about two-thirds of US GDP. Taking inflation out shows whether people are buying more or only paying more.", "Weak real sales hurt retailers and other discretionary companies first, while staples hold up better.", dict(ref=0)),
+"philly": ("Factories in the Philadelphia Fed’s region: share growing minus share shrinking", "Among the first reports of each month. Readings below -10 for several months have gone with every recession since 1970, and with some slowdowns that stayed out of recession.", "Moves industrial and small-company stocks. The parts on prices and orders often shift bond yields the same morning.", dict(ref=0)),
 "capex": ("Orders for business equipment, excluding aircraft and defense, 12-month change", "Shows whether companies are confident enough to invest. Orders lead equipment spending in GDP by a few months.", "Strength supports industrial and technology hardware earnings. Orders are not adjusted for inflation, so part of any rise is higher prices.", dict(ref=0)),
 "cpi": ("What households pay, 12-month change", "Core leaves out food and energy to show the underlying trend. A wide gap between the two means energy or food is doing the pushing. October 2026 has no reading because no October 2025 index was published.", "A hotter number than expected usually lifts yields and the dollar and hits long-duration growth stocks hardest.", dict(s=["cpi", "cpi_core"], lg=["All items", "Core"], ref=2)),
 "pce": ("The Fed’s preferred inflation gauge, 12-month change", "The Fed’s target is 2% on total PCE, and it watches core to judge where that is heading. Moving away from 2% means rates stay higher for longer.", "The number most directly tied to the next Fed decision, and so to short-term yields.", dict(s=["pce_core", "pce"], lg=["Core", "All items"], ref=2, reft="Fed target")),
@@ -34,16 +44,20 @@ C = {
 "wages": ("Average private-sector hourly pay against consumer prices, 12-month change", "When pay trails prices, households lose buying power. Pay growth near 3% to 3.5% is roughly what 2% inflation allows for.", "Slower pay growth eases margin and services-inflation worries, but it weakens consumer demand.", dict(s=["wages", "wages_cpi"], lg=["Hourly pay", "CPI"])),
 "sahm": ("Rise in 3-month average unemployment from its 12-month low, in points", "At 0.50 or more the US has usually already been in recession. The 2024 trigger was a false alarm.", "Crossing 0.50 tends to bring forward expectations of rate cuts.", dict(ref=.5, reft="Recession signal")),
 "sentiment": ("University of Michigan survey, 1966 = 100", "Shows how people feel, mostly about prices. Spending has often held up through poor readings, so check it against real retail sales.", "Very low readings have often come before better stock returns, because a lot of gloom was already priced in.", {}),
+"income": ("Personal income after inflation, without government benefits, 12-month change", "One of the measures used to date recessions. Spending can outrun income for a while, but not for long.", "Weak real income usually shows up next in retail, travel and restaurant earnings.", dict(ref=0)),
+"spending": ("Consumer spending after inflation, 12-month change", "About two-thirds of GDP. It rarely shrinks outside a recession.", "The best single check on whether consumer companies’ sales can keep growing.", dict(ref=0)),
 "saving": ("Share of after-tax income that households save", "A low rate means spending relies on running down savings or borrowing, which leaves less cushion if jobs weaken.", "A rebound from low levels would mean slower consumer spending, a risk to discretionary companies.", {}),
 "cards": ("Share of bank credit card balances 30 days or more late", "Shows stress among lower-income and younger borrowers first. Direction matters more than level.", "Watch for card lenders, subprime auto and buy-now-pay-later companies.", {}),
 "mortgage": ("Freddie Mac average for a new 30-year fixed loan", "High rates freeze the market twice: buyers can’t afford to buy and owners with cheap loans won’t sell.", "Weighs on homebuilders, home improvement and mortgage lenders. It follows the 10-year Treasury yield.", {}),
 "starts": ("New homes begun and permits issued, annual pace in thousands", "One of the best early indicators. Permits lead starts, and housing has turned down before most US recessions.", "Drives homebuilders, lumber, appliances and building products.", dict(s=["starts", "permits"], lg=["Starts", "Permits"])),
+"newhomes": ("New single-family homes sold, annual pace in thousands", "Reacts to mortgage rates faster than almost anything else, and each sale brings building work and furniture with it.", "Leads homebuilder earnings. Watch it with starts: builders cut back when unsold homes pile up.", {}),
 "homes": ("Case-Shiller national index, 12-month change", "Home equity is most families’ main asset. A rise smaller than inflation means homes are losing value in real terms.", "Steady prices protect mortgage bonds and bank loans. Large falls spread to the banks.", dict(ref=0)),
 "fed": ("Top of the Federal Reserve’s target range", "Sets the cost of short-term borrowing. Changes take roughly a year or more to work fully through jobs and inflation.", "Higher rates raise the return on cash and lower what investors will pay for future profits.", dict(step=1)),
 "y10": ("Yields on 10-year and 2-year Treasuries", "The 10-year sets mortgage and corporate borrowing costs. The 2-year mostly shows where investors expect the Fed to go.", "The benchmark every other asset is priced against. The higher it goes, the more stocks and real estate have to offer to compete.", dict(s=["y10", "y2"], lg=["10-year", "2-year"])),
 "curve": ("Gap between 10-year and 2-year Treasury yields", "Below zero is called inverted and has come before most recessions since the 1970s, often by 6 to 24 months. The 2022–2024 inversion did not bring one.", "A steep curve helps banks, which borrow short and lend long. A flat one squeezes them.", dict(ref=0, reft="Inverted below")),
 "curve3m": ("Gap between 10-year and 3-month Treasury yields", "The version the New York Fed uses in its recession model. It compares long yields with the Fed’s rate today, not with expectations.", "If this and the 10y–2y gap both go negative, the recession signal is stronger.", dict(ref=0, reft="Inverted below")),
 "real10": ("10-year Treasury yield after expected inflation", "The true cost of borrowing for companies and governments. High real yields slow investment and housing.", "The main headwind for gold, growth stocks and unprofitable companies. It is good for new bond buyers, who lock in more buying power.", {}),
+"fedbs": ("Change in the Fed’s total assets over 13 weeks, billions of dollars", "Buying bonds adds money to the banking system and selling them drains it. Large, fast changes have come in crises.", "Stocks have tended to do better when it is growing. The link is loose, and mostly comes from 2009–2021.", dict(ref=0)),
 "m2": ("Cash, deposits and money funds, 12-month change", "Surged before the 2021–2022 inflation and shrank before it cooled, but the link was weak for decades before that.", "Faster money growth is loosely tied to stronger prices for risk assets.", dict(ref=0)),
 "hy": ("Extra yield on junk bonds over Treasuries; FRED offers three years of history", "Rises when lenders expect more defaults. Above 6 points, weaker companies struggle to refinance.", "Often moves before stocks do. Tight spreads mean little reward for taking credit risk.", {}),
 "nfci": ("Chicago Fed index of 105 measures; 0 is average, above 0 is tight", "Shows whether the Fed’s rate moves are actually reaching borrowers. Loose conditions work against rate increases.", "Loose conditions support risk assets, and also give the Fed a reason to do more.", dict(ref=0, reft="Tighter above")),
@@ -56,11 +70,11 @@ C = {
 "ecb": ("European Central Bank’s main policy rate", "Sets borrowing costs across the euro area.", "The gap with the Fed’s rate is a main driver of the euro against the dollar.", dict(step=1)),
 }
 G = [(a, b, q, *N[a], ids) for a, b, q, ids in [
-("growth", "Growth", "Is the economy expanding?", ["gdp","gdpnow","cfnai","indpro","retail","capex"]),
+("growth", "Growth", "Is the economy expanding?", ["gdp","gdpnow","cfnai","indpro","philly","retail","capex"]),
 ("inflation", "Inflation", "Are prices stable?", ["cpi","pce","ppi","oil","breakeven"]),
 ("labor", "Labor market", "Do people have work, and is pay keeping up?", ["payrolls","unrate","claims","openings","wages","sahm"]),
-("households", "Households and housing", "Can consumers keep spending?", ["sentiment","saving","cards","mortgage","starts","homes"]),
-("rates", "Fed and interest rates", "How expensive is money?", ["fed","y10","curve","curve3m","real10","m2"]),
+("households", "Households and housing", "Can consumers keep spending?", ["sentiment","income","spending","saving","cards","mortgage","starts","newhomes","homes"]),
+("rates", "Fed and interest rates", "How expensive is money?", ["fed","y10","curve","curve3m","real10","fedbs","m2"]),
 ("markets", "Credit and markets", "Are investors and lenders worried?", ["hy","nfci","sloos","vix","spx","dollar"]),
 ("world", "World", "What is happening outside the US?", ["copper","yen","ecb"])]]
 def opt(i): return C[i][3]
@@ -78,12 +92,15 @@ def asof(i): return f'<span data-draw="asof" data-id="{i}" data-source="latest" 
 def card(i):
     d, e, m, o = C[i]; r = L[i]
     prev = "Month ago" if r["freq"] in "DW" else "Previous"
-    basis = f' <span class="ei-basis" data-draw="txt" data-id="{i}" data-f="basis" data-source="latest" data-field="basis" data-where="id={i}">—</span>' if r["basis"] else ""
+    basis = f'<p class="ei-cmp"><span class="ei-basis" data-draw="txt" data-id="{i}" data-f="basis" data-source="latest" data-field="basis" data-where="id={i}">—</span></p>' if r["basis"] else ""
+    cells = [(prev, n(i, "previous")), ("Year ago", n(i, "year_ago"))]
+    if r["before_recessions"] is not None: cells.append(("Before recessions", n(i, "before_recessions")))
+    if r["risk_weight"] is not None: cells.append(("Weight in risk score", cell("latest", "id", i, "risk_weight", "%", 1), r["risk_color"]))
     return f'''<article class="ei-card" id="card-{i}" data-embeddable>
 <div class="ei-top"><h3>{html.escape(r["indicator"])}</h3>{chip(i)}</div>
 <p class="ei-def">{d}</p>
-<div class="ei-big">{n(i)}</div>
-<p class="ei-cmp"><span>{prev} {n(i,"previous")}</span><span>Year ago {n(i,"year_ago")}</span>{basis}</p>
+<div class="ei-big">{n(i)}</div>{basis}
+{strip(cells)}
 {legend(o["lg"]) if "lg" in o else ""}{chart(i)}
 <dl class="ei-why"><dt>Economy</dt><dd>{e}</dd><dt>Markets</dt><dd>{m}</dd></dl>
 <p class="ei-src">{asof(i)} · FRED {links(i)}{" · No newer data for a while" if r["late"] else ""}</p></article>'''
@@ -103,56 +120,202 @@ paths = [
 ]
 late_start = [(r["rank_since"], r["indicator"]) for r in L.values() if int(r["rank_since"]) > 2008]
 since = ", ".join(f"{y} for {html.escape(n)}" for y, n in late_start)
-allnav = [("overview", "Overview")] + [(g[0], g[1]) for g in G]
-nav = "".join(f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="{"true" if a=="overview" else "false"}">{b}</button>' for a, b in allnav)
+LV = [("Low", "Recessions have rarely followed."), ("Guarded", "Some warning signs. Most came to nothing."), ("Elevated", "Several strong indicators are flashing."), ("High", "A recession has usually been close or under way."), ("Severe", "A recession has almost always been under way.")]
+BANDS = rows("bands"); lvl = K["level_no"]
+def gauge():
+    """Five equal steps, with the marker placed by how far the score is through its step."""
+    b = BANDS[lvl-1]; pos = 20*(lvl-1) + 20*min(1, max(0, (K["score"]-b["low"])/(b["high"]-b["low"])))
+    steps = "".join(f'<li data-lv="{i+1}"{" aria-current=true" if i+1 == lvl else ""}><span>{n}</span><small>{BANDS[i]["low"]}{"+" if i == 4 else f"–{BANDS[i]["high"]-1}"}</small></li>' for i, (n, _) in enumerate(LV))
+    return f'<div class="ei-gauge"><i style="left:{pos:.1f}%"></i><ol>{steps}</ol></div>'
+def colors(scope, every=False):
+    b = "".join(f'<button type="button" class="ei-color" data-color="{c}" data-scope="{scope}" aria-pressed="false"><span class="ei-dot" data-c="{c}"></span>{cell("colors", "color", c, "n", "", 0)} {c.lower()}<small>{cell("colors", "color", c, "weight", "%", 0, "span")} of the weight</small></button>' for c in ("Red", "Amber", "Green"))
+    if every: b = f'<button type="button" class="ei-color" data-color="All" data-scope="{scope}" aria-pressed="true">All {cell("colors", "color", "All", "n", "", 0)}<small>sorted by effect</small></button>' + b
+    return f'<div class="ei-colors" role="group" aria-label="Show indicators by color">{b}</div>'
+def alert(scope):
+    tone = lambda v, a, b: "Red" if v >= b else "Amber" if v >= a else "Green"
+    return f'''<div class="ei-alert" id="alert-{scope}" data-embeddable>
+<div class="ei-alert-top"><div class="ei-score" data-lv="{lvl}"><span class="ei-cap">Downturn risk</span><div><strong>{rk("score")}</strong><em>{K["level"]}</em></div><span class="ei-cap">Score out of 100</span></div>{gauge()}</div>
+{strip([("Recession now", rk("chance_now", "%"), tone(K["chance_now"], 10, 40)), ("Within 6 months", rk("chance_6m", "%"), tone(K["chance_6m"], 15, 40)), ("Within 12 months", rk("chance_12m", "%"), tone(K["chance_12m"], 25, 50)), ("Models signaling", f'{rk("models_on")}<small> of {rk("models")}</small>', tone(K["models_on"], 3, 5)), ("3 months ago", rk("three_months_ago")), ("5-year high", rk("high_5y"))], "hero")}
+<p class="ei-cap ei-note">Recession odds: how often one was under way, or began in time, in the 100 past months most like this one</p>
+</div>'''
+RT = N["risk"]; PT = N["portfolio"]
+def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" data-scope="{scope}" data-source="drivers"></div>'
+
+primary = [("overview", "Overview"), ("risk", "Downturn risk"), ("models", "Recession models"), ("portfolio", "What to do")]
+tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="{"true" if a=="overview" else "false"}">{b}</button>'
+nav = f'<div class="ei-tabs ei-main">{"".join(tab(a, b) for a, b in primary)}</div><div class="ei-tabs">{"".join(tab(g[0], g[1]) for g in G)}</div>'
+late_start = [(r["rank_since"], r["indicator"]) for r in L.values() if int(r["rank_since"]) > 2008]
+since = ", ".join(f"{y} for {html.escape(n)}" for y, n in late_start)
+
 ov = f'''<section class="ei-page" id="overview">
-<h2 class="ei-lead">{lead}</h2>
+{alert("ov")}
+<h2 class="ei-lead ei-after">{lead}</h2>
 <p class="ei-p">{fill(ovtext)}</p>
-<div class="ei-counts" id="signal-counts"><span>Across all indicators</span>{counts("All")}</div>
+<p class="ei-p ei-gap">{fill(RT[1])}</p>
+<h2 id="h-behind">What’s behind the risk score</h2>
+<p class="ei-p">Each of the 25 indicators is green, amber or red for recession risk, and counts in proportion to how well it has warned in the past. Choose a color to see what’s in it.</p>
+{colors("ov")}{driver_list("ov")}
+<p class="ei-links"><button type="button" class="ei-open" data-go="risk">See the full breakdown</button><button type="button" class="ei-open" data-go="portfolio">See what to do about it</button></p>
+<h2 id="h-key">Key numbers</h2>
 <div class="ei-grid ei-tiles">{"".join(tile(i, t) for i, t in [("gdp","Real GDP growth"),("unrate","Unemployment"),("pce","Core PCE inflation"),("fed","Fed funds (upper)"),("y10","10-year Treasury"),("hy","Junk bond spread"),("spx","S&amp;P 500"),("oil","Oil (WTI)")])}</div>
 <h2 id="h-areas">The seven areas</h2>
+<p class="ei-p">Calm, Watch and Stress describe pressure on growth or prices today. That is a wider question than recession risk: high inflation is Stress here even when a recession looks unlikely.</p>
 <div class="ei-areas">{"".join(f'<div class="ei-area"><div><h3>{g[1]}</h3><p>{g[3]}</p></div><div class="ei-counts">{counts(g[1])}</div><button type="button" class="ei-open" data-go="{g[0]}" aria-label="Open {g[1]}">Open</button></div>' for g in G)}</div>
-<h2 id="h-assets">What this mix has usually meant for markets</h2>
+<h2 id="h-next">Next dates</h2>
+<div class="ei-scroll"><table class="ei-t" data-source="calendar" data-row-key="event"><thead><tr><th scope="col" data-field="date">Date</th><th scope="col" data-field="event">Event</th><th scope="col" data-field="why">Why it matters</th></tr></thead><tbody data-draw="cal"></tbody></table></div>
+<h2 id="h-all">Every reading</h2>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="latest" data-row-key="id"><thead><tr><th scope="col" data-field="indicator">Indicator</th><th scope="col" data-field="signal">Signal</th><th scope="col" class="r" data-field="latest">Latest</th><th scope="col" class="r" data-field="previous">Previous*</th><th scope="col" class="r" data-field="year_ago">Year ago</th><th scope="col" class="r" data-field="pct_rank">Percentile†</th><th scope="col" data-field="as_of">As of</th></tr></thead><tbody data-draw="all"></tbody></table></div>
+<p class="ei-src">* A month earlier for daily and weekly series. † Share of readings since 2006 that were lower, or since the series starts on FRED if later: {since}.</p>
+<details class="ei-det"><summary>How the Calm, Watch and Stress signals are set</summary>
+<p class="ei-p">A few cut-offs are established (the Sahm rule at 0.50, the Chicago Fed’s -0.70, an inverted yield curve). The rest are judgment calls based on past ranges, so treat them as prompts to look closer. The commentary is also chosen by fixed rules from the same numbers each time the page is rebuilt. Anything between the two columns is Watch.</p>
+<div class="ei-scroll"><table class="ei-t" data-source="latest" data-row-key="id"><thead><tr><th scope="col" data-field="indicator">Indicator</th><th scope="col" data-field="calm_if">Calm</th><th scope="col" data-field="stress_if">Stress</th></tr></thead><tbody data-draw="rules"></tbody></table></div></details>
+</section>'''
+
+# ---- Downturn risk
+FAM = [("Interest rates", "Set the price of all other borrowing. They act first and slowest, which is why they carry the most weight for a warning."),
+ ("Credit", "When lenders pull back, even healthy companies cut spending. Credit turns slowdowns into recessions."),
+ ("Jobs", "Pay funds most consumer spending. Job losses feed on themselves, so this group decides how deep a downturn gets."),
+ ("Housing", "A small share of GDP, but it swings the most and has led most recessions."),
+ ("Business activity", "Factories, orders and sales. A smaller share of the economy than they were, but quick to turn when demand drops."),
+ ("Consumers", "About two-thirds of GDP, but spending holds up until late, so it warns less than its size suggests."),
+ ("Prices", "High inflation and oil shocks cut real pay and stop the Fed from helping."),
+ ("Stock market", "Fast but jumpy. Many falls came to nothing, so it gets a modest weight."),
+ ("Forecasters", "Good at recognizing a recession, poor at predicting one.")]
+fams = {r["family"] for r in rows("drivers")}
+famrows = "".join(f'<tr><th scope="row">{f}</th><td class="ei-barcell"><span class="ei-wbar" data-draw="wbar" data-key="{f}" data-source="families" data-field="weight" data-where="family={f}"></span></td><td class="r">{cell("families", "family", f, "weight", "%", 1)}</td><td>{t}</td></tr>' for f, t in FAM if f in fams)
+risk_page = f'''<section class="ei-page" id="risk" data-long hidden>
+<h2 class="ei-lead">{RT[0]}</h2><p class="ei-p">{fill(RT[1])}</p>
+{alert("risk")}
+<h2 id="h-score">The score since 1978</h2>
+<p class="ei-p">Each past point uses only what had been published by then, though with today’s revised figures. It rose before or around the start of all six recessions, but it gave no warning before the pandemic in 2020, and it stayed high through 2022 and 2023 without a recession.</p>
+<div class="ei-card"><div class="ei-chart ei-tall" data-draw="chart" data-id="score" data-s="score" data-name="Downturn risk score" data-dec="0" data-levels="1" data-source="history"></div></div>
+<h2 id="h-drivers">What’s behind it</h2>
+<p class="ei-p">The bar shows how much each indicator can add to the score (its weight). The filled part is how much it adds now. Select one for its chart, its history and the reading at which its color changes.</p>
+{colors("risk", True)}{driver_list("risk")}
+<div class="ei-two"><div><h2 id="h-moves">What moved in the past month</h2><div class="ei-scroll"><table class="ei-t ei-fit" data-source="drivers" data-row-key="id"><thead><tr><th scope="col" data-field="indicator">Indicator</th><th scope="col" class="r" data-field="month_ago">Month ago</th><th scope="col" class="r" data-field="reading">Now</th><th scope="col" class="r" data-field="points_change">Score</th><th scope="col" data-field="move">Direction</th></tr></thead><tbody data-draw="moves"></tbody></table></div></div>
+<div><h2 id="h-trip">Closest to turning</h2><div class="ei-scroll"><table class="ei-t ei-fit" data-source="drivers" data-row-key="id"><thead><tr><th scope="col" data-field="indicator">Indicator</th><th scope="col" class="r" data-field="reading">Now</th><th scope="col">Next color at</th><th scope="col" class="r" data-field="if_red">Adds if red</th></tr></thead><tbody data-draw="trip"></tbody></table></div></div></div>
+<h2 id="h-bands">What followed each level</h2>
+<p class="ei-p">Share of past months at each level when a recession was under way or began within the period, 1978 to now. There were only six recessions in that time, so read these as rough odds.</p>
+<div class="ei-scroll"><table class="ei-t ei-fit" data-source="bands" data-row-key="level"><thead><tr><th scope="col" data-field="level">Level</th><th scope="col">Score</th><th scope="col" class="r" data-field="share">Share of months</th><th scope="col" class="r" data-field="within_6m">Within 6 months</th><th scope="col" class="r" data-field="within_12m">Within 12 months</th></tr></thead><tbody data-draw="bands"></tbody></table></div>
+<h2 id="h-weights">How much each group counts</h2>
+<p class="ei-p">Weights come from the record since 1967: the better an indicator’s readings before recessions stood out from calm times, the more it counts. A group counts as much as its best member plus a little for each that agrees, so six job series can’t outvote the yield curve.</p>
+<div class="ei-scroll"><table class="ei-t"><thead><tr><th scope="col">Group</th><th scope="col"></th><th scope="col" class="r">Weight</th><th scope="col">Why it matters to the economy</th></tr></thead><tbody>{famrows}</tbody></table></div>
+<details class="ei-det"><summary>How the score is worked out, and its limits</summary>
+<p class="ei-p">For each indicator, a logistic curve turns its reading into a chance of recession within six months. The score is the weighted average of those chances. The curves and weights are refitted every January using only outcomes known by then. An indicator is amber when its reading makes a recession more likely than average, and red when it makes it at least twice as likely.</p>
+<p class="ei-p">The three chances at the top answer a simpler question: in the 100 past months with the most similar score, how often did a recession follow? Tested this way, the score ranked recession periods above calm ones {rk("test_6m")} times out of 100 (50 would be a coin toss).</p>
+<p class="ei-p">Two things make past results look better than they would have been. The data has since been revised, and I chose the list of indicators knowing which recessions happened. No score like this can see a pandemic, a war or a bank run coming.</p></details>
+</section>'''.replace("and I chose the list of indicators knowing", "and the list of indicators was chosen knowing")
+
+# ---- Recession models
+MODELS = rows("models")
+def stage_card(n, name, text):
+    return f'<div class="ei-stage"><span class="ei-cap">{n}. {name}</span><strong>{cell("stages", "stage", name, "on", "", 0, "span")}<small> of {cell("stages", "stage", name, "n", "", 0, "span")} signaling</small></strong><p>{text}</p></div>'
+LANE = '<div class="ei-lg ei-lanekey"><span><i class="ei-key" data-k="early"></i>Signal before a recession</span><span><i class="ei-key" data-k="late"></i>Signal after it began</span><span><i class="ei-key" data-k="false"></i>False alarm</span><span><i class="ei-key" data-k="rec"></i>Recession</span></div>'
+def model_card(m):
+    i = m["id"]; c = lambda f, u="", d=0: cell("models", "id", i, f, u, d, "span"); state = {"Signal": "Red", "Close": "Amber", "Clear": "Green"}[m["state"]]
+    src = " ".join(f'<a href="https://fred.stlouisfed.org/series/{s}" target="_blank" rel="noopener">{s}</a>' for s in m["fred_series"].split())
+    src = f"FRED {src}" if src else "Philadelphia Fed, Survey of Professional Forecasters" if i == "spf" else "13 series used in the risk score"
+    return f'''<article class="ei-card" id="model-{i}" data-embeddable><div class="ei-top"><h3>{m["model"]}</h3><span class="ei-state" data-tone="{state}">{m["state"]}</span></div>
+{strip([("Now", c("reading", m["unit"], m["decimals"]), state), ("Signals when", f'<span class="ei-word">{m["trigger_words"]}</span>'), ("Recessions caught", f'{c("caught")}<small> of {c("of")}</small>'), ("False alarms", c("false_alarms"), "Amber" if m["false_alarms"] > 1 else ""), ("Typical lead", c("lead", "mo", 0)), ("Range", f'{c("lead_min", "mo", 0)}<small> to </small>{c("lead_max", "mo", 0)}')], "six")}
+<div class="ei-chart" data-draw="chart" data-id="m_{i}" data-s="m_{i}" data-name="{m["model"]}" data-unit="{m["unit"]}" data-dec="{m["decimals"]}" data-ref="{m["trigger"]}" data-lane="{i}" data-source="history episodes"></div>
+<dl class="ei-why"><dt>How it’s built</dt><dd>{m["how"]}</dd><dt>How to read it</dt><dd>{m["read"]}</dd></dl><p class="ei-src">Since {m["since"]} · {src}</p></article>'''
+def stage(n, name): return f'<h2 id="h-stage{n}">{n}. {name}</h2><div class="ei-grid ei-wide">{"".join(model_card(m) for m in MODELS if m["stage"] == name)}</div>'
+cyc_card = lambda kind, title, text, leg, src: f'<article class="ei-card" id="cycle-{kind}" data-embeddable><h3>{title}</h3><p class="ei-def">{text}</p>{leg}<div class="ei-chart ei-tall" data-draw="cycle" data-kind="{kind}" data-source="cycle"></div>{src}</article>'
+CL = '<div class="ei-lg"><span><i class="ei-sw" data-i="0"></i>Now</span><span><i class="ei-sw ei-avg"></i>Average of earlier ones</span><span><i class="ei-key" data-k="range"></i>Highest and lowest</span></div>'
+models_page = f'''<section class="ei-page" id="models" data-long hidden>
+<h2 class="ei-lead">{RT[2]}</h2>
+<p class="ei-p">These 12 models are a second opinion on the risk score. Each follows one simple rule, is right or wrong on its own, and is grouped by when it has usually fired. Recessions tend to light them up from left to right. The rules are simple and round, but they were set knowing the history, so their records flatter them.</p>
+<div class="ei-stages">{stage_card(1, "Early warning", "Usually fire 2 to 14 months before a recession. Easily fooled, so treat them as a reason to prepare.")}{stage_card(2, "Turning point", "Usually fire within a month or so of the start. Several at once is serious.")}{stage_card(3, "Confirmation", "Fire 2 to 3 months after the start, and are rarely wrong. The official announcement usually comes much later.")}</div>
+<h2 id="h-map">Every signal since 1967</h2>
+<p class="ei-p">Look for a column of bars around each gray band. Five or more of the 12 fired together around {cell("summary", "id", "count", "caught", "", 0)} of the {cell("summary", "id", "count", "of", "", 0)} recessions since 1972. False alarms: {cell("summary", "id", "count", "false_alarms", "", 0)}.</p>
+{LANE}<div class="ei-card"><div class="ei-chart ei-lanes" data-draw="lanes" data-source="episodes models"></div></div>
+<h3 class="ei-sub3">Models signaling at once</h3><div class="ei-card"><div class="ei-chart" data-draw="chart" data-id="count" data-s="count" data-name="Models signaling" data-dec="0" data-ref="5" data-reft="Five or more" data-step="1" data-source="history"></div></div>
+<p class="ei-src ei-gap">In each chart below, the line is the model’s reading and the strip under it shows when it signaled. Lead is counted from when the data was published: +5 mo means five months before the recession began, -2 mo means two months after.</p>
+{stage(1, "Early warning")}{stage(2, "Turning point")}{stage(3, "Confirmation")}
+<h2 id="h-cycle">Where we are in the cycle</h2>
+<div class="ei-grid ei-wide">{cyc_card("expansion", "This expansion against earlier ones", "Business cycle index added up month by month from the end of the last recession. Steeper is faster growth. The first year is inflated by the rebound from the 2020 shutdowns.", CL, f'<p class="ei-src">Months since the recession ended. This one is {rk("expansion_months")} months old; earlier ones since 1970 averaged {rk("expansion_average")}.</p>')}{cyc_card("approach", "Is this how recessions begin?", "The risk score over the 24 months before each recession since 1980 and the 12 months after it began, against the past 24 months.", CL, '<p class="ei-src">0 is the month a recession began, or today for the current line.</p>')}</div>
+</section>'''
+
+# ---- What to do
+ST = K["state"]
+def st(i, f, u="%"): return cell("states", "id", i, f, u, 1 if f in ("ret", "swing") else 0, "span")
+def quad(i, title, head, items):
+    return f'''<article class="ei-quad" id="state-{i}"{' aria-current="true"' if i == ST else ''}><p class="ei-cap">{head}{'<b class="ei-here">You are here</b>' if i == ST else ''}</p><h3>{title}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul>
+{strip([("S&amp;P 500 a year", st(i, "ret")), ("Swings a year", st(i, "swing")), ("Recession in 6 mo", st(i, "recession")), ("Share of time", st(i, "share"))])}</article>'''
+quads = quad("calm-up", "Stay invested", "Risk low, prices rising", ["Keep your normal mix and rebalance on schedule.", "Put new money in as usual.", "Use the calm to decide what you’d cut first in a downturn, and write it down."]) + \
+ quad("calm-down", "Hold through it", "Risk low, prices falling", ["Don’t sell because prices fell. Falls without recession risk have usually recovered fastest.", "If stocks have slipped below your target share, top them up.", "Check the risk score weekly. If it reaches Guarded while prices are still falling, go defensive."]) + \
+ quad("raised-up", "Prepare, but don’t sell", "Risk raised, prices rising", ["Stay in stocks. This has been the best-paying box of the four, and leaving early has cost the most.", "Pay down margin and floating-rate debt. Trim positions that have grown too large.", "Shift toward companies with low debt and steady profits. Set aside a year of planned withdrawals in cash."]) + \
+ quad("raised-down", "Go defensive", "Risk raised, prices falling", ["Cut stocks by the share you decided in advance. Half was the better trade-off in the test below.", "Move it to Treasury bills or short-term Treasuries. Add longer Treasuries only if inflation is falling.", "Sell the weakest first: high debt, no profits, most tied to the cycle. Go back in when either key turns off."])
+key = lambda name, on, now, words: f'<div class="ei-keybox" data-on="{on}"><span class="ei-cap">{name}</span><strong>{on}</strong><div>{now}</div><p>{words}</p></div>'
+mixes = "".join(f'<button type="button" data-mix="{m}" aria-pressed="{"true" if m == "60 / 40" else "false"}">{m}</button>' for m in ("All stocks", "80 / 20", "60 / 40", "40 / 60"))
+portfolio_page = f'''<section class="ei-page" id="portfolio" data-long hidden>
+<h2 class="ei-lead">{PT[0]}</h2><p class="ei-p">{fill(PT[1])}</p>
+<h2 id="h-keys">Two keys, and both must turn</h2>
+<p class="ei-p">Recession risk alone is a poor reason to sell, and so is a falling market. Together they have marked the times when stocks lost the most.</p>
+<div class="ei-keys">{key("Key 1: recession risk", K["key_risk"], f'Score {rk("score")}, turns on at 20', "On when the downturn risk score is Guarded or above.")}{key("Key 2: market trend", K["key_trend"], f'{rk("trend_gap", "%", 1)} {"below" if K["key_trend"] == "On" else "above"} its 10-month average', f'On when the S&amp;P 500’s average for the month is below its average for the past ten months. The latest close is {rk("close_gap", "%", 1)} {"above" if K["close_above"] else "below"} that average{", so this key is close to turning" if K["close_gap"] < 1.5 else ""}.')}</div>
+<h2 id="h-grid">What to do in each case</h2>
+<div class="ei-quads">{quads}</div>
+<p class="ei-src ei-gap">Figures are for the months in each case since 1978: the S&amp;P 500’s yearly return with dividends, how much it swung, and how often a recession was under way or began within six months.</p>
+<h2 id="h-test">What the two-key rule would have done</h2>
+<div class="ei-mix"><span>Your normal mix (stocks / bonds)</span><div class="ei-range" role="group" aria-label="Normal mix">{mixes}</div></div>
+<div class="ei-scroll"><table class="ei-t ei-fit" data-source="rules" data-row-key="id"><thead><tr><th scope="col" data-field="rule">When both keys are on</th><th scope="col" class="r" data-field="defensive">Stocks held</th><th scope="col" class="r" data-field="cagr">Return a year</th><th scope="col" class="r" data-field="swing">Swings a year</th><th scope="col" class="r" data-field="worst">Worst fall</th><th scope="col" class="r" data-field="per_risk">Return for risk</th><th scope="col" class="r" data-field="turns">Trades</th></tr></thead><tbody data-draw="rulebook"></tbody></table></div>
+<p class="ei-p ei-gap"><strong>In short:</strong> since 1978 the rule gave up a little return and avoided about a third to a half of the worst fall. It didn’t beat holding on. Its value is a smaller loss at the worst moment, which matters most if you are near or in retirement, or if a large loss would make you sell at the bottom.</p>
+<div class="ei-card ei-gap"><h3>Growth of $1 in stocks, each way</h3><div class="ei-lg"><span><i class="ei-sw" data-i="0"></i>Hold</span><span><i class="ei-sw" data-i="1"></i>Cut half</span><span><i class="ei-sw" data-i="2"></i>Cut all</span></div><div class="ei-chart ei-tall" data-draw="chart" data-id="eq" data-s="eq_hold,eq_half,eq_all" data-name="Growth of $1" data-unit="$" data-dec="2" data-log="1" data-source="history"></div></div>
+<h3 class="ei-sub3">The five biggest falls</h3>
+<div class="ei-scroll"><table class="ei-t ei-fit" data-source="falls" data-row-key="peak"><thead><tr><th scope="col" data-field="peak">From</th><th scope="col" data-field="low">To</th><th scope="col" data-field="recession">Recession</th><th scope="col" class="r" data-field="hold">Hold</th><th scope="col" class="r" data-field="half">Cut half</th><th scope="col" class="r" data-field="all">Cut all</th></tr></thead><tbody data-draw="falls"></tbody></table></div>
+<p class="ei-p ei-gap">It worked in the slow declines of 2000 and 2008. It did nothing in the sudden ones of 1987 and 2020, which were over before a monthly rule could react.</p>
+<details class="ei-det"><summary>How it was tested</summary><p class="ei-p">Signals use the risk score as it would have stood at the time, and trades happen at the next month’s average price with a cost of 0.2% of the amount traded. Money taken out of stocks earns the Treasury bill rate. Dividends are included; taxes are not, and selling in a taxable account would lower the rule’s result. The cut-offs (a score of 20 and ten months) are round numbers, but they were picked knowing the history, so expect less in future than the table shows.</p></details>
+<h2 id="h-assets">What today’s mix has usually meant</h2>
 <p class="ei-p">{mix}</p>
 {table("", ["Asset", "Typical effect now", "What would change it"], assets)}
 <h2 id="h-paths">Four ways it could go from here</h2>
 {table("", ["Path", "You would see", "Tends to help", "Tends to hurt"], paths)}
-<h2 id="h-next">Next dates</h2>
-<div class="ei-scroll"><table class="ei-t" data-source="calendar" data-row-key="event"><thead><tr><th scope="col" data-field="date">Date</th><th scope="col" data-field="event">Event</th><th scope="col" data-field="why">Why it matters now</th></tr></thead><tbody data-draw="cal"></tbody></table></div>
-<h2 id="h-all">Every reading</h2>
-<div class="ei-scroll"><table class="ei-t ei-all" data-source="latest" data-row-key="id"><thead><tr><th scope="col" data-field="indicator">Indicator</th><th scope="col" data-field="signal">Signal</th><th scope="col" class="r" data-field="latest">Latest</th><th scope="col" class="r" data-field="previous">Previous*</th><th scope="col" class="r" data-field="year_ago">Year ago</th><th scope="col" class="r" data-field="pct_rank">Percentile†</th><th scope="col" data-field="as_of">As of</th></tr></thead><tbody data-draw="all"></tbody></table></div>
-<p class="ei-src">* A month earlier for daily and weekly series. † Share of readings since 2006 that were lower, or since the series starts on FRED if later: {since}.</p>
-<details class="ei-det"><summary>How the signals are set</summary>
-<p class="ei-p">Calm, Watch and Stress show how much pressure a reading puts on growth or asset prices. A few cut-offs are established (the Sahm rule at 0.50, the Chicago Fed’s -0.70, an inverted yield curve). The rest are judgment calls based on past ranges, so treat them as prompts to look closer. The commentary is also chosen by fixed rules from the same numbers each time the page is rebuilt. Anything between the two columns is Watch.</p>
-<div class="ei-scroll"><table class="ei-t" data-source="latest" data-row-key="id"><thead><tr><th scope="col" data-field="indicator">Indicator</th><th scope="col" data-field="calm_if">Calm</th><th scope="col" data-field="stress_if">Stress</th></tr></thead><tbody data-draw="rules"></tbody></table></div></details>
 </section>'''
+
+# ---- extra cards for the area pages
+Q = F["gdp_quarters"]; ql = lambda d: f"Q{(int(d[5:7])-1)//3+1} {d[:4]}"
+growth_extra = f'''<article class="ei-card" id="card-implied" data-embeddable><div class="ei-top"><h3>GDP from monthly data</h3></div><p class="ei-def">Growth implied by the business cycle index, against the official figure</p><div class="ei-big">{rk("gdp_implied", "%", 1)}</div>
+{strip([("For", f'<span class="ei-word">{ql(K["gdp_implied_quarter"])}</span>'), ("Months of data", f'{rk("gdp_implied_months")}<small> of 3</small>'), ("Explains", f'{rk("gdp_fit", "%")}<small> of swings</small>')])}
+<div class="ei-lg"><span><i class="ei-sw" data-i="0"></i>Official</span><span><i class="ei-sw" data-i="1"></i>Implied</span></div><div class="ei-chart" data-draw="chart" data-id="implied" data-s="gdp_actual,gdp_implied" data-name="GDP growth" data-unit="%" data-dec="1" data-freq="Q" data-type="bar" data-ref="0" data-source="history"></div>
+<dl class="ei-why"><dt>Economy</dt><dd>Jobs, income, spending and output are reported monthly, so they give an early read on GDP. Trade and inventories, which often drive surprises, are missing.</dd><dt>Markets</dt><dd>When this and GDPNow disagree, the gap is usually trade or inventories. Those tend to reverse.</dd></dl><p class="ei-src">Fitted on 1985 to now, without 2020</p></article>
+<article class="ei-card" id="card-breadth" data-embeddable><div class="ei-top"><h3>How much of GDP is shrinking</h3></div><p class="ei-def">Share of GDP’s ten parts that subtracted from growth</p><div class="ei-chart" data-draw="chart" data-id="gdp_breadth" data-s="gdp_breadth" data-name="Parts of GDP shrinking" data-unit="%" data-dec="0" data-freq="Q" data-ref="50" data-reft="Half" data-source="history"></div>
+<dl class="ei-why"><dt>Economy</dt><dd>In a recession most parts shrink together. When only one or two do, a weak headline is usually noise.</dd><dt>Markets</dt><dd>Broad growth supports most sectors. Narrow growth means profits depend on a few.</dd></dl><p class="ei-src">BEA figures from FRED</p></article>'''
+growth_table = f'''<h2 id="h-parts">What GDP growth was made of</h2><p class="ei-p">Percentage points each part added or took away, at an annual rate. Services, equipment and software tend to last. Inventories and trade tend to reverse.</p>
+<div class="ei-scroll"><table class="ei-t ei-all ei-heat" data-source="gdpparts" data-row-key="part"><thead><tr><th scope="col" data-field="part">Part</th>{"".join(f'<th scope="col" class="r" data-field="q{j}">{ql(d)}</th>' for j, d in enumerate(Q))}</tr></thead><tbody data-draw="gdpparts"></tbody></table></div>'''
+rates_extra = f'''<article class="ei-card" id="card-shape" data-embeddable><div class="ei-top"><h3>The yield curve today</h3></div><p class="ei-def">Treasury yields from 3 months to 30 years</p><div class="ei-lg"><span><i class="ei-sw" data-i="0"></i>Now</span><span><i class="ei-sw" data-i="1"></i>3 months ago</span><span><i class="ei-sw" data-i="2"></i>Year ago</span></div><div class="ei-chart" data-draw="shape" data-source="shape"></div>
+<dl class="ei-why"><dt>Economy</dt><dd>Sloping up to the right is normal. Flat means investors expect growth to slow. Sloping down is an inversion, the oldest recession warning.</dd><dt>Markets</dt><dd>If the whole line moves up, borrowing costs more for everyone. If only the right side does, investors are asking for more to lend long term, often over inflation or government debt.</dd></dl><p class="ei-src">FRED, daily Treasury yields</p></article>'''
+world_lei = f'''<article class="ei-card" id="card-worldlei" data-embeddable><div class="ei-top"><h3>Global leading indicators</h3></div><p class="ei-def">Share of 17 large economies whose OECD leading indicator is higher than three months ago</p><div class="ei-big">{rk("world_now", "%")}</div><div class="ei-chart" data-draw="chart" data-id="world_lei" data-s="world_lei" data-name="Economies improving" data-unit="%" data-dec="0" data-ref="50" data-reft="Half" data-source="history"></div>
+<dl class="ei-why"><dt>Economy</dt><dd>Above half, more economies are gaining speed than losing it. The US rarely slows alone for long.</dd><dt>Markets</dt><dd>Broad improvement helps commodities, exporters and emerging markets.</dd></dl><p class="ei-src">OECD series from FRED</p></article>'''
+extra = dict(growth=(growth_extra, growth_table), rates=(rates_extra, ""))
+
 def world_extra():
     return f'''<article class="ei-card" id="card-yields" data-embeddable><div class="ei-top"><h3>10-year government yields</h3></div><p class="ei-def">Monthly average, percent</p>{legend(["US","UK","Canada","Germany","Japan"])}<div class="ei-chart" data-draw="chart" data-id="yields" data-s="g_us,g_uk,g_ca,g_de,g_jp" data-source="history"></div><dl class="ei-why"><dt>Economy</dt><dd>When yields rise everywhere at once, the cause is usually global: inflation, heavy government borrowing or central banks tightening together.</dd><dt>Markets</dt><dd>Japan matters most. Its investors own large amounts of foreign bonds, and higher yields at home can bring that money back.</dd></dl><p class="ei-src">FRED {" ".join(f'<a href="https://fred.stlouisfed.org/series/{s}" target="_blank" rel="noopener">{s}</a>' for s in ["DGS10","IRLTLT01GBM156N","IRLTLT01CAM156N","IRLTLT01DEM156N","IRLTLT01JPM156N"])}</p></article>'''
 missing = f"The World Bank has no {Y} inflation figure for the US yet." if F["us_inflation_missing"] else ""
 wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual figures, percent. For the euro area and World rows, inflation is the median across member countries, so it differs from the published euro area rate. {missing}</p>
 <div class="ei-scroll"><table class="ei-t ei-all" data-source="world" data-row-key="economy"><thead><tr><th scope="col" data-field="economy">Economy</th><th scope="col" class="r" data-field="growth_{Y-1}">Growth {Y-1}</th><th scope="col" class="r" data-field="growth_{Y}">Growth {Y}</th><th scope="col" class="r" data-field="inflation_{Y-1}">Inflation {Y-1}</th><th scope="col" class="r" data-field="inflation_{Y}">Inflation {Y}</th><th scope="col" class="r" data-field="unemployment_{Y}">Unemployment {Y}</th></tr></thead><tbody data-draw="world"></tbody></table></div>'''
-pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div><div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra() if a=="world" else "")+"".join(card(i) for i in ids)}</div>{wt if a=="world" else ""}</section>''' for a, b, q, h, t, m, ids in G)
+pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div><div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
 css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text()
+SETS = {"latest": "Newest value of each indicator", "world": "Annual figures by economy", "fedproj": "Fed projections", "calendar": "Upcoming dates", "risk": "The risk score today", "drivers": "The indicators in the risk score", "models": "Recession models", "episodes": "Every model signal", "bands": "What followed each risk level", "summary": "Combined records", "cycle": "This cycle against earlier ones", "rules": "Two-key rule results", "states": "Results by case", "falls": "Largest falls", "gdpparts": "Parts of GDP", "shape": "Treasury yields by maturity"}
+assert set(SETS) == set(TABLES["tables"]), set(SETS) ^ set(TABLES["tables"])
+loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
+js = loaders + "\n" + js
 out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard">
-<style>{css}</style>
+<link rel="stylesheet" href="page.css">
 <div class="ei">
-<header><h1>US economic indicators</h1><p class="ei-sub">What each number says about the economy and what it tends to mean for markets. Updated {built}.</p></header>
-<div class="ei-bar"><nav class="ei-tabs" aria-label="Areas">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="99" aria-pressed="false">Since 2006</button></div></div>
-{ov}{pages}
-<footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED.</footer>
+<header><h1>US economic indicators</h1><p class="ei-sub">How the economy is doing, how close a downturn looks, and what to do about it. Updated {built}.</p></header>
+<div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
+{ov}{risk_page}{models_page}{portfolio_page}{pages}
+<footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED.</footer>
 </div>
-<script>{js}</script>'''
-(OUT / "index.html").write_text(out)
+<script src="page.js"></script>'''
+for n, t in (("index.html", out), ("page.css", css), ("page.js", js)): (OUT / n).write_text(t)
 ids = [i for g in G for i in g[6]]; assert sorted(ids) == sorted(L) == sorted(C), set(L) ^ set(ids)
 
 # The standalone page: the same body, a small stand-in for Claude's `dash` object, D3 and the data, all in one file
-body, _ = out.split("<script>", 1)
-data = {n: rows(n) for n in ("latest", "world", "fedproj", "calendar")}
-hist = {}
-for r in rows("history"): hist.setdefault(r["s"], []).append([r["d"], r["v"]])
-data["history"] = hist
+body = out.split("<script", 1)[0].replace('<link rel="stylesheet" href="page.css">', f"<style>{css}</style>")
+files = dict(tables=json.load(open(OUT / "tables.json")), history=json.load(open(OUT / "history.json")))
 safe = lambda t: t.replace("</", "<\\/")
 SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
 (SITE / "index.html").write_text(f'''<!doctype html>
@@ -160,7 +323,7 @@ SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
 <style>{(SRC/"site.css").read_text()}</style></head><body><main id="dash-root">{body}</main>
 <script>{(ROOT/"vendor/d3.min.js").read_text()}</script>
-<script>window.DATA={safe(json.dumps(data, separators=(",", ":"), ensure_ascii=False))};</script>
+<script>window.FILES={safe(json.dumps(files, separators=(",", ":"), ensure_ascii=False))};</script>
 <script>{(SRC/"standalone.js").read_text()}</script>
 <script>(() => {{{js}}})();</script></body></html>''')
 print(f"out/index.html {len(out)//1024} KB, site/index.html {(SITE/'index.html').stat().st_size//1024} KB")
