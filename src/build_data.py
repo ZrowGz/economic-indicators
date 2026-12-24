@@ -1,0 +1,178 @@
+"""Turns the downloads in raw/ into the JSON files in out/ that the page reads, plus facts.json for the commentary."""
+import csv, json, bisect, datetime as dt, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent; R = ROOT / "raw"; O = ROOT / "out"; O.mkdir(exist_ok=True)
+TODAY = dt.datetime.now(dt.timezone.utc).date()
+MAX_AGE = dict(D=14, W=21, M=165, Q=270)   # days since the reading's own date before it is flagged as late
+
+def load(s):
+    rows = list(csv.reader(open(R / f"{s}.csv")))[1:]
+    return [(r[0], float(r[1])) for r in rows if r[1] not in ("", ".")]
+def yago(d): return f"{int(d[:4])-1}{d[4:]}"
+def yoy(s):
+    x = dict(load(s))   # a month with no reading a year earlier (or none itself) is left out, not guessed
+    return [(d, (x[d]/x[yago(d)]-1)*100) for d in sorted(x) if yago(d) in x]
+def scale(x, k): return [(d, v*k) for d, v in x]
+def diff(x): return [(b[0], b[1]-a[1]) for a, b in zip(x, x[1:])]
+def ratio(a, b):
+    b = dict(load(b)); return [(d, v/b[d]) for d, v in load(a) if d in b]
+def avg(x, n): return sum(v for _, v in x[-n:])/n
+
+# id, group, name, unit, decimals, frequency, source series, {line name: rows}
+S = {}
+def add(id, group, name, unit, dec, freq, src, **lines): S[id] = dict(group=group, name=name, unit=unit, dec=dec, freq=freq, src=src, lines=lines)
+G = ["Growth", "Inflation", "Labor market", "Households and housing", "Fed and interest rates", "Credit and markets", "World"]
+add("gdp", G[0], "Real GDP growth", "%", 1, "Q", "A191RL1Q225SBEA", gdp=load("A191RL1Q225SBEA"))
+add("gdpnow", G[0], "GDPNow estimate", "%", 1, "Q", "GDPNOW", gdpnow=load("GDPNOW"))
+add("cfnai", G[0], "National activity index", "", 2, "M", "CFNAIMA3", cfnai=load("CFNAIMA3"))
+add("indpro", G[0], "Industrial production", "%", 1, "M", "INDPRO", indpro=yoy("INDPRO"))
+add("retail", G[0], "Real retail sales", "%", 1, "M", "RRSFS", retail=yoy("RRSFS"))
+add("capex", G[0], "Core capital goods orders", "%", 1, "M", "NEWORDER", capex=yoy("NEWORDER"))
+add("cpi", G[1], "Consumer prices (CPI)", "%", 1, "M", "CPIAUCNS CPILFENS", cpi=yoy("CPIAUCNS"), cpi_core=yoy("CPILFENS"))
+add("pce", G[1], "Core PCE prices", "%", 1, "M", "PCEPILFE PCEPI", pce_core=yoy("PCEPILFE"), pce=yoy("PCEPI"))
+add("ppi", G[1], "Producer prices (PPI)", "%", 1, "M", "PPIFIS", ppi=yoy("PPIFIS"))
+add("oil", G[1], "Oil (WTI crude)", "$", 0, "D", "DCOILWTICO", oil=load("DCOILWTICO"))
+add("breakeven", G[1], "10-year expected inflation", "%", 2, "D", "T10YIE", breakeven=load("T10YIE"))
+add("payrolls", G[2], "Payroll change", "k", 0, "M", "PAYEMS", payrolls=diff(load("PAYEMS")))
+add("unrate", G[2], "Unemployment rate", "%", 1, "M", "UNRATE", unrate=load("UNRATE"))
+add("claims", G[2], "Initial jobless claims", "k", 0, "W", "ICSA", claims=scale(load("ICSA"), .001))
+add("openings", G[2], "Job openings per unemployed", "", 2, "M", "JTSJOL UNEMPLOY", openings=ratio("JTSJOL", "UNEMPLOY"))
+add("wages", G[2], "Average hourly earnings", "%", 1, "M", "CES0500000003 CPIAUCNS", wages=yoy("CES0500000003"), wages_cpi=yoy("CPIAUCNS"))
+add("sahm", G[2], "Sahm recession indicator", "", 2, "M", "SAHMREALTIME", sahm=load("SAHMREALTIME"))
+add("sentiment", G[3], "Consumer sentiment", "", 1, "M", "UMCSENT", sentiment=load("UMCSENT"))
+add("saving", G[3], "Personal saving rate", "%", 1, "M", "PSAVERT", saving=load("PSAVERT"))
+add("cards", G[3], "Credit card delinquency", "%", 2, "Q", "DRCCLACBS", cards=load("DRCCLACBS"))
+add("mortgage", G[3], "30-year mortgage rate", "%", 2, "W", "MORTGAGE30US", mortgage=load("MORTGAGE30US"))
+add("starts", G[3], "Housing starts", "k", 0, "M", "HOUST PERMIT", starts=load("HOUST"), permits=load("PERMIT"))
+add("homes", G[3], "Home prices", "%", 1, "M", "CSUSHPINSA", homes=yoy("CSUSHPINSA"))
+add("fed", G[4], "Fed funds target (upper)", "%", 2, "D", "DFEDTARU", fed=load("DFEDTARU"))
+add("y10", G[4], "10-year Treasury yield", "%", 2, "D", "DGS10 DGS2", y10=load("DGS10"), y2=load("DGS2"))
+add("curve", G[4], "Yield curve (10y minus 2y)", "pts", 2, "D", "T10Y2Y", curve=load("T10Y2Y"))
+add("curve3m", G[4], "Yield curve (10y minus 3m)", "pts", 2, "D", "T10Y3M", curve3m=load("T10Y3M"))
+add("real10", G[4], "10-year real yield", "%", 2, "D", "DFII10", real10=load("DFII10"))
+add("m2", G[4], "Money supply (M2)", "%", 1, "M", "M2SL", m2=yoy("M2SL"))
+add("hy", G[5], "High-yield credit spread", "pts", 2, "D", "BAMLH0A0HYM2", hy=load("BAMLH0A0HYM2"))
+add("nfci", G[5], "Financial conditions index", "", 2, "W", "NFCI", nfci=load("NFCI"))
+add("sloos", G[5], "Banks tightening loan standards", "%", 1, "Q", "DRTSCILM", sloos=load("DRTSCILM"))
+add("vix", G[5], "Expected volatility (VIX)", "", 1, "D", "VIXCLS", vix=load("VIXCLS"))
+add("spx", G[5], "S&P 500", "", 0, "D", "SP500", spx=load("SP500"))
+add("dollar", G[5], "Broad dollar index", "", 1, "D", "DTWEXBGS", dollar=load("DTWEXBGS"))
+add("copper", G[6], "Copper price", "$/t", 0, "M", "PCOPPUSDM", copper=load("PCOPPUSDM"))
+add("yen", G[6], "Yen per dollar", "", 1, "D", "DEXJPUS", yen=load("DEXJPUS"))
+add("ecb", G[6], "ECB deposit rate", "%", 2, "D", "ECBDFR", ecb=load("ECBDFR"))
+us = {}                      # US monthly average, to match the monthly foreign yields
+for d, v in load("DGS10"): us.setdefault(d[:7]+"-01", []).append(v)
+last_month = load("IRLTLT01DEM156N")[-1][0]
+gy = dict(g_us=[(d, sum(v)/len(v)) for d, v in sorted(us.items()) if d <= last_month],
+          g_uk=load("IRLTLT01GBM156N"), g_ca=load("IRLTLT01CAM156N"), g_de=load("IRLTLT01DEM156N"), g_jp=load("IRLTLT01JPM156N"))
+
+# How each reading is judged. b = the number judged; Calm if ok(b), Stress if bad(b), otherwise Watch.
+lo = lambda a, b: (lambda x: x >= a, lambda x: x < b)      # low is bad
+hi = lambda a, b: (lambda x: x <= a, lambda x: x > b)      # high is bad
+band = lambda a, b, c, d: (lambda x: a <= x <= b, lambda x: x < c or x > d)
+V = lambda i: list(S[i]["lines"].values())[0]
+def yr(i):
+    x = V(i); return (x[-1][1]/at(x, yago(x[-1][0]))[1]-1)*100
+def at(x, d): return x[max(0, bisect.bisect_right([a for a, _ in x], d)-1)]
+last = lambda i: V(i)[-1][1]
+spx_draw = (last("spx")/max(v for _, v in V("spx"))-1)*100
+realwage = last("wages")-S["wages"]["lines"]["wages_cpi"][-1][1]
+RULE = {  # id: (number judged, (ok, bad), basis text, calm words, stress words)
+ "gdp": (last("gdp"), lo(1.5, 0), "", "1.5% or more", "below 0%"),
+ "gdpnow": (last("gdpnow"), lo(1.5, 0), "", "1.5% or more", "below 0%"),
+ "cfnai": (last("cfnai"), lo(-.35, -.7), "", "-0.35 or more", "below -0.70 (Chicago Fed recession marker)"),
+ "indpro": (last("indpro"), lo(1, -1), "", "1% or more", "below -1%"),
+ "retail": (last("retail"), lo(1, -1), "", "1% or more", "below -1%"),
+ "capex": (last("capex"), lo(3, -3), "", "3% or more", "below -3%"),
+ "cpi": (last("cpi"), hi(2.5, 3.5), "", "2.5% or less", "above 3.5%"),
+ "pce": (last("pce"), hi(2.5, 3.5), "", "2.5% or less", "above 3.5%"),
+ "ppi": (last("ppi"), hi(3, 5), "", "3% or less", "above 5%"),
+ "oil": (yr("oil"), hi(15, 40), f"{yr('oil'):+.0f}% in a year", "up 15% or less in a year", "up more than 40%"),
+ "breakeven": (last("breakeven"), band(1.8, 2.5, 1.25, 3), "", "1.8% to 2.5%", "below 1.25% or above 3%"),
+ "payrolls": (avg(V("payrolls"), 3), lo(50, 0), f"3-month average {avg(V('payrolls'),3):+.0f}k", "3-month average 50k or more", "below 0"),
+ "unrate": (last("unrate"), hi(4.5, 5.5), "", "4.5% or less", "above 5.5%"),
+ "claims": (avg(V("claims"), 4), hi(250, 300), f"4-week average {avg(V('claims'),4):.0f}k", "4-week average 250k or less", "above 300k"),
+ "openings": (last("openings"), band(.9, 1.5, .7, 1.9), "", "0.9 to 1.5", "below 0.7 or above 1.9"),
+ "wages": (realwage, lo(.5, -1), f"{realwage:+.1f} pts against CPI", "0.5 pts or more above CPI", "more than 1 pt below CPI"),
+ "sahm": (last("sahm"), (lambda x: x < .3, lambda x: x >= .5), "", "below 0.30", "0.50 or more (the Sahm rule)"),
+ "sentiment": (last("sentiment"), lo(80, 60), "", "80 or more", "below 60"),
+ "saving": (last("saving"), lo(5.5, 3.5), "", "5.5% or more", "below 3.5%"),
+ "cards": (last("cards"), hi(3, 4), "", "3% or less", "above 4%"),
+ "mortgage": (last("mortgage"), hi(5.5, 7), "", "5.5% or less", "above 7%"),
+ "starts": (last("starts"), lo(1400, 1100), "", "1,400k or more", "below 1,100k"),
+ "homes": (last("homes"), band(0, 6, -3, 12), "", "0% to 6%", "below -3% or above 12%"),
+ "fed": (last("fed"), hi(3.5, 5), "", "3.5% or less", "above 5%"),
+ "y10": (last("y10"), hi(4.25, 5), "", "4.25% or less", "above 5%"),
+ "curve": (last("curve"), lo(.25, 0), "", "0.25 pts or more", "below 0 (inverted)"),
+ "curve3m": (last("curve3m"), lo(.25, 0), "", "0.25 pts or more", "below 0 (inverted)"),
+ "real10": (last("real10"), hi(2, 2.5), "", "2% or less", "above 2.5%"),
+ "m2": (last("m2"), band(2, 7, 0, 10), "", "2% to 7%", "below 0% or above 10%"),
+ "hy": (last("hy"), hi(4, 6), "", "4 pts or less", "above 6 pts"),
+ "nfci": (last("nfci"), hi(-.2, 0), "", "-0.20 or less", "above 0 (tighter than average)"),
+ "sloos": (last("sloos"), hi(10, 30), "", "10% or less", "above 30%"),
+ "vix": (last("vix"), hi(20, 30), "", "20 or less", "above 30"),
+ "spx": (spx_draw, lo(-5, -20), f"{spx_draw:+.1f}% from its high", "within 5% of its high", "down more than 20%"),
+ "dollar": (yr("dollar"), band(-5, 5, -10, 10), f"{yr('dollar'):+.1f}% in a year", "within 5% of a year ago", "more than 10% either way"),
+ "copper": (yr("copper"), lo(0, -15), f"{yr('copper'):+.0f}% in a year", "flat or up in a year", "down more than 15%"),
+ "yen": (last("yen"), hi(150, 160), "", "150 or less", "above 160"),
+ "ecb": (last("ecb"), hi(2.5, 3.5), "", "2.5% or less", "above 3.5%"),
+}
+latest = []
+for i, s in S.items():
+    x = V(i); d, v = x[-1]; b, (ok, bad), basis, calm, stress = RULE[i]
+    if s["freq"] in "DW":
+        t = dt.date.fromisoformat(d); prev = at(x, (t-dt.timedelta(days=30)).isoformat())
+    else: prev = x[-2]
+    since = [q for q in x if q[0] >= "2006"]; f = lambda q: round(q, s["dec"]) + 0.0
+    second = list(s["lines"].values())[1][-1][1] if len(s["lines"]) > 1 else None
+    b = round(b, 2)
+    latest.append(dict(id=i, group=s["group"], indicator=s["name"], unit=s["unit"], latest=f(v), previous=f(prev[1]),
+        year_ago=f(at(x, yago(d))[1]), signal="Calm" if ok(b) else "Stress" if bad(b) else "Watch", basis=basis,
+        second=None if second is None else round(second, s["dec"]), high_1y=f(max(q for e, q in x if e >= yago(d))),
+        pct_rank=round(100*sum(q < v for _, q in since)/len(since)), rank_since=since[0][0][:4], as_of=d, freq=s["freq"],
+        decimals=s["dec"], calm_if=calm, stress_if=stress, fred_series=s["src"],
+        late=(TODAY-dt.date.fromisoformat(d)).days > MAX_AGE[s["freq"]]))
+hist = []
+def push(k, x, freq):
+    if freq == "D":          # one point a week keeps the file small: the week's last reading
+        w = {}
+        for d, v in x: w[dt.date.fromisoformat(d).isocalendar()[:2]] = (d, v)
+        x = sorted(w.values())
+    hist.extend(dict(s=k, d=d, v=round(v, 3)) for d, v in x if d >= "2006")
+for s in S.values():
+    for k, x in s["lines"].items(): push(k, x, s["freq"])
+for k, x in gy.items(): push(k, x, "M")
+push("rec", load("USREC"), "M")
+
+names = dict(USA="United States", CHN="China", EMU="Euro area", DEU="Germany", JPN="Japan", IND="India", GBR="United Kingdom", FRA="France", BRA="Brazil", WLD="World")
+WB = {}; updated = ""
+for code, col in (("NY.GDP.MKTP.KD.ZG", "growth"), ("FP.CPI.TOTL.ZG", "inflation"), ("SL.UEM.TOTL.ZS", "unemployment")):
+    top, rows = json.load(open(R / f"wb_{code}.json")); updated = max(updated, top.get("lastupdated", ""))
+    for r in rows: WB[r["countryiso3code"], col, int(r["date"])] = r["value"]
+Y = max(y for (c, col, y), v in WB.items() if c == "USA" and col == "growth" and v is not None)   # last full year with US growth
+def cell(c, col, y):
+    v = WB.get((c, col, y)); return None if v is None else round(v, 1) + 0.0
+world = [dict(economy=n, **{f"{col}_{y}": cell(c, col, y) for col in ("growth", "inflation", "unemployment") for y in (Y-1, Y)}) for c, n in names.items()]
+proj = [(d, v) for d, v in load("FEDTARMD") if int(d[:4]) > TODAY.year] or load("FEDTARMD")[-1:]
+fedproj = [dict(horizon="Next", year=int(proj[0][0][:4]), median=proj[0][1]), dict(horizon="Longer run", year=None, median=load("FEDTARMDLR")[-1][1])]
+cal = [r for r in csv.DictReader(open(ROOT / "data/calendar.csv")) if r["date"] >= TODAY.isoformat()][:6]
+
+# Plain facts the commentary's rules need beyond the latest table
+def ago(i, days): return at(V(i), (dt.date.fromisoformat(V(i)[-1][0])-dt.timedelta(days=days)).isoformat())[1]
+fed = V("fed"); moves = [(b[0], b[1]-a[1]) for a, b in zip(fed, fed[1:]) if a[1] != b[1]]
+y10 = V("y10"); before = [d for d, v in y10 if v >= y10[-1][1] and d < yago(y10[-1][0])]
+facts = dict(built=TODAY.isoformat(), wb_year=Y, payroll_3m=avg(V("payrolls"), 3), real_wage=realwage, spx_draw=spx_draw,
+    oil_yoy=yr("oil"), dollar_yoy=yr("dollar"), copper_yoy=yr("copper"), fed_change_6m=last("fed")-ago("fed", 182), fed_last_move=moves[-1],
+    y10_change_1y=last("y10")-ago("y10", 365), pce_change_6m=last("pce")-V("pce")[-7][1], ecb_change_1y=last("ecb")-ago("ecb", 365),
+    y10_last_as_high=before[-1] if before else None, yields_change_1y={k: x[-1][1]-x[-13][1] for k, x in gy.items()},
+    projection_year=fedproj[0]["year"], us_inflation_missing=world[0][f"inflation_{Y}"] is None)
+meta = [dict(label="build_data.py", value=pathlib.Path(__file__).read_text(), type="code", lang="python")]
+fred = dict(label="Input", value=f"FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org), downloaded {TODAY}")
+wb = dict(label="Input", value=f"World Bank World Development Indicators, updated {updated}: NY.GDP.MKTP.KD.ZG, FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS")
+hand = dict(label="Input", value="data/calendar.csv, kept by hand from the Federal Reserve and BLS calendars")
+for n, rows, src in (("latest", latest, fred), ("history", hist, fred), ("world", world, wb), ("fedproj", fedproj, fred), ("calendar", cal, hand)):
+    json.dump(dict(rows=rows, meta=[src]+(meta if n in ("latest", "world") else [])), open(O / f"{n}.json", "w"), separators=(",", ":"), allow_nan=False)
+json.dump(facts, open(O / "facts.json", "w"), indent=1)
+late = [f'{r["indicator"]} ({r["as_of"]})' for r in latest if r["late"]]
+print(f"{len(latest)} indicators, {len(hist)} chart points, newest reading {max(r['as_of'] for r in latest)}")
+if late: print("::warning::No new data for a while: " + ", ".join(late))
+if len(cal) < 2: print("::warning::data/calendar.csv is running out of future dates")
