@@ -1,0 +1,460 @@
+{
+ "id": "materials",
+ "written": "2026-12-24",
+ "headline": "Not one commodity cycle: gold and copper fell while steel kept rising",
+ "read": "The idea that commodities ran up on deglobalization and inflation fears and then pulled back is half right. It fits gold, which hit a record near $5,600 an ounce in January and is now about $3,650, and copper, which peaked in September and touched a one-year low in December. It doesn't fit steel, where US prices are the highest since 2022 because tariffs of 50% keep imports out. It also misses why gold fell: inflation never went away (3.8% in November on the Fed's preferred measure), but the Federal Reserve answered it with two rate increases, and higher real interest rates (rates after inflation) make gold less attractive. My read is that the long-term buyers haven't left, since central banks bought more gold in the third quarter than in any quarter since late 2024, so this looks like an interest-rate setback more than the end of the trend.",
+ "doing": "Newmont turned high gold prices into a third-quarter record $1.9 billion of free cash flow, and expects to produce 5.3 million ounces in 2026 at an all-in cost of about $1,520 an ounce. Freeport is restarting its Grasberg mine in Indonesia after the September 2025 mud rush: the mill is running at about 67% of normal, and the company expects copper sales to rise from about 3.0 to 3.7 billion pounds in 2027. Nucor guides to $6.70-$6.80 a share for the fourth quarter, up from $1.64 a year earlier, on higher steel prices but lower volumes. Dow's sales grew 13%, its first growth in five quarters, as plastics prices rose after Middle East supply was cut. Linde grew 9% and expects full-year earnings per share to rise 8% to 9%. Sherwin-Williams raised prices 8% on September 1 but describes demand as softer for longer, into 2027.",
+ "tailwinds": [
+  {
+   "text": "Central banks bought an estimated 321 tonnes of gold in the third quarter, 42% more than a year earlier and the most since the end of 2024.",
+   "src": 0
+  },
+  {
+   "text": "Copper ore is scarce: smelters in China were paying miners about $172 a tonne on December 18 for the right to process it, the reverse of normal.",
+   "src": 1
+  },
+  {
+   "text": "Tariffs of 50% on imported steel have helped Nucor raise its weekly price 22 times in a row, to $1,385 a ton.",
+   "src": 2
+  },
+  {
+   "text": "Lost Middle East supply is giving US plastics makers room to raise prices.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "The 10-year real interest rate was 2.86% on December 17, up from 1.72% in late February, just when gold miners peaked.",
+   "src": 4
+  },
+  {
+   "text": "The Fed raised rates on December 9 for the second time this year and its officials project more increases in 2027.",
+   "src": 5
+  },
+  {
+   "text": "The International Copper Study Group expects a refined copper surplus of 368,000 tonnes in 2027, up from 104,000 in 2026.",
+   "src": 6
+  },
+  {
+   "text": "About 823,000 tonnes of copper sits in US warehouses, much of it shipped in ahead of a tariff that hasn't been announced.",
+   "src": 7
+  }
+ ],
+ "watch": [
+  {
+   "text": "The refined copper tariff: the Commerce Department recommended 15% from January 1, 2027 and 30% in 2028, but I found no decision. A 'no' could send stockpiled metal back onto the world market.",
+   "src": 8
+  },
+  {
+   "text": "January 27: the Fed's rate decision. Traders put the odds of another increase at about 85%. Gold's late-November low was about $3,430, so a break under that would mean the slide has resumed.",
+   "src": 9
+  },
+  {
+   "text": "What options price for gold: the gold volatility index was 27 on December 23, or swings of about 8% either way over a month. It was 46 at the January peak but averaged about 20 in 2025.",
+   "src": 10
+  },
+  {
+   "text": "Steel: futures traders expect US hot-rolled coil to peak in February and average about $1,324 a ton in 2027, below today's roughly $1,400. The first weekly price cut by Nucor would be the signal.",
+   "src": 11
+  },
+  {
+   "text": "Grasberg: Freeport targets 80% of capacity by mid-2027 and full output by the end of 2027. It has already trimmed its 2027 sales estimate by about 2.5%.",
+   "src": 12
+  }
+ ],
+ "cycle": {
+  "Gold": {
+   "stage": "falling",
+   "why": "Gold is about 35% below its January record and miners are 34% below their February 27 high, as real interest rates rose by more than a percentage point. Miners still earn a lot: Newmont's all-in cost was $1,454 an ounce in the third quarter against a gold price near $3,650. A pause by the Fed would suggest a bottom; gold funds saw money leave in November, so sentiment hasn't turned yet.",
+   "src": [
+    13,
+    14,
+    4,
+    15,
+    16
+   ]
+  },
+  "Copper": {
+   "stage": "falling",
+   "why": "Copper peaked at $14,875 a tonne on September 10 and fell to $11,490.50 in mid-December before recovering to about $12,000. Supply of ore is tight but finished metal is piling up, and doubts about data-center demand and a strong dollar hurt. Shrinking warehouse stocks would mark a turn; tariff-driven metal leaving the US would delay it.",
+   "src": [
+    17,
+    18,
+    19,
+    6
+   ]
+  },
+  "Steel": {
+   "stage": "late",
+   "why": "US prices are the highest since 2022 and Nucor's fourth-quarter profit guidance is about four times last year's. But its volumes are falling and the price rests on a tariff wall: Chinese steel sells for about a third as much. Futures prices point to a peak in February and the shares are 14% below their June high, so a fall in weekly prices would confirm the turn.",
+   "src": [
+    20,
+    2,
+    21,
+    22,
+    11
+   ]
+  },
+  "Chemicals": {
+   "stage": "bottoming",
+   "why": "Dow's sales grew 13% after at least four quarters of decline, and it expects about $1.5 billion of operating profit before depreciation in the fourth quarter, flat with the third. The improvement comes from competitors' lost supply rather than stronger demand, and export prices for one common plastic have already dropped 21%. Rising volumes would confirm a real recovery; a reopened Gulf would undo it.",
+   "src": [
+    23,
+    3,
+    24
+   ]
+  }
+ },
+ "companies": {
+  "NEM": {
+   "line": "Digs gold for about $1,454 an ounce all-in and sells it for well over twice that, but the shares fall faster than gold because most costs don't fall with the price. Output should start growing again in 2027.",
+   "src": 15
+  },
+  "FCX": {
+   "line": "Copper sales should rise more than 20% in 2027 as Grasberg recovers, with the gains weighted to the second half. Lower copper prices are working against it.",
+   "src": 12
+  },
+  "NUE": {
+   "line": "Guides to $6.70-$6.80 a share for the fourth quarter, up from $5.80 in the third, on higher prices and lower volumes.",
+   "src": 20
+  },
+  "LIN": {
+   "line": "The steadiest business here: industrial gas sales grew 9% and it has an $11 billion project backlog. It guides to 5% to 7% earnings growth in the fourth quarter, slower than the full year.",
+   "src": 25
+  },
+  "SHW": {
+   "line": "Raised prices 8% in September to cover costs; most of the benefit should show in the first half of 2027. It expects weak demand to continue, a useful read on housing and repainting.",
+   "src": 26
+  },
+  "DOW": {
+   "line": "Operating profit was $585 million in the third quarter, up $386 million from a year ago, on higher polyethylene prices and cost cuts. It still has losses over the past four quarters combined.",
+   "src": 23
+  }
+ },
+ "events": [
+  {
+   "date": "2027-01-01",
+   "exact": false,
+   "ticker": null,
+   "type": "policy",
+   "title": "Proposed start of refined copper tariff",
+   "detail": "The recommended 15% duty would begin on this date, but I found no decision announced as of late December.",
+   "src": 8
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Federal Reserve rate decision",
+   "detail": "Meeting runs January 26-27; higher rates have been the main force pulling gold down.",
+   "src": 27
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": "NUE",
+   "type": "earnings",
+   "title": "Nucor fourth-quarter results (after the close)",
+   "detail": "Guided to $6.70-$6.80 a share; what it says about 2027 volumes and prices matters more, on a call the next morning.",
+   "src": 20
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "FCX",
+   "type": "earnings",
+   "title": "Freeport-McMoRan fourth-quarter results (expected)",
+   "detail": "Estimated date; an update on the Grasberg restart and 2027 copper sales.",
+   "src": 28
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "DOW",
+   "type": "earnings",
+   "title": "Dow fourth-quarter results (expected)",
+   "detail": "Estimated date; shows whether the autumn plastics price increases held.",
+   "src": 29
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "SHW",
+   "type": "earnings",
+   "title": "Sherwin-Williams fourth-quarter results (expected)",
+   "detail": "Projected date; first 2027 guidance and evidence on the 8% price increase.",
+   "src": 30
+  },
+  {
+   "date": "2027-02-04",
+   "exact": false,
+   "ticker": "LIN",
+   "type": "earnings",
+   "title": "Linde fourth-quarter results (estimate)",
+   "detail": "Estimated from last year's date, February 5; 2027 guidance is the main item.",
+   "src": 31
+  },
+  {
+   "date": "2027-02-18",
+   "exact": false,
+   "ticker": "NEM",
+   "type": "earnings",
+   "title": "Newmont fourth-quarter results (estimate)",
+   "detail": "Estimated from last year's date, February 19; 2027 output and cost guidance at much lower gold prices.",
+   "src": 32
+  }
+ ],
+ "flags": [
+  {
+   "kind": "opportunity",
+   "title": "Central banks are buying the gold others sell",
+   "detail": "Central-bank purchases rose 42% in the third quarter while gold sits about 35% below its January record and investors pulled $1.6 billion from gold funds in November. Interest rates should settle it: a Fed pause favors the buyers, while more increases favor the sellers.",
+   "src": [
+    0,
+    16,
+    14
+   ],
+   "weight": 6.4
+  },
+  {
+   "kind": "risk",
+   "title": "A tariff decision hangs over 823,000 tonnes of copper",
+   "detail": "US warehouses are full of copper brought in ahead of a possible January 1 tariff, yet US prices have lost their premium over London's, which suggests traders doubt it will come. If it's dropped, that metal could flow back and push world prices down; if it's approved, US prices should jump.",
+   "src": [
+    7,
+    33,
+    8
+   ],
+   "weight": 6.7
+  },
+  {
+   "kind": "turning",
+   "title": "Steel prices are at a four-year high as volumes slip",
+   "detail": "Nucor has raised prices 22 weeks running but expects to ship less steel this quarter, and its industry's shares are 14% below June. Customers buying less is often the first sign of a price peak; January 27 results and any weekly price cut will tell.",
+   "src": [
+    2,
+    20,
+    34
+   ],
+   "weight": 6.3
+  }
+ ],
+ "sources": [
+  {
+   "title": "Economy Insights: Central banks purchased 321 tonnes of gold in Q3 2026 (World Gold Council data)",
+   "url": "https://www.economyinsights.com/p/central-banks-purchased-321-tonnes-of-gold-in-q3-2026",
+   "date": "2026-11"
+  },
+  {
+   "title": "Discovery Alert: Copper concentrate shortage leaves China's smelters paying to work",
+   "url": "https://discoveryalert.com/analysis/copper-concentrate-shortage-china-smelters-december-2026/",
+   "date": "2026-12"
+  },
+  {
+   "title": "IndexBox / GMK: Nucor raises hot-rolled coil offer for a 22nd straight week",
+   "url": "https://www.indexbox.io/blog/nucor-raises-hot-rolled-coil-offer-for-a-22nd-straight-week/",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Motley Fool: Dow Q3 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/dow-dow-q3-2026-earnings-call-transcript/",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Macrotrends: 10-year TIPS yield",
+   "url": "https://www.macrotrends.net/3010/10-year-tips-yield",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Kiplinger: December 2026 Fed meeting updates and commentary",
+   "url": "https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "miner.africa: ICSG sees refined copper surplus widening to 368,000 tons in 2027",
+   "url": "https://miner.africa/2026/10/15/icsg-sees-global-refined-copper-surplus-widening-to-368000-tons-in-2027/",
+   "date": "2026-10-15"
+  },
+  {
+   "title": "Longbridge: Copper at one-year low as 823,000 tonnes of inventory pile up in US warehouses",
+   "url": "https://longbridge.com/en/news/309040064",
+   "date": "2026-12"
+  },
+  {
+   "title": "Peacock Tariff Consulting: Copper limbo (refined copper duty still undecided)",
+   "url": "https://www.peacocktariffconsulting.com/copper-limbo/",
+   "date": "2026-11"
+  },
+  {
+   "title": "FXEmpire: CME FedWatch shows 85% odds of a January rate increase",
+   "url": "https://www.fxempire.com/forecasts/article/silver-xag-forecast-silver-rises-for-second-day-despite-fed-hike-outlook-1655129",
+   "date": "2026-12"
+  },
+  {
+   "title": "FRED / Cboe: gold volatility index (GVZ)",
+   "url": "https://fred.stlouisfed.org/series/GVZCLS",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Steel Market Update / CRU: HR coil futures rise with peak priced in for February",
+   "url": "https://www.steelmarketupdate.com/2026/12/10/cru-hr-coil-futures-rise-with-peak-priced-in-for-february/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Motley Fool: Freeport-McMoRan Q3 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/27/freeport-mcmoran-fcx-q3-2026-earnings-call-transcript/",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Caixin Global: Gold hits record near $5,600",
+   "url": "https://www.caixinglobal.com/2026-01-29/gold-hits-record-near-5600-as-rapid-rally-unsettles-markets-102409270.html",
+   "date": "2026-01-29"
+  },
+  {
+   "title": "Yahoo Finance: Gold price today, December 24, 2026",
+   "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-24-110915832.html",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Newmont: third quarter 2026 results (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001164727/000116472726000041/newmontq32026earningsrelea.htm",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "World Gold Council: November gold ETF outflows end buying streak",
+   "url": "https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12",
+   "date": "2026-12"
+  },
+  {
+   "title": "Fastmarkets: Base metals head to LME Week 2026 with record-low treatment charges",
+   "url": "https://www.fastmarkets.com/insights/base-metals-head-to-lme-week-2026-with-record-low-tcs-war-hit-supply-chains/",
+   "date": "2026-10"
+  },
+  {
+   "title": "Business Recorder / Reuters: Copper hits one-year low on dollar strength",
+   "url": "https://www.brecorder.com/news/40453811/copper-hits-one-year-low-on-dollar-strength",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Admirals: Copper price today, $12,000 is back after a one-year low",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/copper-price-today-december-2026",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Nucor: guidance for fourth quarter 2026 earnings",
+   "url": "https://www.prnewswire.com/news-releases/nucor-announces-guidance-for-the-fourth-quarter-of-2026-earnings-302970114.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Industrial Tube: The state of steel, December 2026",
+   "url": "https://www.industrialtube.com/blog/2026/12/09/the-state-of-steel-december-2026/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "USPEB: Hot-rolled coil prices in the US, Europe and Asia, Dec 3, 2026",
+   "url": "https://uspeb.com/insights/market-updates/steel-market-update-2026-12-03",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Dow: third quarter 2026 results",
+   "url": "https://investors.dow.com/en/news/news-details/2026/Dow-reports-third-quarter-2026-results/default.aspx",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Custom Packaging Products: US polyethylene prices face renewed pressure",
+   "url": "https://custom-packaging-products.com/us-polyethylene-prices-face-renewed-pressure/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Linde: third-quarter 2026 results",
+   "url": "https://assets.linde.com/-/media/global/corporate/corporate/documents/press-releases/2026/linde-3q26-earnings-release-tables.pdf",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Motley Fool: Sherwin-Williams Q3 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/27/sherwin-williams-shw-q3-2026-earnings-call-transcript/",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Federal Reserve: revised 2027 FOMC meeting schedule",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "EarningsToday: Freeport-McMoRan next earnings date (estimate)",
+   "url": "https://www.earningstoday.com/stocks/FCX/earnings-date",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "MarketBeat: Dow earnings date (estimate)",
+   "url": "https://www.marketbeat.com/stocks/NYSE/DOW/earnings/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "NextEarningsDate: Sherwin-Williams (projected)",
+   "url": "https://www.nextearningsdate.com/shw.html",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC: Linde Q4 2025 results 8-K (last year's report was Feb 5, 2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1707925/000165495426000913/lin_ex991.htm",
+   "date": "2026-02-05"
+  },
+  {
+   "title": "Business Wire: Newmont Q4 2025 results (reported Feb 19, 2026)",
+   "url": "https://www.businesswire.com/news/home/20260219222644/en/Newmont-Reports-Fourth-Quarter-and-Full-Year-2025-Results-Provides-2026-Guidance-and-Announces-Enhanced-Capital-Allocation-Framework",
+   "date": "2026-02-19"
+  },
+  {
+   "title": "Novaex: Why did the COMEX-LME copper premium collapse?",
+   "url": "https://novaex.ai/blog/why-did-the-comexlme-copper-premium-collapse-two-readings-for-a-hedging-desk/",
+   "date": "2026-10"
+  },
+  {
+   "title": "FRED: Nasdaq US Benchmark industry indexes (closes to Dec 23)",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Mining.com / Reuters: Gold falls 3% to more than one-year low after US inflation rose further",
+   "url": "https://www.mining.com/web/gold-price-falls-3-to-more-than-one-year-low-after-data-shows-us-inflation-rose-further/",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "GoldSilver: Central bank gold buying, October's 40-tonne net gain (World Gold Council data)",
+   "url": "https://goldsilver.com/industry-news/goldsilver-news/central-bank-gold-buying-40-tonnes-2026/",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Yahoo Finance: Newmont sinks 6% as gold slides below $3,800 on Fed's rate-hike signal",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/newmont-sinks-6-gold-slides-201801189.html",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Congressional Research Service: Section 232 tariffs on copper imports",
+   "url": "https://www.congress.gov/crs-product/IN12614",
+   "date": "2025-08-01"
+  },
+  {
+   "title": "Mining.com / Reuters: China smelters group sets no processing-fee guidance for eighth quarter",
+   "url": "https://www.mining.com/web/china-copper-smelters-group-does-not-set-tc-rcs-guidance-for-eighth-quarter-sources-say/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Freeport-McMoRan: third quarter 2026 results (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000831259/000083125926000045/a3q2026exhibit991.htm",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Sherwin-Williams: third quarter 2026 results (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000089800/000008980026000054/shwearningsrelease3q2026.htm",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "CNBC: 10-year Treasury yield rises to 5.02% as inflation remains elevated",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "date": "2026-12-23"
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "id": "comm",
+ "written": "2026-12-24",
+ "headline": "Ads are booming, AI bills are bigger, and phone companies are steady",
+ "read": "Alphabet and Meta are growing fast on advertising and cloud, with revenue up 25% and 26% last quarter. The worry is the cost of AI: both spent more on equipment than their operations brought in, and internet stocks are still 17% below their May 13 high even after an 8% bounce in the past month. My read is that Meta's collapse in margin is mostly a one-time legal charge, but the slower squeeze from AI costs underneath it is real. Phone companies are the calm part of the sector: small growth, rising cash, and shares up 8% in a month. Media looks mature: Netflix has record margins, yet its growth has slowed for three quarters in a row and its shares carry a much lower valuation than they used to.",
+ "doing": "Alphabet's third-quarter revenue rose 25% to $127.6 billion. Google Cloud doubled to $30.7 billion, and the company kept its 2026 spending plan at $195 to $205 billion. Meta's revenue rose 26% to $64.6 billion, and it guided to $73 to $76 billion for the fourth quarter. Netflix grew 12% with a 35% operating margin, then cut its 2026 advertising forecast to about $2.7 billion from about $3 billion. Disney's revenue rose 16%, helped by an extra week, and streaming profit doubled to $824 million. Verizon added 406,000 monthly-bill phone customers and raised its 2026 guidance for the third time, while AT&T added 379,000 and kept its goal of at least $18 billion of free cash flow.",
+ "tailwinds": [
+  {
+   "text": "WPP Media expects US advertising to grow 10.4% in 2027, not counting political ads, though Madison and Wall is more cautious at about 7%.",
+   "src": 0
+  },
+  {
+   "text": "Google Cloud has $561 billion of signed work not yet delivered, and Google searches grew at their fastest rate in five years.",
+   "src": 1
+  },
+  {
+   "text": "Streaming TV ads are forecast to pass traditional TV ads for the first time in 2027, rising 16% to $39.4 billion, which helps Netflix, YouTube and Disney.",
+   "src": 0
+  },
+  {
+   "text": "Phone companies are producing more cash: Verizon now expects free cash flow to grow almost 12% in 2026, up from an earlier 9% to 10%.",
+   "src": 2
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "AI spending has outrun cash: free cash flow in the third quarter was minus $9.1 billion at Alphabet and minus $2.1 billion at Meta, and neither bought back stock in the first nine months of the year.",
+   "src": 3
+  },
+  {
+   "text": "Alphabet says spending will rise significantly in 2027, and it is now renting outside computing capacity, which it expects to weigh on margins.",
+   "src": 1
+  },
+  {
+   "text": "Meta says more trials over harm to young users are coming and could add to costs; its deal with state attorneys general allows for payments of up to about $18.6 billion.",
+   "src": 4
+  },
+  {
+   "text": "Customers are switching phone companies more often: T-Mobile lost 1.09% of accounts a month, up from 0.97% a year earlier, and stopped publishing its phone-only figure.",
+   "src": 5
+  }
+ ],
+ "watch": [
+  {
+   "text": "The 2027 spending plans from Meta (late January) and Alphabet (early February). Alphabet's 2026 plan is $195 to $205 billion and Meta's is $135 to $145 billion, so the size of the step up is what matters.",
+   "src": 6
+  },
+  {
+   "text": "Netflix on January 21: its own target for the fourth quarter is about $13.4 billion of revenue and a 26% margin. Watch the first 2027 revenue outlook and whether advertising is back on track.",
+   "src": 7
+  },
+  {
+   "text": "AT&T's fiber additions on January 27. It has warned of just over 250,000, against roughly 381,000 that analysts had expected.",
+   "src": 8
+  },
+  {
+   "text": "School-district trials against Meta and other platforms, set for February 2027. A large verdict would show whether the state settlement was the end of the bill or the start.",
+   "src": 9
+  },
+  {
+   "text": "The Delaware trial on Meta's new non-voting shares, set for April 19, 2027. Until then the share dividend, and the stock sale that depends on it, are on hold.",
+   "src": 10
+  }
+ ],
+ "cycle": {
+  "Internet": {
+   "stage": "late",
+   "why": "Revenue is growing about 25% at both leaders, but capital spending is growing much faster and cash flow has turned negative. Meta's costs outside the legal charge rose about 36% against 26% for revenue, and its depreciation (the yearly cost of past equipment purchases) rose 43%. The stock group peaked on May 13 and is 6% below its 200-day average. Margins holding above 30% through another year of heavy spending would disprove this; a cut to spending plans or slower cloud growth would confirm it.",
+   "src": [
+    4,
+    11,
+    12
+   ]
+  },
+  "Media": {
+   "stage": "late",
+   "why": "Netflix's growth has slowed from 18% to 12% over three quarters while its margin reached 35%, the highest in ten years, a mix typical of a maturing business. The industry is also combining: Paramount and Warner Bros. Discovery completed their merger on October 6. Faster ad growth in 2027 would argue against this reading, and price increases that push customers to cancel would support it.",
+   "src": [
+    7,
+    13,
+    14
+   ]
+  },
+  "Telecom": {
+   "stage": "steady",
+   "why": "Revenue is growing 1% to 7%, and Verizon and T-Mobile earn margins near the top of their ten-year range. Phone-company shares are up 8% in a month but only 7% in two years. The risk is a price war: account losses are rising at T-Mobile, and AT&T's fiber growth has slowed after price changes. Rising customer losses at all three would move this toward falling.",
+   "src": [
+    2,
+    15,
+    16,
+    17
+   ]
+  }
+ },
+ "companies": {
+  "GOOGL": {
+   "line": "Cloud revenue doubled to $30.7 billion and the cloud margin rose to 36% from 24% a year earlier. The cost is $51.4 billion of equipment spending in one quarter, more than the business brought in.",
+   "src": 11
+  },
+  "META": {
+   "line": "The operating margin fell to 20% because of a $9.9 billion charge for a settlement with state attorneys general. Without it the margin would be about 35%, still below 40% a year ago because computing and research costs are growing faster than sales.",
+   "src": 18
+  },
+  "NFLX": {
+   "line": "The margin is a record 35%, but revenue growth has slowed to 12% and the 2026 ad forecast was cut to about $2.7 billion. The shares trade at about 19 times the past year's earnings.",
+   "src": 13
+  },
+  "DIS": {
+   "line": "Streaming profit doubled to $824 million and parks profit rose 20% to $2.3 billion last quarter. Disney aims for $3 billion of cost cuts by fiscal 2029, but Asian parks have weakened.",
+   "src": 19
+  },
+  "TMUS": {
+   "line": "Profit per share rose 34% and guidance went up, but account losses rose to 1.09% a month and it no longer reports phone-only losses. Management expects losses to be higher again in the fourth quarter.",
+   "src": 15
+  },
+  "VZ": {
+   "line": "It added 406,000 monthly-bill phone customers, its best third quarter in five years, and now expects 2026 adjusted earnings per share to grow 7% to 7.5%. Debt rose to $166 billion after it bought Frontier.",
+   "src": 2
+  },
+  "T": {
+   "line": "The 13% margin is distorted by a $2.6 billion write-down of its Mexican wireless business, which is being sold. Before one-time items operating profit rose to $7.6 billion from $6.6 billion, but fiber growth has slowed.",
+   "src": 20
+  }
+ },
+ "events": [
+  {
+   "date": "2027-01-08",
+   "exact": true,
+   "ticker": "VZ",
+   "type": "dividend",
+   "title": "Verizon ex-dividend date, $0.7075 a share",
+   "detail": "Buyers from this date on do not receive the February 1 payment.",
+   "src": 21
+  },
+  {
+   "date": "2027-01-11",
+   "exact": false,
+   "ticker": "T",
+   "type": "dividend",
+   "title": "AT&T ex-dividend date, $0.2775 a share",
+   "detail": "Buyers from this date on do not receive the February 1 payment; one calendar still lists the date as projected.",
+   "src": 22
+  },
+  {
+   "date": "2027-01-21",
+   "exact": true,
+   "ticker": "NFLX",
+   "type": "earnings",
+   "title": "Netflix fourth-quarter results",
+   "detail": "First look at 2027 growth and whether the advertising delay is fixed.",
+   "src": 23
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": "T",
+   "type": "earnings",
+   "title": "AT&T fourth-quarter results",
+   "detail": "Shows how far fiber growth slowed after the December warning.",
+   "src": 24
+  },
+  {
+   "date": "2027-01-27",
+   "exact": false,
+   "ticker": "META",
+   "type": "earnings",
+   "title": "Meta fourth-quarter results (expected late January)",
+   "detail": "The company has promised its 2027 spending and cost plans here; this is the sector's biggest single event.",
+   "src": 25
+  },
+  {
+   "date": "2027-01-28",
+   "exact": true,
+   "ticker": "TMUS",
+   "type": "earnings",
+   "title": "T-Mobile fourth-quarter results",
+   "detail": "A test of whether customer losses are still rising during the holiday quarter.",
+   "src": 26
+  },
+  {
+   "date": "2027-01-28",
+   "exact": true,
+   "ticker": "CMCSA",
+   "type": "earnings",
+   "title": "Comcast fourth-quarter results",
+   "detail": "Tests the recent jump in cable shares, because Comcast was still losing internet customers in the third quarter.",
+   "src": 27
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "VZ",
+   "type": "earnings",
+   "title": "Verizon fourth-quarter results (expected)",
+   "detail": "First 2027 guidance after three increases in 2026; Verizon has not confirmed the date.",
+   "src": 28
+  },
+  {
+   "date": "2027-02-01",
+   "exact": false,
+   "ticker": "DIS",
+   "type": "earnings",
+   "title": "Disney first-quarter results (estimated)",
+   "detail": "Shows whether streaming profit keeps rising as content spending goes up.",
+   "src": 29
+  },
+  {
+   "date": "2027-02-01",
+   "exact": false,
+   "ticker": "META",
+   "type": "other",
+   "title": "School-district trials against social media companies (February)",
+   "detail": "The outcome could guide the cost of settling many similar cases.",
+   "src": 9
+  },
+  {
+   "date": "2027-02-03",
+   "exact": false,
+   "ticker": "GOOGL",
+   "type": "earnings",
+   "title": "Alphabet fourth-quarter results (expected early February)",
+   "detail": "Will give the 2027 spending figure; last year's report came on February 4.",
+   "src": 30
+  }
+ ],
+ "flags": [
+  {
+   "kind": "opportunity",
+   "title": "Meta's margin slump is mostly one legal charge",
+   "detail": "The reported 20% margin is near a ten-year low, but it would be about 35% without the $9.9 billion settlement charge, and revenue is growing 26%. The shares closed at $730 on December 23 after a rally of about 30%, so part of the gap has closed; the 2027 cost plan in late January will settle the rest.",
+   "src": [
+    18,
+    31
+   ],
+   "weight": 6.9
+  },
+  {
+   "kind": "risk",
+   "title": "AI spending now exceeds the cash coming in",
+   "detail": "Alphabet and Meta are growing about 25% a year, yet both had negative free cash flow last quarter and stopped buying back stock. If 2027 spending plans rise faster than cloud and ad revenue, profits will feel it later through depreciation.",
+   "src": [
+    3,
+    1,
+    31
+   ],
+   "weight": 6.0
+  },
+  {
+   "kind": "opportunity",
+   "title": "Netflix: record margins at a much lower price tag",
+   "detail": "The shares trade at about 19 times past earnings, or about 22 times once a one-time $2.8 billion merger break-up fee is removed, while margins are the best in ten years. The doubt is growth, which has slowed to 12%; the 2027 outlook on January 21 should settle it.",
+   "src": [
+    32,
+    33,
+    13
+   ],
+   "weight": 5.8
+  },
+  {
+   "kind": "turning",
+   "title": "Cable shares have turned before their customer numbers have",
+   "detail": "Cable stocks are up 14% in a month and 25% in three months after AT&T said its fiber growth would slow. But Comcast lost 144,000 and Charter 233,000 internet customers in the third quarter, both worse than a year earlier, so January's numbers need to improve to justify the move.",
+   "src": [
+    34,
+    35,
+    36,
+    17
+   ],
+   "weight": 6.2
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Measure: WPP forecasts US ad revenue growing 10.4% in 2027",
+   "url": "https://www.themeasure.net/wpp-forecasts-u-s-ad-revenue-growing-by-10-4-in-2027/",
+   "date": ""
+  },
+  {
+   "title": "Yahoo Finance: Alphabet Q3 2026 earnings call transcript",
+   "url": "https://finance.yahoo.com/quote/GOOGL/earnings/GOOGL-Q3-2026-earnings_call-712854.html",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Verizon: third quarter 2026 results",
+   "url": "https://www.verizon.com/about/news/verizon-delivers-another-record-breaking-quarter",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "24/7 Wall St.: AI ate the buybacks at Alphabet and Meta",
+   "url": "https://247wallst.com/investing/2026/12/24/ai-ate-the-buybacks-alphabet-and-meta-went-from-66-billion-to-zero/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Meta (SEC filing): 10-Q for the third quarter of 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066773/meta-20260930.htm",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Light Reading: carriers moved their bad Q3 numbers out of the spotlight",
+   "url": "https://www.lightreading.com/smartphones-devices/carriers-moved-their-bad-q3-numbers-out-of-the-spotlight",
+   "date": ""
+  },
+  {
+   "title": "Motley Fool: Meta Q3 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/10/21/meta-meta-q3-2026-earnings-call-transcript/",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Netflix (SEC filing): third quarter 2026 shareholder letter",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001065280/000106528026000290/ex991_q326.htm",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "Yahoo Finance: AT&T bets on fiber expansion as fourth-quarter growth slows",
+   "url": "https://finance.yahoo.com/technology/articles/t-bets-fiber-expansion-over-151258294.html",
+   "date": ""
+  },
+  {
+   "title": "PPC Land: school districts sue Meta; trials set for February 2027",
+   "url": "https://ppc.land/at-least-nine-school-districts-sue-meta-on-a-single-day-in-december/",
+   "date": ""
+  },
+  {
+   "title": "Meta (SEC filing): Class C shares on hold until Delaware trial",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026075541/meta-20261118.htm",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Alphabet (SEC filing): third quarter 2026 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000080/googexhibit991q32026.htm",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Nasdaq (via FRED): US internet stock index and related industry indexes",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB10101020",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Yahoo Finance: Netflix lowers its 2026 advertising forecast",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/investors-may-respond-netflix-nflx-042853832.html",
+   "date": ""
+  },
+  {
+   "title": "UPI: Paramount and Warner Bros. merger closes",
+   "url": "https://www.upi.com/Top_News/US/2026/10/06/paramount-warner-bros-merger-closes/9641791306797/",
+   "date": "2026-10-06"
+  },
+  {
+   "title": "TelecomLead: T-Mobile Q3 2026 revenue rises 7%, account churn up",
+   "url": "https://telecomlead.com/5g/t-mobile-q3-2026-revenue-rises-7-to-23-6-billion-profit-jumps-27-as-5g-broadband-and-fiber-drive-growth-128443?amp=1",
+   "date": ""
+  },
+  {
+   "title": "AT&T: Stankey update at the UBS conference",
+   "url": "https://about.att.com/story/2026/stankey-ubs-conference-summary.html",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Nasdaq (via FRED): US telecom industry stock indexes",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB15",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Meta (SEC filing): third quarter 2026 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001326801/000162828026066700/meta-09302026xexhibit991.htm",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "CNBC: Disney beats estimates, targets $3 billion in savings",
+   "url": "https://www.cnbc.com/2026/11/17/disney-dis-earnings-q-2026.html?taid=6afc5648aa49f40001db9ad4",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "AT&T (SEC filing): third quarter 2026 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000732717/000073271726000370/t-3q2026exhibit991.htm",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "CM Elite Group: dividend calendar",
+   "url": "https://www.cmelitegroup.com/knowledge-hub/dividend-calendar/",
+   "date": ""
+  },
+  {
+   "title": "Moomoo: AT&T ex-dividend on January 11, 2027",
+   "url": "https://www.moomoo.com/news/post/1007703133/at-t-to-go-ex-dividend-on-january-11th-2027",
+   "date": ""
+  },
+  {
+   "title": "FourWeekMBA: Netflix earnings date confirmed for January 21, 2027",
+   "url": "https://fourweekmba.com/netflix-earnings-date/",
+   "date": ""
+  },
+  {
+   "title": "AT&T: fourth-quarter 2026 earnings date",
+   "url": "https://about.att.com/story/2026/q4-earnings-reminder.html",
+   "date": "2026-11-30"
+  },
+  {
+   "title": "Bybit: Meta earnings date (estimated)",
+   "url": "https://www.bybit.com/en/wiki/article/meta-earnings-date-2026-when-does-meta-report/",
+   "date": ""
+  },
+  {
+   "title": "T-Mobile (via Finviz): Q4 2026 earnings call on January 28, 2027",
+   "url": "https://finviz.com/news/432458/t-mobile-to-host-q4-and-full-year-2026-earnings-call-on-january-28-2027",
+   "date": ""
+  },
+  {
+   "title": "Comcast: fourth quarter 2026 earnings call date",
+   "url": "https://www.cmcsa.com/news-releases/news-release-details/comcast-host-fourth-quarter-and-full-year-2026-earnings",
+   "date": ""
+  },
+  {
+   "title": "Yahoo Finance: the dates that matter most for Verizon shareholders",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/dates-matter-most-verizon-shareholders-050642230.html",
+   "date": ""
+  },
+  {
+   "title": "Zacks: Disney earnings calendar (estimated date)",
+   "url": "https://www.zacks.com/stock/research/DIS/earnings-calendar",
+   "date": ""
+  },
+  {
+   "title": "Alphabet (SEC filing): fourth quarter 2025 results, reported February 4, 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+   "date": "2026-02-04"
+  },
+  {
+   "title": "TradingKey: Meta share price, free cash flow and capital spending",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262360471-meta-stock-prediction-into-2027-meta-736-11-fibonacci-resistance-702-support-ai-capex-funding-ad-growth-negative-free-cash-flow-december-24-2026-tradingkey",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "YCharts: Netflix price-to-earnings ratio",
+   "url": "https://ycharts.com/companies/NFLX/pe_ratio",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Netflix: first quarter 2026 shareholder letter (includes $2.8B termination fee)",
+   "url": "https://s22.q4cdn.com/959853165/files/doc_financials/2026/q1/FINAL-Q1-26-Shareholder-Letter.pdf",
+   "date": "2026-04-16"
+  },
+  {
+   "title": "24/7 Wall St.: AT&T CEO comments spark a rally in Comcast and Charter",
+   "url": "https://247wallst.com/investing/2026/12/09/atts-ceo-just-sparked-a-rally-in-comcast-and-charter-stock/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Broadband Breakfast: Comcast loses 144,000 broadband customers in third quarter",
+   "url": "https://broadbandbreakfast.com/comcast-loses-144-000-broadband-subscribers-in-third-quarter/",
+   "date": ""
+  },
+  {
+   "title": "Deadline: Charter internet subscriber losses worsen",
+   "url": "https://deadline.com/2026/11/charter-stock-sinks-internet-subscriber-comcast-1237215464/",
+   "date": ""
+  }
+ ]
+}

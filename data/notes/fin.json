@@ -1,0 +1,552 @@
+{
+ "id": "fin",
+ "written": "2026-12-24",
+ "headline": "Bank shares slump on fears, while reported profits still hold up",
+ "read": "Bank share prices and bank results are telling different stories. Banks sit 19% below their August high and consumer lenders 32% below their January high, yet the four big banks we track all grew revenue last quarter and the FDIC says loan quality is stable. My read is that investors are pricing what comes next: 2-year Treasury yields have risen about twice as much as 10-year yields since mid-August, which squeezes the gap banks earn between deposits and loans. Card lenders are mostly a political story, because President Trump and Senator Warren both now back a 10% cap on card interest. Earnings from January 14 to 19 are the first real test of whether the fear is right.",
+ "doing": "JPMorgan earned $15.3 billion in the third quarter, up 6%, and expects about $107 billion of lending income in 2027 excluding its trading arm, but it raised its 2027 cost forecast to $116-117 billion. Bank of America's lending income rose 8% to $16.4 billion, though a $1.2 billion settlement cut profit. Wells Fargo earned $6.0 billion with average loans up about 11%, and Goldman's revenue rose 23% to $18.7 billion as stock-trading revenue jumped 72%. Visa and Mastercard grew revenue 13% and 14%. Insurers are earning less on each policy: Progressive spent 90.8 cents of each premium dollar on claims and costs in November, up from 87.1 a year earlier. Berkshire's operating profit fell 6% to $12.7 billion while it bought back $9.6 billion of its own stock.",
+ "tailwinds": [
+  {
+   "text": "Loan growth is the fastest since early 2023: bank lending rose 7.5% over the year to September, and total bank profit was $84.8 billion in the third quarter.",
+   "src": 0
+  },
+  {
+   "text": "Regulators finished a capital rewrite in December that lowers what the largest US banks must hold overall, which frees money for lending and buybacks once it starts in January 2028.",
+   "src": 1
+  },
+  {
+   "text": "Lending income is still rising: Bank of America's grew 8% from a year earlier and it earned 0.15 points more on its assets.",
+   "src": 2
+  },
+  {
+   "text": "Withdrawal requests at big private loan funds eased again in the fourth quarter, a pressure that had hung over asset managers all year.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "The gap between 2-year and 10-year Treasury yields shrank from 0.51 points on August 14 to 0.17 on December 23; banks borrow short and lend long, so a small gap hurts them.",
+   "src": 4
+  },
+  {
+   "text": "Hacking incidents hit confidence in December: Huntington is investigating a breach claim, and Principal Financial and Athene disclosed attacks.",
+   "src": 5
+  },
+  {
+   "text": "Lenders are getting pickier about AI data center debt, and some deals have been delayed or shrunk, which threatens both fees and loan values.",
+   "src": 6
+  },
+  {
+   "text": "Profits at S&P 500 financial companies are expected to grow 7.5% in 2027, down from 17.7% in 2026.",
+   "src": 5
+  }
+ ],
+ "watch": [
+  {
+   "text": "January 14 to 19 bank earnings: JPMorgan's early estimate of about $107 billion of 2027 lending income (excluding trading) is the yardstick, and a cut would confirm the market's fear.",
+   "src": 7
+  },
+  {
+   "text": "The 2-year to 10-year yield gap, 0.17 points on December 23: below zero would mean an inverted curve, while a return toward August's 0.5 would ease the main worry.",
+   "src": 4
+  },
+  {
+   "text": "The Fed's January 27 decision: futures put the odds of another quarter-point increase near 85%.",
+   "src": 8
+  },
+  {
+   "text": "Any vote on a card rate cap after the new Congress starts in January; none of the bills filed so far has passed.",
+   "src": 9
+  },
+  {
+   "text": "Capital One's monthly card losses: 4.64% in November, up from 3.66% in September, partly because of its Discover system switch. A fall back toward 4% would support that explanation.",
+   "src": 10
+  }
+ ],
+ "cycle": {
+  "Banks": {
+   "stage": "falling",
+   "why": "Share prices are down 11% in three months and 13% in six, and the yield gap that drives bank profit is close to its smallest in two years. Loan losses have not turned up, so this looks like fear of a downturn rather than proof of one. Steady 2027 income guidance in mid-January would argue for a bottom; rising loss provisions would confirm the slide.",
+   "src": [
+    11,
+    4,
+    5,
+    0
+   ]
+  },
+  "Payments": {
+   "stage": "steady",
+   "why": "Visa grew revenue 13% and Mastercard 14%, down from peaks of 17% and 18% in the past year, with card volume still rising 7% to 9%. Visa warned that more bank contracts come up for renewal in fiscal 2027, which can mean bigger rebates. A drop in volume growth below about 6% would say consumers are pulling back.",
+   "src": [
+    12,
+    13,
+    14
+   ]
+  },
+  "Insurance": {
+   "stage": "peaking",
+   "why": "Insurance stocks set a two-year high on November 27, but profit per policy is shrinking: Progressive and GEICO are both spending more of each premium dollar on claims and costs than a year ago. The price of reinsurance (insurance for insurers) is expected to fall at least 10% at January 1 renewals. A big catastrophe year or new price increases would disprove this call.",
+   "src": [
+    11,
+    15,
+    16,
+    17
+   ]
+  },
+  "Asset managers and brokers": {
+   "stage": "late",
+   "why": "Brokers look late in their cycle: Schwab took in a record November $74.6 billion of new money, but customers' borrowing to buy stocks fell 9% in one month, and broker shares are 16% below their September high. Asset managers fell earlier and may be nearer a floor, as private loan fund withdrawals have eased for two quarters. Another drop in borrowing would confirm the turn; a rebound in deal fees would argue against it.",
+   "src": [
+    18,
+    11,
+    3
+   ]
+  },
+  "Consumer lending": {
+   "stage": "falling",
+   "why": "Shares are down 20% in six months and 14% below their 200-day average, driven more by the threat of a rate cap than by unpaid loans. Capital One's November loss rate of 4.64% was below the 5.02% of a year earlier, though it has risen for two months. A failed or watered-down bill would point to a bottom; losses above last year's level would make this a true credit downturn.",
+   "src": [
+    11,
+    10,
+    19,
+    9
+   ]
+  }
+ },
+ "companies": {
+  "JPM": {
+   "line": "It expects fourth-quarter deal fees up by a low-teens percentage and trading revenue up by high single digits. The catch is cost: 2027 spending is now guided to $116-117 billion, above the $114 billion expected in October.",
+   "src": 7
+  },
+  "BAC": {
+   "line": "Its chief executive expects deal fees to fall about 10% this quarter, while JPMorgan expects a rise, so this looks specific to the bank. Growing lending income, up 8% last quarter, is the offset.",
+   "src": 5
+  },
+  "WFC": {
+   "line": "Earned $1.87 a share last quarter as lending income rose 5% to $12.5 billion. Average loans and deposits each grew about 11%, helped by growth across all its businesses.",
+   "src": 20
+  },
+  "GS": {
+   "line": "Revenue rose 23% to $18.7 billion and it earned 18.7% on shareholders' money, led by a 72% jump in stock trading. Its pipeline of future deal fees shrank from June, so repeat performance is not assured.",
+   "src": 21
+  },
+  "V": {
+   "line": "Revenue grew 13% to $12.1 billion on 9% higher card spending, with cross-border spending up 14%. It warned that a heavy year of contract renewals in fiscal 2027 could mean larger rebates to banks.",
+   "src": 12
+  },
+  "MA": {
+   "line": "Revenue grew 14% to $9.8 billion; the add-on services business grew 19%, faster than the core network's 11%. Cross-border card spending rose 11%.",
+   "src": 13
+  },
+  "BRK-B": {
+   "line": "Operating profit fell 6% to $12.7 billion because after-tax insurance underwriting profit dropped 43%. It more than doubled buybacks from the prior quarter to $9.6 billion.",
+   "src": 22
+  },
+  "PGR": {
+   "line": "November profit fell 38% to $595 million as claims and costs took 90.8% of premiums, up from 87.1%. Policies still grew 6%, and it pays a special $10 a share dividend on January 14.",
+   "src": 15
+  }
+ },
+ "events": [
+  {
+   "date": "2027-01-01",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "Reinsurance contracts renew",
+   "detail": "Prices for catastrophe cover are expected to fall at least 10%, which helps insurers that buy it and hurts those that sell it.",
+   "src": 17
+  },
+  {
+   "date": "2027-01-03",
+   "exact": false,
+   "ticker": null,
+   "type": "policy",
+   "title": "New Congress takes office",
+   "detail": "Democrats take control, which raises the chance that a card interest cap gets a vote; the start date can shift by a day or so.",
+   "src": 23
+  },
+  {
+   "date": "2027-01-06",
+   "exact": true,
+   "ticker": "JPM",
+   "type": "dividend",
+   "title": "JPMorgan record date, $1.65 a share",
+   "detail": "Shares also trade without the dividend from this day; it is paid January 31.",
+   "src": 24
+  },
+  {
+   "date": "2027-01-07",
+   "exact": true,
+   "ticker": "PGR",
+   "type": "dividend",
+   "title": "Progressive record date, $10.25 a share",
+   "detail": "A $10.00 annual dividend plus $0.25 quarterly, both paid January 14.",
+   "src": 25
+  },
+  {
+   "date": "2027-01-11",
+   "exact": true,
+   "ticker": "BAC",
+   "type": "dividend",
+   "title": "Bank of America dividend record date",
+   "detail": "Holders on this date are paid on January 25.",
+   "src": 26
+  },
+  {
+   "date": "2027-01-14",
+   "exact": true,
+   "ticker": "JPM",
+   "type": "earnings",
+   "title": "JPMorgan fourth-quarter results",
+   "detail": "Opens earnings season; full 2027 guidance on lending income and costs sets the tone for all banks.",
+   "src": 27
+  },
+  {
+   "date": "2027-01-14",
+   "exact": true,
+   "ticker": "WFC",
+   "type": "earnings",
+   "title": "Wells Fargo fourth-quarter results",
+   "detail": "Shows whether about 11% loan growth is lasting and what it expects for 2027 lending income.",
+   "src": 28
+  },
+  {
+   "date": "2027-01-14",
+   "exact": true,
+   "ticker": "MS",
+   "type": "earnings",
+   "title": "Morgan Stanley fourth-quarter results",
+   "detail": "A read on deal fees and wealthy clients' appetite for risk after a rough December.",
+   "src": 29
+  },
+  {
+   "date": "2027-01-14",
+   "exact": true,
+   "ticker": "C",
+   "type": "earnings",
+   "title": "Citigroup fourth-quarter results",
+   "detail": "A large card lender, so its loss forecast is a check on consumer health.",
+   "src": 30
+  },
+  {
+   "date": "2027-01-15",
+   "exact": true,
+   "ticker": "BAC",
+   "type": "earnings",
+   "title": "Bank of America fourth-quarter results",
+   "detail": "Watch whether deal fees fell about 10% as it warned, and its 2027 lending income target.",
+   "src": 31
+  },
+  {
+   "date": "2027-01-19",
+   "exact": true,
+   "ticker": "GS",
+   "type": "earnings",
+   "title": "Goldman Sachs fourth-quarter results",
+   "detail": "The most exposed of the big banks to deals and trading; look for the size of the deal pipeline.",
+   "src": 32
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Fed rate decision (meeting January 26-27)",
+   "detail": "An increase is about 85% priced in; for banks, what matters is whether long-term yields rise with it.",
+   "src": 8
+  },
+  {
+   "date": "2027-01-27",
+   "exact": false,
+   "ticker": "PGR",
+   "type": "earnings",
+   "title": "PGR fourth-quarter results (estimated date)",
+   "detail": "December and full-year results show whether claims costs are still rising faster than prices. Date estimated from last year's release on January 28.",
+   "src": 33
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "V",
+   "type": "earnings",
+   "title": "V fiscal first-quarter results (estimated date)",
+   "detail": "The best single read on holiday card spending; outside calendars list January 26 or 28. Date estimated from last year's release on January 29.",
+   "src": 34
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "MA",
+   "type": "earnings",
+   "title": "MA fourth-quarter results (estimated date)",
+   "detail": "Confirms or questions Visa's read on spending and travel. Date estimated from last year's release on January 29.",
+   "src": 35
+  },
+  {
+   "date": "2027-03-01",
+   "exact": false,
+   "ticker": "BRK-B",
+   "type": "earnings",
+   "title": "BRK.B fourth-quarter results (estimated date)",
+   "detail": "Annual report and shareholder letter, with an update on cash and buybacks. Date estimated from last year's release on March 2.",
+   "src": 36
+  },
+  {
+   "date": "2027-03-17",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Fed rate decision (meeting March 16-17)",
+   "detail": "Futures lean toward a second 2027 increase by this meeting, at roughly 60%; the Fed also updates its forecasts.",
+   "src": 37
+  }
+ ],
+ "flags": [
+  {
+   "kind": "opportunity",
+   "title": "Bank prices say trouble, bank results do not",
+   "detail": "By one estimate, large bank stocks trade near 9.7 times expected profit, against a ten-year average near 12, while loan growth is the fastest since 2023 and loan quality is stable. Guidance on 2027 lending income and loan losses on January 14 to 19 would settle it.",
+   "src": [
+    38,
+    0,
+    7
+   ],
+   "weight": 8.4
+  },
+  {
+   "kind": "turning",
+   "title": "Insurance stocks near highs while profit per policy shrinks",
+   "detail": "The insurance index is up 10% in three months and only 5% below its November peak, but Progressive's November cost ratio worsened by 3.7 points and Berkshire's underwriting profit fell 43%. January 1 renewal prices and Progressive's next monthly report will show whether margins keep sliding.",
+   "src": [
+    11,
+    15,
+    22,
+    17
+   ],
+   "weight": 7.0
+  },
+  {
+   "kind": "risk",
+   "title": "Card lenders hinge on one bill",
+   "detail": "Consumer lender shares are 32% below their high even though Capital One's loss rate is lower than a year ago, because a 10% rate cap would cut deeply into what they earn on card loans. The outcome is close to yes-or-no: action in the new Congress decides it, not the credit data.",
+   "src": [
+    11,
+    10,
+    39,
+    9
+   ],
+   "weight": 6.4
+  },
+  {
+   "kind": "risk",
+   "title": "Private loan funds: fund values and market prices disagree",
+   "detail": "Listed private loan funds still value their loans at about 96% of cost, yet 26 of 45 trade below 70% of the value they report. Year-end valuations and Fitch's default rate (5.8% in November, down from 6.2%) will show whether the funds or the market is right.",
+   "src": [
+    3
+   ],
+   "weight": 7.3
+  }
+ ],
+ "sources": [
+  {
+   "title": "FDIC: Quarterly Banking Profile, third quarter 2026",
+   "url": "https://www.fdic.gov/news/speeches/2026/fdic-quarterly-banking-profile-third-quarter-2026",
+   "date": "2026-11"
+  },
+  {
+   "title": "Political.org: Fed board votes 4-3 to finalize bank capital overhaul",
+   "url": "https://political.org/2026/12/10/fed-board-votes-4-3-to-finalize-bank-capital-overhaul-handing-wall-street-a-long-sought-win/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Bank of America: third-quarter 2026 results, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000070858/000007085826000481/bac-09302026ex993.htm",
+   "date": "2026-10-14"
+  },
+  {
+   "title": "Reuters via Kitco: Private credit roundup, redemptions ease and loan stress rises",
+   "url": "http://www.kitco.com/news/off-the-wire/2026-12-24/private-credit-roundup-2026-closes-redemptions-ease-and-loan-stress",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "US Treasury: Daily Treasury par yield curve rates",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Reuters via Kitco: US bank stocks endure worst rout in decades as pitfalls multiply",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/us-bank-stocks-endure-worst-rout-decades-pitfalls-multiply",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "CNBC: Wall Street is growing wary of AI debt. Here's what it will still finance",
+   "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Nasdaq/Zacks: JPMorgan targets 2027 growth amid rising expenses",
+   "url": "https://www.nasdaq.com/articles/jpmorgan-targets-2027-growth-amid-rising-expenses-whats-ahead",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "InvestmentNews: PCE inflation gauge cools, but further rate hikes from Fed loom",
+   "url": "https://www.investmentnews.com/equities/pce-data-cools-but-further-rate-hikes-loom/268415",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Washington Times: Populist storm puts credit card interest rates in crosshairs of Congress and Trump",
+   "url": "https://www.washingtontimes.com/news/2026/dec/24/populist-storm-puts-exploitative-credit-card-interest-rates/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Capital One: November 2026 credit metrics, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000166/ex991november2026creditmet.htm",
+   "date": "2026-12"
+  },
+  {
+   "title": "Nasdaq US industry indexes, via FRED (St. Louis Fed)",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB3010",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Visa: fiscal fourth quarter 2026 earnings release, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001403161/000140316126000126/q42026earningsrelease.htm",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Mastercard: third quarter 2026 earnings release, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001141391/000114139126000122/ma09302026-exx991xearnings.htm",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Investing.com: Visa Q4 FY2026 slides, shares dip on outlook",
+   "url": "https://www.investing.com/news/company-news/visa-q4-fy2026-slides-13-revenue-growth-shares-dip-on-outlook-93CH-4977178",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Progressive: November 2026 results, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000080661/000008066126000393/pgr202611ex99earningsrelea.htm",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "sec-api.io: Berkshire Q3 2026, GEICO combined ratio 91.4% vs 84.3%",
+   "url": "https://sec-api.io/insights/berkshire-hathaway-brk-b-q3-2026-earnings-analysis-geico-combined-ratio-91-4-vs-84-3-bnsf-19-3-9-6bn-q3-buybacks-in-greg-abel-s-first-year-as-ceo",
+   "date": "2026-11"
+  },
+  {
+   "title": "Reinsurance News: property catastrophe rates expected to fall by at least 10% at January 1, 2027, reports KBW",
+   "url": "https://www.reinsurancene.ws/property-cat-xol-reinsurance-rates-expected-to-fall-by-at-least-10-at-1-1-2027-reports-kbw/",
+   "date": "2026"
+  },
+  {
+   "title": "Charles Schwab: November 2026 monthly activity highlights",
+   "url": "https://www.businesswire.com/news/home/20261214274654/en/Schwab-Reports-Monthly-Activity-Highlights",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Andra Markets: US consumer credit in 2026",
+   "url": "https://andramarkets.com/research/pdf/2026-272-consumer-credit.pdf",
+   "date": "2026-12"
+  },
+  {
+   "title": "Wells Fargo: third-quarter 2026 financial results",
+   "url": "https://www.wellsfargo.com/assets/pdf/about/investor-relations/earnings/third-quarter-2026-financial-results.pdf",
+   "date": "2026-10-13"
+  },
+  {
+   "title": "Goldman Sachs: Form 10-Q, third quarter 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000886982/000088698226000532/gs-20260930.htm",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Berkshire Hathaway: Form 10-Q, third quarter 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001067983/000119312526452412/brka-20260930.htm",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Quartz: Trump will work with Democrats to cap credit card interest rates at 10%",
+   "url": "https://qz.com/trump-democrats-cap-credit-card-interest-rates-112326",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "JPMorganChase declares common stock dividend",
+   "url": "https://www.jpmorganchase.com/ir/news/2026/jpmc-declares-common-stock-dividend-12-08",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Progressive announces dividend information and 2027 annual meeting record date",
+   "url": "https://investors.progressive.com/financials/financial-news-releases/news-details/2026/Progressive-Announces-Dividend-Information-And-2027-Annual-Meeting-Record-Date/default.aspx",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Bank of America declares fourth quarter 2026 stock dividends",
+   "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america-declares-fourth-quarter-2026-stock-dividends.html",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "JPMorganChase to host fourth-quarter and full-year 2026 earnings call",
+   "url": "https://jpmorganchaseco.gcs-web.com/news-releases/news-release-details/jpmorganchase-host-fourth-quarter-and-full-year-2026-earnings",
+   "date": "2026-12"
+  },
+  {
+   "title": "Wells Fargo: quarterly earnings dates",
+   "url": "https://www.wellsfargo.com/about/investor-relations/quarterly-earnings/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Morgan Stanley schedules fourth quarter and full-year 2026 investor call",
+   "url": "https://www.morganstanley.com/press-releases/morgan-stanley-schedules-4q-and-fy-2026-investor-call",
+   "date": "2026"
+  },
+  {
+   "title": "Citigroup call listed for January 14 in: Q4 2026 earnings season dates",
+   "url": "https://jorgai.com/blog/q4-2026-earnings-season-january-14-2027",
+   "date": "2026-12"
+  },
+  {
+   "title": "Bank of America: investor events and presentations",
+   "url": "https://investor.bankofamerica.com/events-and-presentations",
+   "date": "2026-12"
+  },
+  {
+   "title": "Goldman Sachs: conference call dates to announce 4Q25 and 2026 earnings results",
+   "url": "https://www.goldmansachs.com/pressroom/press-releases/2025/conference-call-dates-to-announce-4q25-and-2026-earnings-results",
+   "date": "2025-08"
+  },
+  {
+   "title": "SEC EDGAR: PGR filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0000080661.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: V filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0001403161.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: MA filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0001141391.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: BRK-B filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0001067983.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Oanda: US PCE inflation test amid hawkish Fed rate hike bets",
+   "url": "https://www.oanda.com/ca-en/skills-and-insights/education/market-commentary/chart-of-the-week/eur-usd-us-pce-fed-hikes-dec-2026/",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "The Private Banker: KBW Bank Index falls more than 20% below its August peak",
+   "url": "https://leprivatebanker.com/2026/12/12/kbw-bank-index-falls-more-than-20-below-its-august-peak-as-fed-hikes-and-new-capital-rules-fail-to-stem-the-slide/",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "Axios: Trump says he'd work with Democrats to cap credit card interest and fees",
+   "url": "https://www.axios.com/2026/11/21/trump-credit-cards-rates-warren",
+   "date": "2026-11-21"
+  }
+ ]
+}

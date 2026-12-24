@@ -1,6 +1,6 @@
 """Writes out/index.html (the page's body, used on Claude) and site/index.html (the same page as one self-contained file)."""
 import json, pathlib, re, html
-import narrative
+import narrative, corp
 SRC = pathlib.Path(__file__).resolve().parent; ROOT = SRC.parent; OUT = ROOT / "out"
 TABLES = json.load(open(OUT / "tables.json")); rows = lambda n: TABLES["tables"][n]
 L = {r["id"]: r for r in rows("latest")}
@@ -118,8 +118,6 @@ paths = [
 ("Stagflation", "Payrolls turn negative while core PCE stays above 3%", "Cash, gold, energy, staples", "Stocks and long bonds together, consumer discretionary"),
 ("Recession", "Claims pass 300,000, Sahm indicator reaches 0.50, junk spreads pass 6 points", "Long government bonds, defensive stocks", "Credit, cyclicals, commodities, banks"),
 ]
-late_start = [(r["rank_since"], r["indicator"]) for r in L.values() if int(r["rank_since"]) > 2008]
-since = ", ".join(f"{y} for {html.escape(n)}" for y, n in late_start)
 LV = [("Low", "Recessions have rarely followed."), ("Guarded", "Some warning signs. Most came to nothing."), ("Elevated", "Several strong indicators are flashing."), ("High", "A recession has usually been close or under way."), ("Severe", "A recession has almost always been under way.")]
 BANDS = rows("bands"); lvl = K["level_no"]
 def gauge():
@@ -139,26 +137,36 @@ def alert(scope):
 <p class="ei-cap ei-note">Recession odds: how often one was under way, or began in time, in the 100 past months most like this one</p>
 </div>'''
 RT = N["risk"]; PT = N["portfolio"]
+READ = lambda k: f'<div class="ei-read" data-draw="brief" data-key="{k}" data-source="brief"></div>'
+th = lambda f, t, c="": f'<th scope="col"{f' class="{c}"' if c else ""}{f' data-field="{f}"' if f else ""}>{t}</th>'
+BOARD = f'''<div class="ei-scroll"><table class="ei-t ei-all ei-board" data-source="sectors" data-row-key="id"><thead><tr>{th("", "Sector")}{th("stage", "Shares")}{th("m3", "3 months", "r")}{th("m12", "12 months", "r")}{th("off_high", "From high", "r")}{th("business", "Business")}{th("growth", "Sales growth", "r")}{th("", "Margin vs own past")}{th("", "Next results")}</tr></thead><tbody data-draw="board"></tbody></table></div>'''
 def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" data-scope="{scope}" data-source="drivers"></div>'
 
-primary = [("overview", "Overview"), ("risk", "Downturn risk"), ("models", "Recession models"), ("portfolio", "What to do")]
-tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="{"true" if a=="overview" else "false"}">{b}</button>'
-nav = f'<div class="ei-tabs ei-main">{"".join(tab(a, b) for a, b in primary)}</div><div class="ei-tabs">{"".join(tab(g[0], g[1]) for g in G)}</div>'
+SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models")]+[(g[0], g[1]) for g in G]),
+       ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]), ("portfolio", "What to do", [])]
+first = {"economy": "risk", "companies-all": "companies"}
+tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="false">{b}</button>'
+nav = '<div class="ei-tabs ei-main">'+"".join(f'<button type="button" class="ei-tab" data-section="{i}" data-go="{first.get(i, i)}" aria-pressed="{"true" if i == "overview" else "false"}">{n}</button>' for i, n, _ in SEC)+"</div>"
+nav += "".join(f'<div class="ei-tabs ei-sub-tabs" data-of="{i}" hidden>{"".join(tab(a, b) for a, b in ps)}</div>' for i, _, ps in SEC if ps)
 late_start = [(r["rank_since"], r["indicator"]) for r in L.values() if int(r["rank_since"]) > 2008]
 since = ", ".join(f"{y} for {html.escape(n)}" for y, n in late_start)
 
 ov = f'''<section class="ei-page" id="overview">
 {alert("ov")}
-<h2 class="ei-lead ei-after">{lead}</h2>
-<p class="ei-p">{fill(ovtext)}</p>
-<p class="ei-p ei-gap">{fill(RT[1])}</p>
+<h2 id="h-flags">Worth noticing</h2>
+<p class="ei-p">Places where something is turning, looks risky, or doesn’t add up, across the economy and US companies. Most important first.</p>
+<div data-draw="flags" data-scope="all" data-max="6" data-source="flags"></div>
+<div class="ei-read ei-big-read" id="claudes-read" data-draw="brief" data-key="overview" data-source="brief"></div>
 <h2 id="h-behind">What’s behind the risk score</h2>
 <p class="ei-p">Each of the 25 indicators is green, amber or red for recession risk, and counts in proportion to how well it has warned in the past. Choose a color to see what’s in it.</p>
 {colors("ov")}{driver_list("ov")}
 <p class="ei-links"><button type="button" class="ei-open" data-go="risk">See the full breakdown</button><button type="button" class="ei-open" data-go="portfolio">See what to do about it</button></p>
 <h2 id="h-key">Key numbers</h2>
+<p class="ei-p"><strong>{lead}.</strong> {fill(ovtext)}</p>
 <div class="ei-grid ei-tiles">{"".join(tile(i, t) for i, t in [("gdp","Real GDP growth"),("unrate","Unemployment"),("pce","Core PCE inflation"),("fed","Fed funds (upper)"),("y10","10-year Treasury"),("hy","Junk bond spread"),("spx","S&amp;P 500"),("oil","Oil (WTI)")])}</div>
-<h2 id="h-areas">The seven areas</h2>
+<h2 id="h-sectors">Company sectors</h2>
+{BOARD}
+<h2 id="h-areas">The economy by area</h2>
 <p class="ei-p">Calm, Watch and Stress describe pressure on growth or prices today. That is a wider question than recession risk: high inflation is Stress here even when a recession looks unlikely.</p>
 <div class="ei-areas">{"".join(f'<div class="ei-area"><div><h3>{g[1]}</h3><p>{g[3]}</p></div><div class="ei-counts">{counts(g[1])}</div><button type="button" class="ei-open" data-go="{g[0]}" aria-label="Open {g[1]}">Open</button></div>' for g in G)}</div>
 <h2 id="h-next">Next dates</h2>
@@ -186,6 +194,7 @@ famrows = "".join(f'<tr><th scope="row">{f}</th><td class="ei-barcell"><span cla
 risk_page = f'''<section class="ei-page" id="risk" data-long hidden>
 <h2 class="ei-lead">{RT[0]}</h2><p class="ei-p">{fill(RT[1])}</p>
 {alert("risk")}
+{READ("risk")}
 <h2 id="h-score">The score since 1978</h2>
 <p class="ei-p">Each past point uses only what had been published by then, though with today’s revised figures. It rose before or around the start of all six recessions, but it gave no warning before the pandemic in 2020, and it stayed high through 2022 and 2023 without a recession.</p>
 <div class="ei-card"><div class="ei-chart ei-tall" data-draw="chart" data-id="score" data-s="score" data-name="Downturn risk score" data-dec="0" data-levels="1" data-source="history"></div></div>
@@ -250,6 +259,7 @@ key = lambda name, on, now, words: f'<div class="ei-keybox" data-on="{on}"><span
 mixes = "".join(f'<button type="button" data-mix="{m}" aria-pressed="{"true" if m == "60 / 40" else "false"}">{m}</button>' for m in ("All stocks", "80 / 20", "60 / 40", "40 / 60"))
 portfolio_page = f'''<section class="ei-page" id="portfolio" data-long hidden>
 <h2 class="ei-lead">{PT[0]}</h2><p class="ei-p">{fill(PT[1])}</p>
+{READ("portfolio")}
 <h2 id="h-keys">Two keys, and both must turn</h2>
 <p class="ei-p">Recession risk alone is a poor reason to sell, and so is a falling market. Together they have marked the times when stocks lost the most.</p>
 <div class="ei-keys">{key("Key 1: recession risk", K["key_risk"], f'Score {rk("score")}, turns on at 20', "On when the downturn risk score is Guarded or above.")}{key("Key 2: market trend", K["key_trend"], f'{rk("trend_gap", "%", 1)} {"below" if K["key_trend"] == "On" else "above"} its 10-month average', f'On when the S&amp;P 500’s average for the month is below its average for the past ten months. The latest close is {rk("close_gap", "%", 1)} {"above" if K["close_above"] else "below"} that average{", so this key is close to turning" if K["close_gap"] < 1.5 else ""}.')}</div>
@@ -272,6 +282,45 @@ portfolio_page = f'''<section class="ei-page" id="portfolio" data-long hidden>
 {table("", ["Path", "You would see", "Tends to help", "Tends to hurt"], paths)}
 </section>'''
 
+# ---- Companies
+CI = rows("corp")[0]
+flags_ = lambda scope, n=99: f'<div data-draw="flags" data-scope="{scope}" data-max="{n}" data-source="flags"></div>'
+company_pages = f'''<section class="ei-page" id="companies" hidden>
+<h2 class="ei-lead">US companies at a glance</h2>
+{READ("companies")}
+<h2 id="h-cflags">Flags</h2>{flags_("companies", 8)}
+<h2 id="h-board">Sectors</h2>
+<p class="ei-p">“Shares” is where prices are in their cycle. “Business” is what the leading companies’ sales and margins are doing. When the two disagree, it’s worth a closer look.</p>
+{BOARD}
+<h2 id="h-rotation">Who is leading, and who is fading</h2>
+<p class="ei-p">Each dot is a sector. Right means it has been beating the market, up means its lead is growing. Sectors often move clockwise: they gain, lead, fade and fall behind. The tail shows the last four months, smoothed. Select one to open it.</p>
+<div class="ei-card"><div class="ei-chart ei-tall" data-draw="rotation" data-source="rotation"></div></div>
+<h2 id="h-options">What options markets expect</h2>
+<p class="ei-p">Option prices show how large a move traders are paying to protect against. They say nothing about direction. “Rank” compares today with the past five years: 0 is the calmest, 100 the most nervous.</p>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="options" data-row-key="id"><thead><tr>{th("name", "Options on")}{th("month_move", "Expected move in a month", "r")}{th("implied", "Yearly swing priced", "r")}{th("actual_3m", "Actual, last 3 months", "r")}{th("month_ago", "Priced a month ago", "r")}{th("rank", "Rank", "r")}{th("view", "Mood")}</tr></thead><tbody data-draw="options"></tbody></table></div>
+<h2 id="h-forecasts">What economists, the Fed and markets expect for {CI["forecast_year"]}</h2>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="forecasts" data-row-key="id"><thead><tr>{th("what", "")}{th("latest", "Now", "r")}{th("economists", "Economists", "r")}{th("fed", "Fed officials", "r")}{th("market", "Bond market", "r")}</tr></thead><tbody data-draw="forecasts"></tbody></table></div>
+<p class="ei-src ei-gap">Economists: middle forecast in the Philadelphia Fed’s survey, {CI["survey"]}, averaged over the year (inflation is fourth quarter on fourth quarter; the rate is the 3-month Treasury bill). Fed: middle projection for the end of the year. Bond market: the one-year rate a year from now, and ten-year inflation, implied by Treasury yields.</p>
+</section>
+<section class="ei-page" id="cycles" hidden>
+<h2 class="ei-lead">Where every industry is in its cycle</h2>
+<p class="ei-p">Two cycles run side by side. Share prices move first and often wrongly; business results move later and tell you what is really happening. A dot marks an industry that changed stage this month.</p>
+<h2 id="h-stages">Share prices</h2><div class="ei-stagegrid" data-draw="stages" data-source="industries"></div><p class="ei-src ei-gap">The figure is the change over three months.</p>
+<h2 id="h-biz">Business results</h2><div class="ei-stagegrid six" data-draw="bizstages" data-source="industries"></div><p class="ei-src ei-gap">The figure is sales growth on a year ago. Only industries whose leading companies are tracked here.</p>
+<h2 id="h-record">Does the stage tell you what happens next?</h2>
+<p class="ei-p">Mostly not, and it’s better to know that. These are the results a year later for every industry since 2004 (prices) and 2012 (business). Price stages have been close to a coin toss. The one that has held up in both halves is <strong>peak profits</strong>: industries whose margins were near the top of their own range went on to lag the market more often than not.</p>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="stage_record" data-row-key="id"><thead><tr>{th("stage", "Stage")}{th("kind", "Cycle")}{th("beat", "Beat the market", "r")}{th("beat_early", "Before 2019", "r")}{th("beat_late", "Since 2019", "r")}{th("typical", "Typical gap", "r")}{th("bad", "Worst tenth", "r")}{th("cases", "Months tested", "r")}</tr></thead><tbody data-draw="record"></tbody></table></div>
+<p class="ei-src ei-gap">“Beat the market” is how often the industry did better than the US market over the next 12 months. “Typical gap” is the middle result against the market. “Worst tenth” is the return that a tenth of cases fell short of. Months overlap and industries move together, so there are far fewer independent cases than the count suggests. The companies are today’s leaders, which flatters the past.</p>
+</section>
+<section class="ei-page" id="calendar" hidden>
+<h2 class="ei-lead">What’s coming up</h2>
+<p class="ei-p">Company results, drug decisions, economic reports and other dated events for the next six months. “Expected” dates are estimated from past years or from company guidance, and can move.</p>
+<div class="ei-mix"><div class="ei-range" role="group" aria-label="Kind of event">{"".join(f'<button type="button" data-cal="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in (("all", "Everything"), ("earnings", "Results"), ("medicine", "FDA and trials"), ("economy", "Economy"), ("dividend", "Dividends"), ("other", "Other")))}</div></div>
+<div data-draw="events" data-scope="all" data-source="events"></div>
+</section>'''+"".join(f'''<section class="ei-page" id="s-{i}" hidden><div data-draw="sectorhead" data-key="{i}" data-source="sectors notes"></div>
+<h2 id="h-flags-{i}">Flags</h2>{flags_(i, 6)}<div class="ei-sector" data-draw="sector" data-key="{i}" data-source="industries companies notes history"></div>
+<h2 id="h-events-{i}">Coming up</h2><div data-draw="events" data-scope="{i}" data-source="events"></div></section>''' for i in corp.SECTORS)
+
 # ---- extra cards for the area pages
 Q = F["gdp_quarters"]; ql = lambda d: f"Q{(int(d[5:7])-1)//3+1} {d[:4]}"
 growth_extra = f'''<article class="ei-card" id="card-implied" data-embeddable><div class="ei-top"><h3>GDP from monthly data</h3></div><p class="ei-def">Growth implied by the business cycle index, against the official figure</p><div class="ei-big">{rk("gdp_implied", "%", 1)}</div>
@@ -293,21 +342,20 @@ def world_extra():
 missing = f"The World Bank has no {Y} inflation figure for the US yet." if F["us_inflation_missing"] else ""
 wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual figures, percent. For the euro area and World rows, inflation is the median across member countries, so it differs from the published euro area rate. {missing}</p>
 <div class="ei-scroll"><table class="ei-t ei-all" data-source="world" data-row-key="economy"><thead><tr><th scope="col" data-field="economy">Economy</th><th scope="col" class="r" data-field="growth_{Y-1}">Growth {Y-1}</th><th scope="col" class="r" data-field="growth_{Y}">Growth {Y}</th><th scope="col" class="r" data-field="inflation_{Y-1}">Inflation {Y-1}</th><th scope="col" class="r" data-field="inflation_{Y}">Inflation {Y}</th><th scope="col" class="r" data-field="unemployment_{Y}">Unemployment {Y}</th></tr></thead><tbody data-draw="world"></tbody></table></div>'''
-pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div><div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
+pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text()
-SETS = {"latest": "Newest value of each indicator", "world": "Annual figures by economy", "fedproj": "Fed projections", "calendar": "Upcoming dates", "risk": "The risk score today", "drivers": "The indicators in the risk score", "models": "Recession models", "episodes": "Every model signal", "bands": "What followed each risk level", "summary": "Combined records", "cycle": "This cycle against earlier ones", "rules": "Two-key rule results", "states": "Results by case", "falls": "Largest falls", "gdpparts": "Parts of GDP", "shape": "Treasury yields by maturity"}
-assert set(SETS) == set(TABLES["tables"]), set(SETS) ^ set(TABLES["tables"])
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text())
+SETS = {n: n.replace("_", " ").capitalize() for n in TABLES["tables"]}
 loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
 js = loaders + "\n" + js
 out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard">
 <link rel="stylesheet" href="page.css">
 <div class="ei">
-<header><h1>US economic indicators</h1><p class="ei-sub">How the economy is doing, how close a downturn looks, and what to do about it. Updated {built}.</p></header>
+<header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{portfolio_page}{pages}
-<footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED.</footer>
+{ov}{risk_page}{models_page}{portfolio_page}{pages}{company_pages}
+<footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''
 for n, t in (("index.html", out), ("page.css", css), ("page.js", js)): (OUT / n).write_text(t)
@@ -319,7 +367,7 @@ files = dict(tables=json.load(open(OUT / "tables.json")), history=json.load(open
 safe = lambda t: t.replace("</", "<\\/")
 SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
 (SITE / "index.html").write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US economic indicators</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US economy and markets</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
 <style>{(SRC/"site.css").read_text()}</style></head><body><main id="dash-root">{body}</main>
 <script>{(ROOT/"vendor/d3.min.js").read_text()}</script>

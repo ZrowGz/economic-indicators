@@ -1,0 +1,847 @@
+{
+ "id": "tech",
+ "written": "2026-12-24",
+ "headline": "Record chip profits, but prices, funding and export rules cloud the outlook",
+ "read": "Chip companies are reporting the best numbers in their history, while their shares say the best part is ending. Semiconductor stocks are 33% below their June 22 high and chip equipment is 55% below its June 30 high, although both are still up over 12 months. My read is that three worries explain the gap, and none of them shows up in last quarter's results: day-to-day memory prices have started to fall, the big cloud companies together now spend more on capital projects than their operations bring in, and Congress has passed a bill that would limit equipment sales to China. The results are not in dispute; how long they last is. Software has gone the other way, up 24% in six months, because its problem (fear that AI replaces it) has eased while its sales growth held steady.",
+ "doing": "Nvidia's sales rose 103% to $115.8 billion in the quarter to October 25, and it guided to about $130 billion next, with gross margin (sales left after production costs) falling to 71-72% from 74.8%. Micron's sales rose 366% to $63.6 billion with an 83% operating margin, and it guided to about $68 billion for the quarter ending around early March. Broadcom's sales rose 97% to $35.4 billion, and it raised its AI revenue target for fiscal 2027 to $125 billion from $115 billion. Applied Materials' sales rose 53% to $10.4 billion and Lam Research's rose 54% to $8.2 billion, with both guiding higher. Microsoft's sales rose 19% to $92.3 billion with its Azure cloud unit up 48%, while Oracle's rose 38% to $22.1 billion. Apple's sales rose 12% to $114.5 billion, but it warned that costlier memory chips will pull its margin down this quarter.",
+ "tailwinds": [
+  {
+   "text": "Cloud companies plan to spend more in 2027: Alphabet says its capital spending will rise significantly and Amazon says meaningfully more than about $220 billion this year, though neither has given a 2027 figure.",
+   "src": 0
+  },
+  {
+   "text": "Memory makers have more signed business than in past cycles: Micron has about $172 billion of contracted future sales and $41 billion of customer commitments, mostly cash deposits.",
+   "src": 1
+  },
+  {
+   "text": "Industry body SEMI expects chip equipment sales to grow from about $182 billion in 2026 to $240 billion in 2027 and $279 billion in 2028.",
+   "src": 2
+  },
+  {
+   "text": "AI server demand is still outrunning supply: Dell booked $60.2 billion of AI orders in one quarter and holds a record $132.3 billion backlog.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "Day-to-day (spot) prices of NAND flash (storage memory) have fallen more than 20%, and research firm TrendForce expects contract prices, still rising this quarter, to slip 0-5% in the first quarter as Chinese cloud firms cut orders.",
+   "src": [
+    74,
+    75
+   ]
+  },
+  {
+   "text": "Day-to-day (spot) prices for DDR5 memory chips have fallen 17% since late October to about $51, slightly below the November price that large buyers pay under contract.",
+   "src": 5
+  },
+  {
+   "text": "Congress has passed a bill that tightens AI chip exports to China and pushes allies to limit chipmaking equipment sales there, and President Trump said on December 24 that he will sign it.",
+   "src": 6
+  },
+  {
+   "text": "Customers are holding far more stock than a year ago: Dell's inventories rose to $29.4 billion from $6.9 billion, likely reflecting both dearer parts and a bigger order backlog.",
+   "src": 7
+  }
+ ],
+ "watch": [
+  {
+   "text": "Signature of the export bill, then the list of restricted equipment and factories, which Commerce and State would owe by about March 2027; Lam got 35% of its September-quarter sales from China.",
+   "src": 8
+  },
+  {
+   "text": "DRAM contract prices for January to March: TrendForce expects a slight further rise, so an outright fall would show the turn has spread from NAND to the larger memory market.",
+   "src": 9
+  },
+  {
+   "text": "Lam Research's call around January 27: it said in October that 2027 spending on wafer factory equipment would top $200 billion, up from the mid-$150 billions, so a cut to that figure would back the stock market's view.",
+   "src": 10
+  },
+  {
+   "text": "Late-January cloud results: capital spending at Alphabet, Amazon, Meta and Microsoft was $202 billion last quarter, and any firm 2027 number below that $800 billion yearly pace would matter for every chip supplier.",
+   "src": 11
+  },
+  {
+   "text": "Micron's March report: it guided to about $68 billion of sales and an 87% gross margin; in 2018 and 2022 its shares hit bottom within about a week of a guide for sales to fall by a fifth or more.",
+   "src": 12
+  }
+ ],
+ "cycle": {
+  "AI chips": {
+   "stage": "late",
+   "why": "Sales are still doubling and Nvidia's guidance is higher, but its next quarter has 14 weeks instead of 13, so the guided 12% rise is only about 4% per week, and its gross margin is guided down about three points. Broadcom's margin is slipping too as AI products take a bigger share. Firm 2027 spending numbers from cloud companies would confirm there is more to come; cut or delayed orders would point to a peak.",
+   "src": [
+    13,
+    14,
+    0
+   ]
+  },
+  "Memory and storage": {
+   "stage": "peaking",
+   "why": "One benchmark NAND contract price fell 8% in November, DRAM spot prices have slipped below contract prices and Micron's operating margin is a record 83%, though average contract prices are still rising this quarter and Seagate's 2027 hard drives are sold out. The evidence does not support a rising P/E as a sell sign: Micron stood near 27 times trailing earnings at the end of 2025, before its shares quadrupled, and near 27 times again at its June 25 record, before a 36% fall (my calculation). A low P/E is a caution, not a timer: it was about 7 at the May 2018 peak and 2 at that December's low, and for much of 2023 Micron had no P/E at all because it was losing money, yet its shares rose 71% that year. My read is that price direction is the better guide: a fall in DRAM contract prices or lower Micron sales guidance would confirm a peak, and increases lasting through mid-2027 would disprove it.",
+   "src": [
+    15,
+    5,
+    9,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ]
+  },
+  "Chip equipment": {
+   "stage": "late",
+   "why": "Orders and guidance are still rising: Applied Materials expects equipment spending to grow more than 30% in 2027, and SEMI forecasts slower 16% growth in 2028. The shares have more than halved on fears that 2027 will be the high point, that memory makers will cut NAND expansion, and that China sales face new limits. Lower 2027 forecasts in the late-January reports would confirm that; repeated or higher ones would disprove it.",
+   "src": [
+    27,
+    2,
+    28,
+    29
+   ]
+  },
+  "Software": {
+   "stage": "mid",
+   "why": "Shares have recovered 24% in six months but are still 14% below their October 2025 high. Growth at the large business-software makers is steady at best: ServiceNow's subscription sales rose 21%, while Salesforce guided to slower growth in contracted sales. Strong January guidance would confirm the recovery; more warnings like Salesforce's would undercut it.",
+   "src": [
+    30,
+    31
+   ]
+  },
+  "Hardware": {
+   "stage": "late",
+   "why": "Dell's sales doubled and Arista targets 38-40% growth in 2027, so AI equipment demand is strong. But memory costs are squeezing margins, Apple has guided its gross margin down to 45-46% from 47.9%, and stockpiles are climbing at Dell and Apple. Inventories rising while orders slow would be the warning sign; easing memory costs would help margins.",
+   "src": [
+    3,
+    32,
+    33,
+    7,
+    34
+   ]
+  }
+ },
+ "companies": {
+  "NVDA": {
+   "line": "Sales rose 103% to $115.8 billion and guidance is about $130 billion, but gross margin is guided to 71-72% from 74.8% while its new Rubin systems start shipping. CEO Jensen Huang resigned on November 12 and was reinstated on November 23, and the board set up a committee to investigate the circumstances.",
+   "src": 35
+  },
+  "AVGO": {
+   "line": "AI chip sales rose 245% to $22.3 billion, and the fiscal 2027 AI revenue target is now $125 billion. The cost is a thinner gross margin, 73% last quarter and guided to about 71%.",
+   "src": 14
+  },
+  "AMD": {
+   "line": "Sales rose 45% to $13.4 billion, with data center sales up 97% to $8.5 billion as its MI450 AI chips launched. PC and gaming sales fell 8%.",
+   "src": 36
+  },
+  "INTC": {
+   "line": "Sales rose 21% to $16.5 billion, but the shares fell 29% on October 30 after it guided to only $15-16 billion for the fourth quarter. It expects PC unit sales to fall about 12% in 2026 and 10% in 2027.",
+   "src": 37
+  },
+  "MU": {
+   "line": "Sales rose 366% to $63.6 billion and it says supply will stay tight through 2028. At $771 the shares are 36% below their June 25 record close and cost about 7 times trailing earnings and about 4 times forecast earnings.",
+   "src": 38
+  },
+  "SNDK": {
+   "line": "Sales rose 378% to $11.0 billion, with 80% operating margin, but it is the most exposed if NAND prices fall and trades about 70% below its June high. It costs about 5.6 times trailing and 3 times forecast earnings; the shares were split 8-for-1 on November 20.",
+   "src": 22
+  },
+  "WDC": {
+   "line": "Sales rose 55% to $4.4 billion and it guided to about $5.1 billion with a 60-61% gross margin. It costs about 14 times trailing and 13 times forecast earnings, but nearly 28 times on Morningstar's normalized earnings, which strip out unusual items.",
+   "src": 39
+  },
+  "STX": {
+   "line": "Sales rose 61% to $4.2 billion, and its finance chief said on December 9 that 2027 output is fully allocated at set prices. It costs about 32 times trailing and 13 times forecast earnings, so buyers already expect profits to more than double.",
+   "src": 16
+  },
+  "AMAT": {
+   "line": "Sales rose 53% to a record $10.4 billion, and it guided to about $11.1 billion. It plans to double its systems output by 2028, a large bet on demand lasting.",
+   "src": 40
+  },
+  "LRCX": {
+   "line": "Sales rose 54% to $8.2 billion with a 40% operating margin. China was 35% of sales, so the new export bill matters, and Lam already expects that share to fall this quarter.",
+   "src": 41
+  },
+  "KLAC": {
+   "line": "Sales rose 29% to $4.1 billion, the slowest of the three big US toolmakers. It also expects factory equipment spending above $200 billion in 2027.",
+   "src": 42
+  },
+  "MSFT": {
+   "line": "Azure grew 48% and is guided to 49-50% growth this quarter. Capital spending was $45.2 billion including leases, still covered by cash from operations, unlike at Amazon or Alphabet.",
+   "src": 43
+  },
+  "ORCL": {
+   "line": "Sales rose 38% to $22.1 billion, but free cash flow was minus $24.4 billion for the quarter as it builds data centers. Contracted future sales fell to $638 billion from $664 billion, partly because new US rules forced it to cancel some contracts.",
+   "src": 44
+  },
+  "CRM": {
+   "line": "Sales rose 13% to $11.6 billion, but it guided to about 10% growth in contracted sales for the coming year, down from 15% (both before currency effects).",
+   "src": 31
+  },
+  "NOW": {
+   "line": "Subscription sales rose 21% to $3.99 billion and it raised its full-year outlook. It guided to about $4.25 billion for the fourth quarter.",
+   "src": 30
+  },
+  "PLTR": {
+   "line": "Sales rose 96% to $2.3 billion, with US commercial sales up 148%, and it raised its 2026 sales guidance to about $8.53 billion. Growth has sped up in each of the last four quarters.",
+   "src": 45
+  },
+  "AAPL": {
+   "line": "Sales rose 12% to $114.5 billion, but gross margin is guided to 45-46% from 47.9%, mainly because of memory costs. Inventories have reached $14.5 billion, from $5.7 billion a year earlier.",
+   "src": 33
+  },
+  "DELL": {
+   "line": "Sales rose 103% to $54.9 billion with AI servers up 291%, and it raised full-year sales guidance to $202 billion. The risk is stockpiles: inventories are $29.4 billion against $6.9 billion a year ago.",
+   "src": 3
+  },
+  "ANET": {
+   "line": "Sales rose 58% to $3.7 billion, and it targets 38-40% growth in 2027. Management says long-term supply deals cover the memory and chips it needs.",
+   "src": 32
+  }
+ },
+ "events": [
+  {
+   "date": "2026-12-28",
+   "exact": true,
+   "ticker": "MU",
+   "type": "dividend",
+   "title": "Micron dividend record date ($0.15 a share)",
+   "detail": "Holders on this date are paid on January 13; most calendars also list it as the ex-dividend date.",
+   "src": 46
+  },
+  {
+   "date": "2027-01-05",
+   "exact": true,
+   "ticker": "AMD",
+   "type": "product",
+   "title": "AMD press conference at CES",
+   "detail": "New PC and graphics products, in a year when PC demand is expected to shrink.",
+   "src": 47
+  },
+  {
+   "date": "2027-01-06",
+   "exact": true,
+   "ticker": null,
+   "type": "product",
+   "title": "CES technology show opens (to January 9)",
+   "detail": "Nvidia, AMD and PC makers show new products; Nvidia had not confirmed a keynote on the official schedule.",
+   "src": 48
+  },
+  {
+   "date": "2027-01-14",
+   "exact": false,
+   "ticker": null,
+   "type": "earnings",
+   "title": "TSMC fourth-quarter results",
+   "detail": "The largest contract chipmaker's 2027 spending plan is an early guide to AI chip and equipment demand; date is an estimate.",
+   "src": 49
+  },
+  {
+   "date": "2027-01-27",
+   "exact": false,
+   "ticker": "LRCX",
+   "type": "earnings",
+   "title": "Lam Research December-quarter results",
+   "detail": "Expected to update its forecast of more than $200 billion of 2027 equipment spending; date is an estimate.",
+   "src": 50
+  },
+  {
+   "date": "2027-01-27",
+   "exact": false,
+   "ticker": "MSFT",
+   "type": "earnings",
+   "title": "Microsoft fiscal Q2 results",
+   "detail": "Azure is guided to 49-50% growth, and capital spending is expected to top $50 billion; date is an estimate.",
+   "src": 51
+  },
+  {
+   "date": "2027-01-27",
+   "exact": false,
+   "ticker": "STX",
+   "type": "earnings",
+   "title": "Seagate December-quarter results",
+   "detail": "Tests whether hard drive prices are still rising; placed on last year's January 27 date, not yet announced.",
+   "src": 52
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "AAPL",
+   "type": "earnings",
+   "title": "Apple holiday-quarter results",
+   "detail": "Shows how much memory costs are cutting margins, guided to 45-46%; date is an estimate.",
+   "src": 53
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "SNDK",
+   "type": "earnings",
+   "title": "Sandisk fiscal Q2 results",
+   "detail": "First report since a benchmark NAND contract price fell; it guided to $12.2-12.6 billion of sales; date is an estimate.",
+   "src": 54
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "INTC",
+   "type": "earnings",
+   "title": "Intel fourth-quarter results",
+   "detail": "Follows a 29% one-day fall on its last guidance; expected in late January, with no date set.",
+   "src": 55
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "NOW",
+   "type": "earnings",
+   "title": "ServiceNow fourth-quarter results",
+   "detail": "Its 2027 guidance is a test of the software recovery; expected in late January, with no date set.",
+   "src": 56
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "WDC",
+   "type": "earnings",
+   "title": "Western Digital fiscal Q2 results",
+   "detail": "Guided to about $5.1 billion of sales; placed near last year's January 29 date, not yet announced.",
+   "src": 57
+  },
+  {
+   "date": "2027-02-01",
+   "exact": false,
+   "ticker": "PLTR",
+   "type": "earnings",
+   "title": "Palantir fourth-quarter results",
+   "detail": "First 2027 guidance after growth reached 96%; placed near last year's February 2 date, not yet announced.",
+   "src": 58
+  },
+  {
+   "date": "2027-02-02",
+   "exact": false,
+   "ticker": "AMD",
+   "type": "earnings",
+   "title": "AMD fourth-quarter results",
+   "detail": "Shows how fast its MI450 AI systems are shipping; date is an estimate.",
+   "src": 59
+  },
+  {
+   "date": "2027-02-17",
+   "exact": true,
+   "ticker": "ORCL",
+   "type": "policy",
+   "title": "License deadline for overseas access to AI chips",
+   "detail": "Data centers renting advanced AI chips to Chinese-headquartered customers need a US license by about this date; the rule already cost Oracle contracts.",
+   "src": 60
+  },
+  {
+   "date": "2027-02-18",
+   "exact": false,
+   "ticker": "AMAT",
+   "type": "earnings",
+   "title": "Applied Materials January-quarter results",
+   "detail": "Guided to about $11.1 billion of sales; watch for changes to its 2027 growth forecast; date is an estimate.",
+   "src": 61
+  },
+  {
+   "date": "2027-02-24",
+   "exact": false,
+   "ticker": "NVDA",
+   "type": "earnings",
+   "title": "Nvidia fiscal Q4 results",
+   "detail": "Guided to about $130 billion of sales in a 14-week quarter; the first guidance for the next fiscal year matters most; date is an estimate.",
+   "src": 62
+  },
+  {
+   "date": "2027-02-24",
+   "exact": false,
+   "ticker": "CRM",
+   "type": "earnings",
+   "title": "Salesforce fiscal Q4 results",
+   "detail": "Tests the guide for contracted sales growth to slow to about 10%; placed near last year's February 25 date, not yet announced.",
+   "src": 63
+  },
+  {
+   "date": "2027-02-25",
+   "exact": false,
+   "ticker": "DELL",
+   "type": "earnings",
+   "title": "Dell fiscal Q4 results",
+   "detail": "Watch whether its $132.3 billion AI backlog and $29.4 billion of inventories turn into sales; expected in late February, with no date set.",
+   "src": 56
+  },
+  {
+   "date": "2027-03-03",
+   "exact": false,
+   "ticker": "AVGO",
+   "type": "earnings",
+   "title": "Broadcom fiscal Q1 results",
+   "detail": "Guided to $38.7 billion of sales, including $26 billion from AI chips; placed near last year's March 4 date, not yet announced.",
+   "src": 64
+  },
+  {
+   "date": "2027-03-10",
+   "exact": false,
+   "ticker": "ORCL",
+   "type": "earnings",
+   "title": "Oracle fiscal Q3 results",
+   "detail": "Watch cash burn and contracted future sales; placed on last year's March 10 date, not yet announced.",
+   "src": 65
+  },
+  {
+   "date": "2027-03-15",
+   "exact": true,
+   "ticker": "NVDA",
+   "type": "product",
+   "title": "Nvidia GTC conference, San Jose (to March 18)",
+   "detail": "Nvidia's main event for new AI chips and product plans.",
+   "src": 66
+  },
+  {
+   "date": "2027-03-17",
+   "exact": false,
+   "ticker": "MU",
+   "type": "earnings",
+   "title": "Micron fiscal Q2 results",
+   "detail": "Guided to about $68 billion of sales; a lower next-quarter guide would be the clearest sign the memory cycle has turned; date is an estimate.",
+   "src": 67
+  }
+ ],
+ "flags": [
+  {
+   "kind": "turning",
+   "title": "Flash memory prices are starting to turn while profits sit at records",
+   "detail": "Micron's sales are at a record and Sandisk's rose 378%. But the contract price of one older type of flash fell 8% in November, its first drop in 23 months, day-to-day prices are down more than 20%, and TrendForce expects every type to be falling by the second quarter. Sandisk's $93.9 billion of long-term contracts will show whether signed deals hold when market prices fall; its late-January report is the first test.",
+   "src": [
+    74,
+    15,
+    4,
+    68
+   ],
+   "weight": 8.5
+  },
+  {
+   "kind": "risk",
+   "title": "Low P/Es on memory stocks are not proof of value",
+   "detail": "Micron at 7 times trailing earnings looks cheap, but Morgan Stanley's count, reported secondhand, has memory shares peaking about four months before profits in 2008 and 2012 and about eight months before in 2018. If the June 25 high was the peak, that pattern would put top earnings between October 2026 and February 2027; contract price increases lasting well into 2027 would break it.",
+   "src": [
+    20,
+    69,
+    17,
+    18
+   ],
+   "weight": 7.4
+  },
+  {
+   "kind": "opportunity",
+   "title": "Equipment shares halved while spending forecasts went up",
+   "detail": "Chip equipment stocks are 55% below their June high, yet SEMI raised its forecasts in December and now sees 2027 sales up about 32%. Either the shares have fallen too far or the forecasts are too high; the late-January guidance from Lam and KLA and the final terms of the China bill should settle it.",
+   "src": [
+    2,
+    10,
+    6
+   ],
+   "weight": 7.8
+  },
+  {
+   "kind": "risk",
+   "title": "Cloud giants now spend more than their operations bring in",
+   "detail": "Alphabet, Amazon, Meta and Microsoft together spent $202 billion on capital projects last quarter against $176 billion of cash from operations, the first shortfall in at least six quarters, while plans for 2027 are higher still. That means drawing down cash or borrowing, so rising credit costs or a trimmed budget in the late-January reports would hit chip demand first.",
+   "src": [
+    70,
+    11,
+    71,
+    72,
+    73
+   ],
+   "weight": 9.2
+  }
+ ],
+ "sources": [
+  {
+   "title": "Luminix: AI capex 2027, what Big Tech has committed",
+   "url": "https://www.useluminix.com/reports/industry-analysis/ai-capex-2027-what-is-committed",
+   "date": ""
+  },
+  {
+   "title": "Micron: Fiscal Q1 2027 prepared remarks",
+   "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "SEMI: Global equipment sales projected to reach $279 billion in 2028",
+   "url": "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Dell: Third quarter fiscal 2027 results",
+   "url": "https://investors.delltechnologies.com/news-events/press-releases/detail/1665/dell-technologies-delivers-third-quarter-fiscal-2027-financial-results",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "VoltGrid News: TrendForce sees NAND contract prices down 0-5% in 1Q27",
+   "url": "https://voltgridnews.com/story/trendforce-nand-price-forecast-0-5-fall-in-1q27-as-china-cuts-ssd",
+   "date": ""
+  },
+  {
+   "title": "Seoul Economic Daily: DDR5 spot prices fall below contract price",
+   "url": "https://en.sedaily.com/business/2026/12/22/ddr5-spot-prices-slide-17-percent-in-two-months-falling",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "NBC News: Trump will sign export controls bill despite reservations",
+   "url": "https://www.nbcnews.com/business/economy/trump-sign-export-controls-bill-reservations-rcna616312",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC: Dell reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001571996.json",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "CNAS: The bill to control chipmaking equipment (timetable)",
+   "url": "https://www.cnas.org/publications/commentary/cnas-insights-matching-policy-to-strategy-the-bill-to-control-chipmaking-equipment",
+   "date": ""
+  },
+  {
+   "title": "Igor's Lab: TrendForce update on NAND and DRAM contract prices",
+   "url": "https://www.igorslab.de/en/trendforce-nand-flash-prices-fall-dram-market-ease-2027/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Benzinga: Lam Research September quarter call transcript",
+   "url": "https://www.benzinga.com/news/26/10/62514820/lam-research-q1-2027-earnings-call-transcript",
+   "date": ""
+  },
+  {
+   "title": "SEC: Amazon reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "24/7 Wall St. via Yahoo Finance: Micron's P/E and guidance at its last two bottoms",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/micron-trades-near-10x-earnings-183523305.html",
+   "date": ""
+  },
+  {
+   "title": "Nvidia: Financial results for third quarter fiscal 2027",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Investing.com: Broadcom Q4 2026 earnings call transcript",
+   "url": "https://in.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-5749875",
+   "date": ""
+  },
+  {
+   "title": "Shattered: NAND contract price falls 8%, first drop in 23 months",
+   "url": "https://shattered.io/nand-contract-price-falls-8-percent-first-drop-23-months-pc-dram-record-dec-3/",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Digital Today: Seagate sells out 2027 data centre hard drive supply",
+   "url": "https://www.digitaltoday.co.kr/en/view/139008/seagate-sells-out-2027-data-center-hdd-supply-as-ai-demand-extends-shortage",
+   "date": ""
+  },
+  {
+   "title": "SEC: Micron reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Macrotrends: Micron stock price history (record close, year-end closes)",
+   "url": "https://www.macrotrends.net/stocks/charts/MU/micron-technology/stock-price-history",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Theta Research: Micron, anatomy of past cycle peaks",
+   "url": "https://www.theta.md/research/mu-cycle-peak-anatomy",
+   "date": ""
+  },
+  {
+   "title": "KuCoin News: Morgan Stanley on memory shares peaking months before earnings",
+   "url": "https://www.kucoin.com/news/flash/morgan-stanley-warns-of-storage-stock-valuation-trap-amid-ai-driven-cycle",
+   "date": ""
+  },
+  {
+   "title": "Zacks via Yahoo Finance: Micron, Sandisk, Seagate and Western Digital (forward P/E)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-analyst-blog-highlights-micron-134500459.html",
+   "date": ""
+  },
+  {
+   "title": "StockAnalysis: Sandisk price and P/E",
+   "url": "https://stockanalysis.com/stocks/sndk/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "StockAnalysis: Western Digital price and P/E",
+   "url": "https://stockanalysis.com/stocks/wdc/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "StockAnalysis: Seagate price and P/E",
+   "url": "https://stockanalysis.com/stocks/stx/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Western Digital: Fiscal first quarter 2027 results (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000106040/000162828026066882/a4ex991-pressreleaseq127.htm",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "StockTitan: Seagate fiscal first quarter 2027 results",
+   "url": "https://www.stocktitan.net/articles/seagate-q1-fiscal-2027-earnings-storage-flat-prices-up",
+   "date": ""
+  },
+  {
+   "title": "24/7 Wall St.: Applied Materials' 2027 equipment forecast",
+   "url": "https://247wallst.com/investing/2026/12/03/chip-equipment-stocks-just-got-a-big-2027-forecast-from-applied-materials/",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "TechPowerUp: NAND makers reconsider capacity expansion",
+   "url": "https://www.techpowerup.com/355720/nand-flash-giants-reconsider-capacity-expansion-as-prices-continue-to-fall",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "CNBC: Chip stocks fall after House passes export control bill",
+   "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "ServiceNow: Third quarter 2026 financial results",
+   "url": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-Reports-Third-Quarter-2026-Financial-Results/default.aspx",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Salesforce: Third quarter fiscal 2027 results (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Benzinga: Arista Q3 2026 earnings call transcript",
+   "url": "https://www.benzinga.com/news/26/11/62848727/arista-networks-q3-2026-earnings-call-transcript",
+   "date": ""
+  },
+  {
+   "title": "The Motley Fool: Apple fiscal Q4 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/02/apple-aapl-q4-2026-earnings-call-transcript/",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "SEC: Apple reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "Nvidia: Press release on CEO reinstatement (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "AMD: Third quarter 2026 financial results (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "Tech Insider: Intel falls on weak Q4 outlook and PC slump",
+   "url": "https://tech-insider.org/intel-plunges-25-q4-guidance-15-16-billion-pc-slump-2026/",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Micron: Record results for the first quarter of fiscal 2027 (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Morningstar: Western Digital quote (normalized P/E)",
+   "url": "https://www.morningstar.com/stocks/xnas/wdc/quote",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Applied Materials: Fourth quarter and fiscal 2026 results (8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000006951/000162828026073360/exhibit991q42026earningsre.htm",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "Lam Research: Form 10-Q, quarter ended September 27, 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000707549/000070754926000054/lrcx-20260927.htm",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "TradingView/Zacks: Lam Research and KLA compared (KLA revenue and 2027 outlook)",
+   "url": "https://www.tradingview.com/news/zacks:e3dba668f094b:0-lrcx-vs-klac-which-chip-equipment-stock-is-the-better-buy/",
+   "date": ""
+  },
+  {
+   "title": "Data Studios: Microsoft fiscal Q1 2027, Azure up 48%, capex $45.2B",
+   "url": "https://www.datastudios.org/post/microsoft-q1-fy27-results-azure-48-percent-33-2-billion-capex-45-2-billion",
+   "date": ""
+  },
+  {
+   "title": "Crypto Briefing: Oracle backlog falls to $638B after AI chip rule",
+   "url": "https://cryptobriefing.com/oracle-backlog-falls-ai-chip-rule/",
+   "date": ""
+  },
+  {
+   "title": "Palantir: Q3 2026 results (Business Wire)",
+   "url": "https://www.morningstar.com/news/business-wire/20261101396214/palantir-reports-q3-2026-us-comm-revenue-growth-of-148-yy-and-revenue-growth-of-96-yy-raises-fy-2026-revenue-guidance-to-91-yy-growth-and-us-comm-revenue-guidance-to-143-yy-crushing-consensus-expectations",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Kalkine: Micron $0.15 dividend, record date December 28",
+   "url": "https://kalkine.com/news/dividend/what-backs-the-micron-nasdaqmu-usd-015-dividend-after-a-usd-636-billion-record-quarter",
+   "date": ""
+  },
+  {
+   "title": "AMD: AMD at CES 2027",
+   "url": "https://www.amd.com/en/corporate/events/ces.html",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "DatesCal: CES 2027 dates and schedule",
+   "url": "https://datescal.com/ces-dates/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "days.to: TSMC Q4 2026 earnings date (estimate)",
+   "url": "https://days.to/when-is/tsmc-earnings",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Yahoo Finance: Lam Research (estimated earnings date)",
+   "url": "https://ca.finance.yahoo.com/quote/LRCX/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "days.to: Microsoft fiscal Q2 2027 earnings date (estimate)",
+   "url": "https://days.to/microsoft-earnings/q2-fy2027",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: Seagate filing dates",
+   "url": "https://data.sec.gov/submissions/CIK0001137789.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Wall Street Horizon: Apple earnings calendar (inferred date)",
+   "url": "https://www.wallstreethorizon.com/apple-earnings-calendar",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "days.to: Sandisk fiscal Q2 2027 earnings date (estimate)",
+   "url": "https://days.to/sandisk-earnings/q2-fy2027",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Capital Markets Elite Group: Intel earnings date (estimate)",
+   "url": "https://www.cmelitegroup.com/knowledge-hub/intel-earnings-date/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Capital Markets Elite Group: Earnings calendar (estimates)",
+   "url": "https://www.cmelitegroup.com/knowledge-hub/earnings-calendar/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: Western Digital filing dates",
+   "url": "https://data.sec.gov/submissions/CIK0000106040.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: Palantir filing dates",
+   "url": "https://data.sec.gov/submissions/CIK0001321655.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "TipRanks: AMD earnings dates (estimate)",
+   "url": "https://www.tipranks.com/stocks/amd/earnings",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Buchanan Ingersoll & Rooney: Commerce rule on remote access to AI chips",
+   "url": "https://www.bipc.com/your-cloud-just-became-a-border-crossing-bis-closes-the-remote-access-loophole",
+   "date": ""
+  },
+  {
+   "title": "TipRanks: Applied Materials earnings dates (estimate)",
+   "url": "https://www.tipranks.com/stocks/amat/earnings",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Capital Markets Elite Group: Nvidia earnings date (estimate)",
+   "url": "https://www.cmelitegroup.com/knowledge-hub/nvidia-earnings-date/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: Salesforce filing dates",
+   "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: Broadcom filing dates",
+   "url": "https://data.sec.gov/submissions/CIK0001730168.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: Oracle filing dates",
+   "url": "https://data.sec.gov/submissions/CIK0001341439.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Nvidia: GTC 2027, San Jose",
+   "url": "https://www.nvidia.com/gtc/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Wall Street Horizon: Micron earnings calendar (inferred date)",
+   "url": "https://www.wallstreethorizon.com/micron-earnings-calendar",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "24/7 Wall St.: What Sandisk's 2027 contracts protect",
+   "url": "https://247wallst.com/investing/2026/12/24/sandisk-faces-nand-price-doubts-heres-what-2027-contracts-protect/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "BigGo Finance: Morgan Stanley on low P/E at memory cycle peaks",
+   "url": "https://finance.biggo.com/news/c5c5d66b-7577-4eb0-bd06-5dfa568ceb7a",
+   "date": ""
+  },
+  {
+   "title": "SEC: Alphabet reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "SEC: Meta reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "SEC: Microsoft reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "levelbox.ai: 2027 AI spending scenarios and what credit markets say",
+   "url": "https://levelbox.ai/blog/hyperscaler-ai-capex-2027-scenarios-credit-default-swaps",
+   "date": ""
+  },
+  {
+   "title": "TrendForce: NAND flash price outlook for 2027",
+   "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "FourWeekMBA: TrendForce on NAND contract and spot prices",
+   "url": "https://fourweekmba.com/ai-trendforce-nand-prices-turn-down-in-q1-after-an-8-13-rise/",
+   "date": "2026-11"
+  }
+ ]
+}

@@ -1,0 +1,419 @@
+{
+ "id": "staples",
+ "written": "2026-12-24",
+ "headline": "Volume is replacing price increases, but tariff refunds flatter profits",
+ "read": "This has been a good place to hide: the sector is up 15% in a year while the whole US market is up 7%. The years of easy price increases are over, and companies now have to sell more units to grow. Procter & Gamble, Coca-Cola and Costco are managing that, while PepsiCo and General Mills are not. I would be careful with two things: some of this year's profit came from one-time tariff refunds, and Costco and Walmart trade at about 47 times earnings, which leaves little room for disappointment. Shoppers are still trading down to cheaper stores and brands, which helps the big discounters and hurts packaged food.",
+ "doing": "Costco, reported December 10, grew comparable sales 11%, or 7.7% before fuel prices and currency, and kept 92.4% of its US and Canadian members. Walmart's revenue rose 5% and it raised its full-year guidance for the third time, but US comparable sales growth slowed to 2.9% from 4.5% a year earlier. Procter & Gamble's sales rose 4%, with 2.4% more units sold, and it kept its full-year forecast of 1% to 3% growth. Coca-Cola sold 5% more by volume and raised its 2026 forecast. PepsiCo's sales rose 6%, but it cut its profit growth forecast to 2.5% to 3.5% from 5% to 7% because of North America. Philip Morris grew 5% with a 43% margin, close to the top of its ten-year range.",
+ "tailwinds": [
+  {
+   "text": "Shoppers with more money are moving to cheaper stores: Dollar General's sales at existing stores rose 3.1% with help from higher-income customers.",
+   "src": 0
+  },
+  {
+   "text": "P&G is selling more units again: 2.4% growth was its first quarter above 2% since 2022.",
+   "src": 1
+  },
+  {
+   "text": "World cocoa prices are about half their January 2025 peak.",
+   "src": 2
+  },
+  {
+   "text": "Coffee is 22% cheaper than a year ago on world markets, which should ease costs for food and drink makers in 2027.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "Weight-loss drugs cut food buying: households that start one spend about 5% less on groceries within six months, and 11.5% less on salty snacks.",
+   "src": 4
+  },
+  {
+   "text": "Tariff refunds are ending: Costco expects this quarter to be the last with a meaningful benefit.",
+   "src": 5
+  },
+  {
+   "text": "Low-income shoppers are stretched: cheap cigarette brands rose to 34.1% of the market, up 2 points in a year, which Altria links to inflation.",
+   "src": 6
+  },
+  {
+   "text": "Costs are still rising for packaged food: General Mills' gross margin fell 1.5 points and its organic sales fell 2% last quarter.",
+   "src": 7
+  }
+ ],
+ "watch": [
+  {
+   "text": "Walmart's fiscal 2028 guidance, expected around February 18. The current year's target is 8.0% to 8.6% growth in adjusted operating income, in a year helped by tariff refunds.",
+   "src": 8
+  },
+  {
+   "text": "PepsiCo on February 10: the February 2026 snack price cuts have not lifted snack volumes much. Growth of more than 1% to 2% would show the cuts are working.",
+   "src": 9
+  },
+  {
+   "text": "P&G's January report: a second quarter with unit growth above 2% would confirm the shift from price to volume.",
+   "src": 1
+  },
+  {
+   "text": "Costco's monthly sales: November growth was 8.0% before fuel and currency. A drop below about 6% would be hard to square with its valuation.",
+   "src": 10
+  },
+  {
+   "text": "ZYN shipments: Philip Morris guided to fourth-quarter volume level with or slightly above the third quarter's 3.2 billion pouches.",
+   "src": 11
+  }
+ ],
+ "cycle": {
+  "Stores": {
+   "stage": "late",
+   "why": "Costco and Walmart are winning customers, and Costco's margin is near a ten-year high. But both trade at about 47 times earnings while Walmart's US growth is slowing and tariff refunds are fading. Food and drug store stocks are up 12% in three months and 4% below their June high. Two more quarters of steady customer growth without refunds would argue against this view; slower traffic would confirm it.",
+   "src": [
+    12,
+    13,
+    14,
+    5,
+    15
+   ]
+  },
+  "Food and drinks": {
+   "stage": "steady",
+   "why": "This group has split in two. Beverage stocks are up 17% in a year as Coca-Cola sells more, while food producers are up 1% and still 12% below their March 2025 high. Packaged food is not at a bottom yet: General Mills reported lower sales and margins again on December 17. Rising food volumes without deeper discounts would mark a turn.",
+   "src": [
+    16,
+    17,
+    7,
+    15
+   ]
+  },
+  "Household and personal": {
+   "stage": "early",
+   "why": "Growth is coming from more units rather than higher prices, which is usually healthier. P&G's volume rose 2.4% and all six of its regions grew. Personal products stocks are up 16% in three months and 20% in a year. Higher raw material costs are the main risk, and volume dropping back below 1% would disprove this.",
+   "src": [
+    18,
+    1,
+    15
+   ]
+  },
+  "Tobacco": {
+   "stage": "late",
+   "why": "US cigarette volume fell about 5% in the third quarter, and price increases plus nicotine pouches make up the difference. Tobacco stocks are up 46% in two years but 9% below their November 4 high. Pouch competition is getting tougher: ZYN shipments grew 4.2%. Faster pouch growth would extend the run; more smokers switching to cheap brands would end it.",
+   "src": [
+    6,
+    19,
+    20
+   ]
+  }
+ },
+ "companies": {
+  "WMT": {
+   "line": "Online sales in the US grew 23% and it raised its profit outlook to $2.84 to $2.89 a share. US comparable sales growth slowed to 2.9%, partly because new government drug pricing took away about 1.25 points.",
+   "src": 14
+  },
+  "COST": {
+   "line": "Comparable sales rose 11% and earnings were $5.66 a share, but $0.73 of that came from one-time items. Without them earnings grew about 10%, against a price of about 47 times earnings.",
+   "src": 5
+  },
+  "PG": {
+   "line": "It sold 2.4% more units, the best in about four years, with almost no help from price. Earnings per share rose only 1% because costs are climbing.",
+   "src": 1
+  },
+  "KO": {
+   "line": "Volume rose 5%, led by India, China, Mexico and Brazil, and it raised its 2026 forecast. North American volume was flat, and the shares are already up about 35% this year.",
+   "src": 21
+  },
+  "PEP": {
+   "line": "Snack volume was flat even after price cuts, and the North American food margin fell 2.8 points. Its 2% rise in core earnings per share included 4 points from tariff refunds.",
+   "src": 17
+  },
+  "PM": {
+   "line": "US shipments of ZYN nicotine pouches rose 4.2% to 3.2 billion, or about 13% without last year's promotion. The company-wide operating margin was 43%, near the top of its range.",
+   "src": 11
+  }
+ },
+ "events": [
+  {
+   "date": "2027-01-06",
+   "exact": false,
+   "ticker": "COST",
+   "type": "other",
+   "title": "Costco December sales (expected early January)",
+   "detail": "Covers the peak holiday weeks; November growth was 8.0% before fuel and currency.",
+   "src": 10
+  },
+  {
+   "date": "2027-01-13",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "December inflation report",
+   "detail": "Grocery prices jumped 0.6% in November and are up 3.1% in a year.",
+   "src": 22
+  },
+  {
+   "date": "2027-01-20",
+   "exact": false,
+   "ticker": "PG",
+   "type": "earnings",
+   "title": "Procter & Gamble second-quarter results (between January 20 and 28)",
+   "detail": "Tests whether unit growth lasts; calendars disagree on the date and P&G had not confirmed it in what I found.",
+   "src": 23
+  },
+  {
+   "date": "2027-01-25",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Hearings begin on proposed tariffs for 14 economies",
+   "detail": "New duties would raise costs for Walmart and Costco just as tariff refunds end.",
+   "src": 24
+  },
+  {
+   "date": "2027-02-10",
+   "exact": true,
+   "ticker": "PEP",
+   "type": "earnings",
+   "title": "PepsiCo fourth-quarter results",
+   "detail": "Expected to bring the 2027 outlook after this year's cut.",
+   "src": 25
+  },
+  {
+   "date": "2027-02-10",
+   "exact": false,
+   "ticker": "KO",
+   "type": "earnings",
+   "title": "Coca-Cola fourth-quarter results (expected second week of February)",
+   "detail": "Sets 2027 growth targets after a strong year for the shares.",
+   "src": 26
+  },
+  {
+   "date": "2027-02-11",
+   "exact": false,
+   "ticker": "PM",
+   "type": "earnings",
+   "title": "Philip Morris fourth-quarter results (expected)",
+   "detail": "Will show US ZYN shipments and the 2027 profit forecast.",
+   "src": 27
+  },
+  {
+   "date": "2027-02-18",
+   "exact": false,
+   "ticker": "WMT",
+   "type": "earnings",
+   "title": "Walmart fourth-quarter results (expected)",
+   "detail": "Holiday results and the first guidance for the year without tariff refunds.",
+   "src": 28
+  },
+  {
+   "date": "2027-03-04",
+   "exact": false,
+   "ticker": "COST",
+   "type": "earnings",
+   "title": "Costco second-quarter results (expected)",
+   "detail": "Likely the last quarter with a meaningful tariff refund benefit; calendars disagree on whether the date is confirmed.",
+   "src": 5
+  }
+ ],
+ "flags": [
+  {
+   "kind": "risk",
+   "title": "Tariff refunds are making profits look better than they are",
+   "detail": "PepsiCo's core earnings per share rose 2%, but refunds added 4 points, so it would have fallen without them. Costco, Walmart and Dollar General also benefited; results for the first half of 2027 will show the real trend.",
+   "src": [
+    17,
+    5,
+    29,
+    30
+   ],
+   "weight": 6.8
+  },
+  {
+   "kind": "risk",
+   "title": "Walmart and Costco shares leave little room for error",
+   "detail": "Both trade at about 47 times past earnings (Costco on December 23, Walmart on December 11), while Walmart is guiding to profit growth of 8.0% to 8.6% and its US growth has slowed. Walmart's guidance around February 18 and Costco's results in early March are the tests.",
+   "src": [
+    13,
+    12,
+    14,
+    8
+   ],
+   "weight": 6.6
+  },
+  {
+   "kind": "turning",
+   "title": "P&G is growing by selling more, not charging more",
+   "detail": "Unit sales rose 2.4%, the best since 2022, at a time when packaged food makers are still losing volume. A second good quarter in January would confirm the change; the unchanged 1% to 3% full-year forecast shows management is cautious.",
+   "src": [
+    1,
+    18,
+    7
+   ],
+   "weight": 5.6
+  },
+  {
+   "kind": "risk",
+   "title": "ZYN shipments and store data tell different stories",
+   "detail": "Philip Morris reported a 4.2% rise in US pouch shipments, but analysts on its call said store sales data pointed to a mid-single-digit fall. If stores are holding extra stock, shipments could drop later; the February report should show which is right.",
+   "src": [
+    11,
+    19
+   ],
+   "weight": 5.5
+  }
+ ],
+ "sources": [
+  {
+   "title": "Investing.com: Dollar General Q3 2026 earnings call transcript",
+   "url": "https://ng.investing.com/news/stock-market-news/earnings-call-transcript-dollar-general-posts-q3-2026-profit-beat-stock-slips-93CH-2841611",
+   "date": ""
+  },
+  {
+   "title": "BigGo Finance: P&G posts 4% organic growth as volume rises 2.4%, commodity costs cloud outlook",
+   "url": "https://finance.biggo.com/news/US_PG_2026-10-22",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "International Monetary Fund (via FRED): world cocoa price",
+   "url": "https://fred.stlouisfed.org/series/PCOCOUSDM",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "International Monetary Fund (via FRED): world coffee price (arabica)",
+   "url": "https://fred.stlouisfed.org/series/PCOFFOTMUSDM",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Inc.: weight-loss drugs are changing how Americans shop for groceries (Cornell study)",
+   "url": "https://www.inc.com/amaya-nichole/glp-1-users-changing-grocery-cart-behavior/91444070",
+   "date": ""
+  },
+  {
+   "title": "Investing.com: Costco earnings analysis, one-off items and next catalysts",
+   "url": "https://uk.investing.com/news/stock-market-news/costco-earnings-analysis-questions-answered-and-next-catalysts-93CH-5032901",
+   "date": ""
+  },
+  {
+   "title": "Altria (SEC filing): 10-Q for the third quarter of 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000764180/000076418026000114/mo-20260930.htm",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "General Mills (SEC filing): second quarter fiscal 2027 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/40704/000162828026079908/a20261217ex99.htm",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Walmart: third quarter fiscal 2027 results",
+   "url": "https://corporate.walmart.com/content/dam/corporate/documents/newsroom/2026/11/q3-fy27-earnings/q3-fy27-earnings-release.pdf",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Transport Topics/Bloomberg: PepsiCo revenue rises despite weak North American demand",
+   "url": "https://www.ttnews.com/articles/pepsico-earnings-q3-2026",
+   "date": ""
+  },
+  {
+   "title": "Costco (via MarketScreener): November sales results",
+   "url": "https://www.marketscreener.com/news/costco-wholesale-corporation-reports-november-sales-results-ce7851dcd18cf523",
+   "date": ""
+  },
+  {
+   "title": "Yahoo Finance: Philip Morris International Q3 2026 earnings call transcript",
+   "url": "https://finance.yahoo.com/quote/PM/earnings/PM-Q3-2026-earnings_call-654793.html",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Stock Alarm: Costco price-to-earnings ratio",
+   "url": "https://pro.stockalarm.io/quote/COST/metric/peRatio",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "YCharts: Walmart price-to-earnings ratio",
+   "url": "https://ycharts.com/companies/WMT/pe_ratio",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "The Company Chronicle: Walmart raises outlook, US comparable sales slow to 2.9%",
+   "url": "https://thecompanychronicle.com/story/walmart-q3-fy27-raises-outlook-comps-2-9-november-19-2026",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Nasdaq (via FRED): US consumer staples industry stock indexes",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB45",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Coca-Cola: third quarter 2026 results",
+   "url": "https://www.coca-colacompany.com/media-center/coca-cola-reports-third-quarter-2026-results",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "PepsiCo (SEC filing): third quarter 2026 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000077476/000007747626000050/q320268-kxexhibit991.htm",
+   "date": "2026-10-08"
+  },
+  {
+   "title": "Procter & Gamble (SEC filing): first quarter fiscal 2027 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000080424/000008042426000250/fy2627q1jas8-kexhibit991.htm",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Philip Morris International (SEC filing): third quarter 2026 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001413329/000162828026066596/earningsreleasepm-ex991xq3.htm",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Nasdaq (via FRED): US tobacco stock index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB451030",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Yahoo Finance: Coca-Cola is up 35% in 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/coca-cola-35-2026-now-015413788.html",
+   "date": ""
+  },
+  {
+   "title": "The Boston Report: CPI release dates 2027",
+   "url": "https://thebostonreport.com/business-finance/cpi-jobs-report-dates-2027/",
+   "date": ""
+  },
+  {
+   "title": "EarningsToday: Procter & Gamble next earnings date (estimated)",
+   "url": "https://www.earningstoday.com/stocks/PG/earnings-date",
+   "date": ""
+  },
+  {
+   "title": "Troutman Pepper Locke: USTR proposed duties for 14 economies",
+   "url": "https://www.troutman.com/insights/section-301-overcapacity-tariffs-ustr-puts-numbers-on-proposed-duties-for-14-economies/",
+   "date": ""
+  },
+  {
+   "title": "PepsiCo: timing of fourth-quarter 2026 results",
+   "url": "https://www.pepsico.com/en/newsroom/press-releases/2026/pepsico-announces-timing-and-availability-of-fourth-quarter-full-year-2026-financial-results",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "CM Elite Group: Coca-Cola earnings date (expected)",
+   "url": "https://www.cmelitegroup.com/knowledge-hub/coca-cola-earnings-date/",
+   "date": ""
+  },
+  {
+   "title": "TipRanks: Philip Morris earnings date",
+   "url": "https://www.tipranks.com/stocks/pm/earnings",
+   "date": ""
+  },
+  {
+   "title": "TipRanks: Walmart earnings date (not confirmed)",
+   "url": "https://www.tipranks.com/stocks/de:wmt/earnings",
+   "date": ""
+  },
+  {
+   "title": "Motley Fool: Walmart Q3 fiscal 2027 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/19/walmart-wmt-q3-2027-earnings-call-transcript/",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Benzinga: Dollar General Q3 2026 earnings call transcript",
+   "url": "https://www.benzinga.com/content/63832574/dollar-gen-q3-2026-earnings-call-transcript",
+   "date": ""
+  }
+ ]
+}

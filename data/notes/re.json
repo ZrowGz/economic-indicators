@@ -1,0 +1,396 @@
+{
+ "id": "re",
+ "written": "2026-12-24",
+ "headline": "Rents and vacancy are improving; 5% yields hold prices back",
+ "read": "Property fundamentals are better than the share prices suggest. Vacancy is falling in warehouses and offices, senior housing is over 90% full, and data centers are nearly sold out, yet the sector is flat over six months because 10-year Treasury yields near 5% raise borrowing costs and compete with dividends. The market is choosing clear winners: health care landlords are up 29% in a year and near a two-year high, while warehouse landlords are still 11% below their high. My read is that warehouses and offices have the widest gap between improving results and cautious prices, and that the recent jump in tower stocks leans on a customer that has not signed.",
+ "doing": "Prologis signed leases on 60 million square feet in the third quarter, ended it 95.6% occupied and narrowed 2026 guidance for cash earnings (core FFO) to $6.25-$6.29 a share. Welltower's senior housing properties earned 21% more than a year ago on the same buildings, and it raised guidance to $6.47-$6.53 a share. Equinix booked a record $533 million of new yearly business, up 35%, and lifted its outlook for a third straight quarter. American Tower's rent growth was only 1.1% because its customer DISH left, but data center revenue grew about 16%. Simon's malls were 96.5% full and it raised 2026 guidance to $13.30-$13.40 a share.",
+ "tailwinds": [
+  {
+   "text": "Very little is being built in senior housing: supply grew about 0.4% over the past year while occupancy rose for the 21st straight quarter to 90.4%.",
+   "src": 0
+  },
+  {
+   "text": "Warehouse demand is back: companies took 104.6 million more square feet than they gave up in the third quarter, the most since late 2022, and vacancy fell to 6.4%.",
+   "src": 1
+  },
+  {
+   "text": "Data center vacancy in the main US markets is a record-low 1.4%, and about 80% of space under construction is already leased.",
+   "src": 2
+  },
+  {
+   "text": "Office demand has been positive for ten quarters, and vacancy fell to 18.2%, its fifth straight quarterly decline.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "The 10-year Treasury yield is 5.03%, up from 4.17% in early January, so loans made at the low rates of past years must be replaced at much higher cost.",
+   "src": 4
+  },
+  {
+   "text": "About $650 billion of commercial property loans come due in 2027, after an estimated $875 billion in 2026.",
+   "src": 5
+  },
+  {
+   "text": "Landlords are still discounting apartments: 33% offered at least a month's free rent in November, up from 30% a year earlier.",
+   "src": 6
+  },
+  {
+   "text": "Lenders are growing pickier about AI data center debt, and some projects have been delayed or shrunk as borrowing costs rise.",
+   "src": 7
+  }
+ ],
+ "watch": [
+  {
+   "text": "January 21: Prologis results and first 2027 guidance. Average occupancy above the 95.25%-95.5% it expects for 2026 would confirm that warehouses have turned.",
+   "src": 8
+  },
+  {
+   "text": "A signed SpaceX tower lease, or news that it will rely on satellites or its own sites. No lease had been confirmed in the reports we found.",
+   "src": 9
+  },
+  {
+   "text": "American Tower's 2027 growth guidance, due with fourth-quarter results: management says 2026 was the low point after 1.1% growth last quarter.",
+   "src": 10
+  },
+  {
+   "text": "Late payments on apartment loans packaged into bonds: 8.25% in November and rising, while offices fell to 11.87%.",
+   "src": 11
+  },
+  {
+   "text": "The 10-year Treasury yield against its October 5 peak of 5.31%; a move below 4.75% would ease refinancing for the whole sector.",
+   "src": 4
+  }
+ ],
+ "cycle": {
+  "Industrial REITs": {
+   "stage": "early",
+   "why": "Demand was the strongest since late 2022, vacancy has started to fall and rents are up 3.6% from a year ago. Shares are still 11% below their July high, so investors are not paying for a full recovery. Rising occupancy guidance on January 21 would confirm the turn; a new wave of building or weaker trade would disprove it.",
+   "src": [
+    1,
+    12,
+    8
+   ]
+  },
+  "Office REITs": {
+   "stage": "bottoming",
+   "why": "Vacancy has fallen for five quarters and BXP's occupancy has risen for four, reaching 89.4%. But 11.87% of office loans packaged into bonds are behind on payments, the worst of any major property type. Falling late payments would confirm a floor; a jump in 2027 loan defaults would not.",
+   "src": [
+    3,
+    13,
+    11
+   ]
+  },
+  "Residential REITs": {
+   "stage": "bottoming",
+   "why": "Apartment rents turned positive from a year earlier, up 0.5%, for the first time in over three years, but free-rent offers are still increasing and new leases are falling in Sunbelt cities. Large owners report renewals up 3.6% to 5.3%, which is carrying results. Positive new-lease pricing this spring would confirm the turn.",
+   "src": [
+    6,
+    14
+   ]
+  },
+  "Health care REITs": {
+   "stage": "mid",
+   "why": "Occupancy is above 90% and rising while almost nothing new is built, so landlords can raise rents; Welltower's senior housing profit grew 21% on the same buildings. The shares are up 61% in two years and near their high, so much of this is priced in. A pickup in construction, now about 16,000 units, would be the first sign of a late cycle.",
+   "src": [
+    0,
+    15,
+    12
+   ]
+  },
+  "Tower and data REITs": {
+   "stage": "early",
+   "why": "Two different cycles share this index, which is up 18% in three months but still 18% below its July 2025 high. Towers look early: American Tower calls 2026 the low point as lost DISH rent fades. Data centers are further along, with record leasing and 1.4% vacancy, so a slowdown in AI spending would hit that half first.",
+   "src": [
+    12,
+    10,
+    2,
+    16
+   ]
+  }
+ },
+ "companies": {
+  "PLD": {
+   "line": "The largest warehouse landlord ended the quarter 95.6% occupied, and rents on renewed leases rose 38% on average. It also has 5.8 gigawatts of power in its data center pipeline.",
+   "src": 8
+  },
+  "AMT": {
+   "line": "Cash earnings rose 3% to $2.87 a share, but rent growth was just 1.1% because of lost DISH business. Management expects 2027 growth to move back toward its mid-single-digit goal.",
+   "src": 17
+  },
+  "EQIX": {
+   "line": "New yearly bookings hit a record $533 million, up 35%, and 2026 revenue guidance rose to $10.33-$10.37 billion. It is spending $5-6 billion this year to keep up.",
+   "src": 16
+  },
+  "WELL": {
+   "line": "Same-building profit rose 15.8% overall and 21% in senior housing, and cash earnings grew 24.6% to $1.67 a share. It raised 2026 guidance to $6.47-$6.53.",
+   "src": 15
+  },
+  "SPG": {
+   "line": "Malls and outlets are 96.5% full and property income rose 6.6%. It raised 2026 guidance by 10 cents to $13.30-$13.40 a share, along with the dividend.",
+   "src": 18
+  }
+ },
+ "events": [
+  {
+   "date": "2026-12-29",
+   "exact": true,
+   "ticker": "AMT",
+   "type": "dividend",
+   "title": "American Tower ex-dividend, $1.79 a share",
+   "detail": "Buyers must own the shares by the close on December 28 to get the February 1 payment.",
+   "src": 19
+  },
+  {
+   "date": "2027-01-21",
+   "exact": true,
+   "ticker": "PLD",
+   "type": "earnings",
+   "title": "Prologis fourth-quarter results",
+   "detail": "First big property company to report and to guide for 2027; sets the tone for warehouses.",
+   "src": 20
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Fed rate decision (meeting January 26-27)",
+   "detail": "Property owners refinance constantly, so a further increase, and how 10-year yields react, matters more here than in most sectors.",
+   "src": 21
+  },
+  {
+   "date": "2027-02-01",
+   "exact": false,
+   "ticker": "SPG",
+   "type": "earnings",
+   "title": "SPG fourth-quarter results (estimated date)",
+   "detail": "Shows whether mall shoppers kept spending through the holidays. Date estimated from last year's release on February 2.",
+   "src": 22
+  },
+  {
+   "date": "2027-02-09",
+   "exact": false,
+   "ticker": "WELL",
+   "type": "earnings",
+   "title": "WELL fourth-quarter results (estimated date)",
+   "detail": "2027 growth guidance has to justify a strong run in health care property shares. Date estimated from last year's release on February 10.",
+   "src": 23
+  },
+  {
+   "date": "2027-02-10",
+   "exact": false,
+   "ticker": "EQIX",
+   "type": "earnings",
+   "title": "EQIX fourth-quarter results (estimated date)",
+   "detail": "2027 guidance and spending plans are a clean read on data center demand. Date estimated from last year's release on February 11.",
+   "src": 24
+  },
+  {
+   "date": "2027-02-23",
+   "exact": false,
+   "ticker": "AMT",
+   "type": "earnings",
+   "title": "AMT fourth-quarter results (estimated date)",
+   "detail": "2027 guidance tests the claim that 2026 was the low point. Date estimated from last year's release on February 24.",
+   "src": 25
+  },
+  {
+   "date": "2027-03-17",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Fed rate decision (meeting March 16-17)",
+   "detail": "Futures lean toward a second 2027 increase by this meeting, at roughly 60%.",
+   "src": 26
+  }
+ ],
+ "flags": [
+  {
+   "kind": "opportunity",
+   "title": "Warehouses are filling up, but shares have not noticed",
+   "detail": "Third-quarter demand was the highest since late 2022 and vacancy fell, yet the warehouse landlord index is down 5% in six months and 11% below its high. Prologis's 2027 guidance on January 21 would settle whether the recovery is real.",
+   "src": [
+    1,
+    12,
+    20
+   ],
+   "weight": 6.5
+  },
+  {
+   "kind": "risk",
+   "title": "Tower stocks rallied on a customer without a lease",
+   "detail": "The tower and data center index is up 18% in three months, partly on hopes that SpaceX will rent tower space, but no lease had been confirmed in the reports we found and American Tower leaves it out of its forecasts. A signed contract would justify the move; a decision to rely on satellites would undo it.",
+   "src": [
+    12,
+    9,
+    10
+   ],
+   "weight": 6.0
+  },
+  {
+   "kind": "turning",
+   "title": "Apartment shares rise while apartment loans worsen",
+   "detail": "Apartment landlord shares gained 7% in three months as rents turned positive, but late payments on apartment loans in bonds rose to 8.25% in November while the overall rate fell. Large listed owners may be fine even if smaller, more indebted ones are not; spring lease pricing will show it.",
+   "src": [
+    12,
+    6,
+    11
+   ],
+   "weight": 5.7
+  },
+  {
+   "kind": "risk",
+   "title": "Data center leasing is at records as lenders pull back",
+   "detail": "Equinix and Digital Realty both reported record bookings in October, but by December lenders were delaying or shrinking AI data center loans. If funding stays tight, watch for signed space that opens late or not at all.",
+   "src": [
+    16,
+    27,
+    7
+   ],
+   "weight": 6.8
+  }
+ ],
+ "sources": [
+  {
+   "title": "Seniors Housing Business: NIC, occupancy surpasses 90 percent in most markets",
+   "url": "https://seniorshousingbusiness.com/nic-occupancy-surpasses-90-percent-in-most-markets/",
+   "date": "2026-10"
+  },
+  {
+   "title": "CBRE: Q3 2026 US industrial and logistics market report",
+   "url": "https://www.cbre.com/insights/figures/q3-2026-us-industrial-and-logistics-market-report",
+   "date": "2026-11"
+  },
+  {
+   "title": "The American Developer: Data center vacancy hits 1.4%, a record low, CBRE finds",
+   "url": "https://theamericandeveloper.com/news/data-center-vacancy-1-4-percent-record-low-cbre/",
+   "date": "2026"
+  },
+  {
+   "title": "CBRE: Q3 2026 US office market report",
+   "url": "https://www.cbre.com/insights/figures/q3-2026-us-office-market-report",
+   "date": "2026-11"
+  },
+  {
+   "title": "US Treasury: Daily Treasury par yield curve rates",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Credigest: US commercial real estate maturity wall 2026-2027",
+   "url": "https://credigest.substack.com/p/us-cre-maturity-wall-2026-2027",
+   "date": "2026"
+  },
+  {
+   "title": "Apartment List: National rent report",
+   "url": "https://www.apartmentlist.com/research/national-rent-data",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "CNBC: Wall Street is growing wary of AI debt. Here's what it will still finance",
+   "url": "https://www.cnbc.com/2026/12/17/ai-data-center-debt-financing-banks.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Yahoo Finance: Prologis Q3 2026 earnings call highlights",
+   "url": "https://finance.yahoo.com/real-estate/articles/prologis-inc-pld-q3-2026-230147436.html",
+   "date": "2026-10-15"
+  },
+  {
+   "title": "Wireless Estimator: SpaceX's $8 billion spectrum buy lifts tower shares on a tenant that hasn't signed a lease",
+   "url": "https://wirelessestimator.com/articles/2026/spacexs-8-billion-800-mhz-buy-sends-crown-castle-american-tower-and-sba-shares-soaring-on-a-tenant-that-hasnt-signed-a-lease/",
+   "date": "2026-10"
+  },
+  {
+   "title": "Yahoo Finance: American Tower sees growth rebounding in 2027 as DISH churn fades",
+   "url": "https://finance.yahoo.com/real-estate/articles/american-tower-sees-growth-rebounding-141225182.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "CRE Daily: CMBS delinquency rate falls 14 bps to 7.73% in November",
+   "url": "https://www.credaily.com/briefs/cmbs-delinquency-rate-falls-14-bps-to-7-73-in-november/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Nasdaq US industry indexes, via FRED (St. Louis Fed)",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB35",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "BXP: third quarter 2026 results, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001037540/000103754026000041/q32026pressrelease.htm",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Matthews: What the largest apartment owners are telling us, Q3 2026",
+   "url": "https://www.matthews.com/insights/multifamily-reit-earnings-q3-2026",
+   "date": "2026-11"
+  },
+  {
+   "title": "Welltower: third quarter 2026 results, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000766704/000076670426000043/a3q26pressreleaseprnnewswi.htm",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "Equinix reports third-quarter results and raises 2026 guidance",
+   "url": "https://newsroom.equinix.com/2026-10-28-Equinix-Reports-Third-Quarter-Results-and-Raises-2026-Guidance",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "American Tower: third quarter 2026 results, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001053507/000105350726000154/pressreleaseq32026.htm",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Simon Property Group: third quarter 2026 results, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001063761/000110465926123325/tm2627777d2_ex99-1.htm",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Moomoo: American Tower to go ex-dividend on December 29, 2026",
+   "url": "https://www.moomoo.com/news/post/1006758059/american-tower-corp-to-go-ex-dividend-on-december-29th",
+   "date": "2026-12"
+  },
+  {
+   "title": "Prologis to announce fourth quarter 2026 results on January 21, 2027",
+   "url": "https://www.prologis.com/insights-news/press-releases/prologis-announce-fourth-quarter-2026-results-january-21-2027",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "InvestmentNews: PCE inflation gauge cools, but further rate hikes from Fed loom",
+   "url": "https://www.investmentnews.com/equities/pce-data-cools-but-further-rate-hikes-loom/268415",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "SEC EDGAR: SPG filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0001063761.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: WELL filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0000766704.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: EQIX filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0001101239.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC EDGAR: AMT filing history (last year's release dates)",
+   "url": "https://data.sec.gov/submissions/CIK0001053507.json",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Oanda: US PCE inflation test amid hawkish Fed rate hike bets",
+   "url": "https://www.oanda.com/ca-en/skills-and-insights/education/market-commentary/chart-of-the-week/eur-usd-us-pce-fed-hikes-dec-2026/",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Digital Realty: third quarter 2026 results, SEC filing",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001297996/000110465926120212/dlr-ex99d1.htm",
+   "date": "2026-10-29"
+  }
+ ]
+}

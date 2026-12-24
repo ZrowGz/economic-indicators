@@ -1,16 +1,20 @@
-# US economic indicators
+# US economy and markets
 
-A dashboard that answers three questions: how is the economy doing, how close does a downturn look, and what should a portfolio do about it?
+A dashboard that answers four questions: how is the economy doing, how are its companies doing, how close does a downturn look, and what should a portfolio do about it?
 
 **Live page:** https://zrowgz.github.io/economic-indicators/
 
-- **Overview:** the downturn risk score, what's behind it by color, and the key numbers.
+- **Overview:** the downturn risk score, the most important flags, a written read of the whole picture, and the key numbers.
+- **Companies:** 11 sectors, 52 industries and 101 leading companies. Where each is in its price and business cycle, what is helping and hurting, what options markets and economists expect, and a six-month calendar of results, drug decisions, dividends and policy dates.
+- **Flags:** anything that is turning, looks risky or doesn't add up, found by rule or by Claude and marked as such.
 - **Downturn risk:** 25 indicators weighted by how well each has warned of recessions, each opening to its own history.
 - **Recession models:** 12 simple rules in three stages (early warning, turning point, confirmation) with their records since 1967, false alarms included.
 - **What to do:** a two-key rule for portfolios, with an honest test of what it would have done since 1978.
 - **Seven areas:** 43 indicators with charts and a note on what each means for the economy and for markets.
 
-It rebuilds itself on weekdays from [FRED](https://fred.stlouisfed.org), the [World Bank](https://data.worldbank.org) and the [Philadelphia Fed](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters). No API keys, packages or servers are needed. The numbers, signals and commentary all come from the data at each rebuild.
+It rebuilds itself on weekdays at about 4:50 a.m., 9:50 a.m. and 5:20 p.m. New York time from [FRED](https://fred.stlouisfed.org), [SEC filings](https://www.sec.gov/edgar), the [World Bank](https://data.worldbank.org) and the [Philadelphia Fed](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters). No API keys, packages or servers are needed.
+
+There are two kinds of content. The numbers, signals, cycle stages and rule-based commentary come from the data at each rebuild. The written reads, company notes, news-based flags and confirmed dates live in `data/notes/`; Claude researches and updates them each weekday morning and evening by following [UPDATE.md](UPDATE.md). The build warns when they are more than a week old.
 
 ## Run it
 
@@ -28,6 +32,14 @@ It rebuilds itself on weekdays from [FRED](https://fred.stlouisfed.org), the [Wo
 
 The methods are standard and public: logistic models of the yield curve (Estrella and Mishkin; Estrella and Trubin), forecast averaging, the Sahm rule, the Chicago Fed's own marker for its activity index, Hamilton's oil price shocks, and the monthly series the NBER lists for dating recessions.
 
+## How the company section works
+
+- **Share price stage:** each industry's index against its ten-month average, the direction of that average, and how far it is above its three-year average.
+- **Business stage:** where the leading companies' combined margin sits in its own ten-year range, and whether sales growth is speeding up or slowing.
+- **What the stages are worth:** the Cycles page shows what followed each one. Price stages have been close to a coin toss. Peak profits is the one that has held up: those industries went on to lag the market more often than not.
+- **Dates:** "expected" means estimated from last year's date or from guidance. A date is shown as fixed only when a source gives it.
+- **Not included:** single-stock prices, valuations and option prices, because the free sources don't allow automated use. See [ROADMAP.md](ROADMAP.md).
+
 ## Files
 
 | File | Does |
@@ -35,13 +47,17 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 | `src/fetch.py` | Downloads every series into `raw/`. Stops with an error if one fails, so a broken build never replaces a good one. |
 | `src/series.py` | Shared tools for reading and reshaping the downloads. |
 | `src/risk.py` | The risk score, the 12 models, the cycle comparison and the portfolio test. |
+| `src/company.py` | Turns SEC filings into quarterly sales, profit and inventories. |
+| `src/corp.py` | Sectors, industries, cycle stages, options and forecasts, and the rules that raise flags. |
+| `data/companies.csv` | The companies followed. Add a row with a ticker, SEC number, sector and industry to follow another. |
+| `data/notes/` | Written reads, notes, events and flags, each with its sources. |
 | `src/build_data.py` | The 43 indicators and their Calm, Watch and Stress cut-offs. Writes the two data files. |
 | `src/narrative.py` | The rules that choose the headlines and commentary. |
 | `src/build_page.py` | Explanations and page layout. Writes `site/index.html`. |
-| `src/page.js`, `src/page.css` | Charts, controls and styles. |
+| `src/page.js`, `src/corp.js`, `src/page.css` | Charts, controls and styles. |
 | `src/standalone.js`, `src/site.css` | What the page needs to run outside Claude. |
 | `src/claude_docs.py` | Prepares the copy of the dashboard on Claude. |
-| `tests/` | Commentary checked over thousands of combinations of readings; the risk score checked for look-ahead. |
+| `tests/` | Commentary checked over thousands of combinations of readings; the risk score and cycle stages checked for look-ahead; the written notes checked for form and sources. |
 
 **To add an indicator card:** add an `add(...)` line and a `RULE` in `build_data.py`, then its text in `C` and its id in `G` in `build_page.py`. **To add one to the risk score:** add an entry to `C` in `risk.py`; its weight is worked out for you.
 
@@ -57,4 +73,4 @@ The project uses none. If you add a data source that needs a key, read it from a
 
 ## Data terms
 
-Some FRED series belong to other companies, including the S&P 500, VIX, ICE BofA high-yield spread, Moody's bond yields, Case-Shiller home prices and University of Michigan sentiment. Check their terms on FRED before reusing the data. Long-run S&P 500 prices and dividends come from Robert Shiller's data, through the [datasets project](https://github.com/datasets/s-and-p-500). D3 is included under its ISC license (`vendor/d3-LICENSE`).
+Some FRED series belong to other companies, including the S&P 500, Nasdaq's industry indexes, VIX and Cboe's other volatility indexes, ICE BofA high-yield spread, Moody's bond yields, Case-Shiller home prices and University of Michigan sentiment. Check their terms on FRED before reusing the data. Long-run S&P 500 prices and dividends come from Robert Shiller's data, through the [datasets project](https://github.com/datasets/s-and-p-500). D3 is included under its ISC license (`vendor/d3-LICENSE`).

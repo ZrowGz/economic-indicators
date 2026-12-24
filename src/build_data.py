@@ -1,6 +1,6 @@
 """Turns the downloads in raw/ into out/tables.json and out/history.json, which the page reads, and out/facts.json for the commentary."""
-import csv, json, bisect, datetime as dt
-import risk
+import csv, json, re, bisect, datetime as dt
+import risk, corp
 from series import ROOT, R, O, TODAY, load, mi, iso, NOW
 O.mkdir(exist_ok=True)
 MAX_AGE = dict(D=14, W=21, M=165, Q=270)   # days since the reading's own date before it is flagged as late
@@ -127,7 +127,7 @@ RULE = {  # id: (number judged, (ok, bad), basis text, calm words, stress words)
 PRICES = {"spx", "oil", "copper", "dollar", "yen", "newhomes", "ecb", "fedbs", "y10", "real10", "m2", "mortgage", "fed", "claims"}            # levels that drift over decades, so an average before recessions means little
 DRIVER = dict(claims="claims", unrate="sahm", payrolls="pay", cfnai="cfnai", philly="philly", capex="orders", indpro="ip", income="income", spending="spend", sentiment="sent", starts="permits",
     newhomes="newhome", fed="fed", curve3m="curve", nfci="nfci", sloos="sloos", spx="stocks", oil="oil", cpi="cpi", hy="baa")  # which card shows which part of the risk score
-tables, rhist, rweekly, extra = risk.build(); drivers = {r["id"]: r for r in tables["drivers"]}
+tables, rhist, rweekly, extra = risk.build(); ctables, chist, cbars = corp.build(); drivers = {r["id"]: r for r in tables["drivers"]}
 def around_recessions(x):
     m = {}
     for d, v in x: m.setdefault(mi(d), []).append(v)
@@ -171,6 +171,15 @@ for k, x in gy.items(): push(k, [q for q in x if q[0] >= "1967"])
 push("rec", [q for q in load("USREC") if q[0] >= "1966"])
 for k, x in rhist.items(): push(k, [(iso(m), v) for m, v in sorted(x.items())])
 push("m_weekly", thin(sorted(rweekly.items())))
+recent = (TODAY-dt.timedelta(days=1150)).isoformat()                                     # weekly for the last three years, month-ends before
+for k, x in chist.items():
+    w = {}
+    for d, v in x:
+        if d >= "2004": w[d[:7] if d < recent else dt.date.fromisoformat(d).isocalendar()[:2]] = (d, v)
+    push(k, sorted(w.values()))
+for k, x in cbars.items(): push(k, x)
+
+
 
 names = dict(USA="United States", CHN="China", EMU="Euro area", DEU="Germany", JPN="Japan", IND="India", GBR="United Kingdom", FRA="France", BRA="Brazil", WLD="World")
 WB = {}; updated = ""
@@ -195,18 +204,81 @@ facts = dict(built=TODAY.isoformat(), wb_year=Y, payroll_3m=avg(V("payrolls"), 3
     y10_last_as_high=before[-1] if before else None, yields_change_1y={k: x[-1][1]-x[-13][1] for k, x in gy.items()},
     risk=tables["risk"][0], drivers=[{k: r[k] for k in ("id", "indicator", "color", "points", "points_change", "weight")} for r in tables["drivers"]], models=[{k: r[k] for k in ("id", "model", "state", "stage")} for r in tables["models"]], gdp_quarters=extra["quarters"],
     projection_year=fedproj[0]["year"], us_inflation_missing=world[0][f"inflation_{Y}"] is None)
+# Written notes (data/notes), kept current by Claude: reads, reasons, events and flags, each with its source
+NOTES = ROOT / "data/notes"; nameof = {c["ticker"]: c["name"] for c in corp.COMPANIES}; secof = {c["ticker"]: c["sector"] for c in corp.COMPANIES}
+def link(srcs, i):
+    i = i[0] if isinstance(i, list) and i else i
+    return srcs[i]["url"] if isinstance(i, int) and 0 <= i < len(srcs) and str(srcs[i].get("url", "")).startswith("http") else None
+def typeset(x):                                                                           # curly quotes, like the rest of the page; web addresses stay as they are
+    if isinstance(x, dict): return {k: v if k in ("url", "src", "ticker", "date") else typeset(v) for k, v in x.items()}
+    if isinstance(x, list): return [typeset(v) for v in x]
+    return re.sub(r'(^|[\s(\[])"', r"\1“", x).replace('"', "”").replace("'", "’") if isinstance(x, str) else x
+def who(e):                                                                               # companies outside the 101 tracked ones are named by their event
+    return nameof.get(e.get("ticker")) or (re.split(r" (?:first|second|third|fourth|fiscal|full|results|earnings|reports|Q[1-4])\b", e["title"])[0] if e["type"] == "earnings" else None)
+notes, events, flags = [], [], [dict(g, url=None) for g in ctables.pop("gaps")]
+for i in corp.SECTORS:
+    f = NOTES / f"{i}.json"
+    if not f.exists(): continue
+    n = typeset(json.load(open(f))); src = n["sources"]; at = lambda xs: [dict(text=x["text"], url=link(src, x.get("src"))) for x in xs]
+    notes.append(dict(id=i, written=n["written"], headline=n["headline"], read=n["read"], doing=n["doing"], tailwinds=at(n["tailwinds"]), headwinds=at(n["headwinds"]), watch=at(n["watch"]), sources=src))
+    for r in ctables["industries"]:
+        if r["sector"] == i and r["name"] in n["cycle"]: c = n["cycle"][r["name"]]; r.update(view=c["stage"], why=c["why"], url=link(src, c.get("src")))
+    for r in ctables["companies"]:
+        if r["sector"] == i and r["id"] in n["companies"]: c = n["companies"][r["id"]]; r.update(line=c["line"], url=link(src, c.get("src")))
+    for e in n["events"]: events.append(dict(date=e["date"], exact=bool(e.get("exact")), ticker=e.get("ticker"), name=who(e), sector=i, type=e["type"], title=e["title"], detail=e.get("detail", ""), options_move=e.get("options_move"), url=link(src, e.get("src")), origin="Checked"))
+    for g in n["flags"]: flags.append(dict(id=f"n-{i}-{len(flags)}", kind=g["kind"], page=i, weight=g.get("weight", 7), title=g["title"], detail=g["detail"], source="Claude", url=link(src, g.get("src"))))
+for r in ctables["industries"]: [r.setdefault(k, None) for k in ("view", "why", "url")]
+for r in ctables["companies"]: [r.setdefault(k, None) for k in ("line", "url")]
+known = {(e["ticker"], e["type"]) for e in events}; near = lambda e, r: abs((dt.date.fromisoformat(e["date"])-dt.date.fromisoformat(r["next_report"])).days) <= 25
+for r in ctables["companies"]:                                                            # a written date beats an estimate; an estimate beats nothing
+    mine = [e for e in events if e["ticker"] == r["id"] and e["type"] == "earnings" and e["date"] >= TODAY.isoformat()]
+    if mine: r["next_report"] = min(e["date"] for e in mine); r["next_exact"] = min(mine, key=lambda e: e["date"])["exact"]
+    else:
+        r["next_exact"] = False
+        if r["next_report"]: events.append(dict(date=r["next_report"], exact=False, ticker=r["id"], name=r["name"], sector=r["sector"], type="earnings", title=f"{r['name']} results", detail=r["industry"], options_move=None, url=None, origin="Estimate"))
+for c in cal: events.append(dict(date=c["date"], exact=True, ticker=None, name=None, sector="economy", type="economy", title=c["event"], detail=c["why"], options_move=None, url=None, origin="Checked"))
+events = sorted((e for e in events if TODAY.isoformat() <= e["date"] <= (TODAY+dt.timedelta(days=200)).isoformat()), key=lambda e: (e["date"], e["type"], e["title"]))
+events = [dict(id=f"e{j}", **e) for j, e in enumerate(events)]
+E_ = typeset(json.load(open(NOTES / "economy.json"))) if (NOTES / "economy.json").exists() else dict(written=None, overview=dict(headline="", parts=[], watch=[]), areas={}, flags=[])
+brief = [dict(id="overview", written=E_["written"], headline=E_["overview"]["headline"], parts=E_["overview"]["parts"], watch=E_["overview"]["watch"], text="")] + [dict(id=k, written=E_["written"], headline="", parts=[], watch=[], text=v) for k, v in E_["areas"].items()]
+for g in E_["flags"]: flags.append(dict(id=f"n-eco-{len(flags)}", kind=g["kind"], page=g["page"], weight=g.get("weight", 7), title=g["title"], detail=g["detail"], source="Claude", url=g.get("url")))
+# Flags the economy pages raise by rule
+K = tables["risk"][0]; val = {r["id"]: r for r in latest}
+def flag(kind, page, weight, title, detail): flags.append(dict(id=f"r{len(flags)}", kind=kind, page=page, weight=weight, title=title, detail=detail, source="Rule", url=None))
+if K["level_no"] >= 2: flag("risk", "risk", 6+K["level_no"], f"Downturn risk is {K['level'].lower()}", f"The score is {K['score']} out of 100. In the 100 past months most like this one, a recession was under way or began within six months {K['chance_6m']}% of the time.")
+on = [r["model"] for r in tables["models"] if r["state"] == "Signal"]
+if on: flag("risk", "models", 7+min(3, len(on)/2), f"{len(on)} of 12 recession models {'is' if len(on) == 1 else 'are'} signaling", f"Signaling now: {', '.join(on)}. Five or more at once has been the point to take seriously.")
+if K["state"] == "raised-down": flag("risk", "portfolio", 10, "Both portfolio keys are on", "Recession risk is raised and the market is below its trend. Since 1978 this is where stocks lost the most. The rule says move to your defensive mix.")
+elif K["key_trend"] == "On": flag("turning", "portfolio", 6.5, "The market is below its trend, but recession risk is low", f"The S&P 500’s average this month is {K['trend_gap']}% below its ten-month average, and the last close is {K['close_gap']}% {'above' if K['close_above'] else 'below'} it. Falls without recession risk have usually recovered, so the two-key rule says hold.")
+elif K["key_risk"] == "On": flag("risk", "portfolio", 7, "Recession risk is raised, but the market is above its trend", "One of the two portfolio keys is on. Since 1978, selling at this point cost more than it saved. Use the time to cut debt and weak holdings.")
+for d in tables["drivers"]:
+    if d["color"] != d["color_before"] and d["weight"] >= 2: flag("turning", "risk", 5+(d["color"] == "Red"), f"{d['indicator']} turned {d['color'].lower()}", f"It was {d['color_before'].lower()} a month ago. It makes up {d['weight']}% of the downturn risk score.")
+    elif d["next_color"] == "Red" and d["gap"] is not None and d["gap"] <= .1 and d["weight"] >= 3: flag("turning", "risk", 5, f"{d['indicator']}: close to turning red", f"It makes up {d['weight']}% of the downturn risk score and is just short of the level that has made a recession at least twice as likely.")
+g1, g2 = val["gdpnow"]["latest"], K["gdp_implied"]
+if abs(g1-g2) >= 1.5: flag("disagree", "growth", 6, "Two growth trackers disagree", f"The Atlanta Fed’s estimate for this quarter is {g1:.1f}%, while jobs, income, spending and output so far imply about {g2:.1f}%. The gap is usually trade or inventories, which swing back. If the monthly data starts to fall toward the lower figure, take the slowdown seriously.")
+said = [(g["page"], (g["title"]+g["detail"]).lower()) for g in flags if g["source"] == "Claude"]     # a written flag replaces a rule's flag on the same industry
+flags = [g for g in flags if g["source"] == "Claude" or not (":" in g["title"] and any(p == g["page"] and g["title"].split(":")[0].lower() in t for p, t in said))]
+flags.sort(key=lambda g: -g["weight"])
+ctables.update(notes=notes, events=events, flags=flags, brief=brief)
+
 code = dict(label="Code", value="github.com/ZrowGz/economic-indicators, src/build_data.py and src/risk.py")
 fred = [dict(label="Input", value=f"FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org), downloaded {TODAY}"), code]
 wb = [dict(label="Input", value=f"World Bank World Development Indicators, updated {updated}: NY.GDP.MKTP.KD.ZG, FP.CPI.TOTL.ZG, SL.UEM.TOTL.ZS"), code]
 hand = [dict(label="Input", value="data/calendar.csv, kept by hand from the Federal Reserve and BLS calendars")]
 spf = [dict(label="Input", value=f"FRED series and the Philadelphia Fed’s Survey of Professional Forecasters, downloaded {TODAY}"), code]
 test = [dict(label="Input", value=f"The risk score, with S&P 500 prices and dividends from Robert Shiller’s data, and Treasury yields from FRED, downloaded {TODAY}"), code]
-tables = dict(latest=latest, world=world, fedproj=fedproj, calendar=cal, **tables)
-meta = {n: fred for n in tables} | dict(world=wb, calendar=hand) | {n: spf for n in ("risk", "drivers", "models", "episodes", "bands", "summary", "cycle")} | {n: test for n in ("rules", "states", "falls")}
+sec = [dict(label="Input", value=f"Quarterly and annual reports filed with the SEC (data.sec.gov), downloaded {TODAY}"), code]
+idx = [dict(label="Input", value=f"Nasdaq US industry indexes from FRED and company reports filed with the SEC, downloaded {TODAY}"), code]
+pen = [dict(label="Input", value="data/notes, written by Claude from the sources linked beside each item; rule-based flags and estimated dates come from src/corp.py")]
+tables = dict(latest=latest, world=world, fedproj=fedproj, calendar=cal, **tables, **ctables)
+meta = {n: fred for n in tables} | dict(world=wb, calendar=hand) | {n: spf for n in ("risk", "drivers", "models", "episodes", "bands", "summary", "cycle")} | {n: test for n in ("rules", "states", "falls")} | {n: sec for n in ("companies",)} | {n: idx for n in ("sectors", "industries", "rotation", "stage_record", "linked")} | {n: pen for n in ("notes", "events", "flags", "brief")}
 json.dump(dict(tables=tables, meta=meta), open(O / "tables.json", "w"), separators=(",", ":"), allow_nan=False, ensure_ascii=False)
 json.dump(dict(series=hist, meta=fred), open(O / "history.json", "w"), separators=(",", ":"), allow_nan=False)
 json.dump(facts, open(O / "facts.json", "w"), indent=1)
 late = [f'{r["indicator"]} ({r["as_of"]})' for r in latest if r["late"]]
+print(f"{len(ctables['companies'])} companies, {len(flags)} flags, {len(events)} events, notes for {len(notes)} of 11 sectors")
+old = [n["id"] for n in notes if (TODAY-dt.date.fromisoformat(n["written"][:10])).days > 7]
+if old: print("::warning::Written notes are more than a week old for: " + ", ".join(old))
 print(f"Downturn risk {facts['risk']['score']} ({facts['risk']['level']}), {facts['risk']['models_on']} of 12 models signaling")
 print(f"{len(latest)} indicators, {sum(len(h['v']) for h in hist)} chart points, newest reading {max(r['as_of'] for r in latest)}")
 if late: print("::warning::No new data for a while: " + ", ".join(late))

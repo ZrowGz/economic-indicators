@@ -1,0 +1,584 @@
+{
+ "id": "disc",
+ "written": "2026-12-24",
+ "headline": "Shoppers keep spending, housing is frozen, and airlines got cheaper fuel",
+ "read": "Consumers feel gloomy but are still spending. November retail sales excluding gas stations were 5.1% higher than a year earlier, and retail stocks are 1% below their high. The money is going to large, low-price and online sellers rather than to homes, cars or sneakers. Homebuilders are the clear weak spot, and I see no convincing sign of a turn: orders, permits and profit margins are all still getting worse. Airlines are where price and facts disagree most, because fuel has dropped well below what the companies assumed when they cut their forecasts in October.",
+ "doing": "Amazon's third-quarter revenue rose 12% to $201.9 billion with a record 14% operating margin, and it guided to $240 to $247 billion for the holiday quarter. Home Depot's sales rose 5%, but shoppers made 0.5% fewer purchases, and it expects earnings per share to grow only about 2% this year. Lennar's quarter, reported December 16, was poor: orders fell 20%, and it expects an 11% gross margin next quarter. Nike, reported December 17, had an 11% drop in revenue and a 32% fall in Greater China not counting currency moves. Delta and United grew revenue 21% and 17%, largely by raising fares, but both cut their profit forecasts because of fuel. GM's adjusted profit rose 22% to $4.1 billion, while Tesla's revenue was flat and its operating profit fell 56%.",
+ "tailwinds": [
+  {
+   "text": "Holiday spending looks healthy: online sales from Thanksgiving to Cyber Monday rose 9.9% to $48.6 billion, against a retail industry forecast of 4.2% growth for the whole season.",
+   "src": 0
+  },
+  {
+   "text": "Gulf Coast jet fuel cost $2.96 a gallon on December 22, down from $4.69 at the end of October.",
+   "src": 1
+  },
+  {
+   "text": "Gasoline has fallen to $3.32 a gallon from a $4.50 peak in May, which leaves more to spend elsewhere, though it is still above last year's $2.84.",
+   "src": 2
+  },
+  {
+   "text": "GM now expects 2026 tariff costs at the low end of its $2.5 to $3.5 billion range and is shrinking its electric-car losses by $1 to $1.5 billion.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "The 30-year mortgage rate is 7.21%, up from 6.18% a year ago, and Fannie Mae expects it to average 7.2% through 2027 and 2028.",
+   "src": 4
+  },
+  {
+   "text": "New tariffs are proposed on 14 economies, capped at 15% for the EU and Japan and 35% for Vietnam, a major source of shoes and clothing.",
+   "src": 5
+  },
+  {
+   "text": "Electric-car demand has not recovered: Cox Automotive expects about 971,000 sales in 2026, down 24% in the first full year without the $7,500 tax credit.",
+   "src": 6
+  },
+  {
+   "text": "Oil has rebounded to $93 a barrel from $83 a week earlier, and the global airline association assumes jet fuel near $162 a barrel in 2027, or about $3.86 a gallon.",
+   "src": 7
+  }
+ ],
+ "watch": [
+  {
+   "text": "Canada-built cars: the US has threatened to double the tariff to 50% on January 1. No order had been published by December 23.",
+   "src": 8
+  },
+  {
+   "text": "Delta on January 12: its 2027 outlook will show whether cheaper fuel turns into profit or into lower fares.",
+   "src": 9
+  },
+  {
+   "text": "D.R. Horton on January 19: it guided to an 18.0% to 18.5% gross margin on home sales. A lower figure would mean price cuts are still spreading.",
+   "src": 10
+  },
+  {
+   "text": "Supply of unsold new homes: it stands at 10.1 months of sales. A fall below about 8 months, together with rising orders, would be the first solid sign of a housing turn.",
+   "src": 11
+  },
+  {
+   "text": "Tesla's fourth-quarter deliveries, due around January 2. Forecasts center on 477,000 to 489,000, against 418,227 a year earlier.",
+   "src": 12
+  }
+ ],
+ "cycle": {
+  "Retail and travel": {
+   "stage": "late",
+   "why": "Amazon's margin is at a record and retail stocks are 1% below their high, but the strength is narrow. Home Depot's margin is near its ten-year low, Nike is shrinking, and Booking expects room nights to grow only 1% to 3% this quarter after 7% last quarter. Consumer sentiment was a weak 51.5 in November. Broader sales growth in January would argue against this; falling sales excluding gasoline would confirm it.",
+   "src": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  "Autos": {
+   "stage": "late",
+   "why": "Cox expects 2026 sales of 16.1 million vehicles, down 1.6% and the end of a three-year growth streak, with a similar 16.2 million in 2027. Auto stocks are 18% below their December 2025 high. GM and Ford are still guiding to solid profits, so this looks like a plateau rather than a drop. Sales falling below 15.5 million, or a 50% tariff on Canadian cars, would push it into decline.",
+   "src": [
+    19,
+    20,
+    21
+   ]
+  },
+  "Homebuilders": {
+   "stage": "falling",
+   "why": "New home sales fell to a yearly pace of 562,000 in November, the lowest since September 2022. Builder confidence is 24, the lowest since it was last there in April 2012, and Lennar said bigger discounts have stopped bringing in buyers. Two things are starting to help: finished but unsold homes are down 9% from January, and builders are starting the fewest houses since May 2020. Rising orders without bigger discounts would show a bottom; another cut to margin guidance in January would show the fall is not over.",
+   "src": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  "Airlines": {
+   "stage": "bottoming",
+   "why": "Revenue is growing 17% to 21% on higher fares, but fuel pushed margins down to 7% to 8%. Fuel has since fallen by more than a third from October's peak, so the worst of the cost squeeze has probably passed. The shares do not show it yet: they are flat to slightly down over one and three months and 18% below their June high. Oil going back above $100, or fares falling along with fuel, would disprove this.",
+   "src": [
+    1,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  "Restaurants": {
+   "stage": "steady",
+   "why": "Sales are growing because of prices, not customers. Menu prices are up 3.9% in a year, while visits were down 1.9% through early November and sales at existing restaurants were up only 1.7%. Even so, restaurant stocks are up 15% in three months. Rising guest counts at McDonald's in February would point to a real recovery; more value deals without extra visits would point to weaker profits.",
+   "src": [
+    32,
+    33,
+    34,
+    35
+   ]
+  }
+ },
+ "companies": {
+  "AMZN": {
+   "line": "Its cloud business grew 39%, the fastest in nearly five years, and the operating margin hit a record 13.9%. Heavy AI spending of about $220 billion this year left free cash flow at minus $42 billion over 12 months.",
+   "src": 36
+  },
+  "HD": {
+   "line": "US sales at existing stores rose 2.2%, all from bigger bills, as the number of purchases fell 0.5%. Its operating margin is near the bottom of its ten-year range.",
+   "src": 14
+  },
+  "MCD": {
+   "line": "US sales at existing restaurants slipped 0.2% as fewer guests came in, though the company said things improved late in the quarter after it pushed value deals. Global sales on the same basis rose 1.5%.",
+   "src": 34
+  },
+  "NKE": {
+   "line": "Revenue fell 11% to about $11.0 billion in the quarter to November 30, and it still expects a high-single-digit drop for the year. The shares closed at $31.75 on December 18, their lowest since 2013.",
+   "src": 37
+  },
+  "BKNG": {
+   "line": "The 1% fall in reported revenue came from a $900 million reduction tied to a US Federal Trade Commission case over Priceline; without it revenue grew 9%. The real concern is the outlook for just 1% to 3% growth in room nights.",
+   "src": 15
+  },
+  "TSLA": {
+   "line": "Deliveries fell 2% to 486,532 and the operating margin was only 2.6%, although the car margin improved to 18.1% before regulatory credits. It cut 2026 investment to about $20 billion from about $25 billion.",
+   "src": 38
+  },
+  "GM": {
+   "line": "Adjusted operating profit rose 22% to $4.1 billion and it is guiding to $14.5 to $15.5 billion for 2026. It builds trucks in Canada, so the January 1 tariff threat matters.",
+   "src": 3
+  },
+  "F": {
+   "line": "It expects $10.5 to $11 billion of adjusted operating profit in 2026, even after about $4 billion of losses on electric cars. Its electric-car sales fell 67.5% through September.",
+   "src": 39
+  },
+  "DHI": {
+   "line": "It expects to sell 79,000 to 84,000 homes in the new fiscal year, fewer than last year, at lower margins. It wrote down $106 million of land and homes last quarter, up from $8.5 million a year earlier.",
+   "src": 40
+  },
+  "LEN": {
+   "line": "Orders fell 20% and gross margin dropped to 12.2% (14.4% before write-downs), with discounts worth 12.8% of the sale price. It expects about 70,000 deliveries in fiscal 2027, down from 77,670.",
+   "src": 41
+  },
+  "PHM": {
+   "line": "It is holding up better than its rivals, with a 24.8% gross margin, twice Lennar's. Even so, orders fell 6% and discounts rose to 10.4% of the sale price from 8.9%.",
+   "src": 42
+  },
+  "DAL": {
+   "line": "It cut its 2026 profit forecast to $5.10 to $5.60 a share from $6.50 to $7.50 because of fuel. Its fourth-quarter plan assumed fuel at about $4.25 a gallon, and prices have fallen since.",
+   "src": 29
+  },
+  "UAL": {
+   "line": "Its fourth-quarter forecast of $0.50 to $1.50 a share assumed fuel at about $4.80 a gallon. It says each one-cent change is worth about 2.5 cents a share, so the recent drop matters a lot.",
+   "src": 28
+  }
+ },
+ "events": [
+  {
+   "date": "2027-01-01",
+   "exact": false,
+   "ticker": "GM",
+   "type": "policy",
+   "title": "Threatened 50% US tariff on Canada-built cars",
+   "detail": "Would hit GM and Ford trucks built in Ontario; no order had been published by December 23.",
+   "src": 8
+  },
+  {
+   "date": "2027-01-02",
+   "exact": false,
+   "ticker": "TSLA",
+   "type": "other",
+   "title": "Tesla fourth-quarter deliveries (expected)",
+   "detail": "Shows whether growth in Europe is making up for weak US and China demand.",
+   "src": 12
+  },
+  {
+   "date": "2027-01-05",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Comments due on proposed tariffs for 14 economies",
+   "detail": "Hearings follow on January 25; lawyers expect a final decision between January and March.",
+   "src": 43
+  },
+  {
+   "date": "2027-01-12",
+   "exact": true,
+   "ticker": "DAL",
+   "type": "earnings",
+   "title": "Delta fourth-quarter results and 2027 outlook",
+   "detail": "First airline to report, and the first test of whether cheaper fuel lifts profits.",
+   "src": 9
+  },
+  {
+   "date": "2027-01-13",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "December inflation report",
+   "detail": "Shows prices for airfares, restaurants and goods affected by tariffs.",
+   "src": 44
+  },
+  {
+   "date": "2027-01-15",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "December retail sales",
+   "detail": "The main official reading on the holiday season.",
+   "src": 45
+  },
+  {
+   "date": "2027-01-19",
+   "exact": true,
+   "ticker": "DHI",
+   "type": "earnings",
+   "title": "D.R. Horton first-quarter results",
+   "detail": "The largest builder's margin and orders will show whether the housing slump is still deepening.",
+   "src": 46
+  },
+  {
+   "date": "2027-01-25",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Hearings begin on proposed tariffs for 14 economies",
+   "detail": "Retailers and shoe and clothing companies will learn how likely the new duties are.",
+   "src": 5
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": "GM",
+   "type": "earnings",
+   "title": "GM fourth-quarter results and 2027 guidance",
+   "detail": "Will include 2027 tariff costs and electric-car losses.",
+   "src": 47
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "December new home sales",
+   "detail": "Follows November's drop to the slowest pace in four years.",
+   "src": 48
+  },
+  {
+   "date": "2027-01-27",
+   "exact": false,
+   "ticker": "TSLA",
+   "type": "earnings",
+   "title": "Tesla fourth-quarter results (expected late January)",
+   "detail": "Focus is on the car margin and 2027 investment plans.",
+   "src": 49
+  },
+  {
+   "date": "2027-02-23",
+   "exact": false,
+   "ticker": "HD",
+   "type": "earnings",
+   "title": "Home Depot fourth-quarter results (estimated)",
+   "detail": "Its first 2027 guidance is a good reading on home improvement demand.",
+   "src": 50
+  }
+ ],
+ "flags": [
+  {
+   "kind": "opportunity",
+   "title": "Airline forecasts assume much more expensive fuel",
+   "detail": "United's forecast rests on $4.80 a gallon, set when Gulf Coast jet fuel was about $4.52; the price has averaged about $3.82 this quarter and $2.95 in December. By my arithmetic a 70-cent saving is worth roughly $1.75 a share against a forecast of $0.50 to $1.50, but airline stocks are down 2% in a month; results in January, starting with Delta on the 12th, will settle it.",
+   "src": [
+    28,
+    51,
+    1,
+    31
+   ],
+   "weight": 8.1
+  },
+  {
+   "kind": "risk",
+   "title": "Homebuilders look cheap after falling, but no turn yet",
+   "detail": "The stocks are 30% below their high, which can tempt buyers, yet Lennar just guided to an 11% gross margin and supply is at its highest since 2022. Better orders from D.R. Horton on January 19 or mortgage rates nearer 6.5% would change the picture; Goldman Sachs expects about 6.4% in 2027, Fannie Mae 7.2%.",
+   "src": [
+    27,
+    41,
+    11,
+    4
+   ],
+   "weight": 7.2
+  },
+  {
+   "kind": "risk",
+   "title": "Restaurant stocks are rising while visits are falling",
+   "detail": "Restaurant shares are up 15% in three months, but visits were down 1.9% through early November and McDonald's US guest counts fell. Fourth-quarter reports in February need to show more customers, not just higher prices.",
+   "src": [
+    35,
+    32,
+    34
+   ],
+   "weight": 6.1
+  }
+ ],
+ "sources": [
+  {
+   "title": "Adobe: Cyber Monday hits a record $15.6 billion online",
+   "url": "https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Energy Information Administration (via FRED): Gulf Coast jet fuel spot price",
+   "url": "https://fred.stlouisfed.org/series/DJFUELUSGULF",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Energy Information Administration (via FRED): US regular gasoline price",
+   "url": "https://fred.stlouisfed.org/series/GASREGW",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Yahoo Finance: GM Q3 2026 earnings call highlights",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/general-motors-co-gm-q3-210121338.html",
+   "date": ""
+  },
+  {
+   "title": "The Mortgage Reports: 2027 housing forecasts from Fannie Mae, MBA and Goldman Sachs",
+   "url": "https://themortgagereports.com/137609/housing-market-predictions-2027",
+   "date": ""
+  },
+  {
+   "title": "Troutman Pepper Locke: USTR proposed duties for 14 economies",
+   "url": "https://www.troutman.com/insights/section-301-overcapacity-tariffs-ustr-puts-numbers-on-proposed-duties-for-14-economies/",
+   "date": ""
+  },
+  {
+   "title": "Tesla Newswire: Cox forecast, 2026 US electric-car sales and Q4 share",
+   "url": "https://teslanewswire.com/articles/cox-tesla-us-ev-share-54-percent-2026-sales-forecast-529077-down-10-percent-rivian-dec-2026",
+   "date": ""
+  },
+  {
+   "title": "The Astana Times: jet fuel nearly doubled in 2026 and IATA sees no quick return to normal",
+   "url": "https://astanatimes.com/2026/12/jet-fuel-nearly-double-in-2026-and-iata-sees-no-quick-return-to-normal/",
+   "date": ""
+  },
+  {
+   "title": "Motoring Chronicle: Canada-built cars face a 50% tariff threat on January 1",
+   "url": "https://motoringchronicle.com/canada-built-cars-face-50-tariff-threat-jan-1-how-to-check-yours/",
+   "date": ""
+  },
+  {
+   "title": "Delta (via Quantisnow): webcast of December quarter 2026 results",
+   "url": "https://www.quantisnow.com/insight/delta-air-lines-announces-webcast-of-december-quarter-and-full-6838202",
+   "date": ""
+  },
+  {
+   "title": "Yahoo Finance: D.R. Horton Q4 fiscal 2026 earnings call highlights",
+   "url": "https://finance.yahoo.com/real-estate/articles/d-r-horton-q4-earnings-101418106.html",
+   "date": ""
+  },
+  {
+   "title": "Census Bureau (via FRED): monthly supply of new houses",
+   "url": "https://fred.stlouisfed.org/series/MSACSR",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Tesla Newswire: Q4 2026 delivery estimates",
+   "url": "https://teslanewswire.com/articles/tesla-q4-2026-delivery-estimates-deutsche-bank-495000-ubs-485000-piper-sandler-482500-consensus-dec-2026",
+   "date": ""
+  },
+  {
+   "title": "Amazon: third quarter 2026 results",
+   "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Home Depot: third quarter fiscal 2026 results",
+   "url": "https://corporate.homedepot.com/news/earnings/home-depot-announces-third-quarter-2026-earnings",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Yahoo Finance: Booking weaker fourth-quarter outlook",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/booking-holdings-shares-little-changed-134842502.html",
+   "date": ""
+  },
+  {
+   "title": "Census Bureau (via FRED): retail and food services sales",
+   "url": "https://fred.stlouisfed.org/series/RSAFS",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "University of Michigan (via FRED): consumer sentiment",
+   "url": "https://fred.stlouisfed.org/series/UMCSENT",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Nasdaq (via FRED): US retailer stock index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB404010",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Cox Automotive: December and full-year 2026 new-vehicle sales forecast",
+   "url": "https://www.coxautoinc.com/wp-content/uploads/2026/12/Dec-2026-and-full-year-Cox-Automotive-new-vehicle-sales-forecast-press-release.pdf",
+   "date": ""
+  },
+  {
+   "title": "Bureau of Economic Analysis (via FRED): light vehicle sales pace",
+   "url": "https://fred.stlouisfed.org/series/ALTSALES",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Nasdaq (via FRED): US auto stock index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB4010",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Census Bureau (via FRED): new single-family homes sold",
+   "url": "https://fred.stlouisfed.org/series/HSN1F",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "NAHB: housing market in deep freeze as 2027 approaches",
+   "url": "https://www.nahb.org/news-and-economics/press-releases/2026/12/housing-market-in-deep-freeze-as-2027-approaches",
+   "date": ""
+  },
+  {
+   "title": "Motley Fool: Lennar Q4 2026 earnings call transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/12/17/lennar-len-q4-2026-earnings-call-transcript/",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Census Bureau (via FRED): completed new homes for sale",
+   "url": "https://fred.stlouisfed.org/series/NHFSEPCS",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Census Bureau (via FRED): single-family housing starts",
+   "url": "https://fred.stlouisfed.org/series/HOUST1F",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Nasdaq (via FRED): US homebuilder stock index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB40202010",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "United Airlines (SEC filing): Q4 2026 investor update and fuel assumption",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000100517/000010051726000184/ual_erx09302026xex992.htm",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "The Vanderbilt Report: Delta Q3 2026 record revenue, lower outlook",
+   "url": "https://vanderbiltreport.com/delta-air-lines-earnings-q3-2026-fuel-guidance/",
+   "date": ""
+  },
+  {
+   "title": "Energy Information Administration (via FRED): Brent crude oil price",
+   "url": "https://fred.stlouisfed.org/series/DCOILBRENTEU",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Nasdaq (via FRED): US airline stock index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB40501010",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Vinetur: US restaurant visits fell 1.9% through early November, Black Box finds",
+   "url": "https://www.vinetur.com/en/20261204112635/us-restaurant-visits-fell-19-through-early-november-black-box-intelligence-found.html",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "Bureau of Labor Statistics (via FRED): restaurant prices",
+   "url": "https://fred.stlouisfed.org/series/CUUR0000SEFV",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "McDonald's (SEC filing): third quarter 2026 results",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000063908/000006390826000080/exhibit991-9302026.htm",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Nasdaq (via FRED): US restaurant stock index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB40501040",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "SEC-API: Amazon Q3 2026 filing analysis (capital spending and free cash flow)",
+   "url": "https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis",
+   "date": ""
+  },
+  {
+   "title": "Motley Fool: Nike falls as revenue and earnings slide",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-nike-falls-as-revenue-and-eps-continue-to-slide/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Electrek: Tesla Q3 2026 results, margins rebound, profit still falls",
+   "url": "https://electrek.co/2026/10/21/tesla-tsla-q3-2026-financial-results/",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Yahoo Finance: Ford Q3 beat, tightened forecast, $4 billion in EV losses",
+   "url": "https://finance.yahoo.com/markets/stocks/article/ford-reports-q3-earnings-beat-tightens-lower-end-of-profit-forecast-but-sees-4-billion-in-ev-losses-for-year-200507683.html",
+   "date": ""
+  },
+  {
+   "title": "D.R. Horton (SEC filing): fiscal 2026 annual report",
+   "url": "https://www.sec.gov/Archives/edgar/data/882184/000088218426000157/dhi-20260930.htm",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Lennar: fourth quarter and fiscal 2026 results",
+   "url": "https://newsroom.lennar.com/2026-12-16-Lennar-Reports-Fourth-Quarter-and-Fiscal-2026-Results",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "24/7 Wall St.: D.R. Horton dividend, orders and other builders (includes PulteGroup)",
+   "url": "https://247wallst.com/investing/2026/12/18/d-r-horton-raised-its-dividend-11-despite-falling-orders-and-these-3-homebuilder-stocks-deserve-a-look/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "DutyPulse: Section 301 tariffs, what importers should do before January 5",
+   "url": "https://getdutypulse.com/blog/section-301-excess-capacity-tariffs-proposed-comments-due-january-5/",
+   "date": ""
+  },
+  {
+   "title": "The Boston Report: CPI release dates 2027",
+   "url": "https://thebostonreport.com/business-finance/cpi-jobs-report-dates-2027/",
+   "date": ""
+  },
+  {
+   "title": "Fed Gazette: economic calendar",
+   "url": "https://fedgazette.com/economic-calendar/",
+   "date": ""
+  },
+  {
+   "title": "D.R. Horton (Business Wire): Q1 fiscal 2027 results on January 19, 2027",
+   "url": "https://www.businesswire.com/news/home/20261214001518/en/D.R.-Horton-Inc.-to-Release-2027-First-Quarter-Earnings-on-January-19-2027",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "GM: fourth quarter 2026 earnings date",
+   "url": "https://investor.gm.com/news-releases/news-release-details/gm-announces-fourth-quarter-and-full-year-2026-earnings",
+   "date": ""
+  },
+  {
+   "title": "RealtyWire: new home sales fall to 562,000, slowest since 2022",
+   "url": "https://realtywire.com/new-home-sales-november-2026/",
+   "date": ""
+  },
+  {
+   "title": "BeginnerBull: Tesla next earnings date (estimated)",
+   "url": "https://beginnerbull.com/tesla-earnings-date/",
+   "date": ""
+  },
+  {
+   "title": "MarketBeat: Home Depot earnings date (estimated)",
+   "url": "https://www.marketbeat.com/stocks/NYSE/HD/earnings/",
+   "date": ""
+  },
+  {
+   "title": "The Company Chronicle: United cuts its 2026 profit forecast",
+   "url": "https://thecompanychronicle.com/story/united-airlines-q4-eps-0-50-1-50-fuel-4-80-assumption-consensus-4-35-one-dollar-gap-october-20-2026",
+   "date": "2026-10-20"
+  }
+ ]
+}

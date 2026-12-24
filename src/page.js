@@ -264,6 +264,7 @@ $('.ei-color').forEach((b) => b.addEventListener('click', () => {
   $('.ei-color').forEach((q) => { if (q.dataset.scope === s) q.setAttribute('aria-pressed', q.dataset.color === pickd[s]); }); dash.draw('drivers');
 }));
 $('[data-mix]').forEach((b) => b.addEventListener('click', () => { mix = b.dataset.mix; $('[data-mix]').forEach((c) => c.setAttribute('aria-pressed', c === b)); dash.draw('rulebook'); }));
+// @@CORP@@
 $('.ei-sw[data-i]').forEach((s) => { s.style.background = dash.colors[+s.dataset.i]; });
 
 // Areas and chart period
@@ -272,7 +273,9 @@ const ranges = () => { const p = current(), y = years[p?.hasAttribute('data-long
 const show = (id, jump) => {
   if (![...$('.ei-page')].some((p) => p.id === id)) return;
   $('.ei-page').forEach((p) => { p.hidden = p.id !== id; });
-  $('.ei-tab').forEach((b) => b.setAttribute('aria-pressed', b.dataset.go === id));
+  const sub = [...$('.ei-sub-tabs')].find((t) => [...t.children].some((b) => b.dataset.go === id)), sec = sub?.dataset.of || id;
+  $('.ei-sub-tabs').forEach((t) => { t.hidden = t !== sub; });
+  $('.ei-tab').forEach((b) => b.setAttribute('aria-pressed', b.dataset.section ? b.dataset.section === sec : b.dataset.go === id));
   ranges(); dash.draw('chart');
   if (jump) { dash.setLink(id); document.querySelector('.ei')?.scrollIntoView({block: 'start'}); }
 };

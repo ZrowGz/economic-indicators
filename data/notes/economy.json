@@ -1,0 +1,61 @@
+{
+ "written": "2026-12-24",
+ "overview": {
+  "headline": "Business is booming, and markets are betting it won’t last",
+  "parts": [
+   {
+    "title": "The pattern I see almost everywhere.",
+    "text": "Companies are reporting some of the best results in years while their shares fall. Chipmakers’ margins are at records, yet chip stocks are a third below their June high. Builders of data centers have full order books and shares down 39%. Bank loans are growing at the fastest pace since 2023 and bank stocks are down 19%. Oil producers and gold miners show the same split. When this happens in one industry, it’s usually about that industry. When it happens in most of them at once, investors are saying something about next year."
+   },
+   {
+    "title": "What ties it together is the price of money.",
+    "text": "Inflation came back with the oil shock, and the Fed has answered with two rate increases. The 10-year Treasury now pays 5%, or nearly 3% after inflation, the most in many years. That makes every distant profit worth less today, and it hits hardest where the payoff is furthest away: AI build-outs, solar, gold and anything that has to refinance."
+   },
+   {
+    "title": "The AI boom has moved from a demand question to a funding question.",
+    "text": "Orders are still outrunning supply. But last quarter Alphabet, Amazon, Meta and Microsoft together spent about $202 billion on capital projects against $176 billion of cash from operations. That means more borrowing, just as borrowing got expensive. Day-to-day prices for memory chips, an early mover in past cycles, have started to slip. I think this is the biggest single risk to next year’s profits, because so many industries now lean on it."
+   },
+   {
+    "title": "The economy itself isn’t cracking.",
+    "text": "Layoffs are among the lowest in 20 years, none of the 12 recession models is signaling, and the risk score is low. But the cushion is thin: hiring has slowed to a crawl, pay is losing to prices, and households are saving little. Economists are more worried than my score is, putting the odds of a recession next year at 20% to 26%. They can see a war and a funding squeeze that my indicators only pick up once the damage starts."
+   },
+   {
+    "title": "Where I’d be careful.",
+    "text": "Money has run to health care, and by one widely quoted measure its shares now cost more, against expected profits, than technology’s, even though several of its largest companies guided to flat profits for 2027. Refiners’ margins have halved while their shares have barely noticed. And a low price-to-earnings ratio on memory stocks isn’t a bargain signal: Micron trades at about 7 times earnings today, the same as at its 2018 peak."
+   },
+   {
+    "title": "Where the gloom may have gone too far.",
+    "text": "Banks, warehouses, truckers and data-center builders all show improving results that their share prices don’t reflect. That isn’t proof they’re cheap. It does mean January’s results have more room to surprise on the upside there than in health care or insurance."
+   }
+  ],
+  "watch": [
+   "January 8 and 13: the jobs and inflation reports. A second flat month for jobs alongside sticky inflation would be the worst mix for both stocks and bonds.",
+   "January 14 to 19: the big banks. Their guidance for 2027 lending income and loan losses is the first real test of whether the market’s fear is right.",
+   "January 27: the Fed. Markets put the odds of another increase at about 85%.",
+   "Late January: what the big cloud companies say they’ll spend in 2027. Chips, power, construction and copper all hang on it.",
+   "Any day: the president’s signature on the bill limiting chip equipment sales to China, and any truce that reopens the Strait of Hormuz."
+  ]
+ },
+ "areas": {
+  "risk": "I’d trust the direction of this score more than its level. It is low and steady because the things that usually break first, credit, layoffs and lending, are all quiet. What it can’t see is the reason economists are more nervous: a war that could send oil back up, and an investment boom that increasingly runs on borrowed money. If those start to bite, I’d expect it to show first in corporate bond spreads and weekly jobless claims.",
+  "portfolio": "The trend key is on by a small margin and could switch off within days, so I wouldn’t read much into it. The more useful point is that this is a market of parts: the index is only about 6% below its high, but chip equipment has more than halved while biotech is near a record. What you own matters more right now than how much stock you own.",
+  "companies": "Share prices and business results disagree more widely than I’d expect in a normal year. About four in ten of the industries I can measure have margins near the top of their own ten-year range, and history says that is when returns against the market start to disappoint. January’s results matter more than usual because they bring the first guidance for 2027, and that is exactly what the market is worried about.",
+  "growth": "I put more weight on the monthly data than on the Atlanta Fed’s 0.8% estimate. Jobs, income, spending and output so far this quarter point to growth nearer 2% to 3%, and the third quarter was flattered by inventories and hurt by trade, both of which tend to swing back. The part that worries me is concentration: equipment and software did much of the work, and a lot of that is AI spending by a handful of companies.",
+  "inflation": "This started as an oil shock, but it’s no longer only that. Core inflation has crept up while gasoline fell, and producer prices are still rising faster than what shops charge, so some of the pressure hasn’t reached consumers yet. The reassuring part is that bond investors still expect only about 2.2% a year over the next decade. If that starts to climb, the Fed’s problem gets much harder.",
+  "labor": "This is a low-hire, low-fire market. That feels stable, but it means there’s little to absorb people if layoffs do start. The unemployment rate is flattered by people leaving the labor force: it fell in November mostly because fewer people were looking. I’d watch weekly claims rather than the headline rate, and pay growth, which has now fallen behind prices.",
+  "households": "This is where high rates are doing their work. New home sales fell 26% from a year ago, builders’ margins are near ten-year lows, and people feel worse about the economy than at almost any time since 2006. But they are still paying their bills: card delinquencies are drifting down. Unhappy households that keep spending have been the story of the past three years, and so far they still are.",
+  "rates": "Three groups who should know disagree about where rates go from here. Bond prices imply about 5% a year from now, Fed officials say 4.6%, and economists expect about where we are today. If economists are right, long-term bonds are a better deal than they look. If the bond market is right, rate-sensitive shares have further to fall. The 10-year yield staying above 5% is the most important number on this page.",
+  "markets": "Credit is the calm in the room, and I’m not sure it should be. Junk bond spreads have widened by less than a point in a year in which oil briefly doubled, the Fed turned and the AI trade broke. Listed private loan funds tell a different story, with many trading far below the value they report. When public and private credit disagree, the public price is usually right.",
+  "world": "The US isn’t alone: the European Central Bank is raising rates too, and long-term yields are up in every large economy here. That removes a safety valve, because there’s nowhere cheaper to borrow. The yen near 162 to the dollar is the pressure point. Japan has stepped in around these levels before, and a sharp rebound would force investors who borrowed in yen to sell other things."
+ },
+ "flags": [
+  {
+   "kind": "disagree",
+   "page": "risk",
+   "weight": 8.3,
+   "title": "Economists see about twice the recession risk that this score does",
+   "detail": "Surveys and forecasters put the odds of a US recession over the next year at 20% to 26%, and prediction markets at 27% to 34%. The score’s history suggests about 12%. Forecasters are weighing the oil war and AI funding, which haven’t shown up in jobs or credit data yet.",
+   "url": "https://econbrowser.com/archives/2026/12/recession-within-the-year-odds-rising"
+  }
+ ]
+}

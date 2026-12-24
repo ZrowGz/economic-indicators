@@ -23,13 +23,26 @@ INFO = dict(     # dataset: (title, description, link)
     shape=("Treasury yields by maturity", "The yield curve now, three months ago and a year ago.", FRED),
     world=("Major economies, World Bank", "Annual growth, inflation and unemployment for the two latest years.", None),
     calendar=("Next release dates", "Upcoming US releases and Fed decisions, kept by hand from published calendars.", None),
-    fedproj=("Fed rate projections", "Median federal funds rate projected by Fed officials.", FRED))
+    fedproj=("Fed rate projections", "Median federal funds rate projected by Fed officials.", FRED),
+    corp=("Company section facts", "The dates and counts the company pages quote.", None),
+    sectors=("Company sectors", "Price stage, business condition, growth and margins for 11 sectors.", FRED),
+    industries=("Industries", "The same for 52 industries, with Claude’s view of each.", FRED),
+    companies=("Leading companies", "Quarterly results of 101 companies from their SEC filings.", "https://www.sec.gov/edgar"),
+    rotation=("Sector rotation", "Each sector’s strength against the market over the last months.", FRED),
+    stage_record=("Record of each stage", "What followed each price and business stage.", None),
+    options=("What options markets expect", "Implied volatility against what markets have done.", FRED),
+    forecasts=("Forecasts for next year", "Economists, Fed officials and the bond market side by side.", "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters"),
+    linked=("Industries and what usually moves them", "How each industry has moved with its usual driver.", FRED),
+    notes=("Sector write-ups", "Claude’s reads, tailwinds, headwinds and sources.", None),
+    events=("Calendar", "Company results, drug decisions, dividends and policy dates.", None),
+    flags=("Flags", "Risks, possible opportunities and turning points, by rule and by Claude.", None),
+    brief=("Claude’s read", "The overview and one read for each page.", None))
 ids = dict(a.split("=", 1) for a in sys.argv[1:]); assert set(ids) == {"tables", "history"}, "need tables=<id> and history=<id>"
 now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); plan = []
 def put(path, name, data): f = TO / name; f.write_text(json.dumps(data, ensure_ascii=False)); plan.append(dict(path=path, file_path=str(f)))
 for n, (title, desc, link) in INFO.items():
     f = "history" if n == "history" else "tables"
-    d = dict(title=title, description=desc, source=dict(kind="file", url=f"/_blob/{ids[f]}", name=f"{f}.json", format="json"), updated=dict(at=now, by="Claude"), schedule="Weekdays, by a scheduled task", staleAfterHours=120)
+    d = dict(title=title, description=desc, source=dict(kind="file", url=f"/_blob/{ids[f]}", name=f"{f}.json", format="json"), updated=dict(at=now, by="Claude"), schedule="Weekday mornings and evenings, by a scheduled task", staleAfterHours=120)
     put(f"datasets/{n}", f"{n}.json", d | (dict(link=link) if link else {}))
 for n in ("page.css", "page.js", "index.html"): put(f"files/{n}", f"file-{n}.json", dict(text=(OUT / n).read_text()))
 (TO / "plan.json").write_text(json.dumps(plan, indent=1))

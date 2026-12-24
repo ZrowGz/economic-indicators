@@ -1,0 +1,564 @@
+{
+ "id": "ind",
+ "written": "2026-12-24",
+ "headline": "Record order books, but shares doubt the data-center boom will last",
+ "read": "The businesses are doing well: manufacturing has grown for 11 months, freight is picking up, and Caterpillar, RTX, Lockheed and Quanta all report record order books. The shares tied to data centers tell another story, with construction stocks 39% below May and machinery 27% below June while the overall market is about flat over the same periods. Data-center building itself hasn't cooled: spending reached a record $105 billion annual pace in October, up 94% in a year. What has cooled is confidence in 2028 and beyond: construction shares were already down 35% before Texas elected a governor who campaigned on pausing data centers, and harder financing and interest rates near 5% have added to the doubt. My read is that prices have moved ahead of the evidence, and the first real test is whether order books keep growing in the January and February reports.",
+ "doing": "GE Aerospace's orders rose 49% in the third quarter and it lifted 2026 earnings guidance to $8.00-$8.10 a share; RTX's backlog reached $340 billion and Lockheed's $292 billion, helped by missile demand. Boeing delivered 161 aircraft but pushed its goal of 47 737s a month from summer 2026 into early 2027, and now expects about $3 billion of free cash flow in 2027. Caterpillar's sales grew 17% and its backlog reached $78.1 billion, nearly double a year ago, while Deere guided to 2027 profit of $4.5-$5.25 billion, about level with 2026. GE Vernova has 122 gigawatts of gas turbines under contract, and Eaton's sales rose 28% with data-center orders more than doubling. Union Pacific carried 6% more and earned 16% more per share. UPS and FedEx both raised their 2026 forecasts, helped by pricing and fuel surcharges more than by extra parcels.",
+ "tailwinds": [
+  {
+   "text": "Data-center construction ran at a record annual pace of about $105 billion in October, up 8% in a month and 94% in a year.",
+   "src": 0
+  },
+  {
+   "text": "Manufacturing grew for an 11th month in November, with the ISM index at 55.4 and new orders at 56.9; above 50 means growth.",
+   "src": 1
+  },
+  {
+   "text": "Freight has turned up: November shipments rose 6.9% from a year earlier and truckload rates rose 11.8%.",
+   "src": 2
+  },
+  {
+   "text": "Missile demand is locked in for years: Lockheed's record $292 billion backlog includes $52.5 billion for the PAC-3 Patriot interceptor.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "Texas, a key data-center state, has a governor-elect who wants to halt new data-center approvals until lawmakers pass new rules; projects already being built wouldn't be stopped.",
+   "src": 4
+  },
+  {
+   "text": "Money is harder to raise: Nscale paused a large West Virginia data center on December 10 because its financing hadn't closed.",
+   "src": 5
+  },
+  {
+   "text": "The Senate blocked the $1.15 trillion defense policy bill on December 20, leaving it to a new Congress.",
+   "src": 6
+  },
+  {
+   "text": "Deere expects tariffs to cost it a net $300 million or so in fiscal 2027.",
+   "src": 7
+  }
+ ],
+ "watch": [
+  {
+   "text": "January 27: GE Vernova. It expects at least 130 gigawatts of turbines under contract at year-end, up from 122 in September; a miss would confirm that orders are slowing.",
+   "src": 8
+  },
+  {
+   "text": "Caterpillar's $78.1 billion backlog: it grew by $6.0 billion in the third quarter, so a first decline would be the clearest sign of a turn.",
+   "src": 9
+  },
+  {
+   "text": "Nscale's financing, which it expects to close in the first quarter of 2027. It says it needs at least $30 billion, so this tests whether lenders are still willing.",
+   "src": 10
+  },
+  {
+   "text": "Texas after January 19, when the new governor takes office. The grid operator's audit cleared 344 large projects and rejected 18, so the permit pause, not the audit, is now the main risk.",
+   "src": 11
+  },
+  {
+   "text": "March 19: temporary federal funding runs out. Until then defense spending is held near last year's level.",
+   "src": 12
+  }
+ ],
+ "cycle": {
+  "Aerospace and defense": {
+   "stage": "mid",
+   "why": "Order books are at records and growing: GE Aerospace's services backlog is over $170 billion and RTX's total is up 36% in a year. Boeing is still raising output slowly, so engine makers and repair shops have years of work ahead. Shares are 12% (aerospace) and 19% (defense) below their highs but rose 9% to 11% in the past month; airlines deferring jets or a long budget freeze would weaken the case.",
+   "src": [
+    13,
+    14,
+    15
+   ]
+  },
+  "Machinery": {
+   "stage": "late",
+   "why": "Caterpillar's margin is in the top fifth of its ten-year range and its orders stretch to 2030, conditions that usually come late in an upswing, while the shares are 27% below June. By my estimate about 40% of that fall moved in step with the slide in chip stocks (the AI trade), and the rest is specific to the industry. Farm equipment is on a different clock: Deere expects US and Canadian large farm-equipment sales to recover 5% to 15% in 2027.",
+   "src": [
+    9,
+    16,
+    17,
+    18
+   ]
+  },
+  "Power equipment": {
+   "stage": "late",
+   "why": "Turbine prices are up about 50% this year, but new contracts slowed: GE Vernova added only 6 gigawatts net in the third quarter, and reservations not yet turned into orders fell from 63 to 58. Eaton shows no slowdown yet, with electrical backlog up 46%. Rising reservations in January would show the pause was temporary.",
+   "src": [
+    19,
+    20,
+    21,
+    22
+   ]
+  },
+  "Transport": {
+   "stage": "early",
+   "why": "Freight volumes and prices are rising together and manufacturers say their customers' inventories are too low, which usually happens early in an upturn. Profits haven't caught up: UPS's and FedEx's margins are near the bottom of their ten-year ranges. Another two or three months of higher shipments would confirm it; fuel surcharges are flattering revenue, so watch volumes.",
+   "src": [
+    2,
+    1,
+    23
+   ]
+  }
+ },
+ "companies": {
+  "GE": {
+   "line": "Commercial engine services drive profits: its services backlog is over $170 billion and it expects low-double-digit services growth in 2027. Free cash flow fell 14% in the third quarter on timing.",
+   "src": 13
+  },
+  "RTX": {
+   "line": "Record $340 billion backlog, split between airline ($176 billion) and defense ($164 billion) work. Third-quarter earnings per share were helped by a one-time $0.25 of tariff refunds.",
+   "src": 14
+  },
+  "LMT": {
+   "line": "Missile sales grew 24% to $4.5 billion as Patriot interceptor output rises, but overall margins are near the low end of its ten-year range.",
+   "src": 3
+  },
+  "BA": {
+   "line": "Its goal of 47 737s a month has slipped to early 2027, and it expects about $2 billion of free cash flow in 2026 and $3 billion in 2027. Certification of the 737-7 and 737-10 removes a long-standing risk.",
+   "src": 24
+  },
+  "CAT": {
+   "line": "Backlog of $78.1 billion is nearly double a year ago, but the shares now trade on data-center news. Power-generation sales grew 30% to $3.4 billion, about a sixth of the total.",
+   "src": 16
+  },
+  "DE": {
+   "line": "Expects 2027 profit of $4.5-$5.25 billion, roughly level with 2026, even as large farm equipment sales recover. A pension charge and tariffs absorb the gains.",
+   "src": 7
+  },
+  "GEV": {
+   "line": "Order backlog was $197 billion in September and it expects at least $250 billion in 2027. Turbine contracts are growing more slowly than early in 2026.",
+   "src": 8
+  },
+  "ETN": {
+   "line": "Sales grew 28% and data-center orders more than doubled over 12 months, with a record 25.3% segment margin. It is separating its vehicle-parts business in early 2027.",
+   "src": 22
+  },
+  "UNP": {
+   "line": "Volumes rose 6% and it spent 59 cents of each revenue dollar on operations. Regulators must rule on its Norfolk Southern merger by August 28, 2027.",
+   "src": 23
+  },
+  "UPS": {
+   "line": "Raised its 2026 revenue forecast to about $92.6 billion. The planned cut in low-profit Amazon parcels is finishing, so 2027 has to show real growth.",
+   "src": 25
+  },
+  "FDX": {
+   "line": "Raised its 2026 adjusted earnings range to $18.00-$18.60 a share. About four points of its 12% revenue growth come from fuel surcharges, and holiday parcel volume is expected to grow only about 2%.",
+   "src": 26
+  }
+ },
+ "events": [
+  {
+   "date": "2027-01-19",
+   "exact": false,
+   "ticker": null,
+   "type": "policy",
+   "title": "New Texas governor takes office",
+   "detail": "The governor-elect has promised to extend a pause on data-center permits, the main political risk for builders.",
+   "src": 27
+  },
+  {
+   "date": "2027-01-21",
+   "exact": true,
+   "ticker": "GE",
+   "type": "earnings",
+   "title": "GE Aerospace fourth-quarter results",
+   "detail": "Sets 2027 guidance and shows whether airlines are still spending heavily on engine repairs.",
+   "src": 28
+  },
+  {
+   "date": "2027-01-26",
+   "exact": true,
+   "ticker": "UPS",
+   "type": "earnings",
+   "title": "UPS fourth-quarter results",
+   "detail": "The planned cut in Amazon parcels is finished, so 2027 guidance will show underlying growth.",
+   "src": 29
+  },
+  {
+   "date": "2027-01-26",
+   "exact": false,
+   "ticker": "RTX",
+   "type": "earnings",
+   "title": "RTX fourth-quarter results (expected)",
+   "detail": "Estimated date; 2027 guidance and the pace of missile contracts.",
+   "src": 30
+  },
+  {
+   "date": "2027-01-26",
+   "exact": false,
+   "ticker": "UNP",
+   "type": "earnings",
+   "title": "Union Pacific fourth-quarter results (expected)",
+   "detail": "Estimated date, with some calendars showing January 28; tests whether the freight upturn is lasting.",
+   "src": 31
+  },
+  {
+   "date": "2027-01-26",
+   "exact": false,
+   "ticker": "BA",
+   "type": "earnings",
+   "title": "Boeing fourth-quarter results (estimate)",
+   "detail": "Estimated from last year's date, January 27; look for a firm date for 47 737s a month.",
+   "src": 32
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": "GEV",
+   "type": "earnings",
+   "title": "GE Vernova fourth-quarter results",
+   "detail": "Includes 2027 power guidance and year-end turbine contracts, the best single check on data-center power demand.",
+   "src": 33
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "CAT",
+   "type": "earnings",
+   "title": "Caterpillar fourth-quarter results (expected)",
+   "detail": "Projected date; whether the $78.1 billion backlog is still growing.",
+   "src": 34
+  },
+  {
+   "date": "2027-01-28",
+   "exact": false,
+   "ticker": "LMT",
+   "type": "earnings",
+   "title": "Lockheed Martin fourth-quarter results (estimate)",
+   "detail": "Estimated from last year's date, January 29; 2027 guidance with the defense budget unresolved.",
+   "src": 35
+  },
+  {
+   "date": "2027-02-02",
+   "exact": true,
+   "ticker": "FDX",
+   "type": "earnings",
+   "title": "FedEx fourth-quarter results",
+   "detail": "Covers the holiday peak and ends its switch to a calendar-year schedule.",
+   "src": 36
+  },
+  {
+   "date": "2027-02-02",
+   "exact": false,
+   "ticker": "ETN",
+   "type": "earnings",
+   "title": "Eaton fourth-quarter results (estimate)",
+   "detail": "Estimated from last year's date, February 3; data-center order growth is the number to watch.",
+   "src": 37
+  },
+  {
+   "date": "2027-02-18",
+   "exact": false,
+   "ticker": "DE",
+   "type": "earnings",
+   "title": "Deere first-quarter results (expected)",
+   "detail": "Calendars range from February 18 to 24; an early check on the farm-equipment recovery.",
+   "src": 38
+  },
+  {
+   "date": "2027-03-19",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Temporary federal funding expires",
+   "detail": "Without a full budget or another extension, a shutdown would begin and new defense programs would stay on hold.",
+   "src": 12
+  }
+ ],
+ "flags": [
+  {
+   "kind": "opportunity",
+   "title": "Builders' shares fell 39% while order books hit records",
+   "detail": "Quanta's backlog reached a record $63.7 billion and data-center spending is up 94% in a year, and by my estimate only about 30% of the shares' fall moved in step with chip stocks. Year-end order books in late January and February, plus what Texas does after January 19, will show whether the market saw a slowdown coming or overreacted.",
+   "src": [
+    39,
+    0,
+    4,
+    18,
+    15
+   ],
+   "weight": 7.7
+  },
+  {
+   "kind": "risk",
+   "title": "Gas-turbine prices are rising as new orders slow",
+   "detail": "GE Vernova is charging about 50% more this year, but contracts plus reservations rose only from 116 to 122 gigawatts in the third quarter. January 27 settles it: the company expects at least 130 gigawatts by year-end.",
+   "src": [
+    19,
+    21,
+    8
+   ],
+   "weight": 6.1
+  },
+  {
+   "kind": "opportunity",
+   "title": "Trucking shares ignore a freight upturn",
+   "detail": "Truckload rates are up 11.8% and shipments 6.9% from a year ago, yet trucking stocks are 26% below June and 10% below their 200-day average. Late-January results will show whether higher rates are reaching profits or being eaten by fuel and driver costs.",
+   "src": [
+    2,
+    15
+   ],
+   "weight": 6.6
+  },
+  {
+   "kind": "risk",
+   "title": "Record defense orders, but no budget",
+   "detail": "Lockheed and RTX have record backlogs while Congress has neither passed the defense policy bill nor a full-year budget. New programs generally wait during temporary funding, so the March 19 deadline decides whether orders turn into payments on time.",
+   "src": [
+    6,
+    12,
+    3
+   ],
+   "weight": 5.6
+  }
+ ],
+ "sources": [
+  {
+   "title": "Data Center Feed: October data-center outlays up 8% in a month and 94% in a year, Census data show",
+   "url": "https://datacenterfeed.com/article/data-centers-drive-october-construction-spending-census-december-2026",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "ISM: Manufacturing PMI at 55.4%, November 2026",
+   "url": "https://www.prnewswire.com/news-releases/manufacturing-pmi-at-55-4-november-2026-ism-manufacturing-pmi-report-302952974.html",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Cass Information Systems: transportation index report, November 2026",
+   "url": "https://www.cassinfo.com/freight-audit-payment/cass-transportation-indexes/november-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "Lockheed Martin: third quarter 2026 results",
+   "url": "https://investors.lockheedmartin.com/node/53326/pdf",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "DCD: Texas governor-elect promises continued data center moratorium, further legislation",
+   "url": "https://www.datacenterdynamics.com/en/news/texas-governor-elect-gina-hinojosa-promises-continued-data-center-moratorium-further-legislation/",
+   "date": "2026-11"
+  },
+  {
+   "title": "Quartz: Caterpillar stock slides after Nscale halted data center construction",
+   "url": "https://qz.com/caterpillar-stock-nscale-data-center-pause-financing-121026",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Investing.com: US Senate blocks $1.15 trillion defense bill",
+   "url": "https://www.investing.com/news/economy-news/us-senate-blocks-115-trillion-defense-bill-approves-surveillance-renewal-5096963",
+   "date": "2026-12-20"
+  },
+  {
+   "title": "Trend and Ticker: Deere earnings show Q4 profit dip and 2027 outlook",
+   "url": "https://trendandticker.com/news/markets/industrials/2026-11-25/deere-de-q4-earnings-2027-net-income-outlook",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Investing.com: GE Vernova at Goldman Sachs conference, growth, backlog and margins",
+   "url": "https://www.investing.com/news/transcripts/ge-vernova-at-goldman-sachs-conference-growth-backlog-and-margins-93CH-5064545",
+   "date": "2026-12"
+  },
+  {
+   "title": "Caterpillar: third quarter 2026 results (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000018230/000001823026000052/ex991toformcat3q2026earnin.htm",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Yahoo Finance / TIKR: Caterpillar sinks 6% as Nscale pauses data center",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/caterpillar-sinks-6-nscale-pauses-163444161.html",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Texas Scorecard: ERCOT clears 344 large-load projects, disqualifies 18",
+   "url": "https://texasscorecard.com/state/ercot-clears-344-large-load-projects-disqualifies-18-in-data-center-audit/",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "SpacePolicyOnline: Shutdown averted as Senate approves funding through March 19, 2027",
+   "url": "https://spacepolicyonline.com/news/shutdown-averted-as-senate-approves-cr-through-march-19-2027/",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Investing.com: GE Aerospace Q3 2026 earnings call",
+   "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-ge-aerospace-beats-q3-2026-forecasts-raises-outlook-93CH-4960036",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "RTX: Q3 2026 results",
+   "url": "https://www.nasdaq.com/press-release/rtx-reports-q3-2026-results-2026-10-20",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "FRED: Nasdaq US Benchmark industry indexes (closes to Dec 23)",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Turbomachinery: Caterpillar posts record $78 billion backlog",
+   "url": "https://www.turbomachinerymag.com/view/caterpillar-q3-2026-record-78-billion-backlog-power-generation-turbines",
+   "date": "2026-10"
+  },
+  {
+   "title": "RealAgriculture: John Deere forecasts North American ag sales rebound of 5 to 15% in 2027",
+   "url": "https://www.realagriculture.com/2026/11/john-deere-forecasts-north-american-ag-sales-rebound-of-5-to-15-in-2027/",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Own calculation from Nasdaq US industry indexes and the PHLX Semiconductor index on FRED",
+   "url": "https://fred.stlouisfed.org/series/NASDAQSOX",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "GE Vernova: third quarter 2026 results (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Utility Dive: GE Vernova in $9B deal as gas turbine orders slow",
+   "url": "https://www.utilitydive.com/news/ge-vernova-in-9b-deal-to-buy-high-voltage-manufacturer-as-gas-turbine-orde/873223/",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "24/7 Wall St.: AI data centers have driven gas turbine prices up 50%",
+   "url": "https://247wallst.com/investing/2026/10/29/ai-data-centers-have-driven-gas-turbine-prices-up-50/",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Eaton: third quarter 2026 results (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001551182/000155118226000037/etn09302026exhibit99.htm",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "Union Pacific: third quarter 2026 results",
+   "url": "https://investor.unionpacific.com/node/30941/pdf",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "BigGo Finance: Boeing Q3 2026 earnings call, 737 rate 47 slips into next year",
+   "url": "https://finance.biggo.com/news/US_BA_2026-10-27",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "UPS: third-quarter 2026 results",
+   "url": "https://about.ups.com/us/en/newsroom/press-releases/financials/ups-releases-3q-2026-earnings.html",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "FedEx: results for the September 2026 quarter (SEC 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001048911/000104891126000128/fdx-earningsreleasety2026q3.htm",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Wikipedia: Gina Hinojosa (takes office January 19, 2027)",
+   "url": "https://en.wikipedia.org/wiki/Gina_Hinojosa",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "GE Aerospace: 4th quarter 2026 earnings webcast",
+   "url": "https://www.geaerospace.com/investor-relations/events-reports/ge-aerospace-4th-quarter-2026-earnings-webcast",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "UPS: investor relations events",
+   "url": "https://investors.ups.com/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "EarningsToday: RTX next earnings date (estimate)",
+   "url": "https://www.earningstoday.com/stocks/RTX/earnings-date",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "EarningsToday: Union Pacific next earnings date (estimate)",
+   "url": "https://www.earningstoday.com/stocks/UNP/earnings-date",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Boeing: fourth quarter 2025 results (reported Jan 27, 2026)",
+   "url": "https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Reports-Fourth-Quarter-Results/default.aspx",
+   "date": "2026-01-27"
+  },
+  {
+   "title": "GE Vernova: 4th quarter 2026 earnings webcast",
+   "url": "https://www.gevernova.com/investors/events/4th-quarter-2026-earnings-webcast",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Earnings Whispers: Caterpillar (projected date)",
+   "url": "https://www.earningswhispers.com/stocks/CAT",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Lockheed Martin: 10-K filed with last year's Q4 report, Jan 29, 2026",
+   "url": "https://investors.lockheedmartin.com/static-files/13d6ed3e-54da-4278-8996-46008b7f0912",
+   "date": "2026-01-29"
+  },
+  {
+   "title": "FedEx: Q4 2026 earnings call",
+   "url": "https://investors.fedex.com/news-and-events/upcoming-events/upcoming-events-details/2027/FedEx-Q4-2026-Earnings-Call/default.aspx",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "SEC: Eaton Q4 2025 results 8-K (last year's report was Feb 3, 2026)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1551182/000155118226000002/etn12312025exhibit99.htm",
+   "date": "2026-02-03"
+  },
+  {
+   "title": "Quartr: Deere investor calendar (estimate)",
+   "url": "https://quartr.com/companies/deere-company_5855",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Quanta Services: third quarter 2026 results",
+   "url": "https://investors.quantaservices.com/news-events/press-releases/detail/407/quanta-services-reports-third-quarter-2026-results",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Axios: Data center construction still booming",
+   "url": "https://www.axios.com/2026/12/02/ai-data-center-construction",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Quality Equities: Comfort Systems and EMCOR, the builders behind the boom",
+   "url": "https://qualityequities.substack.com/p/comfort-systems-and-emcor",
+   "date": "2026-11"
+  },
+  {
+   "title": "AlphaStreet: Comfort Systems plunges 15.1% amid sector-wide selling",
+   "url": "https://news.alphastreet.com/comfort-systems-usa-plunges-15-1-amid-sector-wide-selling/",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Morningstar: AI investment nearly doubled this year; investors brace for a slowdown in 2027",
+   "url": "https://www.morningstar.com/markets/ai-investment-nearly-doubled-this-year-investors-are-bracing-slowdown-2027",
+   "date": "2026-12"
+  },
+  {
+   "title": "FreightWaves: Regulators set schedule for review of UP-NS merger",
+   "url": "https://www.freightwaves.com/news/regulators-set-schedule-for-review-of-up-ns-merger",
+   "date": "2026-08-18"
+  },
+  {
+   "title": "Boeing: third quarter 2026 results",
+   "url": "https://investors.boeing.com/investors/news/press-release-details/2026/Boeing-Reports-Third-Quarter-Results/default.aspx",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Sourcing Journal: FedEx raises 2026 outlook, expects pricing to carry a soft peak volume gain",
+   "url": "https://wwd.com/sourcing-journal/logistics/fedex-raises-full-year-outlook-pricing-premium-volume-domestic-margin-pressures-1239391590/",
+   "date": "2026-10"
+  },
+  {
+   "title": "CNBC: 10-year Treasury yield rises to 5.02% as inflation remains elevated",
+   "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "GE Aerospace: third quarter 2026 results",
+   "url": "https://www.geaerospace.com/news/press-releases/ge-aerospace-announces-third-quarter-2026-results",
+   "date": "2026-10-20"
+  }
+ ]
+}

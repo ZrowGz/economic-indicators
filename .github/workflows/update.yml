@@ -1,8 +1,12 @@
 name: Update dashboard
 on:
-  schedule:            # UTC. After the 8:30 a.m. New York releases, and after markets close
+  schedule:            # UTC, once for New York summer time and once for winter time; the first job skips the one that doesn't apply
+    - cron: "47 8 * * 1-5"     # 4:47 a.m., before the day's announcements
+    - cron: "47 9 * * 1-5"
+    - cron: "47 13 * * 1-5"    # 9:47 a.m., after the 8:30 economic reports
     - cron: "47 14 * * 1-5"
-    - cron: "23 23 * * 1-5"
+    - cron: "17 21 * * 1-5"    # 5:17 p.m., after the first results of the evening
+    - cron: "17 22 * * 1-5"
   workflow_dispatch:
   push:
     branches: [main]
@@ -12,9 +16,26 @@ permissions:
 concurrency:
   group: update
 jobs:
-  build:
+  when:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 2
+    outputs: { go: "${{ steps.t.outputs.go }}" }
+    steps:
+      - id: t
+        name: Is this the right one for the season?
+        env: { CRON: "${{ github.event.schedule }}" }
+        run: |
+          go=true
+          if [ -n "$CRON" ]; then
+            hour=$(echo "$CRON" | cut -d' ' -f2); offset=$(TZ=America/New_York date +%z)
+            case $((hour + ${offset:0:1}10#${offset:1:2})) in 4|9|17) ;; *) go=false ;; esac
+          fi
+          echo "go=$go" | tee -a "$GITHUB_OUTPUT"
+  build:
+    needs: when
+    if: needs.when.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       pages: ${{ steps.pages.outputs.on }}
     steps:
@@ -24,6 +45,8 @@ jobs:
       - run: python build.py
       - run: python tests/test_narrative.py
       - run: python tests/test_risk.py
+      - run: python tests/test_notes.py
+      - run: python tests/test_corp.py
       - uses: actions/upload-artifact@v7
         with: { name: economic-indicators, path: site/index.html, retention-days: 30 }
       - id: pages

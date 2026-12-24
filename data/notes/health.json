@@ -1,0 +1,935 @@
+{
+ "id": "health",
+ "written": "2026-12-24",
+ "headline": "Health care leads on deals and approvals, but 2027 guidance is mixed",
+ "read": "Health care stocks rose about 16% over the past six months while the whole US market was flat, technology fell 6% and chip stocks fell 27%. Three things came together: money leaving crowded artificial-intelligence stocks, a year of drug company takeovers that far outpaced 2025, and fewer fears about US drug pricing after most large drugmakers signed pricing deals with the government. Approvals and trial results gave buyers real news to act on, but the gains are narrow: large biotechs are up 20% in six months while small ones are down 2%. My read is that prices have moved ahead of the results at several big companies, because Pfizer, Johnson & Johnson and HCA all guided to flat or lower profit in 2027. The sector's lead now depends on guidance in late January and early February, and on a few very large trial and Medicare decisions.",
+ "doing": "Eli Lilly remains the growth engine: third-quarter revenue rose 39% to $24.4 billion, with 53% more volume sold at prices 15% lower, and it raised its 2026 revenue forecast to $91 billion to $92 billion. Johnson & Johnson grew sales 6% to $25.4 billion and guided to $105 billion to $106 billion for 2027, but with adjusted profit per share about level with 2026. Pfizer expects 2027 revenue of $58 billion to $61 billion, down from $62 billion to $64 billion in 2026, as patents run out. UnitedHealth is giving up members to rebuild its margins and forecasts 2027 adjusted profit above $23.50 a share, against about $20.75 for 2026. HCA grew revenue 4% to $19.8 billion but said more uninsured patients cost it about $400 million before tax in the quarter. Big companies also kept buying: Sanofi agreed to pay $41 billion for Insmed, and Vertex closed its purchase of Crinetics on September 1.",
+ "tailwinds": [
+  {
+   "text": "Takeovers: buyers spent about $231 billion on roughly 93 drug company deals in 2026, partly to replace products that are losing patent protection.",
+   "src": 0
+  },
+  {
+   "text": "Drug pricing looks more predictable: 26 companies covering 89% of the US branded market had signed pricing agreements by August 31, and signers get relief from drug import tariffs.",
+   "src": 1
+  },
+  {
+   "text": "Funding has reopened for young companies: North American biotech and medical stock sales reached about $70.5 billion by November 11, the second-highest year since at least 2004.",
+   "src": 2
+  },
+  {
+   "text": "Medicare will pay private Medicare Advantage plans 2.48% more on average in 2027 (4.98% including changes in how sick members are recorded), up from the 0.09% first proposed.",
+   "src": 3
+  }
+ ],
+ "headwinds": [
+  {
+   "text": "Medicare price cuts are widening: new negotiated prices on 13 drugs start in January 2028, at 34% to 84% below what the drugs cost Medicare before rebates in 2025, and up to 20 more drugs will be named by February 1.",
+   "src": 4
+  },
+  {
+   "text": "Medical costs are rising fast: PwC projects a 9% increase for employer health plans in 2027 and 8.5% for individual plans, which squeezes insurers and employers.",
+   "src": 5
+  },
+  {
+   "text": "Patent expirations: Pfizer alone expects lost exclusivity to cut revenue by about $5 billion in 2027 and $7.5 billion in 2028.",
+   "src": 6
+  },
+  {
+   "text": "Coverage losses hurt hospitals: large chains reported third-quarter volumes from Affordable Care Act plans down 17% to 19%, and Medicaid work rules start in 2027.",
+   "src": 7
+  }
+ ],
+ "watch": [
+  {
+   "text": "Whether 2027 guidance from late January supports forecasts that sector profits will grow about 22% in 2027, after less than 3% in 2026.",
+   "src": 8
+  },
+  {
+   "text": "Medicare's list of up to 20 drugs for 2029 price talks, due by February 1: Merck's Keytruda ($8.6 billion a quarter) becomes eligible in this round.",
+   "src": 9
+  },
+  {
+   "text": "Medicare's first proposal for 2028 insurer payments, expected in January or early February: the first 2027 proposal was only 0.09% before it was raised to 2.48%.",
+   "src": 10
+  },
+  {
+   "text": "UnitedHealth's medical care ratio (share of premiums spent on care) on January 15: about 87.5% is expected for 2026, and the 2027 target is 87.4%, plus or minus half a point.",
+   "src": 11
+  },
+  {
+   "text": "HCA's uninsured patients: they were about 10.5% of its admissions in the third quarter, up from 8.5% a year earlier. Its full 2027 forecast is due in January.",
+   "src": 12
+  }
+ ],
+ "cycle": {
+  "Biotech": {
+   "stage": "late",
+   "why": "Large biotechs are up 73% in two years and sit 3% below their December 4 high, stock sales are near a record, and Sanofi paid about 46% above market price for Insmed. But small biotechs are 13% below their August high and slightly down over six months, a sign that the run is narrowing (my read). New highs in small biotechs would suggest more room to run; weaker stock offerings or fewer takeovers would point to a peak.",
+   "src": [
+    13,
+    2,
+    14
+   ]
+  },
+  "Drugmakers": {
+   "stage": "late",
+   "why": "Drugmaker stocks rose 16% in six months, and the health care sector is reported to trade near 19 times expected profits, above technology at roughly 16 to 17. Meanwhile growth is cooling at the leader, with Lilly's revenue gains slowing from 56% early in the year to 39%, and Pfizer and Johnson & Johnson guided to flat or lower 2027 profit per share. Strong 2027 forecasts in January and February would disprove this; more guidance like Pfizer's would confirm it.",
+   "src": [
+    13,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  "Insurers and hospitals": {
+   "stage": "bottoming",
+   "why": "Insurers are recovering from a costly 2025: UnitedHealth's operating margin was about 5.8% last quarter against 3.8% a year earlier, yet insurer stocks are still 30% below their April 2025 high. Medicare pays 2.48% more in 2027, but medical costs are still rising about 9% for employer plans, and a November proposal could cut Medicare Advantage spending by about $107 billion over 2028 to 2037. A fair 2028 payment proposal would confirm the turn, while hospitals look later in their cycle because HCA expects flat 2027 profit.",
+   "src": [
+    19,
+    13,
+    3,
+    5,
+    20,
+    21
+   ]
+  },
+  "Devices": {
+   "stage": "early",
+   "why": "Device stocks have bounced 21% in six months but are still 4% lower than a year ago. The businesses have not clearly turned: Abbott cut its 2026 growth forecast to about 6% and Intuitive's procedure outlook disappointed investors, though one forecast has industry profit growth rising from 4.8% in the third quarter to 13% by early 2027. January guidance that supports that pickup would confirm an early recovery; another round of trimmed forecasts would show the bounce came too soon.",
+   "src": [
+    13,
+    22,
+    23,
+    24
+   ]
+  }
+ },
+ "companies": {
+  "VRTX": {
+   "line": "Revenue rose 12% to $3.44 billion, mostly from cystic fibrosis drugs, and it is spending to branch out. The FDA delayed its decision on the kidney drug povetacicept from November 30 to as late as February 28.",
+   "src": 25
+  },
+  "REGN": {
+   "line": "Revenue jumped 36% to $5.1 billion as sales of the allergy and asthma drug Dupixent (recorded by partner Sanofi) grew 35% to $6.5 billion. Newer eye drug Eylea HD grew 62% in the US to $699 million.",
+   "src": 26
+  },
+  "GILD": {
+   "line": "Product sales rose 13% to $8.3 billion, and the twice-yearly HIV prevention shot Yeztugo is on track for about $1 billion in 2026. Its cancer cell therapy Zenddmya was approved on December 22; Medicare will pay 37% less for its biggest drug, Biktarvy, from 2028.",
+   "src": 27
+  },
+  "AMGN": {
+   "line": "Revenue rose 8% to $10.4 billion. The next big test is MariTide, a monthly obesity shot, whose two main trials are due to finish their key measurements on January 21; Amgen has not said when it will report.",
+   "src": 28
+  },
+  "ALNY": {
+   "line": "Product sales grew 52% to $1.29 billion, but the stock fell 25% on October 29 because new patients are starting its heart drug Amvuttra more slowly than hoped. A one-time tax gain of about $1.9 billion makes the latest profit look far higher than normal.",
+   "src": 29
+  },
+  "MRNA": {
+   "line": "The best-performing S&P 500 stock of 2026, up about 745%, after its personalized cancer vaccine with Merck succeeded in melanoma. It is worth roughly $100 billion on about $2.5 billion of sales over four quarters, with an FDA decision due June 28.",
+   "src": 30
+  },
+  "LLY": {
+   "line": "Mounjaro and Zepbound brought in $16 billion of its $24.4 billion quarter. Its obesity and diabetes pill Foundayo is off to a slower start at $184 million, but gained approval for type 2 diabetes on December 11.",
+   "src": 16
+  },
+  "JNJ": {
+   "line": "Sales rose 6% to $25.4 billion, with drugs stronger than devices. It guided to 2027 adjusted profit of $10.90 to $11.10 a share, about level with 2026, and plans to separate its orthopedics unit by mid-2027.",
+   "src": 18
+  },
+  "MRK": {
+   "line": "The cancer drug Keytruda was $8.6 billion of $18.1 billion in quarterly sales, so the search for its replacements is the whole story. Lung-pressure drug Winrevair grew 93% to $694 million.",
+   "src": 31
+  },
+  "ABBV": {
+   "line": "Immune drugs Skyrizi ($5.8 billion, up 23%) and Rinvoq ($2.7 billion, up 24%) lifted revenue 10% to $17.4 billion. It raised its quarterly dividend to $1.82, payable February 16 to holders of record on January 15.",
+   "src": 32
+  },
+  "PFE": {
+   "line": "It guided to 2027 adjusted profit of $2.70 to $2.90 a share, below $2.95 to $3.05 for 2026, as patents expire. It expects its newer and acquired products to grow about 20%.",
+   "src": 17
+  },
+  "UNH": {
+   "line": "It is choosing profit over size: it expects 2027 adjusted profit above $23.50 a share, about 13% more than 2026, while dropping 1.25 million to 1.5 million members in commercial plans.",
+   "src": 11
+  },
+  "HCA": {
+   "line": "Third-quarter revenue rose 4% to $19.8 billion, but it said 2027 profit should be about the same as 2026. Extra Medicaid payments are set to fall by $550 million to $650 million.",
+   "src": 21
+  },
+  "ISRG": {
+   "line": "Revenue rose 22% to $3.05 billion and it placed 546 surgical robots, up from 427 a year earlier. The stock still fell this year because its forecast for growth in procedures disappointed investors; a $450 million legal settlement explains the unusually low margin.",
+   "src": 33
+  },
+  "ABT": {
+   "line": "Sales rose 14.5%, but only 7.0% without the effect of buying cancer-test maker Exact Sciences. It cut its 2026 growth forecast to about 6.0% and plans to spin off its nutrition business by the end of 2027.",
+   "src": 22
+  }
+ },
+ "events": [
+  {
+   "date": "2026-12-30",
+   "exact": true,
+   "ticker": "COGT",
+   "type": "fda",
+   "title": "FDA decision: Cogent's bezuclastinib, non-advanced mastocytosis",
+   "detail": "For this rare immune-cell disease, approval would add a second use for a drug first cleared for a digestive-tract tumor in November; a third decision, for the advanced form, is due June 29.",
+   "src": 34
+  },
+  {
+   "date": "2027-01-01",
+   "exact": true,
+   "ticker": null,
+   "type": "policy",
+   "title": "Medicare's GLOBE drug price model begins",
+   "detail": "It ties rebates on some doctor-given drugs to prices abroad; data collection starts now and the first period that counts begins April 1, which matters for makers of cancer and immune drugs.",
+   "src": 35
+  },
+  {
+   "date": "2027-01-01",
+   "exact": true,
+   "ticker": "HCA",
+   "type": "policy",
+   "title": "Deadline for states to start Medicaid work requirements",
+   "detail": "HCA says the rules reach about 15% to 20% of its Medicaid volume, so coverage losses would mean more unpaid care.",
+   "src": 36
+  },
+  {
+   "date": "2027-01-11",
+   "exact": true,
+   "ticker": null,
+   "type": "investor",
+   "title": "J.P. Morgan Healthcare Conference, Jan 11 to 14",
+   "detail": "The sector's biggest investor meeting, where companies often preview 2027 plans, early sales figures and takeovers.",
+   "src": 37
+  },
+  {
+   "date": "2027-01-15",
+   "exact": true,
+   "ticker": "UNH",
+   "type": "earnings",
+   "title": "UnitedHealth fourth-quarter results",
+   "detail": "First large health company to report; investors will check whether medical costs stayed near 87.5% of premiums and whether the 2027 profit target holds.",
+   "src": 38
+  },
+  {
+   "date": "2027-01-21",
+   "exact": true,
+   "ticker": "DYN",
+   "type": "fda",
+   "title": "FDA decision: Dyne's z-rostudirsen, Duchenne muscular dystrophy",
+   "detail": "Dyne plans to start selling the drug in early 2027, so approval would turn it from a research company into one with sales.",
+   "src": 39
+  },
+  {
+   "date": "2027-01-21",
+   "exact": false,
+   "ticker": "AMGN",
+   "type": "trial",
+   "title": "Amgen's MariTide obesity trials reach their main finish point",
+   "detail": "The registry lists this date for both main Phase 3 trials of the monthly shot; results usually follow later, and they decide whether Amgen can challenge Lilly and Novo Nordisk.",
+   "src": 40
+  },
+  {
+   "date": "2027-01-21",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "ASCO Gastrointestinal Cancers Symposium, Jan 21 to 23",
+   "detail": "The year's first big cancer meeting, where new colon, stomach and pancreatic cancer data can move drug stocks.",
+   "src": 41
+  },
+  {
+   "date": "2027-01-26",
+   "exact": true,
+   "ticker": "JNJ",
+   "type": "earnings",
+   "title": "Johnson & Johnson fourth-quarter results",
+   "detail": "Its 2027 forecast is already out, so the focus is on device sales, which were weak last quarter, and early sales of the psoriasis pill Icotyde.",
+   "src": 42
+  },
+  {
+   "date": "2027-01-27",
+   "exact": true,
+   "ticker": "ISRG",
+   "type": "earnings",
+   "title": "Intuitive Surgical fourth-quarter results",
+   "detail": "The first 2027 forecast for procedure growth matters most, after disappointing guidance hurt the stock in July and October.",
+   "src": 43
+  },
+  {
+   "date": "2027-01-29",
+   "exact": true,
+   "ticker": "PRAX",
+   "type": "fda",
+   "title": "FDA decision: Praxis's ulixacaltamide, essential tremor",
+   "detail": "Praxis needs this approval more after the FDA rejected its epilepsy drug relutrigine in December, because this is the next product it has ready to launch.",
+   "src": 44
+  },
+  {
+   "date": "2027-01-29",
+   "exact": true,
+   "ticker": "REGN",
+   "type": "earnings",
+   "title": "Regeneron fourth-quarter results",
+   "detail": "Shows whether growth in Dupixent and Eylea HD can hold near last quarter's 36% revenue gain.",
+   "src": 45
+  },
+  {
+   "date": "2027-02-01",
+   "exact": true,
+   "ticker": "MRK",
+   "type": "policy",
+   "title": "Medicare names up to 20 drugs for 2029 price talks",
+   "detail": "Merck's Keytruda and Bristol Myers' Opdivo become eligible for the first time; the list shows which companies face price cuts from January 2029.",
+   "src": 46
+  },
+  {
+   "date": "2027-02-01",
+   "exact": false,
+   "ticker": "UNH",
+   "type": "policy",
+   "title": "Medicare's first proposal for 2028 insurer payment rates",
+   "detail": "Expected in January or early February, it is a major driver of insurers' 2028 profits; last year's first proposal of 0.09% sent a very different signal from the final 2.48%.",
+   "src": 10
+  },
+  {
+   "date": "2027-02-02",
+   "exact": true,
+   "ticker": "PFE",
+   "type": "earnings",
+   "title": "Pfizer fourth-quarter results",
+   "detail": "Guidance is already set, so attention turns to its obesity drug plans and to deals that could replace revenue lost to patent expirations.",
+   "src": 47
+  },
+  {
+   "date": "2027-02-02",
+   "exact": true,
+   "ticker": "MRK",
+   "type": "earnings",
+   "title": "Merck fourth-quarter results",
+   "detail": "Expect a first 2027 forecast and a softer quarter for Keytruda, because $200 million of early buying helped the third quarter.",
+   "src": 48
+  },
+  {
+   "date": "2027-02-04",
+   "exact": true,
+   "ticker": "BBIO",
+   "type": "fda",
+   "title": "FDA decision: BridgeBio's infigratinib, achondroplasia (dwarfism)",
+   "detail": "It would be a pill in a market now served by injections from BioMarin and Ascendis, and would give BridgeBio another product to sell.",
+   "src": 49
+  },
+  {
+   "date": "2027-02-08",
+   "exact": true,
+   "ticker": "BHVN",
+   "type": "fda",
+   "title": "FDA expert panel: Biohaven's troriluzole, spinocerebellar ataxia",
+   "detail": "The FDA rejected this drug for a rare brain disease in November 2025, so the panel's vote will strongly shape a decision due by the end of March.",
+   "src": 50
+  },
+  {
+   "date": "2027-02-11",
+   "exact": false,
+   "ticker": "ALNY",
+   "type": "trial",
+   "title": "Alnylam: pexamsiran bleeding-disorder data and results",
+   "detail": "First-quarter Phase 2 data in hereditary hemorrhagic telangiectasia, an inherited bleeding disease, tests a drug beyond its heart franchise; the 2027 sales forecast matters even more (date estimated from last year).",
+   "src": 51
+  },
+  {
+   "date": "2027-02-28",
+   "exact": false,
+   "ticker": "REGN",
+   "type": "fda",
+   "title": "FDA decision in February: Regeneron's odronextamab, lymphoma",
+   "detail": "The FDA turned it down before for this aggressive blood cancer (DLBCL); approval would widen Regeneron's small cancer business.",
+   "src": 26
+  },
+  {
+   "date": "2027-02-28",
+   "exact": false,
+   "ticker": "VRTX",
+   "type": "fda",
+   "title": "FDA decision by Feb 28: Vertex's povetacicept, kidney disease (IgAN)",
+   "detail": "This would be a new line of business beyond cystic fibrosis, but rivals from Novartis and Vera are already approved.",
+   "src": 25
+  },
+  {
+   "date": "2027-03-03",
+   "exact": true,
+   "ticker": "EXEL",
+   "type": "fda",
+   "title": "FDA decision: Exelixis's zanzalintinib, colorectal cancer",
+   "detail": "A first approval would give Exelixis a new cancer drug to sell; the FDA already added three months to the review after asking for more data.",
+   "src": 52
+  },
+  {
+   "date": "2027-03-10",
+   "exact": true,
+   "ticker": "NTLA",
+   "type": "fda",
+   "title": "FDA decision: Intellia's lonvo-z, hereditary angioedema",
+   "detail": "It could become the first approved CRISPR treatment that edits genes inside the body, and it is Intellia's first shot at product sales.",
+   "src": 53
+  },
+  {
+   "date": "2027-03-31",
+   "exact": false,
+   "ticker": "VRTX",
+   "type": "trial",
+   "title": "Vertex early 2027: inaxaplin interim data, APOL1 kidney disease",
+   "detail": "A good result could support a faster US approval and would give Vertex a second kidney drug alongside povetacicept.",
+   "src": 54
+  },
+  {
+   "date": "2027-03-31",
+   "exact": false,
+   "ticker": "JNJ",
+   "type": "trial",
+   "title": "J&J and Bristol Myers: milvexian in atrial fibrillation, by end of March",
+   "detail": "The blood thinner's future rests on this trial against apixaban (Eliquis), after it failed to prevent repeat strokes in results reported on December 14.",
+   "src": 55
+  },
+  {
+   "date": "2027-03-31",
+   "exact": false,
+   "ticker": "LLY",
+   "type": "fda",
+   "title": "Lilly plans to file retatrutide for obesity, by end of March",
+   "detail": "Lilly's strongest weight-loss drug so far; a filing on time keeps a possible approval in late 2027 or 2028, against Novo Nordisk's newly approved Glemway.",
+   "src": 56
+  },
+  {
+   "date": "2027-03-31",
+   "exact": false,
+   "ticker": "AZN",
+   "type": "fda",
+   "title": "FDA decision: AstraZeneca's tozorakimab, COPD lung disease, by end of March",
+   "detail": "AstraZeneca is counting on it as a future big seller, after late-stage trials cut flare-ups by up to 34%.",
+   "src": 57
+  },
+  {
+   "date": "2027-03-31",
+   "exact": false,
+   "ticker": "TAK",
+   "type": "fda",
+   "title": "FDA decision: Takeda's zasocitinib, plaque psoriasis, by end of March",
+   "detail": "Takeda hopes this pill will be a major seller, and it would compete directly with Johnson & Johnson's new pill Icotyde.",
+   "src": 58
+  },
+  {
+   "date": "2027-04-02",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "AACR cancer research meeting, Apr 2 to 7",
+   "detail": "Early-stage cancer results presented here often steer funding and takeover interest in small biotechs.",
+   "src": 59
+  },
+  {
+   "date": "2027-04-05",
+   "exact": false,
+   "ticker": "UNH",
+   "type": "policy",
+   "title": "Deadline for final 2028 Medicare Advantage payment rates",
+   "detail": "The final figure was much higher than the proposal last year, and it sets how much insurers can offer and earn in 2028.",
+   "src": 60
+  },
+  {
+   "date": "2027-04-10",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "American College of Cardiology meeting, Apr 10 to 12",
+   "detail": "The main spring stage for heart-drug trials, relevant to blood thinners, cholesterol pills and weight-loss drugs.",
+   "src": 61
+  },
+  {
+   "date": "2027-05-01",
+   "exact": true,
+   "ticker": "QURE",
+   "type": "fda",
+   "title": "FDA decision: uniQure's AMT-130, Huntington's disease",
+   "detail": "This one-time gene therapy would be uniQure's make-or-break product, and the FDA tentatively plans an outside expert panel first.",
+   "src": 62
+  },
+  {
+   "date": "2027-06-04",
+   "exact": true,
+   "ticker": null,
+   "type": "other",
+   "title": "ASCO annual cancer meeting, Jun 4 to 8",
+   "detail": "The biggest cancer meeting of the year, and a common trigger for large moves in biotech stocks.",
+   "src": 63
+  },
+  {
+   "date": "2027-06-15",
+   "exact": true,
+   "ticker": "MRK",
+   "type": "fda",
+   "title": "FDA decision: Merck's sac-TMT, endometrial cancer",
+   "detail": "It would be the drug's first US approval and is one of the main products meant to follow Keytruda; Merck hopes for an earlier answer.",
+   "src": 64
+  },
+  {
+   "date": "2027-06-28",
+   "exact": true,
+   "ticker": "MRNA",
+   "type": "fda",
+   "title": "FDA decision: Moderna and Merck's intismeran, melanoma",
+   "detail": "It would be the first approved mRNA cancer treatment, and most of Moderna's roughly eightfold stock gain in 2026 rests on it.",
+   "src": 65
+  }
+ ],
+ "flags": [
+  {
+   "kind": "risk",
+   "title": "Moderna's price is far ahead of its sales",
+   "detail": "The stock is up about 745% this year to a value near $100 billion, roughly 40 times its last four quarters of sales, and it lost money over that period. The June 28 FDA decision and results in other cancers would have to turn one successful melanoma trial into a much larger business.",
+   "src": [
+    30,
+    19,
+    65
+   ],
+   "weight": 7.2
+  },
+  {
+   "kind": "opportunity",
+   "title": "Alnylam: sales up 52%, stock near its lows",
+   "detail": "Product sales are still growing fast, but the shares fell 28% in one day in July and 25% in one day in October, to about $172, because new patient starts have slowed. Fourth-quarter sales and the 2027 forecast in February will show whether this is a pause or a ceiling; ignore the very low price-to-earnings ratio, which is distorted by a $1.9 billion tax gain.",
+   "src": [
+    29,
+    66,
+    67,
+    19
+   ],
+   "weight": 6.2
+  },
+  {
+   "kind": "turning",
+   "title": "Health care now costs more than technology",
+   "detail": "The sector is reported at about 19 times expected profits against roughly 16 to 17 for technology. That rests on forecasts of 22% profit growth in 2027. Pfizer, Johnson & Johnson and HCA have already guided to flat or lower profit, so January and February guidance will settle whether that forecast is realistic.",
+   "src": [
+    15,
+    8,
+    17,
+    18,
+    21
+   ],
+   "weight": 8.0
+  },
+  {
+   "kind": "opportunity",
+   "title": "Insurers' profits are recovering but their stocks are not",
+   "detail": "UnitedHealth's operating profit rose about 52% from a year earlier last quarter and it forecasts 13% growth in 2027, yet insurer stocks are down 7% in six months. The gap reflects worry about 2028 Medicare payments, so the first rate proposal, due by early February, is the test.",
+   "src": [
+    19,
+    11,
+    13,
+    68
+   ],
+   "weight": 6.6
+  }
+ ],
+ "sources": [
+  {
+   "title": "BioSpace: The year in biopharma M&A, when Sanofi broke the megadeal floodgate",
+   "url": "https://www.biospace.com/business/the-year-in-biopharma-m-a-when-sanofi-broke-the-megadeal-floodgate",
+   "date": "2026-12"
+  },
+  {
+   "title": "PharmaSource: MFN pricing deals explained",
+   "url": "https://pharmasource.global/content/regulation/mfn-pricing-deals-explained/",
+   "date": "2026-10"
+  },
+  {
+   "title": "ION Analytics: Biotech IPO window stays open as issuance nears record",
+   "url": "https://ionanalytics.com/insights/mergermarket/biotech-ipo-window-stays-open-as-issuance-nears-record/",
+   "date": "2026-11"
+  },
+  {
+   "title": "Healthcare Dive: CMS finalizes higher Medicare Advantage rates for 2027",
+   "url": "https://www.healthcaredive.com/news/cms-finalizes-higher-medicare-advantage-rates-2027/816633/",
+   "date": "2026-04-06"
+  },
+  {
+   "title": "America Pharma Today: CMS sets 2028 prices for 13 negotiated drugs",
+   "url": "https://americapharmatoday.com/news/cms-medicare-negotiated-prices-13-drugs-2028",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "PwC: Medical cost trend, Behind the numbers 2027",
+   "url": "https://www.pwc.com/us/en/industries/health-industries/library/behind-the-numbers.html",
+   "date": "2026-06"
+  },
+  {
+   "title": "CNBC: Pfizer issues 2027 earnings guidance",
+   "url": "https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Reuters via U.S. News: US hospitals brace for tougher 2027 as coverage losses and Medicaid cuts loom",
+   "url": "https://www.usnews.com/news/us/articles/2026-11-05/us-hospitals-brace-for-tougher-2027-as-coverage-losses-and-medicaid-cuts-loom",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Invezz: Healthcare stocks gain as investors rotate out of AI",
+   "url": "https://invezz.com/news/2026/12/07/healthcare-stocks-gain-as-investors-rotate-out-of-ai-3-stocks-to-consider/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "KFF: Key facts about Medicare drug price negotiation",
+   "url": "https://www.kff.org/medicare/key-facts-about-medicare-drug-price-negotiation/",
+   "date": "2026"
+  },
+  {
+   "title": "Fierce Healthcare: Unpacking the latest proposed Medicare Advantage changes",
+   "url": "https://www.fiercehealthcare.com/regulatory/unpacking-implications-cms-latest-proposed-medicare-advantage-changes",
+   "date": "2026-11"
+  },
+  {
+   "title": "CTOL Digital: UnitedHealth expects 13% earnings growth as it sheds up to 1.5 million members",
+   "url": "https://www.ctol.digital/news/unitedhealth-2027-profit-guidance-medical-cost-inflation-ai-investment/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Becker's Hospital Review: What HCA, Tenet, CHS and UHS are signaling for 2027",
+   "url": "https://www.beckershospitalreview.com/finance/what-hca-tenet-chs-and-uhs-are-signaling-for-2027/",
+   "date": "2026-11"
+  },
+  {
+   "title": "Nasdaq US industry stock indexes, via FRED (St. Louis Fed)",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNBI",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Insmed Form 8-K (StockTitan): Sanofi agrees to buy Insmed for $41 billion",
+   "url": "https://www.stocktitan.net/sec-filings/INSM/8-k-insmed-inc-reports-material-event-932c32fe7243.html",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "NAI500: Healthcare valuations surpass tech",
+   "url": "https://nai500.com/blog/2026/12/healthcare-valuations-surpass-tech-but-quality-undervalued-stocks-remain/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Eli Lilly: third-quarter 2026 results (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000059478/000005947826000104/q326lillysalesandearningsp.htm",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Pfizer: Provides full-year 2027 guidance",
+   "url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-reaffirms-full-year-2026-guidance-and-provides-full",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Johnson & Johnson: 2026 business review press release (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000200406/000020040626000207/a2026ebrpressrelease1282.htm",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "SEC: company quarterly filings, structured financial data",
+   "url": "https://www.sec.gov/search-filings",
+   "date": "2026-11-06"
+  },
+  {
+   "title": "Holland & Knight: CMS proposes sweeping Medicare Advantage and Part D reforms for 2028",
+   "url": "https://www.hklaw.com/en/insights/publications/2026/11/cms-proposes-sweeping-medicare-advantage",
+   "date": "2026-11"
+  },
+  {
+   "title": "Reuters via Yahoo Finance: HCA signals flat 2027 earnings as Medicaid payments drop",
+   "url": "https://finance.yahoo.com/healthcare/articles/hca-healthcare-beats-quarterly-profit-110520058.html",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "Abbott: third-quarter 2026 results",
+   "url": "https://abbott.mediaroom.com/2026-10-21-Abbott-Reports-Third-Quarter-2026-Results-and-Reaffirms-Full-Year-EPS-Guidance",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Medical Device Network: Intuitive's shares fall 8% after tempering 2026 procedure outlook",
+   "url": "https://www.medicaldevice-network.com/news/intuitive-shares-fall-8-after-tempering-2026-procedural-growth-outlook/",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "BigGo Finance (citing Bloomberg Intelligence): Is the medtech stock winter finally ending?",
+   "url": "https://finance.biggo.com/news/c9c85aea-9c6e-4865-8cfc-01f0238773b2",
+   "date": "2026-10"
+  },
+  {
+   "title": "Fierce Biotech: FDA delays Vertex kidney disease drug decision by 3 months",
+   "url": "https://www.fiercebiotech.com/biotech/fda-delays-vertex-kidney-disease-drug-decision-3-months-analysts-remain-bullish",
+   "date": "2026-11-25"
+  },
+  {
+   "title": "Regeneron: third-quarter 2026 results",
+   "url": "https://investor.regeneron.com/news-releases/news-release-details/regeneron-reports-third-quarter-2026-financial-and-operating",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Gilead: third-quarter 2026 results",
+   "url": "https://investors.gilead.com/news/news-details/2026/Gilead-Sciences-Announces-Third-Quarter-2026-Financial-Results/default.aspx",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Amgen: third-quarter 2026 results",
+   "url": "https://www.amgen.com/newsroom/press-releases/2026/11/amgen-reports-third-quarter-2026-financial-results",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "Alnylam: third-quarter 2026 results (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001178670/000117867026000074/alny2026q3earningsrelease.htm",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "GuruFocus: Moderna soars 745% in 2026 on cancer vaccine results",
+   "url": "https://www.gurufocus.com/news/9269105/moderna-mrna-soars-745-in-2026-on-cancer-vaccine-results",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Merck: third-quarter 2026 results",
+   "url": "https://www.merck.com/news/merck-co-inc-rahway-n-j-usa-announces-third-quarter-2026-financial-results-highlights-multiple-milestones-advancing-broad-diverse-pipeline/",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "AbbVie: third-quarter 2026 results (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001551152/000155115226000033/abbv-20260930xexhibit991.htm",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "Intuitive Surgical: third-quarter 2026 results (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000067/q326ex-991earningsrelease.htm",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "Cogent Biosciences: FDA accepts bezuclastinib application in advanced systemic mastocytosis",
+   "url": "https://investors.cogentbio.com/news-releases/news-release-details/cogent-biosciences-announces-fda-acceptance-new-drug-1",
+   "date": "2026"
+  },
+  {
+   "title": "Goodwin: GLOBE most-favored-nation model for Medicare Part B finalized and scaled down",
+   "url": "https://www.goodwinlaw.com/en/insights/publications/2026/10/alerts-lifesciences-hltc-globe-mfn-drug-pricing-model-medicare-part-b-finalized-scaled-down-by-cms",
+   "date": "2026-10-02"
+  },
+  {
+   "title": "Becker's Hospital Review: HR 1, what kicks in for hospitals and when in 2027",
+   "url": "https://www.beckershospitalreview.com/finance/hr-1-what-kicks-in-for-hospitals-and-when-in-2027/",
+   "date": "2026-11"
+  },
+  {
+   "title": "J.P. Morgan: Healthcare Conference",
+   "url": "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference",
+   "date": "2026-12"
+  },
+  {
+   "title": "Business Wire: UnitedHealth Group announces earnings release date",
+   "url": "https://www.businesswire.com/news/home/20261221066898/en/UnitedHealth-Group-Announces-Earnings-Release-Date",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "GlobeNewswire: Dyne announces FDA acceptance of z-rostudirsen application",
+   "url": "https://www.globenewswire.com/news-release/2026/07/20/3329635/0/en/dyne-therapeutics-announces-u-s-fda-acceptance-of-biologics-license-application-bla-for-z-rostudirsen-in-exon-51-duchenne-muscular-dystrophy-dmd.html",
+   "date": "2026-07-20"
+  },
+  {
+   "title": "ClinicalTrials.gov: MARITIME-1, maridebart cafraglutide in obesity (NCT06858839)",
+   "url": "https://clinicaltrials.gov/study/NCT06858839",
+   "date": "2026-09"
+  },
+  {
+   "title": "BioPharma Dive: Top biotech and pharma medical conferences in 2027",
+   "url": "https://www.biopharmadive.com/news/top-biotech-pharma-medical-conferences-2027/832075/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Business Wire: Johnson & Johnson to host call on fourth-quarter results",
+   "url": "https://www.businesswire.com/news/home/20261216572140/en/Johnson-Johnson-to-Host-Investor-Conference-Call-on-Fourth-Quarter-Results",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Intuitive Surgical: Q4 2026 earnings conference call",
+   "url": "https://investor.intuitivesurgical.com/events/event-details/q4-2026-intuitive-earnings-conference-call-0",
+   "date": "2026-12"
+  },
+  {
+   "title": "Praxis Precision Medicines: Regulatory and clinical update",
+   "url": "https://investors.praxismedicines.com/news-releases/news-release-details/praxis-precision-medicines-provides-regulatory-and-clinical",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "StockTitan: Regeneron sets Jan. 29, 2027, for Q4 and 2026 earnings",
+   "url": "https://www.stocktitan.net/news/REGN/regeneron-to-report-fourth-quarter-and-full-year-2026-financial-and-ip7r8kqhla0i.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "CMS: Timeline, Medicare Drug Price Negotiation Program final rule (CMS-4215-F)",
+   "url": "https://www.cms.gov/files/document/negotiation-program-final-rule-timeline.pdf",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "StockTitan: Pfizer sets Q4 and full-year 2026 results call for Feb. 2",
+   "url": "https://www.stocktitan.net/news/PFE/pfizer-invites-public-to-view-and-listen-to-webcast-of-february-2-5dly2wuusy95.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "Merck: Investor events and presentations",
+   "url": "https://www.merck.com/investor-relations/events-and-presentations/",
+   "date": "2026-12"
+  },
+  {
+   "title": "RTTNews: FDA accepts BridgeBio's infigratinib application for priority review",
+   "url": "https://www.rttnews.com/3696883/fda-accepts-bridgebio-s-infigratinib-nda-for-priority-review.aspx",
+   "date": "2026-10-06"
+  },
+  {
+   "title": "Federal Register: FDA advisory committee meeting, Feb. 8, 2027 (troriluzole)",
+   "url": "https://public-inspection.federalregister.gov/2026-25515.pdf",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Finviz: Alnylam reports positive Phase 1 results for pexamsiran (ALN-6400)",
+   "url": "https://finviz.com/news/433330/alnylam-reports-positive-phase-1-results-for-pexamsiran-aln-6400-supporting-development-in-bleeding-disorders",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Exelixis: third-quarter 2026 results (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000939767/000093976726000114/exel20260930exhibit991.htm",
+   "date": "2026-11"
+  },
+  {
+   "title": "Intellia: third-quarter 2026 results",
+   "url": "https://ir.intelliatx.com/news-releases/news-release-details/intellia-therapeutics-announces-third-quarter-2026-financial",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Business Wire: Vertex reports Phase 2b inaxaplin results and completes AMPLITUDE enrollment",
+   "url": "https://www.businesswire.com/news/home/20260921995768/en/Vertex-Announces-Positive-Results-From-Phase-2b-AMPLIFIED-Study-of-Inaxaplin-in-Additional-Populations-of-People-With-APOL1-Mediated-Kidney-Disease-AMKD-and-Completion-of-Enrollment-in-the-Phase-23-AMPLITUDE-Trial",
+   "date": "2026-09-21"
+  },
+  {
+   "title": "Bristol Myers Squibb: Update on Phase 3 LIBREXIA stroke trial",
+   "url": "https://news.bms.com/news/corporate-financial/2026/Update-on-Phase-3-LIBREXIA-Stroke-Trial/default.aspx",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Eli Lilly: Retatrutide successful in two additional Phase 3 obesity trials",
+   "url": "https://investor.lilly.com/news-releases/news-release-details/lillys-triple-agonist-retatrutide-successful-two-additional",
+   "date": "2026-07-23"
+  },
+  {
+   "title": "pharmaphorum: FDA starts review of AZ's COPD blockbuster hope",
+   "url": "https://pharmaphorum.com/news/fda-starts-review-azs-copd-blockbuster-hope",
+   "date": "2026"
+  },
+  {
+   "title": "Drugs.com: FDA accepts Takeda's zasocitinib application under priority review",
+   "url": "https://www.drugs.com/nda/zasocitinib_260914.html",
+   "date": "2026-09-14"
+  },
+  {
+   "title": "AACR: Annual Meeting 2027 key dates",
+   "url": "https://www.aacr.org/meeting/aacr-annual-meeting-2027/key-dates/",
+   "date": "2026"
+  },
+  {
+   "title": "CompareMedicareAdvantage: Medicare Advantage 2027 rates and the 2028 rate calendar",
+   "url": "https://www.comparemedicareadvantage.org/medicare-advantage-rates-2027/",
+   "date": "2026"
+  },
+  {
+   "title": "American College of Cardiology: Future meetings",
+   "url": "https://accscientificsession.acc.org/Information-Pages/Future-Meetings",
+   "date": "2026"
+  },
+  {
+   "title": "GlobeNewswire: uniQure announces FDA acceptance and priority review for Huntington's gene therapy",
+   "url": "https://www.globenewswire.com/news-release/2026/11/02/3393020/0/en/uniqure-announces-fda-acceptance-and-priority-review-of-the-biologics-license-application-for-ifezuntirgene-inilparvovec-for-the-treatment-of-huntington-s-disease.html",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "HealthManagement.org: ASCO Annual Meeting 2027",
+   "url": "https://healthmanagement.org/c/healthmanagement/Event/asco-annual-meeting-2027",
+   "date": "2026"
+  },
+  {
+   "title": "Cancer Network: Sac-TMT earns FDA priority review in pretreated endometrial cancer",
+   "url": "https://www.cancernetwork.com/view/sac-tmt-earns-fda-priority-review-in-pretreated-endometrial-cancer",
+   "date": "2026-10"
+  },
+  {
+   "title": "Merck: FDA priority review for intismeran autogene plus Keytruda in melanoma",
+   "url": "https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Zacks: ALNY stock down 25% despite Q3 earnings beat",
+   "url": "https://www.zacks.com/stock/news/3019865/alny-stock-down-25-despite-q3-earnings-beat-on-demand-growth-concerns",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "StockAnalysis: Alnylam stock price",
+   "url": "https://stockanalysis.com/stocks/alny/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Beinsure: Health insurance stocks fall as Medicare Advantage proposal hits sector",
+   "url": "https://beinsure.com/news/health-insurance-stocks-fall-as-medicare-advantage-audit-proposal-hits-sector/",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "Fidelity Institutional: Health care sector outlook",
+   "url": "https://institutional.fidelity.com/advisors/insights/spotlights/equity-sector-performance-outlook/health-care-sector",
+   "date": "2026-12"
+  },
+  {
+   "title": "Vertex: third-quarter 2026 results (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000875320/000087532026000287/ex-991_q32026.htm",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "Regeneron: Livsayis (cemdisiran) approved by the FDA",
+   "url": "https://investor.regeneron.com/news-releases/news-release-details/livsayistm-cemdisiran-approved-fda-first-and-only-sirna-therapy",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Gilead: FDA approves Zenddmya (anito-cel) for multiple myeloma",
+   "url": "https://www.gilead.com/news/news-details/2026/fda-approves-zenddmya-anitocabtagene-autoleucel-or-anito-cel-a-single-infusion-car-t-cell-therapy-for-relapsed-or-refractory-multiple-myeloma",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Eli Lilly: FDA approves Foundayo for adults with type 2 diabetes",
+   "url": "https://investor.lilly.com/news-releases/news-release-details/fda-approves-lillys-foundayo-orforglipron-once-daily-glp-1-pill",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Novo Nordisk: FDA approves Glemway (CagriSema) for weight loss",
+   "url": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/FDA-approves-Novos-Glemway-CagriSema-the-first-dual-GLP-1-and-amylin-peptide-combination-treatment-for-weight-loss.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Johnson & Johnson: Q3 2026 CEO and CFO prepared remarks",
+   "url": "https://www.jnj.com/media-center/press-releases/johnson-johnson-q3-2026-earnings-ceo-and-cfo-prepared-remarks",
+   "date": "2026-10-13"
+  },
+  {
+   "title": "Moderna: third-quarter 2026 results (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001682852/000168285226000194/exhibit9912026q3pressrelea.htm",
+   "date": "2026-11-06"
+  },
+  {
+   "title": "AJMC: CMS sets negotiated prices for 13 more Medicare drugs for 2028",
+   "url": "https://www.ajmc.com/view/cms-sets-negotiated-prices-for-13-more-medicare-drugs-for-2028",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "24/7 Wall St.: UnitedHealth sees 2027 earnings above $23.50",
+   "url": "https://247wallst.com/investing/2026/12/16/unitedhealth-sees-2027-earnings-above-23-50-ahead-of-wall-street/",
+   "date": "2026-12-16"
+  }
+ ]
+}

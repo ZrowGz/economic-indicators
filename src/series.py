@@ -28,20 +28,25 @@ def window(x, n, f): return {m: f([x[m-i] for i in range(n)]) for m in x if all(
 def hold(q, n=3): return {m+i: v for m, v in q.items() for i in range(n)}      # a quarterly reading stands for its three months
 def bill_yield(v): return 365*v/(360-.91*v)                                   # T-bill discount rate to bond-equivalent yield
 
-def forecasters():
-    """Survey of Professional Forecasters: average chance (%) that real GDP falls next quarter, by the month it is published."""
-    z = zipfile.ZipFile(R / "spf_recess.xlsx"); ns = {"a": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-    shared = [("".join(t.text or "" for t in s.iter("{%s}t" % ns["a"]))) for s in ET.fromstring(z.read("xl/sharedStrings.xml"))] if "xl/sharedStrings.xml" in z.namelist() else []
-    out, head = {}, None
-    for row in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iter("{%s}row" % ns["a"]):
+def rows_of(name):
+    """The first sheet of an Excel file as a list of {column: value}, read with the standard library."""
+    z = zipfile.ZipFile(R / name); ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    shared = ["".join(t.text or "" for t in s.iter(ns+"t")) for s in ET.fromstring(z.read("xl/sharedStrings.xml"))] if "xl/sharedStrings.xml" in z.namelist() else []
+    head, out = None, []
+    for row in ET.fromstring(z.read("xl/worksheets/sheet1.xml")).iter(ns+"row"):
         cells = {}
         for c in row:
-            v = c.find("a:v", ns); t = c.find("a:is/a:t", ns)
-            x = shared[int(v.text)] if c.get("t") == "s" and v is not None else v.text if v is not None else t.text if t is not None else None
+            v, t = c.find(ns+"v"), c.find(f"{ns}is/{ns}t"); x = shared[int(v.text)] if c.get("t") == "s" and v is not None else v.text if v is not None else t.text if t is not None else None
             cells[re.match("[A-Z]+", c.get("r"))[0]] = x
-        if head is None: head = {v: k for k, v in cells.items()}; continue
-        try: y, q, p = float(cells[head["YEAR"]]), float(cells[head["QUARTER"]]), float(cells[head["RECESS2"]])
-        except (KeyError, TypeError, ValueError): continue
-        out[int(y)*12 + (int(q)-1)*3 + 1] = p                                  # published mid-quarter
+        if head is None: head = cells; continue
+        r = {}
+        for k, name_ in head.items():
+            try: r[name_] = float(cells.get(k))
+            except (TypeError, ValueError): r[name_] = None
+        if r.get("YEAR"): out.append(r)
+    return out
+def forecasters():
+    """Survey of Professional Forecasters: average chance (%) that real GDP falls next quarter, by the month it is published."""
+    out = {int(r["YEAR"])*12 + (int(r["QUARTER"])-1)*3 + 1: r["RECESS2"] for r in rows_of("spf_recess.xlsx") if r.get("RECESS2") is not None}      # published mid-quarter
     if len(out) < 200: raise ValueError(f"forecaster survey: only {len(out)} quarters read")
     return out
