@@ -3,3 +3,11 @@ out/
 site/
 __pycache__/
 node_modules/
+
+# Secrets never go in the repository. Keep them in .env; list the names only in .env.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12

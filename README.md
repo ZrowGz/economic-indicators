@@ -30,6 +30,10 @@ It rebuilds itself on weekdays from [FRED](https://fred.stlouisfed.org) and the 
 - **`data/calendar.csv`** lists upcoming releases by hand. Fed meetings are in for 2027, but jobs and CPI dates only for January. Past dates drop off, and the build warns when few are left.
 - **Late series:** the build warns, and the card says so, when a series has had no new data for unusually long.
 
+## Secrets
+
+The project uses none. If you add a data source that needs a key, read it from an environment variable: keep it in `.env` on your computer (ignored by git) and under **Settings → Secrets and variables → Actions** on GitHub. Never put it in the code or in anything written to `out/` or `site/`, since the page is published.
+
 ## Data terms
 
 Some FRED series belong to other companies, including the S&P 500, VIX, ICE BofA high-yield spread, Case-Shiller home prices and University of Michigan sentiment. Check their terms on FRED before publishing the page.
