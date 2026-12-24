@@ -13,10 +13,11 @@ Instructions for Claude, run on weekday mornings (ready before 5 a.m. New York t
 4. Edit only the files in `data/notes/` that need it (and `data/calendar.csv` when official release dates come out). Set `written` to today in each file you change, after checking that the rest of that file is still true.
 5. Run every test: `for t in narrative risk notes corp; do python tests/test_$t.py; done`.
 6. Read `git diff`. Commit `data/notes` and `data/calendar.csv` only, and push to `main`. The push rebuilds the website. If nothing important changed, change nothing.
-7. Refresh the copy on Claude.
+7. Refresh the copy on Claude. The scheduled prompt has its address and the steps.
 
 ## Rules for the notes
 
+- **Check the date of everything you find.** An ordinary search often returns last year's story for the same event. For news from the past few days use the thorough search mode, put the full date in the search, and don't use a page whose date you can't tell.
 - **Every fact needs a source** in the file's `sources` list. Prefer company releases, filings, regulators and government data. For any number in a flag, find a second source or say "by one estimate".
 - **Be exact about what a number covers.** One product's price isn't the whole market's. A spot price isn't a contract price. Reported profit isn't adjusted profit.
 - **Say what is known and what is your view.** Views are written as "my read is".
