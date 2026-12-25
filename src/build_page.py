@@ -156,8 +156,8 @@ since = ", ".join(f"{y} for {html.escape(n)}" for y, n in late_start)
 ov = f'''<section class="ei-page" id="overview">
 {alert("ov")}
 <h2 id="h-flags">Worth noticing</h2>
-<p class="ei-p">Places where something is turning, looks risky, or doesn’t add up, across the economy and US companies. Most important first.</p>
-<div data-draw="flags" data-scope="all" data-max="6" data-source="flags"></div>
+<p class="ei-p">Everything that is turning, looks risky or doesn’t add up, ranked by how much it matters. Each line is one finding: select it for the detail, or use the button to go to its page.</p>
+<div data-draw="flags" data-scope="all" data-view="list" data-source="flags"></div>
 <div class="ei-read ei-big-read" id="claudes-read" data-draw="brief" data-key="overview" data-source="brief"></div>
 <h2 id="h-behind">What’s behind the risk score</h2>
 <p class="ei-p">Each of the 25 indicators is green, amber or red for recession risk, and counts in proportion to how well it has warned in the past. Choose a color to see what’s in it.</p>
@@ -290,7 +290,7 @@ flags_ = lambda scope, n=99: f'<div data-draw="flags" data-scope="{scope}" data-
 company_pages = f'''<section class="ei-page" id="companies" hidden>
 <h2 class="ei-lead">US companies at a glance</h2>
 {READ("companies")}
-<h2 id="h-cflags">Flags</h2>{flags_("companies", 8)}
+<h2 id="h-cflags">Flags</h2><div data-draw="flags" data-scope="companies" data-view="list" data-source="flags"></div>
 <h2 id="h-board">Sectors</h2>
 <p class="ei-p">“Shares” is where prices are in their cycle. The small clock shows where the share price is in its cycle: the top is a peak, the bottom a trough, and the needle moves clockwise. “Business” is what the leading companies’ sales and margins are doing. When the two disagree, it’s worth a closer look.</p>
 {BOARD}
@@ -445,6 +445,20 @@ for n, t in (("index.html", out), ("page.css", css), ("page.js", js)): (OUT / n)
 ids = [i for g in G for i in g[6]]; assert sorted(ids) == sorted(L) == sorted(C), set(L) ^ set(ids)
 
 # The standalone page: the same body, a small stand-in for Claude's `dash` object, D3 and the data, all in one file
+SMALL = set("a an the and but or nor for so yet of in on at to by as is are be vs per from with into than if".split())
+def title(text):
+    """Title case, the same rule as tc() in page.js: small joining words stay lower unless first, last or after a colon; words with capitals inside are left alone."""
+    w = text.split(" "); out_ = []
+    for k, word in enumerate(w):
+        core = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9]+$", "", word); prev = w[k-1] if k else ""
+        if k and k < len(w)-1 and core.lower() in SMALL and not re.search(r"[:.?!]$", prev): out_.append(word.replace(core, core.lower())); continue
+        if re.search(r"[A-Z]", core[1:]) or "&" in word: out_.append(word); continue
+        def up(m): rest = re.sub(r"[^A-Za-z].*$", "", word[m.end(1):]); return m.group(0) if m.start() and rest.lower() in SMALL and m.group(1) not in "(“" else m.group(1)+m.group(2).upper()
+        out_.append(re.sub(r"(^|[-/(“\"‘])([a-z])", up, word))
+    return " ".join(out_)
+out = re.sub(r"(<h[12][^>]*>)([^<]+)(</h[12]>)", lambda m: m.group(1)+title(m.group(2))+m.group(3), out)
+out = re.sub(r'(<button type="button" class="ei-tab"[^>]*>)([^<]+)(</button>)', lambda m: m.group(1)+title(m.group(2))+m.group(3), out)
+(OUT / "index.html").write_text(out)
 body = out.split("<script", 1)[0].replace('<link rel="stylesheet" href="page.css">', f"<style>{css}</style>")
 files = dict(tables=json.load(open(OUT / "tables.json")), history=json.load(open(OUT / "history.json")))
 safe = lambda t: t.replace("</", "<\\/")

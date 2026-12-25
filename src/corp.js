@@ -44,9 +44,32 @@ const kindWord = {risk: 'Risk', opportunity: 'Possible opportunity', turning: 'T
 const flagCard = (g, link) => { const c = h('article', 'ei-flag', h('p', 'ei-cap', kindWord[g.kind] || g.kind), h('h3', '', g.title), h('p', '', g.detail), h('p', 'ei-flagfoot', h('span', 'ei-muted', g.source === 'Claude' ? 'Claude’s judgment' : 'Found by rule'), src(g.url), link ? goTo(pageFor(g.page), 'Open') : null)); c.dataset.kind = g.kind; return c; };
 const spread = (rows, n) => { const seen = {}, out = [], left = [...rows]; while (out.length < n && left.length) { const i = Math.max(0, left.findIndex((g) => (seen[g.page] || 0) < 2)); const [g] = left.splice(i, 1); seen[g.page] = (seen[g.page] || 0) + 1; out.push(g); } return out; };
 const flagOpen = new Set();
+// Many flags at once: a ranked list to scan, one line each, opening to the detail
+const AREA = (g) => document.getElementById('s-' + g.page) || g.page === 'companies' ? 'Companies' : g.page === 'trends' ? 'Trends' : g.page === 'spx' ? 'Options' : 'Economy';
+const TIER = (g) => g.weight >= 7.5 ? 0 : g.weight >= 6.5 ? 1 : 2, TIERS = ['Most important', 'Worth a look', 'Background'];
+const flagPick = {}, flagRows = new Set();
+const pageName = (p) => document.querySelector(`.ei .ei-tab[data-go="${pageFor(p)}"]`)?.textContent || 'Open';
+const firstSentence = (t) => { const m = String(t).match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : t; };
+const flagRow = (g, n) => { const d = h('details', 'ei-rk'), open = h('button', 'ei-open', pageName(g.page)); open.type = 'button'; open.addEventListener('click', (e) => { e.preventDefault(); show(pageFor(g.page), true); });
+  const imp = h('span', 'ei-imp', ...[0, 1, 2].map((k) => h('i', k <= 2 - TIER(g) ? 'on' : ''))); imp.setAttribute('role', 'img'); imp.setAttribute('aria-label', TIERS[TIER(g)]);
+  const sum = h('summary', '', h('span', 'ei-rkn', String(n)), h('span', 'ei-rkk', kindWord[g.kind] || g.kind), h('span', 'ei-rkt', h('strong', '', g.title), h('span', 'ei-muted', firstSentence(g.detail))), open, imp);
+  d.dataset.kind = g.kind; d.open = flagRows.has(g.id); d.addEventListener('toggle', () => flagRows[d.open ? 'add' : 'delete'](g.id));
+  d.append(sum, h('div', 'ei-rkbody', h('p', '', g.detail), h('p', 'ei-flagfoot', h('span', 'ei-muted', g.source === 'Claude' ? 'Claude’s judgment' : 'Found by rule'), src(g.url)))); return d; };
+const flagList = (el, all, scope) => {
+  const st = flagPick[scope] ||= {kind: 'all', area: 'All', more: false}, inArea = all.filter((g) => st.area === 'All' || AREA(g) === st.area), rows = inArea.filter((g) => st.kind === 'all' || g.kind === st.kind);
+  const pickBtn = (label, on, set) => { const b = h('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', on); b.addEventListener('click', () => { set(); st.more = false; dash.draw('flags'); }); return b; };
+  const kinds = h('div', 'ei-range', pickBtn(`All ${inArea.length}`, st.kind === 'all', () => { st.kind = 'all'; }), ...Object.entries({risk: 'Risks', opportunity: 'Possible opportunities', turning: 'Turning', disagree: 'Doesn’t add up'}).map(([k, t]) => pickBtn(`${t} ${inArea.filter((g) => g.kind === k).length}`, st.kind === k, () => { st.kind = k; }))); kinds.setAttribute('role', 'group'); kinds.setAttribute('aria-label', 'Kind of flag');
+  const areas = scope === 'all' ? h('div', 'ei-range', ...['All', 'Economy', 'Companies', 'Trends', 'Options'].filter((a) => a === 'All' || all.some((g) => AREA(g) === a)).map((a) => pickBtn(a, st.area === a, () => { st.area = a; }))) : null; if (areas) { areas.setAttribute('role', 'group'); areas.setAttribute('aria-label', 'Part of the dashboard'); }
+  const top = rows.filter((g) => TIER(g) === 0).length, shown = st.more ? rows : rows.slice(0, Math.max(6, Math.min(12, top))), kids = [h('div', 'ei-mix ei-rkpick', kinds, areas)]; let n = 0, tier = -1;
+  for (const g of shown) { if (TIER(g) !== tier) { tier = TIER(g); kids.push(h('h3', 'ei-week', `${TIERS[tier]} · ${rows.filter((q) => TIER(q) === tier).length}`)); } kids.push(flagRow(g, ++n)); }
+  if (!rows.length) kids.push(h('p', 'ei-hint', 'Nothing of this kind right now.'));
+  if (rows.length > shown.length || st.more) { const b = h('button', 'ei-open', st.more ? 'Show fewer' : `Show all ${rows.length}`); b.type = 'button'; b.addEventListener('click', () => { st.more = !st.more; dash.draw('flags'); }); kids.push(h('p', 'ei-links', b)); }
+  el.replaceChildren(...kids);
+};
 dash.draw('flags', (el) => {
   const all = ready(el, 'flags'); if (!all) return;
   const {scope, max} = el.dataset, rows = scope === 'all' ? all : scope === 'companies' ? all.filter((g) => g.page === 'companies' || document.getElementById('s-' + g.page)) : all.filter((g) => g.page === scope), n = +max || 99, open = flagOpen.has(scope);
+  if (el.dataset.view === 'list') return flagList(el, rows, scope);
   if (!rows.length) return el.replaceChildren(h('p', 'ei-hint', 'Nothing stands out here right now.'));
   const kids = [h('div', 'ei-flags', ...(open ? rows : spread(rows, n)).map((g) => flagCard(g, scope === 'all' || scope === 'companies')))];
   if (rows.length > n) { const b = h('button', 'ei-open', open ? 'Show fewer' : `Show all ${rows.length}`); b.type = 'button'; b.addEventListener('click', () => { flagOpen[open ? 'delete' : 'add'](scope); dash.draw('flags'); }); kids.push(h('p', 'ei-links', b)); }
@@ -59,7 +82,7 @@ dash.draw('brief', (el) => {
   const r = rows.find((q) => q.id === el.dataset.key); if (!r) return el.replaceChildren();
   if (r.id !== 'overview') return el.replaceChildren(h('p', 'ei-cap ei-by', 'Claude’s read · ' + written(r.written)), h('p', '', r.text));
   const watch = J(r.watch);
-  el.replaceChildren(h('p', 'ei-cap ei-by', 'Claude’s read · ' + written(r.written)), h('h2', 'ei-lead', r.headline), ...J(r.parts).map((p) => h('p', '', h('strong', '', p.title + ' '), p.text)), watch.length ? h('h3', '', 'What I’d watch next') : null, watch.length ? h('ul', '', ...watch.map((w) => h('li', '', w))) : null);
+  el.replaceChildren(h('p', 'ei-cap ei-by', 'Claude’s read · ' + written(r.written)), h('h2', 'ei-lead', tc(r.headline)), ...J(r.parts).map((p) => h('p', '', h('strong', '', p.title + ' '), p.text)), watch.length ? h('h3', '', 'What I’d watch next') : null, watch.length ? h('ul', '', ...watch.map((w) => h('li', '', w))) : null);
 });
 
 // Sector board
@@ -167,7 +190,7 @@ const companyRow = (r) => { const bar = h('span', 'ei-range2'), dot = h('i'); if
     h('p', '', r.line || '', ' ', src(r.url), r.late ? h('span', 'ei-muted', ` Figures are for the quarter to ${dayOf(r.quarter_end, '%b %Y')}; newer ones aren’t in the SEC’s data feed yet.`) : null)); };
 dash.draw('sectorhead', (el) => {
   const id = el.dataset.key, s = find('sectors', 'id', id), n = find('notes', 'id', id); if (!s) return;
-  el.replaceChildren(h('p', 'ei-q', s.name), h('h2', 'ei-lead', n?.headline || s.name),
+  el.replaceChildren(h('p', 'ei-q', s.name), h('h2', 'ei-lead', tc(n?.headline || s.name)),
     strip([['Shares', withDial(dial(s.phase, s.phase_before, 46, s.stage), pill(s.stage, stageTone))], ['Business', pill(s.business, bizTone)], ['3 months', pct(s.m3)], ['12 months', pct(s.m12)], ['Sales growth', pct(s.growth)], ['Margin vs own past', s.margin_rank === null ? '—' : withDial(meter(s.margin_rank, marginZones, 54, 'Margin against its own past'), s.margin_rank + ' / 100')]], 'hero'),
     n ? h('div', 'ei-read', h('p', 'ei-cap ei-by', 'Claude’s read · ' + written(n.written)), h('p', '', n.read)) : null);
 });
@@ -176,9 +199,9 @@ dash.draw('sector', (el) => {
   if (el.closest('[hidden]')) return; const id = el.dataset.key, s = find('sectors', 'id', id), n = find('notes', 'id', id), inds = ready(el, 'industries'), cos = dash.data('companies').data; if (!s || !inds) return;
   later2.length = 0; const secs = J(n?.sources);
   el.replaceChildren(
-    ...(n ? [h('h2', '', 'What the businesses have been doing'), h('p', 'ei-p', n.doing), h('div', 'ei-winds', h('section', 'ei-tail', h('h3', '', 'Helping'), list(n.tailwinds)), h('section', 'ei-head', h('h3', '', 'Hurting'), list(n.headwinds))), h('h2', '', 'What to watch'), list(n.watch)] : []),
-    h('h2', '', 'Where each industry is in its cycle'), h('div', 'ei-grid ei-wide', ...inds.filter((r) => r.sector === id).map(industryCard)),
-    h('h2', '', 'Leading companies'), h('p', 'ei-p', 'The five small bars are sales growth over the last five quarters. The marker shows where today’s profit margin sits between the lowest and highest of the company’s past ten years or so.'), h('div', 'ei-cos', ...cos.filter((r) => r.sector === id).map(companyRow)),
+    ...(n ? [h('h2', '', 'What the Businesses Have Been Doing'), h('p', 'ei-p', n.doing), h('div', 'ei-winds', h('section', 'ei-tail', h('h3', '', 'Helping'), list(n.tailwinds)), h('section', 'ei-head', h('h3', '', 'Hurting'), list(n.headwinds))), h('h2', '', 'What to Watch'), list(n.watch)] : []),
+    h('h2', '', 'Where Each Industry Is in Its Cycle'), h('div', 'ei-grid ei-wide', ...inds.filter((r) => r.sector === id).map(industryCard)),
+    h('h2', '', 'Leading Companies'), h('p', 'ei-p', 'The five small bars are sales growth over the last five quarters. The marker shows where today’s profit margin sits between the lowest and highest of the company’s past ten years or so.'), h('div', 'ei-cos', ...cos.filter((r) => r.sector === id).map(companyRow)),
     secs.length ? (() => { const d = h('details', 'ei-det', h('summary', '', `Sources for this page (${secs.length})`), h('ol', 'ei-srcs', ...secs.map((q) => h('li', '', src(q.url, q.title) || q.title, q.date ? ` (${q.date})` : '')))); return d; })() : null);
   later2.forEach((f) => f());
 });

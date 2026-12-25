@@ -5,7 +5,7 @@ Object.assign(names, {o_pcraw: 'Each day', o_pcspx: '10-day average', o_vix: '1 
 dash.draw('spxhead', (el) => {
   const i = find('spx', 'id', 'now'), gs = dash.data('spx_gauges'); if (!i || gs.status !== 'ok') return; const G = Object.fromEntries(gs.data.map((g) => [g.id, g]));
   const cell = (k, t) => G[k] ? [[t || G[k].name, withDial(meter(G[k].rank, rankZones, 46, G[k].name + ' against its past five years'), h('b', '', gv(G[k])))]] : [];
-  el.replaceChildren(h('h2', 'ei-lead', i.headline), strip([['Expected move, 1 month', '±' + fmt(+i.month_move, '%', 1)], ...cell('vix', 'VIX'), ...cell('term'), ...cell('skew', 'SKEW'), ...cell('pcspx', 'Put/call ratio'), ['Unusual states now', String(i.states_on)]], 'hero'), h('p', 'ei-p ei-gap', i.summary),
+  el.replaceChildren(h('h2', 'ei-lead', tc(i.headline)), strip([['Expected move, 1 month', '±' + fmt(+i.month_move, '%', 1)], ...cell('vix', 'VIX'), ...cell('term'), ...cell('skew', 'SKEW'), ...cell('pcspx', 'Put/call ratio'), ['Unusual states now', String(i.states_on)]], 'hero'), h('p', 'ei-p ei-gap', i.summary),
     h('p', 'ei-src', `Index readings to ${dayOf(i.as_of, '%b %-d, %Y')}` + (i.put_call_to ? `, put/call statistics to ${dayOf(i.put_call_to, '%b %-d')}` : '') + '. The meters show where each reading sits in its own past five years.'));
 });
 dash.draw('spxgauges', (el) => {

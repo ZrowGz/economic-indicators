@@ -264,6 +264,12 @@ $('.ei-color').forEach((b) => b.addEventListener('click', () => {
   $('.ei-color').forEach((q) => { if (q.dataset.scope === s) q.setAttribute('aria-pressed', q.dataset.color === pickd[s]); }); dash.draw('drivers');
 }));
 $('[data-mix]').forEach((b) => b.addEventListener('click', () => { mix = b.dataset.mix; $('[data-mix]').forEach((c) => c.setAttribute('aria-pressed', c === b)); dash.draw('rulebook'); }));
+// Headings in title case: small joining words stay lower unless first, last or after a colon; words that already have capitals inside (GDP, S&P) are left alone
+const SMALL = new Set('a an the and but or nor for so yet of in on at to by as is are be vs per from with into than if'.split(' '));
+const tc = (text) => { const w = String(text || '').split(' '); return w.map((word, i) => { const core = word.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, ''), prev = w[i - 1] || '';
+  if (i && i < w.length - 1 && SMALL.has(core.toLowerCase()) && !/[:.?!]$/.test(prev)) return word.toLowerCase() === word || core.length <= 4 ? word.replace(core, core.toLowerCase()) : word;
+  if (/[A-Z]/.test(core.slice(1))) return word;
+  return word.replace(/(^|[-\/(“"‘])([a-z])/g, (m, a, b, at) => (at && SMALL.has(word.slice(at + 1).replace(/[^A-Za-z].*$/, '').toLowerCase()) && a !== '(' && a !== '“') ? m : a + b.toUpperCase()); }).join(' '); };
 const redraw = ['chart'];      // every drawing that depends on width or on the chart period: redone when a page is shown
 // @@CORP@@
 $('.ei-sw[data-i]').forEach((s) => { s.style.background = dash.colors[+s.dataset.i]; });
