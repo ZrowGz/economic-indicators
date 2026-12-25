@@ -40,6 +40,7 @@ jobs:
       pages: ${{ steps.pages.outputs.on }}
     steps:
       - uses: actions/checkout@v7
+        with: { ref: main }      # always the newest main, so a run that waited in the queue doesn't build or save over a stale copy
       - uses: actions/setup-python@v7
         with: { python-version: "3.13" }
       - name: Fetch new trend measures (never stops the build)
@@ -51,7 +52,7 @@ jobs:
           X_MONTHLY_CAP_USD: ${{ vars.X_MONTHLY_CAP_USD }}
         run: python src/trends.py
       - name: Keep the real estate downloads between runs
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: raw/re
           key: realestate-${{ github.run_id }}
@@ -73,7 +74,10 @@ jobs:
           git add data/trends/series.json
           [ -f data/options/putcall.csv ] && git add data/options/putcall.csv
           [ -f data/treasury/auctions.csv ] && git add data/treasury/auctions.csv
-          git diff --cached --quiet || (git commit -q -m "Update saved measures" && git pull -q --rebase origin main && git push -q origin HEAD:main)
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Update saved measures"
+          # Saving is best-effort: if main moved in a way that clashes, this run still publishes and the next run saves
+          (git pull -q --rebase origin main && git push -q origin HEAD:main) || { git rebase --abort 2>/dev/null; echo "::warning::The saved measures could not be pushed this time; the next run will save them"; }
       - uses: actions/upload-artifact@v7
         with: { name: economic-indicators, path: site/index.html, retention-days: 30 }
       - id: pages
