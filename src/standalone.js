@@ -21,6 +21,6 @@
   };
   // Opening a hidden page draws it; so does a change of width
   for (const page of document.querySelectorAll('.ei-page')) new MutationObserver(all).observe(page, {attributes: true, attributeFilter: ['hidden']});
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => ['chart', 'lanes', 'cycle', 'shape', 'drivers', 'rotation', 'sector', 'wheel', 'thememap'].forEach(paint), 120); });
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => ['chart', 'lanes', 'cycle', 'shape', 'drivers', 'rotation', 'sector', 'wheel', 'thememap', 'remap', 'scorehist'].forEach(paint), 120); });
   addEventListener('beforeprint', () => { for (const n of draws.keys()) paint(n); });
 })();

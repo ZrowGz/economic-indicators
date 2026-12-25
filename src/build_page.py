@@ -1,5 +1,5 @@
 """Writes out/index.html (the page's body, used on Claude) and site/index.html (the same page as one self-contained file)."""
-import json, pathlib, re, html
+import json, pathlib, re, html, shutil
 import narrative, corp
 SRC = pathlib.Path(__file__).resolve().parent; ROOT = SRC.parent; OUT = ROOT / "out"
 TABLES = json.load(open(OUT / "tables.json")); rows = lambda n: TABLES["tables"][n]
@@ -145,6 +145,7 @@ def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" dat
 SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models"), ("stress", "Financial stress")]+[(g[0], g[1]) for g in G]),
        ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
        ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]),
+       *([("realestate", "Real estate", [])] if "realestate" in TABLES["tables"] else []),
        *([("spx-all", "Options", [("spx", "At a glance"), ("spxmore", "Skew and put/call"), ("spxtests", "What followed")])] if "spx" in TABLES["tables"] else []), ("portfolio", "What to do", [])]
 first = {"economy": "risk", "companies-all": "companies", "trends-all": "trends", "spx-all": "spx"}
 tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="false">{b}</button>'
@@ -395,6 +396,58 @@ stress_page = f'''<section class="ei-page" id="stress" hidden>
 {zcard("z_dealers", "Share left with dealers", "Part of the last eight note and bond sales taken by dealers, percent", och("z_dealers", "Dealer share", "%", 1), "Dealers are obliged to bid. The more they end up holding, the fewer real buyers turned up.")}
 </div>
 </section>'''
+# ---- Real estate (present only when the listing files were downloaded)
+def rcard(s, title, sub, name, unit, dec, note, extra="", lg=None): return zcard(s.split(",")[0], title, sub, och(s, name, unit, dec, extra+' data-freq="M"').replace(' data-freq="D"', ""), note, lg)
+RSRC = '<p class="ei-src ei-gap">Listings: <a href="https://www.realtor.com/research/data/" target="_blank" rel="noopener">Realtor.com residential listings data</a>, monthly since July 2016. State house prices: <a href="https://www.fhfa.gov/data/hpi" target="_blank" rel="noopener">FHFA</a>. Everything else: <a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED</a> (Census Bureau, BLS, Federal Reserve, Freddie Mac, BIS). Map shapes: Census Bureau, by way of us-atlas.</p>'
+re_pages = "" if "realestate" not in TABLES["tables"] else f'''<section class="ei-page" id="realestate" data-long hidden>
+<p class="ei-q">Where is the housing market hot, where is it cold, and which way is it moving?</p>
+<h2 class="ei-lead">Real estate</h2>
+<div data-draw="rehead" data-source="realestate"></div>
+<h2 id="h-remap">The Market, Mapped</h2>
+<p class="ei-p">Red areas favor sellers and blue ones favor buyers. Select a state to see its counties and metro areas, then a county or metro for its own figures. Drag the slider, or press play, to watch the market change month by month. Everything below the map follows what is selected.</p>
+<div class="ei-card ei-mapcard" data-draw="remap" data-source="realestate"></div>
+<div id="re-area"></div>
+<div id="re-national">
+<h2 id="h-reprice">Prices and Payments, Nationwide</h2>
+<div class="ei-grid ei-wide">
+{rcard("rn_hpi", "House prices, change over a year", "FHFA index of repeat sales, percent", "House prices", "%", 1, "The index follows the same homes from sale to sale, so it is not moved by the mix of what sells. Since 1976 prices have been lower than a year before in one quarter of 1982 and then from late 2007 to mid-2012.", ' data-ref="0"')}
+{rcard("rn_real", "House prices after inflation", "Index, 2010 = 100", "Real house prices", "", 0, "What a home buys in other goods. The 2006 peak was not passed until late 2021.")}
+{rcard("rn_m30,rn_m15", "Mortgage rates", "Freddie Mac survey, percent", "Mortgage rates", "%", 2, "The rate sets what a buyer can pay. Each point adds about 10% to the payment on the same loan.", "", ["30-year", "15-year"])}
+{rcard("rn_spread", "Mortgage rate above the 10-year Treasury yield", "Percentage points", "Mortgage spread", "", 2, "Normally near 1.7 points. A wide gap means lenders and investors want more for holding mortgages, and that rates could fall without the Fed moving.", ' data-ref="1.7"')}
+{rcard("rn_pay", "Mortgage payment on the median new home, share of income", "20% down at the quarter’s 30-year rate, against median household income, percent", "Payment share", "%", 1, "Lenders treat about 30% of income as the limit. The share was above that through most of the 1980s, in 2005 to 2007, and again from 2022.", ' data-ref="30"')}
+{rcard("rn_pti", "Price of the median new home, in years of income", "Median sale price of new homes divided by median household income", "Price to income", "", 1, "Half the time since 1984 it has been below 4.5. Higher needs lower rates or rising incomes to hold.")}
+{rcard("rn_ptr", "House prices against rents", "FHFA house price index divided by the CPI for rent, 2000 = 100", "Price to rent", "", 0, "When prices outrun rents, owning yields less than renting out. For a landlord, a falling line means better rental yields on new purchases.", ' data-ref="100"')}
+{rcard("rn_rent,rn_oer", "Rents, change over a year", "Consumer price index for rent, percent", "Rents", "%", 1, "This measure covers all leases, so it trails rents on new leases by about a year.", ' data-ref="0"', ["Rent", "Owners’ equivalent rent"])}
+</div>
+<h2 id="h-resupply">Supply and Building</h2>
+<div class="ei-grid ei-wide">
+{rcard("re_act", "Homes for sale", "Active listings nationwide", "Homes for sale", "", 0, "Supply fell from 1.24 million in mid-2019 to 350,000 in early 2022 and has been rebuilding since.")}
+{rcard("re_inv", "Homes for sale, against normal", "Percent above or below the same month in 2017 to 2019", "Supply against normal", "%", 0, "Zero is the pre-2020 normal for the time of year.", ' data-ref="0"')}
+{rcard("rn_supply", "Months of supply, new homes", "How long the unsold new homes would last at the current pace of sales", "Months of supply", "", 1, "About six months is balanced. Above eight, builders cut prices and starts.", ' data-ref="6"')}
+{rcard("rn_s1,rn_s5", "Homes started", "Thousands a year", "Housing starts", "k", 0, "Single-family starts follow mortgage rates; apartment starts follow rents and the cost of construction loans.", "", ["Single-family", "Apartments (5 or more units)"])}
+{rcard("rn_under,rn_done", "Homes under construction and completed", "Thousands", "Under construction", "k", 0, "Homes under construction are supply that will arrive within a year or two.", "", ["Under construction", "Completed, yearly rate"])}
+{rcard("rn_rvac,rn_hvac", "Vacancy rates", "Percent of homes standing empty", "Vacancy", "%", 1, "A rising rental vacancy rate comes before softer rents.", "", ["Rental", "Owner-occupied"])}
+{rcard("rn_own", "Homeownership rate", "Percent of households that own their home", "Homeownership", "%", 1, "It peaked at 69% in 2004 on easy credit and fell to 63% by 2016.")}
+{rcard("rn_lumber,rn_build", "Building costs and spending, change over a year", "Percent", "Lumber and spending", "%", 1, "Lumber is the most volatile input to a house. Spending shows how much work is under way.", ' data-ref="0"', ["Lumber prices", "Residential construction spending"])}
+</div>
+<h2 id="h-recredit">Credit and Commercial Property</h2>
+<div class="ei-grid ei-wide">
+{rcard("rn_delinq,rn_cre_delinq", "Late payments on property loans", "Percent of bank loans past due", "Delinquency", "%", 2, "Late payments on home loans peaked at 11.5% in 2010, and on commercial property at 12% in 1991. Both start to rise a year or more before the losses show.", "", ["Home mortgages", "Commercial property"])}
+{rcard("rn_service", "Mortgage payments, share of household income", "All households, percent of after-tax income", "Debt service", "%", 1, "Most owners locked in low rates in 2020 and 2021, which is why this stays low while new buyers are stretched.")}
+{rcard("rn_equity", "Owners’ equity in their homes", "Percent of the value of household real estate", "Equity", "%", 0, "High equity means few owners owe more than the home is worth, so falling prices force fewer sales than in 2008.")}
+{rcard("rn_cre", "Commercial property prices, change over a year", "Percent", "Commercial prices", "%", 1, "Offices, shops, warehouses and apartment blocks together.", ' data-ref="0"')}
+{rcard("rn_cre_std", "Banks tightening on construction loans", "Net percent of banks tightening standards for construction and land loans", "Lending standards", "%", 0, "Above zero, more banks are tightening than easing. Tight lending cuts new building a year or two later.", ' data-ref="0"')}
+{rcard("rn_build_non", "Nonresidential construction spending, change over a year", "Percent", "Nonresidential building", "%", 1, "Factories, offices, shops, power and roads.", ' data-ref="0"')}
+</div>
+</div>
+<h2 id="h-rehow">How to Read This</h2>
+<p class="ei-p"><b>Market temperature</b> runs from -100 to +100. It averages four things for each area, each compared with that area’s own normal for the same month in 2017 to 2019: how many homes are for sale, how long they take to sell, how many have had a price cut, and how fast the asking price per square foot is rising. Fewer homes, faster sales, fewer cuts and rising prices all read as hotter. Zero means the market is about as it was before 2020.</p>
+<p class="ei-p">The listings figures are asking prices and homes advertised for sale, not completed sales. They lead sale prices by a month or two, but they miss private sales and most new construction. County figures for places with few listings jump around; the map shows those places faintly for that reason.</p>
+<h3 class="ei-subhead">Does the Temperature Say Anything About What Comes Next?</h3>
+<p class="ei-p">A test on the 200 largest metro areas: every month since 2017 was sorted by its temperature, and the change in asking price per square foot over the following 12 months was recorded. Part of the temperature is the past year’s price change, and prices have momentum, so some of this is to be expected. Ten years is also a short record with one boom in it.</p>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="re_check" data-row-key="id"><thead><tr>{th("reading", "Temperature")}{th("range", "Reading")}{th("cases", "Metro-months", "r")}{th("median", "Median price change, next 12 months", "r")}{th("low", "Worst tenth", "r")}{th("high", "Best tenth", "r")}{th("fell", "Share where prices fell", "r")}</tr></thead><tbody data-draw="recheck"></tbody></table></div>
+{RSRC}
+</section>'''
 spx_pages = "" if "spx" not in TABLES["tables"] else f'''<section class="ei-page" id="spx" hidden>
 <div data-draw="spxhead" data-source="spx spx_gauges"></div>
 <h2 id="h-oterm">The price of protection, from one day to one year</h2>
@@ -453,7 +506,7 @@ wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual fig
 pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text() if "spx" in TABLES["tables"] else ""))
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text() if "spx" in TABLES["tables"] else "")+((SRC/"realestate.js").read_text() if "realestate" in TABLES["tables"] else ""))
 SETS = {n: n.replace("_", " ").capitalize() for n in TABLES["tables"]}
 loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
 js = loaders + "\n" + js
@@ -462,7 +515,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{stress_page}{portfolio_page}{pages}{company_pages}{trend_pages}{spx_pages}
+{ov}{risk_page}{models_page}{stress_page}{portfolio_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''
@@ -483,7 +536,14 @@ def title(text):
     return " ".join(out_)
 out = re.sub(r"(<h[12][^>]*>)([^<]+)(</h[12]>)", lambda m: m.group(1)+title(m.group(2))+m.group(3), out)
 out = re.sub(r'(<button type="button" class="ei-tab"[^>]*>)([^<]+)(</button>)', lambda m: m.group(1)+title(m.group(2))+m.group(3), out)
-(OUT / "index.html").write_text(out)
+# The copy on Claude has no map files, so its real estate page carries the summary and a table of states and points to the website for the rest
+SITE_URL = (json.load(open(ROOT / "data/site.json")).get("url") if (ROOT / "data/site.json").exists() else None) or ""
+RE_SHORT = f'''<h2 id="h-restates">Every State, Hottest First</h2>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="re_states" data-row-key="id"><thead><tr>{th("state", "State")}{th("temp", "Temperature", "r")}{th("price", "Asking price", "r")}{th("ppsf_change", "Price/sq ft, 1 yr", "r")}{th("listings_vs_normal", "Supply vs normal", "r")}{th("days", "Days", "r")}{th("cuts", "Price cuts", "r")}{th("payment_share", "Payment, share of income", "r")}</tr></thead><tbody data-draw="restates"></tbody></table></div>
+<p class="ei-p ei-gap">The map with its slider, every county and metro area, and the national charts on prices, building and credit are on {f'<a href="{SITE_URL}#realestate" target="_blank" rel="noopener">the website copy of this dashboard</a>' if SITE_URL else "the website copy of this dashboard"}.</p>
+'''
+claude = re.sub(r'<div id="re-national">.*?</div>\n</div>\n(<h2 id="h-rehow">)', lambda m: RE_SHORT+m.group(1), out, flags=re.S)
+(OUT / "index.html").write_text(claude); print(f"the copy for Claude: {len(json.dumps(dict(text=claude), ensure_ascii=False).encode())//1024} KB of 256 as a document")
 body = out.split("<script", 1)[0].replace('<link rel="stylesheet" href="page.css">', f"<style>{css}</style>")
 files = dict(tables=json.load(open(OUT / "tables.json")), history=json.load(open(OUT / "history.json")))
 safe = lambda t: t.replace("</", "<\\/")
@@ -494,13 +554,17 @@ assert not AID or re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", AID
 assert re.fullmatch(r"[\w.,-]*", DOMAINS), "data/site.json: domains is a list of host names with commas between them"
 COUNTER = f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{AID}" data-auto-track="false"{f' data-domains="{DOMAINS}"' if DOMAINS else ""}></script>' if AID else ""
 TRACK = f'<script>{(SRC/"track.js").read_text()}</script>' if AID else ""
+# The real estate map's files sit beside the page and are loaded only when the map is opened
+MAPLIB = ""
+if "realestate" in TABLES["tables"] and (OUT / "re" / "states.json").exists():
+    shutil.rmtree(SITE / "re", ignore_errors=True); shutil.copytree(OUT / "re", SITE / "re"); MAPLIB = f'<script>{(ROOT/"vendor/topojson-client.min.js").read_text()}</script><script>window.EI_RE="re/";</script>'
 (SITE / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US Economy and Markets</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
 <style>{(SRC/"site.css").read_text()}</style>{COUNTER}</head><body><main id="dash-root">{body}</main>
 <script>{(ROOT/"vendor/d3.min.js").read_text()}</script>
 <script>window.FILES={safe(json.dumps(files, separators=(",", ":"), ensure_ascii=False))};</script>
-<script>{(SRC/"standalone.js").read_text()}</script>
+{MAPLIB}<script>{(SRC/"standalone.js").read_text()}</script>
 <script>(() => {{{js}}})();</script>{TRACK}</body></html>''')
 print(f"out/index.html {len(out)//1024} KB, site/index.html {(SITE/'index.html').stat().st_size//1024} KB")
 print("Visit counting on the website:", "on" if AID else "off (no website id in data/site.json)")

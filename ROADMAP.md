@@ -43,3 +43,12 @@ A copy of the economy and company sections for the rest of the world, as its own
 - **AI spending tracker:** capital spending against cash from operations for the largest builders, by quarter.
 - **Your holdings:** pick the sectors you own and see only their flags and dates.
 - **Commodity page:** oil, gas, gold, copper, farm goods, with stocks on hand and what each drives.
+
+## Real estate: next steps
+
+- **Longer history for the map.** Listings start in July 2016. Zillow’s home value index reaches every county monthly from 2000 and needs only a credit line; FHFA has yearly county prices from 1975. Either would let the slider replay 2008.
+- **Rents and yields by area.** Zillow’s rent index (county and metro, from 2015) or HUD Fair Market Rents (yearly) against prices gives a gross rental yield for each area.
+- **Risk by area.** Mortgage delinquency by county (CFPB), natural-hazard risk by county (FEMA National Risk Index), property tax rates, and insurance costs where a free source exists.
+- **Jobs and people by area.** Metro employment and county population and migration.
+- **Street level.** Selecting a county or metro links out to OpenStreetMap today. An embedded street map (MapLibre with OpenFreeMap tiles, which need no key) is possible on the website.
+- **Not free:** foreclosure filings, metro commercial vacancy and prices, and homeowners’ insurance premiums by area.

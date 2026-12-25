@@ -50,6 +50,12 @@ jobs:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           X_MONTHLY_CAP_USD: ${{ vars.X_MONTHLY_CAP_USD }}
         run: python src/trends.py
+      - name: Keep the real estate downloads between runs
+        uses: actions/cache@v4
+        with:
+          path: raw/re
+          key: realestate-${{ github.run_id }}
+          restore-keys: realestate-
       - run: python build.py
       - run: python tests/test_narrative.py
       - run: python tests/test_risk.py
@@ -57,6 +63,7 @@ jobs:
       - run: python tests/test_corp.py
       - run: python tests/test_trends.py
       - run: python tests/test_spx.py
+      - run: python tests/test_realestate.py
       - name: Save the trend measures
         run: |
           git config user.name "github-actions[bot]"
