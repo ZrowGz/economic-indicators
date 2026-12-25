@@ -17,9 +17,9 @@ assert {t["id"] for t in active} == {r["id"] for r in T["themes"]}, "a theme is 
 for r in T["themes"]: assert (r["stage"] in trends.STAGES or (r["stage"] is None and not r["has"])) and (r["crowd"] is None or 0 <= r["crowd"] <= 100), r["id"]
 
 # 2. The stage rules read simple cases the way they should
-ms = trends.months("2022-01", __import__("datetime").date(2026, 6, 1)); flat = {m: 100 for m in ms}; ramp = lambda a, b: {m: a+(b-a)*i/(len(ms)-1) for i, m in enumerate(ms)}
+ms = trends.months("2022-01", __import__("datetime").date(2026, 6, 1)); ONE = {m: 1e6 for m in ms}; flat = {m: 100 for m in ms}; ramp = lambda a, b: {m: a+(b-a)*i/(len(ms)-1) for i, m in enumerate(ms)}
 spike = {m: 100 if i < len(ms)-6 else 400 for i, m in enumerate(ms)}; gone = {m: 400 if len(ms)-20 <= i < len(ms)-8 else 100 for i, m in enumerate(ms)}
-case = lambda filings, wiki: trends.path(dict(filings=filings, wiki=wiki), "2025-01", "2026-06")[-1]["stage"]
+case = lambda filings, wiki: trends.path(dict(filings=filings, wiki=wiki), "2025-01", "2026-06", ONE)[-1]["stage"]
 low = {m: (130 if i % 7 == 0 else 100) for i, m in enumerate(ms)}                                     # public attention bumping along, last months at its usual level
 assert case(ramp(5, 150), low) == "Early", case(ramp(5, 150), low)
 assert case(ramp(5, 150), spike) == "Crowded"
@@ -28,9 +28,9 @@ assert case(flat, low) == "Quiet"
 
 # 3. No peeking: a month's reading doesn't change when later months are removed
 S = dict(filings=ramp(10, 90), wiki=spike, funds={m: i % 5 for i, m in enumerate(ms)}, ipos={m: i % 3 for i, m in enumerate(ms)})
-full = {r["month"]: r for r in trends.path(S, "2024-06", "2026-06")}
+full = {r["month"]: r for r in trends.path(S, "2024-06", "2026-06", ONE)}
 for cut in ("2025-03", "2025-11"):
-    part = trends.path({k: {m: v for m, v in s.items() if m <= cut} for k, s in S.items()}, "2024-06", cut)
+    part = trends.path({k: {m: v for m, v in s.items() if m <= cut} for k, s in S.items()}, "2024-06", cut, ONE)
     for r in part: assert r == full[r["month"]], f"the reading for {r['month']} changed when data after {cut} was removed"
 
 # 4. Claude's notes point at real themes and real sources

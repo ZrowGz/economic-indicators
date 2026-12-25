@@ -54,7 +54,7 @@ const themeCard = (r) => {
     if (J(r.plays).length) box.append(h('p', 'ei-def', 'Where it shows up: ' + J(r.plays).join(', ') + '.'));
     const grid = h('div', 'ei-minis'); box.append(grid);
     if (has.includes('filings')) go.push(themeChart(grid, r, 'filings', 'Company reports that mention it, a month', {type: 'bar'}));
-    if (has.includes('wiki')) go.push(themeChart(grid, r, 'wiki', 'Wikipedia page views, a month', {}));
+    if (has.includes('wiki')) go.push(themeChart(grid, r, 'wiki', 'Wikipedia page views, per million of all views', {dec: 1}));
     if (has.includes('news')) go.push(themeChart(grid, r, 'news', 'Share of news coverage, %', {dec: 3, unit: '%'}));
     if (has.includes('funds')) go.push(themeChart(grid, r, 'funds', 'Fund filings that mention it, a month', {type: 'bar'}));
     if (has.includes('ipos')) go.push(themeChart(grid, r, 'ipos', 'IPO documents that mention it, a month', {type: 'bar'}));

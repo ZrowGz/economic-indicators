@@ -46,17 +46,18 @@ def get(url, headers=None, wait=.13, tries=3, timeout=30):
             time.sleep(2+4*k)
         except Exception: time.sleep(2+4*k)
     raise OSError("no answer from "+url.split("?")[0])
-def sec(q, forms, a, b, more=""): return get("https://efts.sec.gov/LATEST/search-index?"+urllib.parse.urlencode(dict(q=q, forms=forms, dateRange="custom", startdt=a, enddt=b))+more)
+def sec(q, forms, a, b, more="", **kw): return get("https://efts.sec.gov/LATEST/search-index?"+urllib.parse.urlencode(dict(q=q, forms=forms, dateRange="custom", startdt=a, enddt=b))+more, **kw)
 
-def fetch_sec(C, T, log):
-    jobs = []; fresh = {mkey(TODAY)} | ({back(1)} if TODAY.day <= 10 else set())   # this month is still filling in, and last month too for its first days
+def fetch_sec(C, T, log, budget=420):
+    stop = time.time()+budget; jobs = []; fresh = {mkey(TODAY)} | ({back(1)} if TODAY.day <= 10 else set())   # this month is still filling in, and last month too for its first days
     for t in T:
         S = C["series"].setdefault(t["id"], {})
         for kind, forms in FORMS.items():
             have = S.setdefault(kind, {}); jobs += [(t, kind, forms, m) for m in months(START(t)) if m not in have or m in fresh]
     def one(j):
         t, kind, forms, m = j; a, b = span(m)
-        try: return j, sec(t["terms"]["filings"], forms, a, min(b, TODAY.isoformat()))["hits"]["total"]["value"]
+        if time.time() > stop: return j, None                         # out of time: what is missing is asked for again at the next run
+        try: return j, sec(t["terms"]["filings"], forms, a, min(b, TODAY.isoformat()), tries=2, timeout=20)["hits"]["total"]["value"]
         except Exception as e: return j, None
     done = bad = 0
     with cf.ThreadPoolExecutor(6) as ex:
@@ -88,24 +89,28 @@ def fetch_pipeline(C, log):
         log(f"IPO filings: {C['pipeline']['total']} in 90 days, {C['pipeline']['total_before']} a year earlier, {len(filers)} first filings in 45 days")
     except Exception as e: log(f"::warning::IPO filings could not be read ({type(e).__name__})")
 
-def fetch_wiki(C, T, log):
-    got = miss = 0; stamp = TODAY.isoformat()
+def fetch_wiki(C, T, log, budget=150):
+    got = miss = 0; stamp = TODAY.isoformat()+" v2"; stop = time.time()+budget; why = set(); base = "https://wikimedia.org/api/rest_v1/metrics/pageviews/"
+    try:                                                               # all of English Wikipedia, so a theme can be read as its share: total traffic has been falling
+        d = get(base+f"aggregate/en.wikipedia/all-access/user/monthly/2015070100/{TODAY:%Y%m%d}00", wait=.2, tries=2, timeout=15); C["wiki_total"] = {it["timestamp"][:4]+"-"+it["timestamp"][4:6]: it["views"] for it in d["items"]}
+    except Exception as e: why.add(f"total: {type(e).__name__} {getattr(e, 'code', '')}".strip())
     for t in T:
+        if time.time() > stop: break
         S = C["series"].setdefault(t["id"], {}); tot = {}; ok = 0
         if C["asked"].get("wiki:"+t["id"]) == stamp: continue
         for art in t["terms"].get("wiki") or []:
             try:
-                d = get("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"+urllib.parse.quote(art.replace(" ", "_"), safe="")+f"/monthly/{START(t).replace('-', '')}0100/{TODAY:%Y%m%d}00", wait=.05)
+                d = get(base+"per-article/en.wikipedia/all-access/user/"+urllib.parse.quote(art.replace(" ", "_"), safe="")+f"/monthly/{'20150701' if t['status'] == 'past' else START(t).replace('-', '')+'01'}00/{TODAY:%Y%m%d}00", wait=.25, tries=2, timeout=15)
                 for it in d.get("items", []): k = it["timestamp"][:4]+"-"+it["timestamp"][4:6]; tot[k] = tot.get(k, 0)+it["views"]
                 ok += 1
-            except Exception: miss += 1
+            except Exception as e: miss += 1; why.add(f"{type(e).__name__} {getattr(e, 'code', '')}".strip())
         if ok: S["wiki"] = tot; C["asked"]["wiki:"+t["id"]] = stamp; got += 1
-    log(f"Wikipedia: {got} themes updated" + (f", {miss} articles not found or unreachable" if miss else ""))
+    log(f"Wikipedia: {got} themes updated" + (f", {miss} articles not found or unreachable ({', '.join(sorted(why))})" if miss else ""))
 
 def fetch_news(C, T, log, budget=150):
     """GDELT's share-of-coverage timeline. Slow and sometimes unavailable, so it gets a time limit and is never required."""
-    t0 = time.time(); got = 0; stamp = TODAY.isoformat()
-    for t in T:
+    t0 = time.time(); got = 0; stamp = TODAY.isoformat(); why = set()
+    for t in sorted(T, key=lambda t: C["asked"].get("news:"+t["id"], "")):     # the ones waiting longest go first, since only a few fit in each run
         if t["status"] == "past" or C["asked"].get("news:"+t["id"]) == stamp: continue
         if time.time()-t0 > budget: break
         q = t["terms"].get("news") or t["terms"]["filings"]
@@ -114,8 +119,8 @@ def fetch_news(C, T, log, budget=150):
             pts = d["timeline"][0]["data"]; by = {}
             for p in pts: k = p["date"][:4]+"-"+p["date"][4:6]; by.setdefault(k, []).append(float(p["value"]))
             if by: C["series"].setdefault(t["id"], {})["news"] = {k: round(sum(v)/len(v), 5) for k, v in by.items()}; C["asked"]["news:"+t["id"]] = stamp; got += 1
-        except Exception: pass
-    log(f"News coverage: {got} themes updated")
+        except Exception as e: why.add(f"{type(e).__name__} {getattr(e, 'code', '')}".strip())
+    log(f"News coverage: {got} themes updated" + (f"; failures: {', '.join(sorted(why))}" if why else ""))
 
 def fetch_x(C, T, log):
     token = os.environ.get("X_BEARER_TOKEN"); cap = float(os.environ.get("X_MONTHLY_CAP_USD") or 25)
@@ -148,15 +153,17 @@ def fetch(only=None):
         sig = hashlib.sha1(json.dumps(t["terms"], sort_keys=True).encode()).hexdigest()[:12]
         if C["terms"].get(t["id"]) != sig: C["series"].pop(t["id"], None); C["terms"][t["id"]] = sig; [C["asked"].pop(k, None) for k in list(C["asked"]) if k.endswith(":"+t["id"])]
     for k in [k for k in C["series"] if k not in {t["id"] for t in T}]: C["series"].pop(k); C["terms"].pop(k, None)
-    steps = dict(sec=lambda: fetch_sec(C, T, log), pipeline=lambda: fetch_pipeline(C, log), wiki=lambda: fetch_wiki(C, T, log), news=lambda: fetch_news(C, T, log), x=lambda: fetch_x(C, T, log))
-    for name, f in steps.items():
+    steps = dict(wiki=lambda: fetch_wiki(C, T, log), sec=lambda: fetch_sec(C, T, log, float(os.environ.get("TRENDS_SEC_SECONDS") or 420)), pipeline=lambda: fetch_pipeline(C, log), x=lambda: fetch_x(C, T, log), news=lambda: fetch_news(C, T, log))
+    for name, f in steps.items():                                      # quick and reliable sources first; each one is saved as it finishes, so a slow one can't cost the others
         if only and name not in only: continue
+        t0 = time.time()
         try: f()
         except Exception as e: log(f"::warning::{name} failed ({type(e).__name__}: {str(e)[:100]})")
+        log(f"  ({name} took {time.time()-t0:.0f} seconds)"); save(C)
     for t in T:                                                        # keep a dated record of each reading, so calls made in real time can be checked later
         S = C["series"].get(t["id"])
         if t["status"] != "active" or not S: continue
-        now = path(S, back(14), back(1))[-1]; L = C.setdefault("log", {}).setdefault(t["id"], []); row = [TODAY.isoformat(), now["stage"], now["crowd"], now["filings_yoy"]]
+        now = path(S, back(14), back(1), C.get("wiki_total"))[-1]; L = C.setdefault("log", {}).setdefault(t["id"], []); row = [TODAY.isoformat(), now["stage"], now["crowd"], now["filings_yoy"]]
         if not L or L[-1][1:] != row[1:]: L.append(row)
     C["updated"] = TODAY.isoformat(); save(C)
 
@@ -169,16 +176,17 @@ avg = lambda v: sum(v)/len(v)
 def rank(s, m, n=3, window=36):
     """Where the latest n-month average sits among the same averages over the window before it, 0 to 100."""
     now = roll(s, m, n, avg); d = dt.date(int(m[:4]), int(m[5:]), 1); past = [v for i in range(1, window+1) if (v := roll(s, back(i, d), n, avg)) is not None]
-    return None if now is None or len(past) < 12 else round(100*sum(v <= now for v in past)/len(past))
+    return None if now is None or len(past) < min(24, window) else round(100*sum(v <= now for v in past)/len(past))
 def loud(s, m):
     """How loud a theme is on one attention measure, 0 to 100: its rank against its own past three years, but never above 55 unless it is also at least a quarter above its usual level. Without that, small wobbles in a quiet theme would read as peaks."""
     k = rank(s, m); now = roll(s, m, 3, avg); d = dt.date(int(m[:4]), int(m[5:]), 1); past = sorted(v for i in range(1, 37) if (v := roll(s, back(i, d), 3, avg)) is not None)
     return None if k is None else k if now >= 1.25*past[len(past)//2] else min(k, 55)
 def yoy(s, m, n=3):
     a, b = roll(s, m, n), roll(s, back(12, dt.date(int(m[:4]), int(m[5:]), 1)), n); return None if a is None or b is None or b < 5 else round(100*(a/b-1))
-def read(S, m):
-    """Everything known about a theme at month m, using nothing later."""
+def read(S, m, total=None):
+    """Everything known about a theme at month m, using nothing later. total: all Wikipedia page views by month."""
     S = {k: {q: v for q, v in s.items() if q[:7] <= m} for k, s in S.items()}
+    if S.get("wiki"): S["wiki"] = {q: 1e6*v/total[q] for q, v in S["wiki"].items() if total.get(q)} if total else {}     # views per million of all views; unusable until the total is known
     if S.get("x"):                                                     # days to months, whole months only
         by = {}; [by.setdefault(d[:7], []).append(v) for d, v in S["x"].items()]; S["x"] = {k: avg(v) for k, v in by.items() if len(v) >= 25}
     crowd = [r for k in ("wiki", "news", "x") if S.get(k) and (r := loud(S[k], m)) is not None]; d = dt.date(int(m[:4]), int(m[5:]), 1)
@@ -195,19 +203,21 @@ def stage(now, peak):
     if fy is not None and fy >= 25 and c < 60: return "Early"
     if (fy is not None and fy >= 10 and c >= 60) or c >= 70: return "Building"
     return "Quiet"
-def path(S, first, last):
+def path(S, first, last, total=None):
     """The reading and stage for every month from first to last, each made without later data."""
     out = []; crowds = []
     for m in months(first, dt.date(int(last[:4]), int(last[5:]), 1)):
-        r = read(S, m); r["month"] = m; r["stage"] = stage(r, max((c for c in crowds[-12:] if c is not None), default=None)); crowds.append(r["crowd"]); out.append(r)
+        r = read(S, m, total); r["month"] = m; r["stage"] = stage(r, max((c for c in crowds[-12:] if c is not None), default=None)); crowds.append(r["crowd"]); out.append(r)
     return out
 
 def build(industries, latest, peaks=None):
     """Tables and chart lines for the page. industries and latest come from the rest of the build and give each theme's price."""
     C = load(); T = themes(); m = back(1); rows, hist, past = [], {}, []; ind = {r["name"]: r for r in industries}; ser = {r["id"]: r for r in latest}
     for t in T:
-        S = C["series"].get(t["id"], {}); p = path(S, back(14) if t["status"] != "past" else "2017-06", m) if S else []
-        for k in ("filings", "funds", "ipos", "wiki", "news"):
+        S = C["series"].get(t["id"], {}); p = path(S, back(14) if t["status"] != "past" else "2018-01", m, C.get("wiki_total")) if S else []
+        W = C.get("wiki_total") or {}
+        if S.get("wiki") and W: hist[f"t_{t['id']}_wiki"] = [(q+"-01", round(1e6*v/W[q], 2)) for q, v in sorted(S["wiki"].items()) if q <= m and W.get(q)]
+        for k in ("filings", "funds", "ipos", "news"):
             if S.get(k): hist[f"t_{t['id']}_{k}"] = [(q+"-01", v) for q, v in sorted(S[k].items()) if q <= m]
         if S.get("x"): hist[f"t_{t['id']}_x"] = sorted(S["x"].items())
         if t["status"] == "past":
@@ -222,14 +232,16 @@ def build(industries, latest, peaks=None):
         xs = sorted(S.get("x", {}).items()); x30 = round(avg([v for _, v in xs[-30:]])) if len(xs) >= 30 else None; xb = avg([v for _, v in xs[-60:-30]]) if len(xs) >= 60 else None
         rows.append(dict(id=t["id"], name=t["name"], kind=t["kind"], added=t["added"], origin=t.get("origin", "Claude"), stage=now["stage"], stage_before=before, changed=bool(before) and before != now["stage"], crowd=now["crowd"], crowd_3m_ago=ago, month=m,
                          filings=now["filings"], filings_yoy=now["filings_yoy"], heat=now["heat"], heat_yoy=now["heat_yoy"], funds=roll(S.get("funds", {}), m, 6), ipos=roll(S.get("ipos", {}), m, 6), wiki_yoy=now["wiki_yoy"], wiki_rank=now["wiki_rank"], news_rank=now["news_rank"], x_rank=now["x_rank"],
-                         x_posts=x30, x_change=round(100*(x30/xb-1)) if x30 and xb else None, has=[k for k in ("filings", "funds", "ipos", "wiki", "news", "x") if S.get(k)], **price))
+                         x_posts=x30, x_change=round(100*(x30/xb-1)) if x30 and xb else None, has=[k for k in ("filings", "funds", "ipos", "wiki", "news", "x") if S.get(k) and (k != "wiki" or W)], **price))
     P = C.get("pipeline") or {}; inds = [dict(id=n, industry=n, now=a, before=b, change=a-b) for n, a, b in P.get("industries", []) if a+b >= 4]
     filers = [dict(id=f["url"], **f, industry=SIC.get(f["sic"], "Other")) for f in P.get("filers", []) if not f["listed"]][:40]
     info = dict(id="now", month=m, updated=C.get("updated"), ipo_total=P.get("total"), ipo_before=P.get("total_before"), ipo_as_of=P.get("as_of"), crowd_measures=sorted({k for r in rows for k in r["has"] if k in ("wiki", "news", "x")}), x_on=any("x" in r["has"] for r in rows))
     return dict(trends=[info], themes=rows, past_themes=past, ipo_industries=sorted(inds, key=lambda r: -r["now"])[:18], ipo_filers=filers), hist
 
+FLAGS_ON = False                                                       # rule-based trend flags stay off until the attention measures have been checked against a few weeks of readings
 def flags(rows):
     out = []
+    if not FLAGS_ON: return out
     for r in rows:
         if r["stage"] == "Early": out.append(dict(kind="opportunity", weight=6.8+(1 if r["changed"] else 0), title=f"{r['name']}: companies talk about it more, the public doesn’t yet", detail=f"Company filings that mention it are up {r['filings_yoy']}% on a year ago, while public attention is at {r['crowd']} out of 100 against its own past three years. That is the pattern an early theme shows. It is also what a theme nobody ends up caring about looks like, so check the evidence."))
         elif r["stage"] == "Crowded" and (r["changed"] or (r["heat_yoy"] or 0) >= 50): out.append(dict(kind="risk", weight=6.6+(1 if r["changed"] else 0), title=f"{r['name']}: attention is near its high", detail=f"Public attention is at {r['crowd']} out of 100 against its own past three years" + (f", and fund and IPO filings that use the theme are up {r['heat_yoy']}% on a year ago" if (r["heat_yoy"] or 0) >= 50 else "") + ". Late buyers arrive at this point. It can stay crowded for a long time, so treat it as a reason for care, not a signal to sell."))
