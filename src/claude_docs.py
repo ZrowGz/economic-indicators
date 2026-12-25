@@ -58,6 +58,7 @@ INFO = dict(     # dataset: (title, description, link)
     vol_dow=("Priced against actual, by weekday", "Average priced and delivered one-day moves for each day of the week.", "https://www.cboe.com/us/indices/indicesproducts/"),
     vol_long=("Long-dated options, summary", "One-year implied volatility, its gap to one month, and how it has compared with the following year.", "https://www.cboe.com/us/indices/indicesproducts/"),
     vol_long_tests=("Where one-year volatility went next", "Change over six months by starting level.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vol_skew=("Tails and skew, summary", "Cboe’s left-tail and spot volatility indexes, the SKEW index and the correlation gap, with ranks.", "https://www.cboe.com/us/indices/indicesproducts/"),
     vx=("VIX futures", "Each monthly contract: settlement, changes, volume and open interest.", "https://www.cboe.com/us/futures/market_statistics/historical_data/"),
     vx_info=("VIX futures, summary", "The front two contracts against the VIX and the shape of the curve.", "https://www.cboe.com/us/futures/market_statistics/historical_data/"),
     stress=("Financial stress, summary", "How many of the six areas are calm, on watch or under stress.", None),

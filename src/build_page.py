@@ -489,8 +489,12 @@ spx_pages = "" if "spx" not in TABLES["tables"] else f'''<section class="ei-page
 </section>
 <section class="ei-page" id="spxmore" hidden>
 <h2 class="ei-lead">Skew, put/call and the calm underneath</h2>
+<div data-draw="volskew" data-source="vol_skew"></div>
 <p class="ei-p">These show how traders are positioned, not just how much movement they expect. <span data-draw="spxoi" data-source="spx"></span></p>
 <div class="ei-grid ei-wide">
+{zcard("v_ltv", "The left tail against ordinary movement", "Cboe’s Left Tail Volatility and Spot Volatility indexes, from short-dated options", och("v_spot,v_ltv", "Volatility"), "Spot volatility is the day-to-day movement being priced with jumps taken out. Left-tail volatility is the part of option prices that pays for a sudden large fall within a week. When the tail rises faster than spot, the put side of the short-dated smile is steepening.", ["Spot", "Left tail"])}
+{zcard("v_tail", "How steep the left side is", "Left-tail volatility divided by spot volatility", och("v_tail", "Tail for each point of spot", dec=2), "High when crash protection is dear against ordinary options. It tends to be highest in quiet markets, because spot volatility falls further than the price of protection does.")}
+{zcard("v_corgap", "Falling together against rising together", "Cboe’s three-month implied correlation from low-strike options (90 delta) minus high-strike ones (10 delta), in points", och("v_corgap", "Correlation gap"), "Options price stocks as moving together more in a fall than in a rise. A wide gap means index puts are expensive against puts on single stocks, which is the index’s own skew.")}
 {ocard("Implied volatility at four horizons", "Cboe indexes for 9 days, 1 month, 3 months and 1 year", och("o_vix9d,o_vix,o_vix3m,o_vix1y", "Implied volatility"), "When the lines cross, with short above long, the market is under stress. When they fan out with short at the bottom, it expects calm now and trouble later.", ["9 days", "1 month", "3 months", "1 year"])}
 {ocard("What options price against what happened", "The VIX, and the S&P 500’s actual swings over the past month, annualized", och("o_vix,o_rv", "Volatility"), "Options usually price more movement than arrives; the gap is what sellers of protection earn. When actual movement runs above the VIX, the market is betting on calm returning.", ["Priced by options (VIX)", "Actual, last month"])}
 {ocard("Tail risk: the SKEW index", "100 means far-below-market puts cost no more than other options", och("o_skew", "SKEW", dec=0), "A high reading means big holders are paying up for crash protection. It tends to be high when markets are calm and near highs, so it is a poor timing tool on its own.")}
@@ -501,7 +505,7 @@ spx_pages = "" if "spx" not in TABLES["tables"] else f'''<section class="ei-page
 {ocard("How much stocks are expected to move together", "Cboe’s one-month implied correlation index", och("o_corr", "Implied correlation", dec=0), "When this is low, single stocks can swing a lot while the index looks calm. A jump means one worry has taken over the whole market.")}
 </div>
 <h2 id="h-omissing">What isn’t here</h2>
-<p class="ei-p">Skew for each expiry, open interest by strike, same-day (0DTE) volume and dealer positioning all need option-by-option quotes. Cboe blocks automated reading of its free delayed quotes, so those need a paid data feed. The SKEW index above covers one-month options only.</p>
+<p class="ei-p">The smile for each expiry, open interest by strike and dealer positioning all need option-by-option quotes. No free source of those may be shown on a public page: Cboe’s delayed quotes refuse scripts, and broker and exchange feeds are licensed for personal use only. What is here are Cboe’s published indexes, which measure the tails at one week (left tail), one month (SKEW) and three months (correlation by delta). Cboe consulted in October 2026 on redefining SKEW as the gap between 25-delta put and call volatility; if that is adopted, its history will be restated from 2013.</p>
 </section>
 <section class="ei-page" id="spxtests" hidden>
 <h2 class="ei-lead">What followed unusual readings</h2>

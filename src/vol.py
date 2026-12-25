@@ -8,7 +8,7 @@ build(C, px, ranks) is called by spx.py with the index closes it has already rea
 import csv, datetime as dt, math, pathlib, statistics as st
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent; RAW = ROOT / "raw"; TODAY = dt.date.today()
-EXTRA = ["VSTN", "VSTF", "LTV", "SPOTVOL", "COR3M", "COR10D", "COR90D"]                         # index histories beyond those spx.py already reads
+EXTRA = ["VSTN", "VSTF", "LTV", "SPOTVOL", "COR10D", "COR90D"]                         # index histories beyond those spx.py already reads
 TEN = [("VIX1D", "1 day", 1), ("VIX9D", "9 days", 9), ("VIX", "1 month", 30), ("VIX3M", "3 months", 93), ("VIX6M", "6 months", 183), ("VIX1Y", "1 year", 365)]
 YEAR = lambda days: 1/252 if days == 1 else days/365                                            # one day is a trading day; longer horizons run on the calendar
 
@@ -113,8 +113,13 @@ def build(C, px, ranks):
         tables["vx"] = fut; tables["vx_info"] = [dict(id="now", as_of=f1["as_of"], vix=v, front=f1["settle"], front_label=f1["label"], front_days=f1["days"], second=f2["settle"], second_label=f2["label"], premium=round(100*(f1["settle"]/v-1), 1), roll=round(100*(f2["settle"]/f1["settle"]-1), 1),
                                                  far=far["settle"], far_label=far["label"], shape="upward" if f2["settle"] > f1["settle"] > v else "downward" if f2["settle"] < f1["settle"] < v else "mixed", contracts=len(fut), open_interest=sum(f["open_interest"] for f in fut))]
     # ---- chart lines
-    for s, k in (("VSTN", "v_near"), ("VSTF", "v_next"), ("LTV", "v_ltv"), ("SPOTVOL", "v_spot"), ("COR3M", "v_cor"), ("COR10D", "v_cor10"), ("COR90D", "v_cor90")):
+    for s, k in (("VSTN", "v_near"), ("VSTF", "v_next"), ("LTV", "v_ltv"), ("SPOTVOL", "v_spot")):
         if C.get(s): hist[k] = thin(C[s])
     hist.update(v_r1=thin(r1), v_r9=thin(r9), v_gap1y=thin(spread), v_fwd=thin(fw), v_ahead=thin(ahead, 1), v_1y=thin(y1))
-    if C.get("LTV") and C.get("SPOTVOL"): hist["v_tail"] = thin({d: C["LTV"][d]-C["SPOTVOL"][d] for d in C["LTV"] if d in C["SPOTVOL"]})
+    # ---- the tails: what is paid for a sudden fall, against ordinary movement
+    if C.get("LTV") and C.get("SPOTVOL") and day in C["LTV"] and day in C["SPOTVOL"]:
+        tail = {d: C["LTV"][d]/C["SPOTVOL"][d] for d in C["LTV"] if C["SPOTVOL"].get(d)}; hist["v_tail"] = thin(tail); sk = C.get("SKEW", {}); c10, c90 = C.get("COR10D", {}), C.get("COR90D", {})
+        cg = {d: c90[d]-c10[d] for d in c90 if d in c10}; hist["v_corgap"] = thin(cg)
+        tables["vol_skew"] = [dict(id="now", as_of=day, ltv=C["LTV"][day], spot=C["SPOTVOL"][day], tail=round(tail[day], 2), tail_rank=ranks(tail).get(day), tail_month=round(tail[ds[-22]], 2) if ds[-22] in tail else None, ltv_rank=ranks(C["LTV"]).get(day), spot_rank=ranks(C["SPOTVOL"]).get(day),
+                                   skew=sk.get(day), skew_rank=ranks(sk).get(day) if sk else None, skew_since=min(sk)[:4] if sk else None, cor10=c10.get(day), cor90=c90.get(day), corgap=round(cg[day], 1) if day in cg else None, corgap_rank=ranks(cg).get(day))]
     return tables, {k: x for k, x in hist.items() if x}

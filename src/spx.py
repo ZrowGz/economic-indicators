@@ -58,6 +58,8 @@ def fetch(save=False, budget=240):
         except Exception as e: print(f"::warning::Cboe {s} history could not be downloaded ({type(e).__name__})")
     try: print(f"Cboe: {vol.vx_fetch(grab)} VIX futures histories")
     except Exception as e: print(f"::warning::VIX futures histories could not be downloaded ({type(e).__name__})")
+    keep = ROOT / "data/options/skew_1990.csv"; got = RAW / "cboe_SKEW.csv"                  # Cboe has proposed redefining SKEW and restating it from 2013 only: keep the history as first published
+    if save and got.exists() and not keep.exists() and got.read_text().split("\n")[1][6:10] < "1995": keep.write_text(got.read_text())
     days = ratios(); before = len(days)
     if not any(d < "2019" for d in days):
         try: days.update({d: v for d, v in old_ratios().items() if d not in days})
