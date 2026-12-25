@@ -129,9 +129,9 @@ def colors(scope, every=False):
     b = "".join(f'<button type="button" class="ei-color" data-color="{c}" data-scope="{scope}" aria-pressed="false"><span class="ei-dot" data-c="{c}"></span>{cell("colors", "color", c, "n", "", 0)} {c.lower()}<small>{cell("colors", "color", c, "weight", "%", 0, "span")} of the weight</small></button>' for c in ("Red", "Amber", "Green"))
     if every: b = f'<button type="button" class="ei-color" data-color="All" data-scope="{scope}" aria-pressed="true">All {cell("colors", "color", "All", "n", "", 0)}<small>sorted by effect</small></button>' + b
     return f'<div class="ei-colors" role="group" aria-label="Show indicators by color">{b}</div>'
-def alert(scope):
+def alert(scope, compact=False):
     tone = lambda v, a, b: "Red" if v >= b else "Amber" if v >= a else "Green"
-    return f'''<div class="ei-alert" id="alert-{scope}" data-embeddable>
+    return f'''<div class="ei-alert{" ei-compact" if compact else ""}" id="alert-{scope}" data-embeddable>
 <div class="ei-alert-top"><div class="ei-score" data-lv="{lvl}"><span class="ei-cap">Downturn risk</span><div><strong>{rk("score")}</strong><em>{K["level"]}</em></div><span class="ei-cap">Score out of 100</span></div>{gauge()}</div>
 {strip([("Recession now", rk("chance_now", "%"), tone(K["chance_now"], 10, 40)), ("Within 6 months", rk("chance_6m", "%"), tone(K["chance_6m"], 15, 40)), ("Within 12 months", rk("chance_12m", "%"), tone(K["chance_12m"], 25, 50)), ("Models signaling", f'{rk("models_on")}<small> of {rk("models")}</small>', tone(K["models_on"], 3, 5)), ("3 months ago", rk("three_months_ago")), ("5-year high", rk("high_5y"))], "hero")}
 <p class="ei-cap ei-note">Recession odds: how often one was under way, or began in time, in the 100 past months most like this one</p>
@@ -142,7 +142,7 @@ th = lambda f, t, c="": f'<th scope="col"{f' class="{c}"' if c else ""}{f' data-
 BOARD = f'''<div class="ei-scroll"><table class="ei-t ei-all ei-board" data-source="sectors" data-row-key="id"><thead><tr>{th("", "Sector")}{th("stage", "Shares")}{th("m3", "3 months", "r")}{th("m12", "12 months", "r")}{th("off_high", "From high", "r")}{th("business", "Business")}{th("growth", "Sales growth", "r")}{th("", "Margin vs own past")}{th("", "Next results")}</tr></thead><tbody data-draw="board"></tbody></table></div>'''
 def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" data-scope="{scope}" data-source="drivers"></div>'
 
-SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models")]+[(g[0], g[1]) for g in G]),
+SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models"), ("stress", "Financial stress")]+[(g[0], g[1]) for g in G]),
        ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
        ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]),
        *([("spx-all", "Options", [("spx", "At a glance"), ("spxmore", "Skew and put/call"), ("spxtests", "What followed")])] if "spx" in TABLES["tables"] else []), ("portfolio", "What to do", [])]
@@ -154,7 +154,12 @@ late_start = [(r["rank_since"], r["indicator"]) for r in L.values() if int(r["ra
 since = ", ".join(f"{y} for {html.escape(n)}" for y, n in late_start)
 
 ov = f'''<section class="ei-page" id="overview">
-{alert("ov")}
+{alert("ov", True)}
+<p class="ei-stressline" data-draw="stressline" data-source="stress"></p>
+<h2 id="h-scorehist">The Risk Score Over Time</h2>
+<p class="ei-p">Each bar is one month, colored by its risk level; gray bands are recessions. Select a month to see every indicator that went into the score then, and how many points each added.</p>
+<div class="ei-card" data-draw="scorehist" data-source="history bands drivers"></div>
+<p class="ei-src ei-gap">Each month’s score uses a model fitted only on what was known by then. The readings are today’s revised figures, not the first ones published, so this is close to what the score would have said at the time, not exact.</p>
 <h2 id="h-flags">Worth noticing</h2>
 <p class="ei-p">Everything that is turning, looks risky or doesn’t add up, ranked by how much it matters. Each line is one finding: select it for the detail, or use the button to go to its page.</p>
 <div data-draw="flags" data-scope="all" data-view="list" data-source="flags"></div>
@@ -367,9 +372,29 @@ trend_pages = f'''<section class="ei-page" id="trends" hidden>
 <p class="ei-src ei-gap">Peaks are the highest three-month stretch since 2016. Attention is the theme’s share of all Wikipedia page views. From here on, every theme’s stage is saved as it changes, so this page can later show how the readings made in real time turned out.</p>
 </section>'''
 
-# ---- S&P 500 options (optional: present only when the build made its tables)
+# ---- Financial stress
 def och(series, name, unit="", dec=1, extra=""): return f'<div class="ei-chart" data-draw="chart" data-id="{series.split(",")[0]}" data-s="{series}" data-name="{name}" data-unit="{unit}" data-dec="{dec}" data-freq="D"{extra} data-source="history"></div>'
 def ocard(title, sub, chart, note, lg=None): return f'<article class="ei-card"><div class="ei-top"><h3>{title}</h3></div><p class="ei-def">{sub}</p>{legend(lg) if lg else ""}{chart}<p class="ei-gap">{note}</p></article>'
+have_z = {s["s"] for s in json.load(open(OUT / "history.json"))["series"]}; zcard = lambda s, *a, **k: ocard(*a, **k) if s in have_z else ""
+stress_page = f'''<section class="ei-page" id="stress" hidden>
+<p class="ei-q">Is the financial system under strain?</p>
+<h2 class="ei-lead">Six checks on the financial system</h2>
+<div data-draw="stresshead" data-source="stress stress_checks"></div>
+<p class="ei-p ei-gap">Recessions build slowly; financial accidents don’t. These six areas are where trouble has shown first: lenders demanding more from weak borrowers, money leaving banks, weak demand for government debt, cash getting scarce overnight, a jump in the price of protection, and rising unemployment. A reading is on Watch when it is worse than four in five of its own past readings, and on Stress when worse than nineteen in twenty. The three that the rest of the dashboard already follows keep the cut-offs used there.</p>
+<div class="ei-scroll"><table class="ei-t ei-all ei-stress" data-source="stress_checks" data-row-key="id"><thead><tr>{th("measure", "Check")}{th("value", "Latest", "r")}{th("status", "Status")}{th("calm_at", "Calm")}{th("stress_at", "Stress")}{th("as_of", "As of")}</tr></thead><tbody data-draw="stressrows"></tbody></table></div>
+<p class="ei-src ei-gap">These are for monitoring. A Stress reading says something unusual is happening, not that a crisis has begun.</p>
+<h2 id="h-zcharts">The plumbing, charted</h2>
+<div class="ei-grid ei-wide">
+{zcard("z_bankfall", "Bank shares, from their 52-week high", "Nasdaq Bank Index, percent below its highest close of the past year", och("z_bankfall", "Bank shares from high", "%", 0), "Banks are where a credit problem shows in share prices first. In 2023 the index fell by a third in two months.")}
+{zcard("z_deposits", "Deposits at smaller banks", "Change over 13 weeks, percent", och("z_deposits", "Deposits, 13-week change", "%", 1, ' data-ref="0"'), "Smaller banks rely on deposits more than large ones. A fall means savers are moving their money.")}
+{zcard("z_window", "Emergency borrowing from the Fed", "Discount window loans, billions of dollars", och("z_window", "Discount window loans", "", 1), "Normally close to nothing. It jumped in 2008, 2020 and March 2023.")}
+{zcard("z_repo", "Overnight repo rate against the Fed’s rate", "SOFR minus the rate on bank reserves, hundredths of a point", och("z_repo", "SOFR minus IORB", "", 0, ' data-ref="0"'), "Below zero, cash is plentiful. Persistent readings above zero mean lenders can charge more than the Fed pays, a sign that cash is getting scarce.")}
+{zcard("z_repotail", "What the most stretched borrowers pay extra", "Costliest 1% of repo loans minus the typical rate, hundredths of a point", och("z_repotail", "Repo tail", "", 0), "Spikes at quarter-ends are normal. A spread that stays wide is not.")}
+{zcard("z_fedrepo", "Cash borrowed from the Fed’s repo window", "Five-day average, billions of dollars", och("z_fedrepo", "Fed repo lending", "", 1), "The Fed’s standing offer to lend cash against Treasuries. Regular use means the private market isn’t providing it.")}
+{zcard("z_cover", "Demand at Treasury auctions", "Bids for each dollar sold, average of the last eight note and bond sales", och("z_cover", "Bid-to-cover", "", 2), "The government must sell more debt each year. Falling demand shows here before it shows in yields.")}
+{zcard("z_dealers", "Share left with dealers", "Part of the last eight note and bond sales taken by dealers, percent", och("z_dealers", "Dealer share", "%", 1), "Dealers are obliged to bid. The more they end up holding, the fewer real buyers turned up.")}
+</div>
+</section>'''
 spx_pages = "" if "spx" not in TABLES["tables"] else f'''<section class="ei-page" id="spx" hidden>
 <div data-draw="spxhead" data-source="spx spx_gauges"></div>
 <h2 id="h-oterm">The price of protection, from one day to one year</h2>
@@ -428,7 +453,7 @@ wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual fig
 pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text() if "spx" in TABLES["tables"] else ""))
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text() if "spx" in TABLES["tables"] else ""))
 SETS = {n: n.replace("_", " ").capitalize() for n in TABLES["tables"]}
 loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
 js = loaders + "\n" + js
@@ -437,7 +462,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{portfolio_page}{pages}{company_pages}{trend_pages}{spx_pages}
+{ov}{risk_page}{models_page}{stress_page}{portfolio_page}{pages}{company_pages}{trend_pages}{spx_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''

@@ -64,6 +64,7 @@ jobs:
           [ -f data/trends/series.json ] || exit 0
           git add data/trends/series.json
           [ -f data/options/putcall.csv ] && git add data/options/putcall.csv
+          [ -f data/treasury/auctions.csv ] && git add data/treasury/auctions.csv
           git diff --cached --quiet || (git commit -q -m "Update saved measures" && git pull -q --rebase origin main && git push -q origin HEAD:main)
       - uses: actions/upload-artifact@v7
         with: { name: economic-indicators, path: site/index.html, retention-days: 30 }

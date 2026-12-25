@@ -7,6 +7,8 @@ A dashboard that answers four questions: how is the economy doing, how are its c
 - **Overview:** the downturn risk score, the most important flags, a written read of the whole picture, and the key numbers.
 - **Companies:** 11 sectors, 52 industries and 101 leading companies. Where each is in its price and business cycle, what is helping and hurting, what options markets and economists expect, and a six-month calendar of results, drug decisions, dividends and policy dates.
 - **Trends:** about 40 themes, from obesity drugs to oil reserves, each measured the same way: how much companies say about it in SEC filings, how much the public looks it up, and whether funds and IPOs are being launched on it. A list of companies that have just filed to go public. Past themes replayed through the same rules.
+- **Financial Stress:** six checks on the plumbing of the financial system (credit, banks, the Treasury market, short-term funding, volatility, jobs), each with its latest reading and the levels at which it counts as Watch or Stress.
+- **The Risk Score Over Time:** every month since 1978, colored by level; select a month to see what each indicator added to the score then.
 - **Options (optional):** what S&P 500 options price from one day to one year, crash-protection cost, put/call ratios and open interest, each against its own past five years, with a test of what followed unusual readings. Switch it off by setting `spx_options` to `false` in `data/sections.json`.
 - **Flags:** anything that is turning, looks risky or doesn't add up, found by rule or by Claude and marked as such.
 - **Downturn risk:** 25 indicators weighted by how well each has warned of recessions, each opening to its own history.
@@ -66,6 +68,7 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 | `src/trends.py`, `src/trends.js` | Fetches and reads the trend measures; draws the trend pages. |
 | `data/notes/themes.json` | The themes followed, with the search words for each. |
 | `data/trends/series.json` | The measures by month, saved by the build so each run only fetches what is new. |
+| `src/stress.py`, `src/stress.js`, `data/treasury/auctions.csv` | The financial stress checks, the score-history chart, and saved Treasury auction results. |
 | `src/spx.py`, `src/spx.js`, `data/options/putcall.csv`, `data/sections.json` | The optional S&P 500 options section: its code, its saved put/call history, and its on/off switch. |
 | `data/notes/` | Written reads, notes, events and flags, each with its sources. |
 | `src/build_data.py` | The 43 indicators and their Calm, Watch and Stress cut-offs. Writes the two data files. |

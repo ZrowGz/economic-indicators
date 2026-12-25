@@ -98,12 +98,14 @@ def weights(model, ids):
         for i, s in zip(ks, sk): W[i] = top*s/sum(sk) if top else 0
     t = sum(W.values()); return {i: w/t for i, w in W.items()}
 FIRST = mi("1978-01")
+SCORE_PARTS = {}                                                                         # for the six-month score: what each indicator added in each month, and the reading it had then
 def walk(h):
     out, model = {}, None
     for m in range(FIRST, NOW+1):
         if m % 12 == 0: model = train(h, m-12)
         ids = [i for i in model if known(X[i], m) is not None]; w = weights(model, ids)
-        out[m] = 100*sum(w[i]*chance(model[i], known(X[i], m)) for i in ids)
+        part = {i: 100*w[i]*chance(model[i], known(X[i], m)) for i in ids}; out[m] = sum(part.values())
+        if h == 6: SCORE_PARTS[m] = {i: (p, known(X[i], m)*C[i][6]) for i, p in part.items()}
     return out, model
 LEVELS = [(0, "Low"), (20, "Guarded"), (28, "Elevated"), (38, "High"), (50, "Severe")]
 def level(s): return max(i for i, (a, _) in enumerate(LEVELS) if round(s) >= a)
@@ -336,7 +338,8 @@ def build():
         x = load(s); d = [a for a, _ in x]; at = lambda n: x[bisect.bisect_right(d, (dt.date.fromisoformat(d[-1])-dt.timedelta(days=n)).isoformat())-1][1]
         shape.append(dict(maturity=lab, now=at(0), three_months=at(91), year=at(365), as_of=d[-1]))
     monthly_hist = {"score": S, "score_now": walks[0][0], "score_12m": walks[12][0], "count": count, "gdp_breadth": {m: v for m, v in gbreadth.items() if m >= S0}, "gdp_actual": {m: v for m, v in gg.items() if m >= mi("1985-01")}, "gdp_implied": implied, "world_lei": world,
-        "eq_hold": paths["Hold"], "eq_half": paths["Cut half"], "eq_all": paths["Cut all"], **{f"r_{i}": {m: v for m, v in C[i][4].items() if mi("1967-01") <= m <= NOW} for i in ids}, **{f"m_{i}": x for i, x in mhist.items() if i != "weekly"}}
+        "eq_hold": paths["Hold"], "eq_half": paths["Cut half"], "eq_all": paths["Cut all"], **{f"r_{i}": {m: v for m, v in C[i][4].items() if mi("1967-01") <= m <= NOW} for i in ids}, **{f"m_{i}": x for i, x in mhist.items() if i != "weekly"},
+        **{f"sp_{i}": {m: round(P[i][0], 2) for m, P in SCORE_PARTS.items() if i in P} for i in C}, **{f"sv_{i}": {m: round(P[i][1], 3) for m, P in SCORE_PARTS.items() if i in P} for i in C}}
     sp_last = load("SP500")[-1]
     risk = dict(id="now", score=round(now), level=LEVELS[lv][1], level_no=lv+1, next_level_at=LEVELS[min(lv+1, 4)][0], month_ago=round(S[NOW-1]), three_months_ago=round(S[NOW-3]), year_ago=round(S[NOW-12]),
         chance_now=similar(0), chance_6m=similar(6), chance_12m=similar(12), high_5y=round(max(v for m, v in S.items() if m > NOW-60)), to_next=max(0, LEVELS[min(lv+1, 4)][0]-round(now)), models_on=count[NOW], models=len(M), test_now=test[0], test_6m=test[6], test_12m=test[12], built=TODAY.isoformat(),

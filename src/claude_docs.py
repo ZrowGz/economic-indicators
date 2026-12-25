@@ -45,7 +45,9 @@ INFO = dict(     # dataset: (title, description, link)
     spx=("S&P 500 options, summary", "What index options price now, in a few numbers.", "https://www.cboe.com/tradable_products/vix/vix_historical_data/"),
     spx_gauges=("S&P 500 options gauges", "Each measure against its own past five years.", "https://www.cboe.com/us/options/market_statistics/daily/"),
     spx_term=("Implied volatility by horizon", "From one day to one year, now and earlier.", "https://www.cboe.com/tradable_products/vix/vix_historical_data/"),
-    spx_tests=("What followed unusual option readings", "The S&P 500 after each state, against all days.", None))
+    spx_tests=("What followed unusual option readings", "The S&P 500 after each state, against all days.", None),
+    stress=("Financial stress, summary", "How many of the six areas are calm, on watch or under stress.", None),
+    stress_checks=("Financial stress checks", "Each check, its latest reading, its status and where Watch and Stress begin.", FRED))
 ids = dict(a.split("=", 1) for a in sys.argv[1:]); assert set(ids) == {"tables", "history"}, "need tables=<id> and history=<id>"
 now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); plan = []
 def put(path, name, data): f = TO / name; f.write_text(json.dumps(data, ensure_ascii=False)); plan.append(dict(path=path, file_path=str(f)))

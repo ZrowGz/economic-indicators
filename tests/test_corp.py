@@ -23,7 +23,7 @@ assert {r["id"] for r in T["rotation"]} == {r["id"] for r in S}
 assert [e["date"] for e in E] == sorted(e["date"] for e in E) and all(iso(e["date"]) >= today-dt.timedelta(days=22) and e["past"] == (iso(e["date"]) < today) for e in E), "calendar out of order or too far in the past"
 assert all(e["title"] and e["sector"] in {"economy", *corp.SECTORS} for e in E)
 same = [(e["ticker"], e["type"], e["date"]) for e in E if e["ticker"] and e["type"] == "earnings"]; assert len(same) == len(set(same)), "the same results date appears twice"
-pages = {"trends", "spx", "overview", "risk", "models", "portfolio", "companies", "cycles", "calendar", "growth", "inflation", "labor", "households", "rates", "markets", "world", *corp.SECTORS}
+pages = {"trends", "spx", "stress", "overview", "risk", "models", "portfolio", "companies", "cycles", "calendar", "growth", "inflation", "labor", "households", "rates", "markets", "world", *corp.SECTORS}
 for g in F: assert g["kind"] in {"risk", "opportunity", "turning", "disagree"} and g["page"] in pages and g["title"] and g["detail"], g
 for r in E+F+C+I: assert not r.get("url") or r["url"].startswith("https://") or r["url"].startswith("http://"), r["url"]
 assert len({g["title"] for g in F}) == len(F), "the same flag appears twice"
@@ -33,3 +33,6 @@ def curve(phase): return {m: 100*1.01**(m-24000)*(1.3 if (m//18+phase) % 2 else 
 for p in (curve(0), curve(1)):
     for m in range(24060, 24118): assert corp.place(p, m) == corp.place({k: v for k, v in p.items() if k <= m}, m), "a stage used later prices"
 print(f"{len(C)} companies, {len(I)} industries, {len(E)} dated events and {len(F)} flags are consistent; no look-ahead in stages")
+
+# The stress page and the score's history are checked with the company pages, so every routine that runs this file covers them
+import runpy; runpy.run_path(str(ROOT / "tests/test_stress.py"))
