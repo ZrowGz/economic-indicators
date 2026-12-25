@@ -25,7 +25,7 @@
   const event = (what, data) => { if (page) send((p) => ({...p, url: '/' + page, title: name(page), name: what, data: {page: name(page), ...data}})); };
   const view = () => {
     const open = pages.filter((p) => !p.hidden); if (open.length !== 1 || open[0].id === page) return;      // printing shows every page at once
-    page = open[0].id; secs = 0; const url = '/' + page, referrer = from; from = location.origin + url;
+    page = open[0].id; secs = 0; const url = '/' + page, referrer = from; from = url;
     send((p) => ({...p, url, title: name(page), referrer}));
   };
   let waiting = false;
@@ -75,7 +75,7 @@
       if (page !== was) return;                                                                              // the click opened another page
       if (el.tagName === 'SUMMARY') { if (el.parentElement?.open) event('open', {...at, what: clip(el.textContent)}); return; }
       if (el.hasAttribute('aria-expanded')) { if (el.getAttribute('aria-expanded') === 'true') event('open', {...at, what: first(el)}); return; }
-      event('button', {...at, group: GROUP[key] || 'Other', label: clip(key ? el.dataset[key] : el.innerText) || clip(el.getAttribute('aria-label'))});
+      event('button', {...at, group: GROUP[key] || 'Other', label: clip(key && key !== 'y' ? el.dataset[key] : el.innerText) || clip(el.getAttribute('aria-label'))});
     }, 0);
   }, true);
 })();
