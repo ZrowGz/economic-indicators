@@ -213,7 +213,7 @@ def build(industries, latest, peaks=None):
         if t["status"] == "past":
             if not p: continue
             first = lambda st: next((r["month"] for r in p if r["stage"] == st), None); top = max((r for r in p if r["crowd"] is not None), key=lambda r: r["crowd"], default=None)
-            fpk = max(S.get("filings", {"": 0}).items(), key=lambda kv: kv[1])[0] if S.get("filings") else None; hk = {k: v+S.get("ipos", {}).get(k, 0) for k, v in S.get("funds", {}).items()}
+            fpk = max(S.get("filings", {"": 0}).items(), key=lambda kv: kv[1])[0] if S.get("filings") else None; hk = S.get("ipos", {})                      # fund filings are left out here: over ten years their boilerplate grows and swamps the signal
             past.append(dict(id=t["id"], name=t["name"], early=first("Early"), building=first("Building"), crowded=first("Crowded"), fading=next((r["month"] for r in p if r["stage"] == "Fading" and (not first("Crowded") or r["month"] > first("Crowded"))), None), filings_peak=fpk, launches_peak=max(hk.items(), key=lambda kv: kv[1])[0] if hk else None,
                              price_peak=(peaks or {}).get(t["id"], {}).get("peak"), what=(peaks or {}).get(t["id"], {}).get("what"), url=(peaks or {}).get(t["id"], {}).get("url"), has_crowd=top is not None)); continue
         now = p[-1] if p else dict(read({}, m), stage=None); before = p[-2]["stage"] if len(p) > 1 else None; ago = p[-4]["crowd"] if len(p) > 3 else None

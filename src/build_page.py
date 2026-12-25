@@ -361,8 +361,8 @@ trend_pages = f'''<section class="ei-page" id="trends" hidden>
 <section class="ei-page" id="themecheck" hidden>
 <h2 class="ei-lead">Would this have worked before?</h2>
 <p class="ei-p">These are past themes run through the same rules, month by month, using only what was known at the time. It is a small sample of famous cases, picked knowing how they ended, so read it as a sanity check and not as proof. Wikipedia’s counts start in 2015, so earlier themes can’t be tested.</p>
-<div class="ei-scroll"><table class="ei-t ei-all" data-source="past_themes" data-row-key="id"><thead><tr>{th("name", "Theme")}{th("early", "First “early”")}{th("building", "First “building”")}{th("crowded", "First “crowded”")}{th("fading", "First “fading” after that")}{th("filings_peak", "Company filings peaked")}{th("launches_peak", "Fund and IPO filings peaked")}{th("price_peak", "Price peaked")}{th("what", "What peaked")}</tr></thead><tbody data-draw="pastthemes"></tbody></table></div>
-<p class="ei-src ei-gap">A dash means the rules never gave that reading, or the attention measure isn’t available yet. From here on, every theme’s stage is saved each day, so this page can later show how the calls made in real time turned out.</p>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="past_themes" data-row-key="id"><thead><tr>{th("name", "Theme")}{th("early", "First “early”")}{th("building", "First “building”")}{th("crowded", "First “crowded”")}{th("fading", "First “fading” after that")}{th("filings_peak", "Company filings peaked")}{th("launches_peak", "IPO documents peaked")}{th("price_peak", "Price peaked")}{th("what", "What peaked")}</tr></thead><tbody data-draw="pastthemes"></tbody></table></div>
+<p class="ei-src ei-gap">A dash means the rules never gave that reading, or the attention measure isn’t available yet. “IPO documents peaked” is the month when the most IPO filings used the theme’s word. From here on, every theme’s stage is saved each day, so this page can later show how the calls made in real time turned out.</p>
 </section>'''
 
 # ---- extra cards for the area pages
