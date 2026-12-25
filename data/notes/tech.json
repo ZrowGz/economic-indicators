@@ -1,6 +1,6 @@
 {
  "id": "tech",
- "written": "2026-12-24",
+ "written": "2026-12-25",
  "headline": "Record chip profits, but prices, funding and export rules cloud the outlook",
  "read": "Chip companies are reporting the best numbers in their history, while their shares say the best part is ending. Semiconductor stocks are 33% below their June 22 high and chip equipment is 55% below its June 30 high, although both are still up over 12 months. My read is that three worries explain the gap, and none of them shows up in last quarter's results: day-to-day memory prices have started to fall, the big cloud companies together now spend more on capital projects than their operations bring in, and Congress has passed a bill that would limit equipment sales to China. The results are not in dispute; how long they last is. Software has gone the other way, up 24% in six months, because its problem (fear that AI replaces it) has eased while its sales growth held steady.",
  "doing": "Nvidia's sales rose 103% to $115.8 billion in the quarter to October 25, and it guided to about $130 billion next, with gross margin (sales left after production costs) falling to 71-72% from 74.8%. Micron's sales rose 366% to $63.6 billion with an 83% operating margin, and it guided to about $68 billion for the quarter ending around early March. Broadcom's sales rose 97% to $35.4 billion, and it raised its AI revenue target for fiscal 2027 to $125 billion from $115 billion. Applied Materials' sales rose 53% to $10.4 billion and Lam Research's rose 54% to $8.2 billion, with both guiding higher. Microsoft's sales rose 19% to $92.3 billion with its Azure cloud unit up 48%, while Oracle's rose 38% to $22.1 billion. Apple's sales rose 12% to $114.5 billion, but it warned that costlier memory chips will pull its margin down this quarter.",
@@ -10,8 +10,11 @@
    "src": 0
   },
   {
-   "text": "Memory makers have more signed business than in past cycles: Micron has about $172 billion of contracted future sales and $41 billion of customer commitments, mostly cash deposits.",
-   "src": 1
+   "text": "Memory makers have more signed business than in past cycles: Micron has about $172 billion of contracted future sales and $41 billion of customer commitments, mostly cash deposits. Korean press reports say Samsung and SK Hynix are now signing deals of up to seven years, up from five; neither has confirmed it.",
+   "src": [
+    1,
+    80
+   ]
   },
   {
    "text": "Industry body SEMI expects chip equipment sales to grow from about $182 billion in 2026 to $240 billion in 2027 and $279 billion in 2028.",
@@ -22,10 +25,11 @@
    "src": 3
   },
   {
-   "text": "The US and China extended their trade truce by six months, to July 10, 2027. Under it, China agrees not to block rare earth exports and the US agrees not to add technology limits. My read is that signing the export bill would strain that bargain, and China has already warned of countermeasures.",
+   "text": "The US and China extended their trade truce by six months, to July 10, 2027. Under it, China agrees not to block rare earth exports and the US agrees not to add technology limits. My read is that signing the export bill would strain that bargain, and Reuters reported on December 23 that China is weighing wider rare earth limits, possibly a ban, in reply.",
    "src": [
     76,
-    77
+    77,
+    79
    ]
   }
  ],
@@ -884,6 +888,16 @@
   {
    "title": "The Inference: Trump has until January 2 to sign or veto the export controls bill",
    "url": "https://theinference.org/article/trump-has-until-january-2-to-act-on-the-331-0-ai-chip-export-bill",
+   "date": "2026-12"
+  },
+  {
+   "title": "Reuters via Yahoo Finance: China weighs broader rare earth export curbs over US chip bill",
+   "url": "https://finance.yahoo.com/energy/articles/exclusive-china-weighs-broader-rare-083943847.html",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "FourWeekMBA: Samsung, SK Hynix stretch memory deals to 7 years, report",
+   "url": "https://fourweekmba.com/ai-samsung-sk-hynix-stretch-memory-deals-to-7-years-report/",
    "date": "2026-12"
   }
  ]

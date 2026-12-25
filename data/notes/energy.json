@@ -1,6 +1,6 @@
 {
  "id": "energy",
- "written": "2026-12-24",
+ "written": "2026-12-25",
  "headline": "War-time oil prices bring big profits, but shares are past October's peak",
  "read": "Energy is the best-performing large sector of the past year, up 34%, because the Iran war cut Gulf exports and lifted both crude prices and the profit from turning crude into fuel. Results back that up: third-quarter revenue grew 29% to 46% at Exxon, Chevron, ConocoPhillips and EOG, with margins in the upper part of their ten-year ranges. Yet the sector is 13% below its October 30 high, even though tanker attacks hit a one-day record in mid-December. My read is that investors see these profits as near their best, because official forecasters expect more oil than buyers in 2027. Solar shares are a separate story: they fell on borrowing costs, tariffs and an expiring tax credit, not on oil.",
  "doing": "The shock came in waves: US-Israeli strikes on Iran on February 28 nearly shut the Strait of Hormuz, the exit for Gulf oil, and US crude went from about $56 a barrel in January to $114.58 on April 7. A June truce pulled prices down, fighting resumed in July, and crude was $86.64 on December 22 before falling again the next day. The big producers have banked the money rather than chased growth: Exxon earned $15.4 billion in the third quarter and Chevron $9.9 billion, while their 2027 budgets are $28-30 billion and $18.5-19.5 billion. ConocoPhillips says it will spend slightly less in 2027 than in 2026, and EOG expects only low-single-digit oil growth. Service companies are seeing slower gains: SLB's revenue rose 6% and Halliburton's 2%, and Halliburton guides to mid-single-digit growth in 2027. Refiners did best of all: Valero earned about $6.8 billion in the quarter, up from $1.1 billion a year earlier.",
@@ -20,6 +20,14 @@
   {
    "text": "US drilling is picking up: 613 rigs were running on December 23, matching the most since April 2024.",
    "src": 3
+  },
+  {
+   "text": "Ships are still being hit near the Strait of Hormuz: one tanker was struck off Oman and another reported an incident leaving the strait on December 24. Iran says mines are to blame, which the US Treasury secretary calls a lie. Oil didn't trade on December 25, so prices can first react when markets reopen.",
+   "src": [
+    45,
+    47,
+    48
+   ]
   }
  ],
  "headwinds": [
@@ -244,9 +252,10 @@
   {
    "kind": "risk",
    "title": "Oil near $90 sits well above official forecasts",
-   "detail": "Brent settled at $90.65 on December 23, while the EIA expects an $85 average for 2027 and about $77 by year-end. The gap is a premium for the war, so a truce that holds would remove it, and a stalled Gulf recovery would justify it.",
+   "detail": "Brent settled at $90.80 on December 24, while the EIA expects an $85 average for 2027 and about $77 by year-end. The gap is a premium for the war, so a truce that holds would remove it, and a stalled Gulf recovery would justify it.",
    "src": [
-    32,
+    45,
+    46,
     8,
     0
    ],
@@ -490,6 +499,26 @@
    "title": "Public.com: ExxonMobil earnings date",
    "url": "https://public.com/stocks/xom/earnings",
    "date": "2026-12-24"
+  },
+  {
+   "title": "Global Oil Shock: Brent closes at $90.80 as tanker is hit off Oman",
+   "url": "https://globaloilshock.com/en/news/brent-crude-price-tanker-hit-oman-kuwait-drones-24-december-2026/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Edge Consultancy: Brent futures settle 0.2% higher on Thursday",
+   "url": "https://edgeconsultancykw.com/oil-update-24-december-2026/",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Iran International: Tanker reports security incident exiting Strait of Hormuz, UKMTO says",
+   "url": "https://www.iranintl.com/en/202612241188",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "The Tribune: US Treasury secretary rejects claims of oil tankers hitting mines",
+   "url": "https://www.tribuneindia.com/news/usa-news/crumbling-irgc-leadership-is-lying-us-treasury-secretary-bessent-hits-out-over-claims-of-oil-tankers-hitting-mines",
+   "date": "2026-12-25"
   }
  ]
 }

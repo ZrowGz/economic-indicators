@@ -1,5 +1,5 @@
 {
- "written": "2026-12-24",
+ "written": "2026-12-25",
  "read": "Three things stand out. First, the loudest themes of the past two years are now crowded or fading: power for AI, humanoid robots, quantum computing, space and obesity drugs. Their prices move on headlines more than on new evidence. Second, the freshest themes come out of the war and the rate rises: refilling drained oil reserves, pipelines that avoid the Strait of Hormuz, Japanese money going home now that bonds there pay, and a tanker order boom that could end in a glut. Few investors discuss them yet. Third, in medicine and technology the early signs are in company filings, not headlines. Reports that mention cell therapy made inside the body went from 21 to 82 in a year, and solid-state transformers from 4 to 27. The call you keep hearing, one last rally and then a fall in 2027, is real but split on timing, and it isn't how most professionals are positioned. These measures are new here, so treat the stage readings as provisional for the first few weeks.",
  "picks": [
   "in-vivo-cart",
@@ -94,6 +94,16 @@
     "Any US-Iran talks or strikes (undated)"
    ],
    "evidence": [
+    {
+     "date": "2026-12-24",
+     "text": "Another tanker reported an incident while leaving the strait. Iran blames mines for recent damage; the US says that is false.",
+     "src": 150
+    },
+    {
+     "date": "2026-12-24",
+     "text": "The UK shipping monitor said the crew of the tanker was safe and no pollution was reported.",
+     "src": 149
+    },
     {
      "date": "2026-12-23",
      "text": "Brent crude traded near $93 after a jump of about 4% on new tanker attacks.",
@@ -239,10 +249,15 @@
     "Magnet users: carmakers, defense, robotics"
    ],
    "watch": [
-    "Whether the president signs the chip export bill passed by Congress in December",
+    "Whether China acts once the president signs the chip export bill, due by about January 2",
     "Trade truce expiry, July 10, 2027"
    ],
    "evidence": [
+    {
+     "date": "2026-12-24",
+     "text": "The president said he will sign the chip export bill, the step Beijing was reported to be preparing an answer to.",
+     "src": 148
+    },
     {
      "date": "2026-12-23",
      "text": "Reuters reported that Beijing was weighing broader curbs, possibly a full ban, if a US chip export bill becomes law.",
@@ -342,7 +357,7 @@
    ]
   },
   "china": {
-   "read": "China is exporting more than ever, even to the US, and is on course for a record trade surplus. High-tech goods such as chips and electric cars are leading. At the same time Congress has passed a tougher chip export bill, and Beijing is threatening to answer. My read is that the truce hides a contest that is still growing, and that Europe may be the next place it turns into tariffs.",
+   "read": "China is exporting more than ever, even to the US, and is on course for a record trade surplus. High-tech goods such as chips and electric cars are leading. At the same time Congress has passed a tougher chip export bill, and the president says he will sign it, while Beijing is threatening to answer. My read is that the truce hides a contest that is still growing, and that Europe may be the next place it turns into tariffs.",
    "view": "building",
    "confirm": "China's exports of chips, cars and machines keep growing fast while more countries put up barriers.",
    "deny": "The truce becomes a lasting deal, or China's exports slump as foreign demand weakens.",
@@ -357,6 +372,11 @@
     "Trade truce expiry, July 10, 2027"
    ],
    "evidence": [
+    {
+     "date": "2026-12-24",
+     "text": "The president said he will sign the chip export bill, though he warned it could cause problems.",
+     "src": 148
+    },
     {
      "date": "2026-12-07",
      "text": "China's exports rose 30.2% in November from a year earlier.",
@@ -875,6 +895,11 @@
     "Samsung and SK Hynix fourth-quarter results, January 2027"
    ],
    "evidence": [
+    {
+     "date": "2026-12-23",
+     "text": "Korean press reported that Samsung and SK Hynix are signing supply deals of up to seven years, up from five. Neither has confirmed it.",
+     "src": 147
+    },
     {
      "date": "2026-11",
      "text": "The contract price of a mainstream NAND flash chip fell 8% in November, the first drop in 23 months.",
@@ -2237,6 +2262,31 @@
    "title": "AOL / Business Insider: The stock market will surge before it 'collapses under its own weight' in 2027, research firm says",
    "url": "https://www.aol.com/articles/stock-market-surge-collapses-under-154119602.html",
    "date": ""
+  },
+  {
+   "title": "Reuters via Yahoo Finance: China weighs broader rare earth export curbs over US chip bill",
+   "url": "https://finance.yahoo.com/energy/articles/exclusive-china-weighs-broader-rare-083943847.html",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "FourWeekMBA: Samsung, SK Hynix stretch memory deals to 7 years, report",
+   "url": "https://fourweekmba.com/ai-samsung-sk-hynix-stretch-memory-deals-to-7-years-report/",
+   "date": "2026-12"
+  },
+  {
+   "title": "UPI: Trump says he will sign AI chip export control bill into law",
+   "url": "https://www.upi.com/Top_News/US/2026/12/24/trump-will-sign-export-control-bill/7491798143013",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Iran International: Tanker reports security incident exiting Strait of Hormuz, UKMTO says",
+   "url": "https://www.iranintl.com/en/202612241188",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "The Tribune: US Treasury secretary rejects claims of oil tankers hitting mines",
+   "url": "https://www.tribuneindia.com/news/usa-news/crumbling-irgc-leadership-is-lying-us-treasury-secretary-bessent-hits-out-over-claims-of-oil-tankers-hitting-mines",
+   "date": "2026-12-25"
   }
  ],
  "flags": [
