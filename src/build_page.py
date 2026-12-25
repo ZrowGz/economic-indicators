@@ -470,7 +470,7 @@ assert re.fullmatch(r"[\w.,-]*", DOMAINS), "data/site.json: domains is a list of
 COUNTER = f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{AID}" data-auto-track="false"{f' data-domains="{DOMAINS}"' if DOMAINS else ""}></script>' if AID else ""
 TRACK = f'<script>{(SRC/"track.js").read_text()}</script>' if AID else ""
 (SITE / "index.html").write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US economy and markets</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US Economy and Markets</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
 <style>{(SRC/"site.css").read_text()}</style>{COUNTER}</head><body><main id="dash-root">{body}</main>
 <script>{(ROOT/"vendor/d3.min.js").read_text()}</script>
