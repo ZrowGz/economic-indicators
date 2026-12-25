@@ -156,7 +156,7 @@ since = ", ".join(f"{y} for {html.escape(n)}" for y, n in late_start)
 
 ov = f'''<section class="ei-page" id="overview">
 {alert("ov", True)}
-<p class="ei-stressline" data-draw="stressline" data-source="stress"></p>
+<p class="ei-stressline" data-draw="stressline" data-source="stress"></p>{'<p class="ei-stressline" data-draw="reline" data-source="realestate"></p>' if 'realestate' in TABLES['tables'] else ''}
 <h2 id="h-scorehist">The Risk Score Over Time</h2>
 <p class="ei-p">Each bar is one month, colored by its risk level; gray bands are recessions. Select a month to see every indicator that went into the score then, and how many points each added.</p>
 <div class="ei-card" data-draw="scorehist" data-source="history bands drivers"></div>
