@@ -11,8 +11,8 @@ def w(e, f): return f'<b class="ei-n" data-draw="wnum" data-e="{e}" data-f="{f}"
 def fp(h): return f'<b class="ei-n" data-draw="fp" data-h="{h}" data-source="fedproj" data-field="median" data-where="horizon={h}">—</b>'
 def cell(src, key, val, f, unit=None, dec=0, tag="b"):
     """One number from a table: which table, which row, which column."""
-    u = "" if unit is None else f' data-u="{unit}" data-dec="{dec}"'
-    return f'<{tag} class="ei-n" data-draw="cell" data-src="{src}" data-key="{key}" data-val="{val}" data-f="{f}"{u} data-source="{src}" data-field="{f}" data-where="{key}={val}">—</{tag}>'
+    u = "" if unit is None else f' data-u="{unit}"' + (f' data-dec="{dec}"' if dec else "")
+    return f'<{tag} class="ei-n" data-draw="cell"{u} data-source="{src}" data-field="{f}" data-where="{key}={val}">—</{tag}>'
 def rk(f, unit="", dec=0): return cell("risk", "id", "now", f, unit, dec, "span")
 def strip(cells, cls=""):
     """The dark data strip: small label over a figure. Each cell is (label, figure) or (label, figure, tone)."""
@@ -146,7 +146,7 @@ SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn 
        ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
        ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]),
        *([("realestate", "Real estate", [])] if "realestate" in TABLES["tables"] else []),
-       *([("spx-all", "Options", [("spx", "At a glance"), ("spxmore", "Skew and put/call"), ("spxtests", "What followed")])] if "spx" in TABLES["tables"] else []), ("portfolio", "What to do", [])]
+       *([("spx-all", "Options", [("spx", "At a glance"), *([("spx0", "Short-dated"), ("spxlong", "Long-dated"), ("spxcurve", "The curve over time")] if "vol_short" in TABLES["tables"] else []), ("spxmore", "Skew and put/call"), ("spxtests", "What followed")])] if "spx" in TABLES["tables"] else []), ("portfolio", "What to do", [])]
 first = {"economy": "risk", "companies-all": "companies", "trends-all": "trends", "spx-all": "spx"}
 tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="false">{b}</button>'
 nav = '<div class="ei-tabs ei-main">'+"".join(f'<button type="button" class="ei-tab" data-section="{i}" data-go="{first.get(i, i)}" aria-pressed="{"true" if i == "overview" else "false"}">{n}</button>' for i, n, _ in SEC)+"</div>"
@@ -512,6 +512,62 @@ spx_pages = "" if "spx" not in TABLES["tables"] else f'''<section class="ei-page
 <p class="ei-p">Fear has paid: after near-term stress or a very high VIX, the next month and quarter were better than usual, though the bad cases were also worse. Calm has paid less: the quietest readings were followed by smaller gains. None of these is a signal by itself, and the differences are small against the spread of outcomes.</p>
 </section>'''
 
+MOVES = lambda k: f'<div class="ei-scroll"><table class="ei-t ei-all" data-source="vol_moves" data-row-key="id"><thead><tr>{th("days", "Days to expiry")}{th("vol", "Implied volatility", "r")}{th("move_pct", "One standard deviation", "r")}{th("move_pts", "In S&amp;P 500 points", "r")}{th("low", "Range", "r")}</tr></thead><tbody data-draw="volmoves{k}"></tbody></table></div>'
+VOLSRC = '<p class="ei-src ei-gap">Source: <a href="https://www.cboe.com/us/indices/indicesproducts/" target="_blank" rel="noopener">Cboe index histories</a> (VIX1D, VIX9D, VIX, VIX3M, VIX6M, VIX1Y and the near-term components VSTN and VSTF) and Cboe’s VIX futures history files. These measure implied volatility across all strikes at each horizon. They are not quotes for single options, so they show the level of the curve and not the smile across strikes.</p>'
+vol_pages = "" if "spx" not in TABLES["tables"] or "vol_short" not in TABLES["tables"] else f'''<section class="ei-page" id="spx0" hidden>
+<p class="ei-q">What is priced for the next few days, and has that price been right?</p>
+<h2 class="ei-lead">Short-dated: zero to ten days</h2>
+<div data-draw="volshort" data-source="vol_short"></div>
+<h2 id="h-v0moves">The Move Priced, by Days to Expiry</h2>
+<p class="ei-p">One standard deviation either way, from the last close. The index ends outside that range about one time in three. Days are calendar days; volatility between the published horizons is read off a straight line in total variance.</p>
+{MOVES("short")}
+<h2 id="h-v0right">Was the Price Right?</h2>
+<p class="ei-p">Each bar is one day’s change in the S&amp;P 500. The gray band is the move that one-day options had priced the evening before. Orange bars went outside it.</p>
+<div class="ei-card">{legend(["Inside the priced move", "Larger than priced"])}<div class="ei-chart" data-draw="voldays" data-source="vol_days"></div></div>
+<div class="ei-scroll ei-gap"><table class="ei-t ei-all" data-source="vol_dow" data-row-key="id"><thead><tr>{th("day", "Day of the move")}{th("days", "Days", "r")}{th("implied", "Priced, average", "r")}{th("actual", "Delivered", "r")}{th("ratio", "Delivered as a share of priced", "r")}{th("beyond", "Days larger than priced", "r")}</tr></thead><tbody data-draw="voldow"></tbody></table></div>
+<p class="ei-src ei-gap">Every day since the one-day index began in May 2022. “Delivered” is the close-to-close move in the same units as the priced one. A share below 100% means sellers of one-day options were paid more than the movement cost them; above 100%, buyers were. Monday’s priced move covers the weekend, which is why it looks expensive.</p>
+<div class="ei-grid ei-wide">
+{ocard("The front of the curve against one month", "One-day and nine-day volatility divided by the VIX", och("v_r1,v_r9", "Ratio to the VIX", dec=2, extra=' data-ref="1"'), "Below 1 is normal. A jump above 1 means the next session or the next week is priced as riskier than the month, usually ahead of a data release, a Fed decision or an election.", ["1 day", "9 days"])}
+{ocard("The two nearest weekly expiries", "Cboe’s near-term and next-term components of the nine-day index", och("v_near,v_next", "Implied volatility"), "These are the two expiries on either side of nine days. When the nearer one is higher, the risk is in the coming days and fades after.", ["Nearest weekly expiry", "The one after"])}
+</div>
+{VOLSRC}
+</section>
+<section class="ei-page" id="spxlong" data-long hidden>
+<p class="ei-q">What does a year of exposure cost, and how does that price behave?</p>
+<h2 class="ei-lead">Long-dated: about a year out</h2>
+<div data-draw="vollong" data-source="vol_long"></div>
+<h2 id="h-vlmoves">The Move Priced, 250 to 400 Days Out</h2>
+{MOVES("long")}
+<p class="ei-src ei-gap">* Beyond one year the last forward volatility (months 7 to 12) is carried on, because Cboe publishes no longer index.</p>
+<div class="ei-grid ei-wide">
+{ocard("Priced for the year against what the year delivered", "One-year implied volatility, and the S&amp;P 500’s actual volatility over the following 12 months, both dated at the start", och("v_1y,v_ahead", "Volatility"), "The gap is what a buyer of one-year options overpaid, or underpaid, for movement. The delivered line stops a year ago because the latest year is not over.", ["Priced for the year ahead", "What the year delivered"])}
+{ocard("One year above one month", "VIX1Y minus the VIX, in points", och("v_gap1y", "Gap", extra=' data-ref="0"'), "Wide and positive in calm markets, when near-term options are cheap. Below zero only in panics, and that is when long-dated options have been cheapest against short-dated ones.")}
+{ocard("Volatility priced for months 7 to 12", "Forward volatility between the six-month and one-year indexes", och("v_fwd", "Forward volatility"), "What the second half of the year costs once the first half is taken out. It is the steadiest number on the curve and the one a year-long position is really exposed to after six months.")}
+{ocard("One year and six months", "Cboe indexes", och("o_vix1y,o_vix6m", "Implied volatility"), "A one-year option becomes a six-month option. If the curve stays as it is, the gap between the lines is what that passage of time does to its implied volatility.", ["1 year", "6 months"])}
+</div>
+<h2 id="h-vlnext">Where One-Year Volatility Went Next</h2>
+<p class="ei-p">The change in one-year implied volatility over the following six months, by where it started in its own past five years. This is the mean reversion a long-dated position is exposed to through its vega.</p>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="vol_long_tests" data-row-key="id"><thead><tr>{th("state", "Starting level")}{th("days", "Days", "r")}{th("change", "Typical change, 6 months", "r")}{th("rose", "Times it rose", "r")}{th("worst", "Middle 80% of cases", "r")}{th("spx", "S&amp;P 500, typical", "r")}</tr></thead><tbody data-draw="vollongtests"></tbody></table></div>
+{VOLSRC}
+</section>
+<section class="ei-page" id="spxcurve" hidden>
+<p class="ei-q">How is the whole curve moving?</p>
+<h2 class="ei-lead">The curve over time</h2>
+<p class="ei-p">The orange line is implied volatility from one day to one year on the chosen day. The blue lines are the days before it, darkest most recent, so a rising curve shows as lines stacking upward. Drag the slider or press play; the dashed line is the latest day.</p>
+<div class="ei-card" data-draw="volcurve" data-source="history"></div>
+<h2 id="h-vheat">A Year at a Glance</h2>
+<p class="ei-p">One row for each horizon, one column for each trading day, each row shaded from its own low of the year (light) to its high (dark). Dark columns are days when implied volatility jumped; how far up the rows the dark reaches shows how far out the curve the fear went. Select a day to see its curve above.</p>
+<div class="ei-card"><div class="ei-chart" data-draw="volheat" data-source="history"></div></div>
+<h2 id="h-vten">Every Horizon</h2>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="vol_tenors" data-row-key="id"><thead><tr>{th("horizon", "Horizon")}{th("now", "Implied volatility", "r")}{th("day_change", "Day", "r")}{th("week_change", "Week", "r")}{th("month_change", "Month", "r")}{th("rank", "Higher than, past 5 yrs", "r")}{th("low_1y", "Range, past year", "r")}{th("move_pct", "Move priced", "r")}{th("move_pts", "Points", "r")}{th("forward", "Forward from the horizon before", "r")}</tr></thead><tbody data-draw="voltenors"></tbody></table></div>
+<p class="ei-src ei-gap">“Forward” is the volatility priced for the stretch between one horizon and the next. A forward well above its neighbors marks where an event is priced.</p>
+<h2 id="h-vx">VIX Futures</h2>
+<div data-draw="vxhead" data-source="vx_info"></div>
+<div class="ei-card">{legend(["Now", "A week ago", "A month ago"])}<div class="ei-chart ei-tall" data-draw="vxcurve" data-source="vx vx_info"></div></div>
+<div class="ei-scroll ei-gap"><table class="ei-t ei-all" data-source="vx" data-row-key="id"><thead><tr>{th("label", "Contract")}{th("expiry", "Expires")}{th("days", "Days", "r")}{th("settle", "Settlement", "r")}{th("day_change", "Day", "r")}{th("week_ago", "A week ago", "r")}{th("month_ago", "A month ago", "r")}{th("volume", "Volume", "r")}{th("open_interest", "Open interest", "r")}</tr></thead><tbody data-draw="vxrows"></tbody></table></div>
+{VOLSRC}
+</section>'''
+
 # ---- extra cards for the area pages
 Q = F["gdp_quarters"]; ql = lambda d: f"Q{(int(d[5:7])-1)//3+1} {d[:4]}"
 growth_extra = f'''<article class="ei-card" id="card-implied" data-embeddable><div class="ei-top"><h3>GDP from monthly data</h3></div><p class="ei-def">Growth implied by the business cycle index, against the official figure</p><div class="ei-big">{rk("gdp_implied", "%", 1)}</div>
@@ -536,7 +592,7 @@ wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual fig
 pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text() if "spx" in TABLES["tables"] else "")+((SRC/"realestate.js").read_text() if "realestate" in TABLES["tables"] else ""))
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text()+(SRC/"vol.js").read_text() if "spx" in TABLES["tables"] else "")+((SRC/"realestate.js").read_text() if "realestate" in TABLES["tables"] else ""))
 SETS = {n: n.replace("_", " ").capitalize() for n in TABLES["tables"]}
 loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
 js = loaders + "\n" + js
@@ -545,7 +601,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{stress_page}{method_page}{portfolio_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}
+{ov}{risk_page}{models_page}{stress_page}{method_page}{portfolio_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}{vol_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''

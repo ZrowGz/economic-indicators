@@ -51,6 +51,15 @@ INFO = dict(     # dataset: (title, description, link)
     realestate=("Real estate, summary", "The national housing market this month: temperature, prices, supply and payments.", "https://www.realtor.com/research/data/"),
     re_check=("What followed each temperature", "Price changes in the 12 months after each reading, in the 200 largest metro areas.", "https://www.realtor.com/research/data/"),
     re_states=("Real estate by state", "Each state’s market temperature, asking prices, supply, speed of sale and affordability.", "https://www.realtor.com/research/data/"),
+    vol_tenors=("Implied volatility by horizon", "The S&P 500 volatility index at each horizon from one day to one year, with changes, rank and the move priced.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vol_moves=("The move priced by days to expiry", "One standard deviation for 1 to 10 days and for 250 to 400 days.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vol_short=("Short-dated options, summary", "One-day and nine-day implied volatility and how the one-day price has compared with the next day’s move.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vol_days=("Priced against actual, day by day", "The one-day move priced each evening and the next day’s change, last 90 days.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vol_dow=("Priced against actual, by weekday", "Average priced and delivered one-day moves for each day of the week.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vol_long=("Long-dated options, summary", "One-year implied volatility, its gap to one month, and how it has compared with the following year.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vol_long_tests=("Where one-year volatility went next", "Change over six months by starting level.", "https://www.cboe.com/us/indices/indicesproducts/"),
+    vx=("VIX futures", "Each monthly contract: settlement, changes, volume and open interest.", "https://www.cboe.com/us/futures/market_statistics/historical_data/"),
+    vx_info=("VIX futures, summary", "The front two contracts against the VIX and the shape of the curve.", "https://www.cboe.com/us/futures/market_statistics/historical_data/"),
     stress=("Financial stress, summary", "How many of the six areas are calm, on watch or under stress.", None),
     stress_checks=("Financial stress checks", "Each check, its latest reading, its status and where Watch and Stress begin.", FRED))
 ids = dict(a.split("=", 1) for a in sys.argv[1:]); assert set(ids) == {"tables", "history"}, "need tables=<id> and history=<id>"

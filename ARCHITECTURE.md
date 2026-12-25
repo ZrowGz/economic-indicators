@@ -31,6 +31,7 @@ data sources ──▶ src/fetch.py ──▶ raw/ (not kept) ──▶ src/buil
 | Inflation by other methods (an estimate; the weights and the 0.28 are constants at the top of the file) | `src/methods.py` |
 | Real estate: listings by state, county and metro; state series; the map’s files | `src/realestate.py` |
 | S&P 500 options (optional section, switched in `data/sections.json`) | `src/spx.py` |
+| Options by horizon: short-dated, long-dated, the curve over time, VIX futures | `src/vol.py` (called by `spx.py`) |
 | Page text and layout | `src/build_page.py` |
 | Drawing: economy pages, company pages, trend pages | `src/page.js`, `src/corp.js`, `src/trends.js` |
 

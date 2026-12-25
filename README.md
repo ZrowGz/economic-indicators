@@ -11,7 +11,7 @@ A dashboard that answers four questions: how is the economy doing, how are its c
 - **The Risk Score Over Time:** every month since 1978, colored by level; select a month to see what each indicator added to the score then.
 - **Inflation by Other Methods:** today’s CPI with housing counted the pre-1983 way and the pre-1999 averaging formula (an estimate, with each step shown), the official alternatives side by side, and what each does to purchasing power.
 - **Real Estate:** a map of the housing market by state, county and metro area with a month-by-month slider, each area’s own figures below it, and national charts on prices, payments, building, credit and commercial property.
-- **Options (optional):** what S&P 500 options price from one day to one year, crash-protection cost, put/call ratios and open interest, each against its own past five years, with a test of what followed unusual readings. Switch it off by setting `spx_options` to `false` in `data/sections.json`.
+- **Options (optional):** what S&P 500 options price from one day to one year, crash-protection cost, put/call ratios and open interest, each against its own past five years, with a test of what followed unusual readings. Separate pages for short-dated trades (the move priced for 1 to 10 days, and whether the one-day price has been right) and long-dated ones (250 to 400 days, priced against delivered, where one-year volatility went next), the whole curve replayed day by day, and VIX futures. Switch it off by setting `spx_options` to `false` in `data/sections.json`.
 - **Flags:** anything that is turning, looks risky or doesn't add up, found by rule or by Claude and marked as such.
 - **Downturn risk:** 25 indicators weighted by how well each has warned of recessions, each opening to its own history.
 - **Recession models:** 12 simple rules in three stages (early warning, turning point, confirmation) with their records since 1967, false alarms included.
@@ -73,7 +73,7 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 | `src/stress.py`, `src/stress.js`, `data/treasury/auctions.csv` | The financial stress checks, the score-history chart, and saved Treasury auction results. |
 | `src/methods.py` | Inflation under earlier methods: the estimate and the official alternatives. |
 | `src/realestate.py`, `src/realestate.js`, `data/realestate/`, `vendor/us-albers.json` | The real estate section: downloads, the map’s data files (written to `out/re/` and copied to `site/re/`), the map and its detail. |
-| `src/spx.py`, `src/spx.js`, `data/options/putcall.csv`, `data/sections.json` | The optional S&P 500 options section: its code, its saved put/call history, and its on/off switch. |
+| `src/spx.py`, `src/spx.js`, `src/vol.py`, `src/vol.js`, `data/options/putcall.csv`, `data/sections.json` | The optional S&P 500 options section: its code, its saved put/call history, and its on/off switch. |
 | `data/notes/` | Written reads, notes, events and flags, each with its sources. |
 | `src/build_data.py` | The 43 indicators and their Calm, Watch and Stress cut-offs. Writes the two data files. |
 | `src/narrative.py` | The rules that choose the headlines and commentary. |

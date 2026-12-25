@@ -33,7 +33,7 @@ const when = (t, f) => { t = new Date(t); return f === 'Q' ? 'Q' + (Math.floor(t
 const put = (name, get) => dash.draw(name, (el) => { el.textContent = get(el.dataset) ?? '—'; });
 const row = (d) => find('latest', 'id', d.id);
 put('num', (d) => { const r = row(d); return r && fmt(r[d.f], r.unit, r.decimals); });
-put('cell', (d) => { const r = find(d.src, d.key, d.val); return r && (d.u === undefined ? r[d.f] : fmt(r[d.f], d.u, +d.dec)); });
+put('cell', (d) => { const [key, val] = d.where.split(/=(.*)/s), f = d.field, r = find(d.source, key, val); return r && (d.u === undefined ? r[f] : fmt(r[f], d.u, +(d.dec || 0))); });      // which table, row and column come from the same attributes that tell readers where a number is from
 put('txt', (d) => row(d)?.[d.f]);
 put('asof', (d) => { const r = row(d); return r && when(r.as_of, r.freq); });
 put('cnt', (d) => find('signals', 'group', d.g)?.[d.f]);

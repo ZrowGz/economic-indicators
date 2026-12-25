@@ -9,10 +9,11 @@ Sources, all published by Cboe for download: index histories (VIX family, SKEW, 
 market statistics (put/call ratios, volume, open interest). Option-by-option quotes are not used: Cboe blocks automated reading of those.
 """
 import bisect, csv, datetime as dt, io, json, math, os, pathlib, statistics as st, sys, time, urllib.request
+import vol
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent; RAW = ROOT / "raw"; PC = ROOT / "data/options/putcall.csv"; NEW = RAW / "putcall_new.csv"
 UA = {"User-Agent": "economic-indicators-dashboard/1.0"}; TODAY = dt.date.today()
-INDEXES = ["SPX", "VIX", "VIX1D", "VIX9D", "VIX3M", "VIX6M", "VIX1Y", "VVIX", "SKEW", "COR1M", "DSPX"]
+INDEXES = ["SPX", "VIX", "VIX1D", "VIX9D", "VIX3M", "VIX6M", "VIX1Y", "VVIX", "SKEW", "COR1M", "DSPX"]+vol.EXTRA
 TERM = [("VIX1D", "1 day", 1), ("VIX9D", "9 days", 9), ("VIX", "1 month", 30), ("VIX3M", "3 months", 93), ("VIX6M", "6 months", 183), ("VIX1Y", "1 year", 365)]
 COLS = ["date", "total", "index", "equity", "vix", "spx", "spx_call_vol", "spx_put_vol", "spx_call_oi", "spx_put_oi"]
 def on(): f = ROOT / "data/sections.json"; return bool(json.load(open(f)).get("spx_options")) if f.exists() else False
@@ -55,6 +56,8 @@ def fetch(save=False, budget=240):
     for s in INDEXES:
         try: t = grab(f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{s}_History.csv"); assert t[:4].upper() == "DATE"; (RAW / f"cboe_{s}.csv").write_text(t); ok += 1
         except Exception as e: print(f"::warning::Cboe {s} history could not be downloaded ({type(e).__name__})")
+    try: print(f"Cboe: {vol.vx_fetch(grab)} VIX futures histories")
+    except Exception as e: print(f"::warning::VIX futures histories could not be downloaded ({type(e).__name__})")
     days = ratios(); before = len(days)
     if not any(d < "2019" for d in days):
         try: days.update({d: v for d, v in old_ratios().items() if d not in days})
@@ -180,7 +183,9 @@ def build():
         if r["id"] != "inverted" and (worse or better or tail) and len(flags) < 2:
             flags.append(dict(kind="opportunity" if better and not tail else "risk", weight=5.9 if tail else 5.6, title=r["state"] if r["state"].startswith("Options") else "Options: "+r["state"][0].lower()+r["state"][1:], detail=f"True on {r['days']} days in {r['episodes']} spells since {r['since']}. Over the next month the S&P 500 typically changed {r['m1']:+.1f}%, against {r['m1_all']:+.1f}% after all days"
                 + (f", and the worst tenth of cases lost {abs(r['m1_worst']):.1f}% or more, against {abs(r['m1_worst_all']):.1f}%" if tail else "") + ". The difference is small against the spread of outcomes, so treat it as background, not a signal."))
-    return dict(spx=[info], spx_gauges=gauges, spx_term=term, spx_tests=tests), {k: x for k, x in hist.items() if x}, [dict(g, id=f"o{i}", page="spx", source="Rule", url=None) for i, g in enumerate(flags)]
+    try: vt, vh = vol.build(C, px, ranks); hist.update(vh)
+    except Exception as e: vt = {}; print(f"::warning::The short- and long-dated options pages failed and are left out ({type(e).__name__}: {e})")
+    return dict(spx=[info], spx_gauges=gauges, spx_term=term, spx_tests=tests, **vt), {k: x for k, x in hist.items() if x}, [dict(g, id=f"o{i}", page="spx", source="Rule", url=None) for i, g in enumerate(flags)]
 
 if __name__ == "__main__":
     if on(): fetch("--save" in sys.argv or bool(os.environ.get("GITHUB_ACTIONS")))
