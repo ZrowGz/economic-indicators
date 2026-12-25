@@ -46,7 +46,7 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 - **Company filings:** annual, quarterly and current reports that use a theme's phrase, counted by month with the SEC's full-text search. Businesses writing about something is slower than chatter, and harder to fake.
 - **Public attention:** Wikipedia page views and news coverage, scored from 0 to 100 against the theme's own past three years. Posts on X are added when a key is set (below).
 - **Heat:** fund registrations and IPO documents that use the phrase. Products get launched when buyers are keen, which tends to be late.
-- **Stage:** Early means filings are up at least 25% on a year ago while attention is under 60. Crowded means attention is 85 or more. Fading means attention has dropped 30 points from a peak of 80 or more. `src/trends.py` has the exact rules, and `tests/test_trends.py` checks that no reading uses later data.
+- **Stage:** Early means filings are up at least 25% on a year ago while attention is under 60 and hasn't been above 70 in two years. Crowded means attention is 85 or more. Fading means attention has dropped 30 points from a peak of 80 or more. `src/trends.py` has the exact rules, and `tests/test_trends.py` checks that no reading uses later data.
 - **Limits:** a phrase is a rough net, a theme nobody ends up caring about looks "early" too, and the past-theme test is a handful of famous cases. Claude's view of each theme is a separate judgment and is labeled as such.
 - **The list changes:** Claude adds and retires themes in `data/notes/themes.json`, following [UPDATE.md](UPDATE.md).
 

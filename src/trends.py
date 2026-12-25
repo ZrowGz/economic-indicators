@@ -15,7 +15,7 @@ import concurrent.futures as cf, datetime as dt, hashlib, json, os, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = ROOT / "data/trends/series.json"; THEMES = ROOT / "data/notes/themes.json"
 UA = {"User-Agent": "economic-indicators-dashboard/1.0"}; TODAY = dt.date.today()
 FORMS = dict(filings="10-K,10-Q,8-K", funds="N-1A,485APOS", ipos="S-1,F-1")
-SIC = {"6770": "Blank-check companies (SPACs)", "2834": "Drugmakers", "2836": "Biotech", "8731": "Research labs", "7372": "Software", "7374": "Data and computing services", "7370": "Computer services", "7371": "Computer services", "7373": "Computer systems", "3841": "Medical devices", "3845": "Medical devices",
+SIC = {"2810": "Chemicals", "1700": "Construction", "8742": "Consulting", "7311": "Advertising", "4220": "Warehousing", "7380": "Business services", "5500": "Car dealers", "2090": "Food", "3714": "Car parts", "6770": "Blank-check companies (SPACs)", "2834": "Drugmakers", "2836": "Biotech", "8731": "Research labs", "7372": "Software", "7374": "Data and computing services", "7370": "Computer services", "7371": "Computer services", "7373": "Computer systems", "3841": "Medical devices", "3845": "Medical devices",
        "6221": "Commodity and crypto brokers", "6199": "Finance and crypto services", "6211": "Brokers", "4899": "Communications", "8200": "Education", "3760": "Space and missiles", "3812": "Defense electronics", "3674": "Chips", "3559": "Chip and factory equipment", "1040": "Gold mining", "1000": "Metal mining",
        "1090": "Uranium and other metals", "1094": "Uranium mining", "1311": "Oil and gas producers", "4911": "Electric power", "4931": "Electric power", "6798": "Real estate trusts", "6500": "Real estate", "3711": "Carmakers", "3690": "Batteries and electrical gear", "3621": "Motors and generators", "5990": "Retail", "7389": "Business services",
        "6022": "Banks", "6021": "Banks", "2860": "Chemicals", "3663": "Communications equipment", "4400": "Shipping", "4412": "Shipping", "3569": "Robots and machinery", "3721": "Aircraft", "3728": "Aircraft parts", "8000": "Health services", "8090": "Health services", "5812": "Restaurants", "2000": "Food", "2080": "Drinks", "6189": "Asset-backed securities",
@@ -163,7 +163,7 @@ def fetch(only=None):
     for t in T:                                                        # keep a dated record of each reading, so calls made in real time can be checked later
         S = C["series"].get(t["id"])
         if t["status"] != "active" or not S: continue
-        now = path(S, back(14), back(1), C.get("wiki_total"))[-1]; L = C.setdefault("log", {}).setdefault(t["id"], []); row = [TODAY.isoformat(), now["stage"], now["crowd"], now["filings_yoy"]]
+        now = path(S, back(27), back(1), C.get("wiki_total"))[-1]; L = C.setdefault("log", {}).setdefault(t["id"], []); row = [TODAY.isoformat(), now["stage"], now["crowd"], now["filings_yoy"]]
         if not L or L[-1][1:] != row[1:]: L.append(row)
     C["updated"] = TODAY.isoformat(); save(C)
 
@@ -194,38 +194,37 @@ def read(S, m, total=None):
     r = dict(crowd=round(avg(crowd)) if crowd else None, filings=roll(f, m, 3), filings_yoy=yoy(f, m), filings_rank=rank(f, m, 12, 60) if len(f) > 30 else None, heat=roll(heat, m, 6), heat_yoy=yoy(heat, m, 6), wiki_yoy=yoy(S.get("wiki", {}), m), wiki_rank=loud(S["wiki"], m) if S.get("wiki") else None,
              news_rank=loud(S["news"], m) if S.get("news") else None, x_rank=loud(S["x"], m) if S.get("x") else None)
     return r
-def stage(now, peak):
-    """now: this month's reading. peak: the highest crowd score in the twelve months before."""
+def stage(now, peak, peak2=None):
+    """now: this month's reading. peak: the highest crowd score in the twelve months before. peak2: the highest in the two years before.
+    Filings lag attention, so a theme that was loud a year ago and still shows rising filings is past its moment, not early: early needs a theme that has never been loud."""
     c, fy = now["crowd"], now["filings_yoy"]
     if c is None: return "Building" if fy is not None and fy >= 25 else "Quiet"                    # no attention measure yet: filings alone can't tell early from crowded
     if peak is not None and peak >= 80 and c <= peak-30: return "Fading"
     if c >= 85: return "Crowded"
-    if fy is not None and fy >= 25 and c < 60: return "Early"
+    if fy is not None and fy >= 25 and c < 60 and (peak2 is None or peak2 < 70): return "Early"
     if (fy is not None and fy >= 10 and c >= 60) or c >= 70: return "Building"
     return "Quiet"
 def path(S, first, last, total=None):
     """The reading and stage for every month from first to last, each made without later data."""
     out = []; crowds = []
     for m in months(first, dt.date(int(last[:4]), int(last[5:]), 1)):
-        r = read(S, m, total); r["month"] = m; r["stage"] = stage(r, max((c for c in crowds[-12:] if c is not None), default=None)); crowds.append(r["crowd"]); out.append(r)
+        r = read(S, m, total); r["month"] = m; r["stage"] = stage(r, max((c for c in crowds[-12:] if c is not None), default=None), max((c for c in crowds[-24:] if c is not None), default=None)); crowds.append(r["crowd"]); out.append(r)
     return out
 
 def build(industries, latest, peaks=None):
     """Tables and chart lines for the page. industries and latest come from the rest of the build and give each theme's price."""
     C = load(); T = themes(); m = back(1); rows, hist, past = [], {}, []; ind = {r["name"]: r for r in industries}; ser = {r["id"]: r for r in latest}
     for t in T:
-        S = C["series"].get(t["id"], {}); p = path(S, back(14) if t["status"] != "past" else "2018-01", m, C.get("wiki_total")) if S else []
-        W = C.get("wiki_total") or {}
+        W = C.get("wiki_total") or {}; S = C["series"].get(t["id"], {}); p = path(S, back(27), m, C.get("wiki_total")) if S and t["status"] != "past" else []
         if S.get("wiki") and W: hist[f"t_{t['id']}_wiki"] = [(q+"-01", round(1e6*v/W[q], 2)) for q, v in sorted(S["wiki"].items()) if q <= m and W.get(q)]
         for k in ("filings", "funds", "ipos", "news"):
             if S.get(k): hist[f"t_{t['id']}_{k}"] = [(q+"-01", v) for q, v in sorted(S[k].items()) if q <= m]
         if S.get("x"): hist[f"t_{t['id']}_x"] = sorted(S["x"].items())
-        if t["status"] == "past":
-            if not p: continue
-            first = lambda st: next((r["month"] for r in p if r["stage"] == st), None); top = max((r for r in p if r["crowd"] is not None), key=lambda r: r["crowd"], default=None)
-            fpk = max(S.get("filings", {"": 0}).items(), key=lambda kv: kv[1])[0] if S.get("filings") else None; hk = S.get("ipos", {})                      # fund filings are left out here: over ten years their boilerplate grows and swamps the signal
-            past.append(dict(id=t["id"], name=t["name"], early=first("Early"), building=first("Building"), crowded=first("Crowded"), fading=next((r["month"] for r in p if r["stage"] == "Fading" and (not first("Crowded") or r["month"] > first("Crowded"))), None), filings_peak=fpk, launches_peak=max(hk.items(), key=lambda kv: kv[1])[0] if hk else None,
-                             price_peak=(peaks or {}).get(t["id"], {}).get("peak"), what=(peaks or {}).get(t["id"], {}).get("what"), url=(peaks or {}).get(t["id"], {}).get("url"), has_crowd=top is not None)); continue
+        if t["status"] == "past":                                    # for a finished theme, the plain order in which things peaked
+            if not S: continue
+            sm = lambda x, n=3, f=sum: {q: v for q in x if (v := roll(x, q, n, f)) is not None}; top = lambda x: max(x.items(), key=lambda kv: kv[1])[0] if x else None
+            share = {q: v/W[q] for q, v in S.get("wiki", {}).items() if W.get(q)}; pk = (peaks or {}).get(t["id"], {})
+            past.append(dict(id=t["id"], name=t["name"], attention_peak=top(sm(share, 3, avg)), ipo_peak=top(sm(S.get("ipos", {}))), filings_peak=top(sm(S.get("filings", {}))), price_peak=pk.get("peak"), what=pk.get("what"), url=pk.get("url"))); continue
         now = p[-1] if p else dict(read({}, m), stage=None); before = p[-2]["stage"] if len(p) > 1 else None; ago = p[-4]["crowd"] if len(p) > 3 else None
         px = t.get("proxy") or {}; q = ind.get(px.get("industry")) or {}; s = ser.get(px.get("series")) or {}
         price = dict(price_name=px.get("industry") and px["industry"]+" shares", price_3m=q.get("m3"), price_12m=q.get("m12"), price_off_high=q.get("off_high")) if q else dict(price_name=s.get("indicator"), price_3m=None, price_12m=round(100*(s["latest"]/s["year_ago"]-1), 1) if s.get("year_ago") and s.get("unit") != "%" else None, price_off_high=None)
