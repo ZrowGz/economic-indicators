@@ -17,8 +17,9 @@ body('themes', 'themes', (rows) => [...rows].sort(byView).map((r) => {
 const STAGE_ORDER = ['Early', 'Building', 'Crowded', 'Fading', 'Quiet'];
 
 // The map: how loud against how much companies say about it
+redraw.push('thememap', 'themecards');
 dash.draw('thememap', (el) => {
-  const all = ready(el, 'themes'); if (!all) return; el.replaceChildren(); const rows = all.filter((r) => r.crowd !== null && r.filings_yoy !== null);
+  if (el.closest('[hidden]')) return; const all = ready(el, 'themes'); if (!all) return; el.replaceChildren(); const rows = all.filter((r) => r.crowd !== null && r.filings_yoy !== null);
   if (rows.length < 3) { el.append(h('p', 'ei-hint', 'This map needs the attention measures. They arrive with the first automatic download.')); return; }
   const W = Math.max(280, el.clientWidth), H = Math.min(520, Math.max(360, W * .55)), m = {t: 14, r: 14, b: 34, l: 64}, yv = (r) => Math.max(-60, Math.min(200, r.filings_yoy));
   const x = d3.scaleLinear([0, 100], [m.l, W - m.r]), y = d3.scaleLinear([-75, 235], [H - m.b, m.t]);
@@ -65,7 +66,7 @@ const themeCard = (r) => {
   return c;
 };
 dash.draw('themecards', (el) => {
-  const all = ready(el, 'themes'); if (!all) return; if (!themeSeen.v) { themeSeen.v = true; all.filter((r) => r.pick).forEach((r) => themeOpen.add(r.id)); }
+  if (el.closest('[hidden]')) return; const all = ready(el, 'themes'); if (!all) return; if (!themeSeen.v) { themeSeen.v = true; all.filter((r) => r.pick).forEach((r) => themeOpen.add(r.id)); }
   const rows = all.filter((r) => themePick.now === 'All' || viewOf(r) === themePick.now).sort((a, b) => byView(a, b) || a.name.localeCompare(b.name));
   later2.length = 0; el.replaceChildren(...(rows.length ? rows.map(themeCard) : [h('p', 'ei-hint', 'No theme is at this stage right now.')])); later2.forEach((f) => f()); later2.length = 0;
   $('[data-stage]').forEach((b) => { const n = b.dataset.stage === 'All' ? all.length : all.filter((r) => viewOf(r) === b.dataset.stage).length; b.textContent = `${b.dataset.stage} ${n}`; });

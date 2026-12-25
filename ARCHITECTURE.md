@@ -27,6 +27,7 @@ data sources ──▶ src/fetch.py ──▶ raw/ (not kept) ──▶ src/buil
 | Sectors, industries, cycle stages, options, forecasts, rule-based flags | `src/corp.py` |
 | Turning SEC filings into quarterly figures | `src/company.py` |
 | Themes: fetching measures, stage rules, IPO pipeline | `src/trends.py` |
+| S&P 500 options (optional section, switched in `data/sections.json`) | `src/spx.py` |
 | Page text and layout | `src/build_page.py` |
 | Drawing: economy pages, company pages, trend pages | `src/page.js`, `src/corp.js`, `src/trends.js` |
 
@@ -60,6 +61,7 @@ The same page is published as a Claude artifact made from the Dashboard type. It
 ## Sources that work, and ones that don't
 
 - **Work without a key:** FRED's CSV endpoint (plain `urllib` user agent; made-up browser agents get dropped), the Philadelphia Fed's survey files, the World Bank, SEC `data.sec.gov` (company facts and submissions) and SEC full-text search at `efts.sec.gov/LATEST/search-index`, ClinicalTrials.gov, Wikimedia page views, GDELT.
+- **Cboe:** index history files (`cdn.cboe.com/api/global/us_indices/daily_prices/<SYMBOL>_History.csv`, which redirect) and daily market statistics (`cdn.cboe.com/data/us/options/market_statistics/daily/<date>_daily_options`) download fine with a plain user agent.
 - **Blocked for automated use; don't disguise requests to get around it:** Cboe's delayed quotes, Nasdaq's API, and SEC filing documents under `www.sec.gov/Archives` unless the user agent declares a contact address (needs the owner's say-so).
 - So there are no single-stock prices, valuations or option chains here. Industry prices are Nasdaq US Benchmark indexes on FRED; option-implied moves are the Cboe volatility indexes on FRED.
 - SEC full-text search is slow (about a second a request) and limited to 10 requests a second. `trends.py` keeps every month it has fetched and saves as it goes.

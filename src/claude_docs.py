@@ -41,11 +41,17 @@ INFO = dict(     # dataset: (title, description, link)
     themes=("Themes", "Each theme’s stage, attention, filings and Claude’s notes.", "https://efts.sec.gov/LATEST/search-index"),
     past_themes=("Past themes", "Earlier themes run through the same rules.", None),
     ipo_industries=("IPO filings by industry", "S-1 and F-1 documents in the last 90 days against a year earlier.", "https://www.sec.gov/edgar/search/"),
-    ipo_filers=("New IPO filers", "First filings by companies that aren’t listed yet.", "https://www.sec.gov/edgar/search/"))
+    ipo_filers=("New IPO filers", "First filings by companies that aren’t listed yet.", "https://www.sec.gov/edgar/search/"),
+    spx=("S&P 500 options, summary", "What index options price now, in a few numbers.", "https://www.cboe.com/tradable_products/vix/vix_historical_data/"),
+    spx_gauges=("S&P 500 options gauges", "Each measure against its own past five years.", "https://www.cboe.com/us/options/market_statistics/daily/"),
+    spx_term=("Implied volatility by horizon", "From one day to one year, now and earlier.", "https://www.cboe.com/tradable_products/vix/vix_historical_data/"),
+    spx_tests=("What followed unusual option readings", "The S&P 500 after each state, against all days.", None))
 ids = dict(a.split("=", 1) for a in sys.argv[1:]); assert set(ids) == {"tables", "history"}, "need tables=<id> and history=<id>"
 now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"); plan = []
 def put(path, name, data): f = TO / name; f.write_text(json.dumps(data, ensure_ascii=False)); plan.append(dict(path=path, file_path=str(f)))
+have = set(json.load(open(OUT / "tables.json"))["tables"]) | {"history"}
 for n, (title, desc, link) in INFO.items():
+    if n not in have: continue                                        # an optional section that is switched off
     f = "history" if n == "history" else "tables"
     d = dict(title=title, description=desc, source=dict(kind="file", url=f"/_blob/{ids[f]}", name=f"{f}.json", format="json"), updated=dict(at=now, by="Claude"), schedule="Weekday mornings and evenings, by a scheduled task", staleAfterHours=120)
     put(f"datasets/{n}", f"{n}.json", d | (dict(link=link) if link else {}))

@@ -85,7 +85,7 @@ body('record', 'stage_record', (rows) => rows.map((r) => tr(r.id, [[r.stage], [r
 
 // Every industry on one clock face: the angle is where it is in its price cycle, and the distance from the middle is how strong the move is
 dash.draw('wheel', (el) => {
-  const inds = ready(el, 'industries'), secs = dash.data('sectors').data; if (!inds) return; el.replaceChildren();
+  if (el.closest('[hidden]')) return; const inds = ready(el, 'industries'), secs = dash.data('sectors').data; if (!inds) return; el.replaceChildren();
   const W = Math.max(280, el.clientWidth), size = Math.min(W, 540), H = size, R = size / 2 - (W < 420 ? 58 : 40), cx = W / 2, cy = H / 2, at = (r) => { const [x, y] = polar(R * (.22 + .72 * (r.pull ?? .5)), r.phase); return [cx + x, cy + y]; };
   const pts = [...inds.filter((r) => r.own_index && r.phase !== null).map((r) => ({...r, big: false, page: 's-' + r.sector})), ...secs.filter((r) => r.phase !== null).map((r) => ({...r, big: true, page: 's-' + r.id}))];
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Sectors and industries on a clock of the share-price cycle. ' + pts.filter((p) => p.big).map((p) => `${p.name}: ${p.stage}`).join('. '));
@@ -106,7 +106,7 @@ dash.draw('wheel', (el) => {
 // Which sectors are gaining on the market, and which are losing ground
 const rot = {pick: null};
 dash.draw('rotation', (el) => {
-  const rows = ready(el, 'rotation'); if (!rows) return; el.replaceChildren();
+  if (el.closest('[hidden]')) return; const rows = ready(el, 'rotation'); if (!rows) return; el.replaceChildren();
   const W = Math.max(280, el.clientWidth), H = Math.min(520, Math.max(340, W * .55)), m = {t: 12, r: 12, b: 30, l: 40}, by = d3.groups(rows, (r) => r.id), max = (k) => d3.max(rows, (r) => Math.abs(r[k])) * 1.12;
   const x = d3.scaleLinear([-max('strength'), max('strength')], [m.l, W - m.r]), y = d3.scaleLinear([-max('momentum'), max('momentum')], [H - m.b, m.t]);
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Sectors by strength against the market and whether that strength is growing. ' + by.map(([, d]) => d.at(-1)).map((d) => `${d.name}: ${d.strength > 0 ? 'ahead' : 'behind'}, ${d.momentum > 0 ? 'gaining' : 'fading'}`).join('. '));
@@ -171,8 +171,9 @@ dash.draw('sectorhead', (el) => {
     strip([['Shares', withDial(dial(s.phase, s.phase_before, 46, s.stage), pill(s.stage, stageTone))], ['Business', pill(s.business, bizTone)], ['3 months', pct(s.m3)], ['12 months', pct(s.m12)], ['Sales growth', pct(s.growth)], ['Margin vs own past', s.margin_rank === null ? '—' : withDial(meter(s.margin_rank, marginZones, 54, 'Margin against its own past'), s.margin_rank + ' / 100')]], 'hero'),
     n ? h('div', 'ei-read', h('p', 'ei-cap ei-by', 'Claude’s read · ' + written(n.written)), h('p', '', n.read)) : null);
 });
+redraw.push('rotation', 'wheel', 'sector');
 dash.draw('sector', (el) => {
-  const id = el.dataset.key, s = find('sectors', 'id', id), n = find('notes', 'id', id), inds = ready(el, 'industries'), cos = dash.data('companies').data; if (!s || !inds) return;
+  if (el.closest('[hidden]')) return; const id = el.dataset.key, s = find('sectors', 'id', id), n = find('notes', 'id', id), inds = ready(el, 'industries'), cos = dash.data('companies').data; if (!s || !inds) return;
   later2.length = 0; const secs = J(n?.sources);
   el.replaceChildren(
     ...(n ? [h('h2', '', 'What the businesses have been doing'), h('p', 'ei-p', n.doing), h('div', 'ei-winds', h('section', 'ei-tail', h('h3', '', 'Helping'), list(n.tailwinds)), h('section', 'ei-head', h('h3', '', 'Hurting'), list(n.headwinds))), h('h2', '', 'What to watch'), list(n.watch)] : []),

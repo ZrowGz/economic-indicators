@@ -144,8 +144,9 @@ def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" dat
 
 SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models")]+[(g[0], g[1]) for g in G]),
        ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
-       ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]), ("portfolio", "What to do", [])]
-first = {"economy": "risk", "companies-all": "companies", "trends-all": "trends"}
+       ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]),
+       *([("spx-all", "Options", [("spx", "At a glance"), ("spxmore", "Skew and put/call"), ("spxtests", "What followed")])] if "spx" in TABLES["tables"] else []), ("portfolio", "What to do", [])]
+first = {"economy": "risk", "companies-all": "companies", "trends-all": "trends", "spx-all": "spx"}
 tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="false">{b}</button>'
 nav = '<div class="ei-tabs ei-main">'+"".join(f'<button type="button" class="ei-tab" data-section="{i}" data-go="{first.get(i, i)}" aria-pressed="{"true" if i == "overview" else "false"}">{n}</button>' for i, n, _ in SEC)+"</div>"
 nav += "".join(f'<div class="ei-tabs ei-sub-tabs" data-of="{i}" hidden>{"".join(tab(a, b) for a, b in ps)}</div>' for i, _, ps in SEC if ps)
@@ -366,6 +367,43 @@ trend_pages = f'''<section class="ei-page" id="trends" hidden>
 <p class="ei-src ei-gap">Peaks are the highest three-month stretch since 2016. Attention is the theme’s share of all Wikipedia page views. From here on, every theme’s stage is saved as it changes, so this page can later show how the readings made in real time turned out.</p>
 </section>'''
 
+# ---- S&P 500 options (optional: present only when the build made its tables)
+def och(series, name, unit="", dec=1, extra=""): return f'<div class="ei-chart" data-draw="chart" data-id="{series.split(",")[0]}" data-s="{series}" data-name="{name}" data-unit="{unit}" data-dec="{dec}" data-freq="D"{extra} data-source="history"></div>'
+def ocard(title, sub, chart, note, lg=None): return f'<article class="ei-card"><div class="ei-top"><h3>{title}</h3></div><p class="ei-def">{sub}</p>{legend(lg) if lg else ""}{chart}<p class="ei-gap">{note}</p></article>'
+spx_pages = "" if "spx" not in TABLES["tables"] else f'''<section class="ei-page" id="spx" hidden>
+<div data-draw="spxhead" data-source="spx spx_gauges"></div>
+<h2 id="h-oterm">The price of protection, from one day to one year</h2>
+<p class="ei-p">Each point is the yearly swing in the S&P 500 that options of that length are pricing. The line normally slopes up, because the far future is less certain. When the near end rises above the far end, traders fear the coming days more than the coming year.</p>
+<div class="ei-card">{legend(["Now", "A week ago", "A month ago", "A year ago"])}<div class="ei-chart ei-tall" data-draw="spxterm" data-source="spx_term"></div></div>
+<h2 id="h-ogauges">Eight gauges</h2>
+<p class="ei-p">Each needle shows where today’s reading sits in its own past five years: far left is the lowest, far right the highest. The ends are marked because extremes are what matter. Whether an extreme has meant anything is tested on the What followed page.</p>
+<div class="ei-grid ei-wide" data-draw="spxgauges" data-source="spx_gauges history"></div>
+</section>
+<section class="ei-page" id="spxmore" hidden>
+<h2 class="ei-lead">Skew, put/call and the calm underneath</h2>
+<p class="ei-p">These show how traders are positioned, not just how much movement they expect. <span data-draw="spxoi" data-source="spx"></span></p>
+<div class="ei-grid ei-wide">
+{ocard("Implied volatility at four horizons", "Cboe indexes for 9 days, 1 month, 3 months and 1 year", och("o_vix9d,o_vix,o_vix3m,o_vix1y", "Implied volatility"), "When the lines cross, with short above long, the market is under stress. When they fan out with short at the bottom, it expects calm now and trouble later.", ["9 days", "1 month", "3 months", "1 year"])}
+{ocard("What options price against what happened", "The VIX, and the S&P 500’s actual swings over the past month, annualized", och("o_vix,o_rv", "Volatility"), "Options usually price more movement than arrives; the gap is what sellers of protection earn. When actual movement runs above the VIX, the market is betting on calm returning.", ["Priced by options (VIX)", "Actual, last month"])}
+{ocard("Tail risk: the SKEW index", "100 means far-below-market puts cost no more than other options", och("o_skew", "SKEW", dec=0), "A high reading means big holders are paying up for crash protection. It tends to be high when markets are calm and near highs, so it is a poor timing tool on its own.")}
+{ocard("S&P 500 put/call ratio", "Puts traded for each call in index options: each day and the 10-day average", och("o_pcraw,o_pcspx", "Put/call ratio", dec=2), "Index options are mostly a hedging tool for institutions, so a high ratio means more hedging, not necessarily more fear.", ["Each day", "10-day average"])}
+{ocard("Stock put/call ratio", "Puts for each call in options on single stocks, 10-day average", och("o_pcequity", "Put/call ratio", dec=2), "This is the public’s side of the market. Very low readings mean heavy call buying, which has gone with optimism; very high ones with caution.")}
+{ocard("Open puts for each open call", "S&P 500 index options, all contracts still open", och("o_oi", "Open interest ratio", dec=2), "Volume shows today’s trading; open interest shows the positions people are still holding.")}
+{ocard("Volatility of volatility", "The VVIX: expected movement in the VIX itself", och("o_vvix", "VVIX", dec=0), "It rises when traders buy options on the VIX to guard against a sudden jump in fear.")}
+{ocard("How much stocks are expected to move together", "Cboe’s one-month implied correlation index", och("o_corr", "Implied correlation", dec=0), "When this is low, single stocks can swing a lot while the index looks calm. A jump means one worry has taken over the whole market.")}
+</div>
+<h2 id="h-omissing">What isn’t here</h2>
+<p class="ei-p">Skew for each expiry, open interest by strike, same-day (0DTE) volume and dealer positioning all need option-by-option quotes. Cboe blocks automated reading of its free delayed quotes, so those need a paid data feed. The SKEW index above covers one-month options only.</p>
+</section>
+<section class="ei-page" id="spxtests" hidden>
+<h2 class="ei-lead">What followed unusual readings</h2>
+<p class="ei-p">For each state, this is what the S&P 500 did over the next month and the next three months, against what it did after all days in the same years. A state counted only when it could be seen on the day: “very high” means in the top tenth of the five years before. States that are true today are listed first.</p>
+<div class="ei-scroll"><table class="ei-t ei-all" data-source="spx_tests" data-row-key="id"><thead><tr>{th("state", "State")}{th("days", "How often", "r")}{th("since", "Since", "r")}{th("m1", "Next month, typical", "r")}{th("m1_up", "Months that rose", "r")}{th("m1_worst", "Worst tenth", "r")}{th("m3", "Next 3 months, typical", "r")}</tr></thead><tbody data-draw="spxtests"></tbody></table></div>
+<p class="ei-src ei-gap">“Typical” is the middle result. “Worst tenth” is the one-month change that a tenth of cases fell short of. Days in the same spell overlap, so the number of spells is the fairer count of independent cases. The S&P 500 rose in most months over these years, which is why most rows are positive.</p>
+<h2 id="h-oread">How to read it</h2>
+<p class="ei-p">Fear has paid: after near-term stress or a very high VIX, the next month and quarter were better than usual, though the bad cases were also worse. Calm has paid less: the quietest readings were followed by smaller gains. None of these is a signal by itself, and the differences are small against the spread of outcomes.</p>
+</section>'''
+
 # ---- extra cards for the area pages
 Q = F["gdp_quarters"]; ql = lambda d: f"Q{(int(d[5:7])-1)//3+1} {d[:4]}"
 growth_extra = f'''<article class="ei-card" id="card-implied" data-embeddable><div class="ei-top"><h3>GDP from monthly data</h3></div><p class="ei-def">Growth implied by the business cycle index, against the official figure</p><div class="ei-big">{rk("gdp_implied", "%", 1)}</div>
@@ -390,7 +428,7 @@ wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual fig
 pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"trends.js").read_text())
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text() if "spx" in TABLES["tables"] else ""))
 SETS = {n: n.replace("_", " ").capitalize() for n in TABLES["tables"]}
 loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
 js = loaders + "\n" + js
@@ -399,7 +437,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{portfolio_page}{pages}{company_pages}{trend_pages}
+{ov}{risk_page}{models_page}{portfolio_page}{pages}{company_pages}{trend_pages}{spx_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''

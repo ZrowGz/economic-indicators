@@ -264,6 +264,7 @@ $('.ei-color').forEach((b) => b.addEventListener('click', () => {
   $('.ei-color').forEach((q) => { if (q.dataset.scope === s) q.setAttribute('aria-pressed', q.dataset.color === pickd[s]); }); dash.draw('drivers');
 }));
 $('[data-mix]').forEach((b) => b.addEventListener('click', () => { mix = b.dataset.mix; $('[data-mix]').forEach((c) => c.setAttribute('aria-pressed', c === b)); dash.draw('rulebook'); }));
+const redraw = ['chart'];      // every drawing that depends on width or on the chart period: redone when a page is shown
 // @@CORP@@
 $('.ei-sw[data-i]').forEach((s) => { s.style.background = dash.colors[+s.dataset.i]; });
 
@@ -276,11 +277,11 @@ const show = (id, jump) => {
   const sub = [...$('.ei-sub-tabs')].find((t) => [...t.children].some((b) => b.dataset.go === id)), sec = sub?.dataset.of || id;
   $('.ei-sub-tabs').forEach((t) => { t.hidden = t !== sub; });
   $('.ei-tab').forEach((b) => b.setAttribute('aria-pressed', b.dataset.section ? b.dataset.section === sec : b.dataset.go === id));
-  ranges(); dash.draw('chart');
+  ranges(); redraw.forEach((n) => dash.draw(n));
   if (jump) { dash.setLink(id); document.querySelector('.ei')?.scrollIntoView({block: 'start'}); }
 };
 $('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go, true)));
-$('[data-y]').forEach((b) => b.addEventListener('click', () => { years[current()?.hasAttribute('data-long') ? 'long' : 'area'] = +b.dataset.y; ranges(); dash.draw('chart'); dash.draw('drivers'); }));
+$('[data-y]').forEach((b) => b.addEventListener('click', () => { years[current()?.hasAttribute('data-long') ? 'long' : 'area'] = +b.dataset.y; ranges(); redraw.forEach((n) => dash.draw(n)); dash.draw('drivers'); }));
 if (location.hash) show(location.hash.slice(1));
 let open = null;
 window.addEventListener('beforeprint', () => { open ??= [...$('.ei-page')].find((p) => !p.hidden)?.id; $('.ei-page').forEach((p) => { p.hidden = false; }); });
