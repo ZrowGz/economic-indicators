@@ -52,3 +52,9 @@ A copy of the economy and company sections for the rest of the world, as its own
 - **Jobs and people by area.** Metro employment and county population and migration.
 - **Street level.** Selecting a county or metro links out to OpenStreetMap today. An embedded street map (MapLibre with OpenFreeMap tiles, which need no key) is possible on the website.
 - **Not free:** foreclosure filings, metro commercial vacancy and prices, and homeowners’ insurance premiums by area.
+
+## Inflation by other methods: next steps
+
+- **The BLS back-cast itself.** The research series that recalculates history with current methods (R-CPI-U-RS, 1977 to 2025) is published only as a spreadsheet on bls.gov. Charting it beside the CPI as published would show the official size of the method changes year by year.
+- **Before 1992.** The housing estimate starts when FHFA’s monthly purchase-only index does. FHFA’s quarterly index reaches 1975 and would carry it back through the 1980s.
+- **Interest on other debt.** The academic rebuild this page cites also counts car-loan and credit-card interest, which the pre-1983 index included.

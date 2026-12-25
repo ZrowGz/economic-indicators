@@ -1,6 +1,6 @@
 """Turns the downloads in raw/ into out/tables.json and out/history.json, which the page reads, and out/facts.json for the commentary."""
 import csv, json, re, bisect, datetime as dt
-import risk, corp, trends, spx, stress as plumbing, realestate
+import risk, corp, trends, spx, stress as plumbing, realestate, methods
 from series import ROOT, R, O, TODAY, load, mi, iso, NOW
 O.mkdir(exist_ok=True)
 MAX_AGE = dict(D=14, W=21, M=165, Q=270)   # days since the reading's own date before it is flagged as late
@@ -271,6 +271,9 @@ if TN.get("read"): brief.append(dict(id="trends", written=TN["written"], headlin
 for g in TN.get("flags", []): flags.append(dict(id=f"n-tr-{len(flags)}", kind=g["kind"], page="trends", weight=g.get("weight", 7), title=g["title"], detail=g["detail"], source="Claude", url=link(tsrc, g.get("src"))))
 # Six checks on the financial system
 stables, shist, sflags = plumbing.build(load, latest); [push(k, x) for k, x in shist.items()]; flags += sflags
+# Inflation measured other ways
+try: mtables, mhist2 = methods.build(load); [push(k, x) for k, x in mhist2.items()]
+except Exception as e: mtables = {}; print(f"::warning::The inflation methods page failed and is left out ({type(e).__name__}: {e})")
 # Real estate: tables for the page, and the map's own files under out/re/
 try: rtables = realestate.build(push)
 except Exception as e: rtables = {}; print(f"::warning::The real estate section failed and is left out ({type(e).__name__}: {e})")
@@ -283,7 +286,7 @@ if spx.on():
         else: print("::warning::The S&P 500 options section has no data, so it is left out of this build")
     except Exception as e: print(f"::warning::The S&P 500 options section failed and is left out ({type(e).__name__}: {e})")
 flags += trends.flags(ttables["themes"]); flags.sort(key=lambda g: -g["weight"])
-ctables.update(notes=notes, events=events, flags=flags, brief=brief, **ttables, **otables, **stables, **rtables)
+ctables.update(notes=notes, events=events, flags=flags, brief=brief, **ttables, **otables, **stables, **rtables, **mtables)
 
 code = dict(label="Code", value="github.com/ZrowGz/economic-indicators, src/build_data.py and src/risk.py")
 fred = [dict(label="Input", value=f"FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org), downloaded {TODAY}"), code]

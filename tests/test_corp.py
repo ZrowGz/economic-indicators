@@ -36,3 +36,5 @@ print(f"{len(C)} companies, {len(I)} industries, {len(E)} dated events and {len(
 
 # The stress page and the score's history are checked with the company pages, so every routine that runs this file covers them
 import runpy; runpy.run_path(str(ROOT / "tests/test_stress.py"))
+try: runpy.run_path(str(ROOT / "tests/test_methods.py"))
+except SystemExit: pass

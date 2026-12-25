@@ -64,6 +64,7 @@ jobs:
       - run: python tests/test_trends.py
       - run: python tests/test_spx.py
       - run: python tests/test_realestate.py
+      - run: python tests/test_methods.py
       - name: Save the trend measures
         run: |
           git config user.name "github-actions[bot]"

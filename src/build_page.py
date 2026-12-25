@@ -142,7 +142,7 @@ th = lambda f, t, c="": f'<th scope="col"{f' class="{c}"' if c else ""}{f' data-
 BOARD = f'''<div class="ei-scroll"><table class="ei-t ei-all ei-board" data-source="sectors" data-row-key="id"><thead><tr>{th("", "Sector")}{th("stage", "Shares")}{th("m3", "3 months", "r")}{th("m12", "12 months", "r")}{th("off_high", "From high", "r")}{th("business", "Business")}{th("growth", "Sales growth", "r")}{th("", "Margin vs own past")}{th("", "Next results")}</tr></thead><tbody data-draw="board"></tbody></table></div>'''
 def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" data-scope="{scope}" data-source="drivers"></div>'
 
-SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models"), ("stress", "Financial stress")]+[(g[0], g[1]) for g in G]),
+SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models"), ("stress", "Financial stress")]+[q for g in G for q in ([(g[0], g[1])]+([("inflalt", "Inflation by other methods")] if g[0] == "inflation" and "infl_alt" in TABLES["tables"] else []))]),
        ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
        ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]),
        *([("realestate", "Real estate", [])] if "realestate" in TABLES["tables"] else []),
@@ -396,6 +396,36 @@ stress_page = f'''<section class="ei-page" id="stress" hidden>
 {zcard("z_dealers", "Share left with dealers", "Part of the last eight note and bond sales taken by dealers, percent", och("z_dealers", "Dealer share", "%", 1), "Dealers are obliged to bid. The more they end up holding, the fewer real buyers turned up.")}
 </div>
 </section>'''
+# ---- Inflation by other methods
+def mcard(s, title, sub, name, note, lg, extra=""): return zcard(s.split(",")[0], title, sub, och(s, name, "%", 1, extra+' data-freq="M"').replace(' data-freq="D"', ""), note, lg)
+A_ = lambda url, t: f'<a href="{url}" target="_blank" rel="noopener">{t}</a>'
+method_page = "" if "infl_alt" not in TABLES["tables"] else f'''<section class="ei-page" id="inflalt" data-long hidden>
+<p class="ei-q">What would inflation be if it were still measured the old way?</p>
+<h2 class="ei-lead">Inflation by other methods</h2>
+<div data-draw="inflalt" data-source="infl_alt"></div>
+<p class="ei-p ei-gap">The way the Consumer Price Index is calculated has changed many times. Two changes account for nearly all of the argument about it: in 1983 the cost of owning a home stopped being measured by house prices and mortgage rates and became “owners’ equivalent rent”, what the home would rent for; and in 1999 the formula for averaging prices within a category was changed to one that allows for shoppers switching to cheaper items. This page puts both back.</p>
+<p class="ei-p">Nobody outside the Bureau of Labor Statistics can truly recompute the index the old way, because that needs the individual price records. So the housing line here is <b>an estimate built from public data</b>, and the formula line adds the BLS’s own measured effect. Treat both as a good approximation, not as an official figure.</p>
+<div class="ei-grid ei-wide">
+{mcard("im_cpi,im_house,im_both", "Inflation with two method changes undone", "12-month change, percent", "Inflation", "With housing counted the old way, inflation swings much more: mortgage rates and house prices enter directly. It ran far above the reported figure in 2022 and below it when rates were falling.", ["CPI as reported", "Housing the pre-1983 way", "…and the pre-1999 formula"], ' data-ref="0"')}
+{mcard("ip_cpi,ip_house,ip_both,ip_chained", "What $100 of January 2000 buys", "Dollars of purchasing power left", "Purchasing power", "The longer the period, the more the method matters: a few tenths of a point a year compounds.", ["CPI as reported", "Housing the pre-1983 way", "…and the pre-1999 formula", "Chained CPI, the newest method"]).replace('data-unit="%"', 'data-unit="$"')}
+</div>
+<h2 id="h-ledger">Backing Out Each Change</h2>
+<p class="ei-p">Starting from the reported figure and undoing one change at a time, newest first.</p>
+<div class="ei-scroll"><table class="ei-t ei-all ei-ledger" data-source="infl_alt"><thead><tr>{th("", "Step")}{th("", "Effect, points", "r")}{th("", "12-month inflation", "r")}{th("", "How it is known")}</tr></thead><tbody data-draw="inflledger"></tbody></table></div>
+<p class="ei-src ei-gap">Other changes are too small to move the total or have no published estimate: quality adjustment of electronics and appliances added about 0.005 points a year by the BLS’s count; updating the basket’s weights every year instead of every two (2023) and the handling of generic drugs (1995) have no measured effect on the total that we could find.</p>
+<h2 id="h-official">The Official Measures Side by Side</h2>
+<p class="ei-p">These are all published by the government and differ in method or in whose spending they follow.</p>
+<div class="ei-grid ei-wide">
+{mcard("im_cpi,im_chained,im_pce", "Three methods", "12-month change, percent", "Inflation", "Chained CPI and the PCE index allow the basket to shift as prices change, so they run a few tenths below the CPI in most years.", ["CPI", "Chained CPI", "PCE price index"], ' data-ref="2"')}
+{mcard("im_cpi,im_older,im_noshelter", "Different households, and no shelter", "12-month change, percent", "Inflation", "Take shelter out and what is left is measured from prices on shelves and bills, with little modeling.", ["CPI", "Households 62 and older", "CPI without shelter"], ' data-ref="2"')}
+</div>
+<div class="ei-scroll ei-gap"><table class="ei-t ei-all" data-source="infl_methods" data-row-key="id"><thead><tr>{th("measure", "Measure")}{th("now", "12-month change", "r")}{th("year_ago", "A year earlier", "r")}{th("yearly", "Average a year since 2000", "r")}{th("worth", "$100 of January 2000 buys", "r")}{th("as_of", "As of")}</tr></thead><tbody data-draw="inflmethods"></tbody></table></div>
+<h2 id="h-backcast">What the Statisticians’ Own Back-Cast Shows</h2>
+<p class="ei-p">The BLS publishes a research series that does the reverse of this page: it recalculates history from 1978 with <i>today’s</i> methods. Over December 1977 to December 1998 the CPI as published rose 163.9%, and the recalculated series rose 141.2%: 4.73% a year against 4.28%, a gap of 0.45 points a year. Most of the gap in 1978 to 1982, about 0.86 points a year, came from the housing change, because mortgage rates were soaring. The formula changes took off about 0.3 to 0.4 points a year. That is the official size of the effect of the method changes, and it is the same order as the estimate above. {A_("https://www.bls.gov/cpi/research-series/r-cpi-u-rs-home.htm", "BLS research series")} · {A_("https://www.bls.gov/opub/ted/1999/Jun/wk4/art03.htm", "BLS summary of the 1999 study")}</p>
+<h2 id="h-addon">Why Not Simply Add a Fixed Number?</h2>
+<div data-draw="infladdon" data-source="infl_alt"></div>
+<p class="ei-src ei-gap">House prices: {A_("https://fred.stlouisfed.org/series/HPIPONM226S", "FHFA purchase-only index")}. Mortgage rates: {A_("https://fred.stlouisfed.org/series/MORTGAGE30US", "Freddie Mac")}. Price indexes: BLS and BEA by way of {A_("https://fred.stlouisfed.org", "FRED")}. Weights for the pre-1983 homeownership component and the size of the formula change: BLS, {A_("https://www.bls.gov/opub/mlr/2008/08/art1full.pdf", "“Addressing misconceptions about the Consumer Price Index” (2008)")}. A fuller academic rebuild that also adds interest on car loans and credit cards: {A_("https://www.nber.org/papers/w32163", "Bolhuis, Cramer, Schulz and Summers (2024)")}, which found a peak near 18% in late 2022.</p>
+</section>'''
 # ---- Real estate (present only when the listing files were downloaded)
 def rcard(s, title, sub, name, unit, dec, note, extra="", lg=None): return zcard(s.split(",")[0], title, sub, och(s, name, unit, dec, extra+' data-freq="M"').replace(' data-freq="D"', ""), note, lg)
 RSRC = '<p class="ei-src ei-gap">Listings: <a href="https://www.realtor.com/research/data/" target="_blank" rel="noopener">Realtor.com residential listings data</a>, monthly since July 2016. State house prices: <a href="https://www.fhfa.gov/data/hpi" target="_blank" rel="noopener">FHFA</a>. Everything else: <a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED</a> (Census Bureau, BLS, Federal Reserve, Freddie Mac, BIS). Map shapes: Census Bureau, by way of us-atlas.</p>'
@@ -515,7 +545,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{stress_page}{portfolio_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}
+{ov}{risk_page}{models_page}{stress_page}{method_page}{portfolio_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''
@@ -543,6 +573,15 @@ RE_SHORT = f'''<h2 id="h-restates">Every State, Hottest First</h2>
 <p class="ei-p ei-gap">The map with its slider, every county and metro area, and the national charts on prices, building and credit are on {f'<a href="{SITE_URL}#realestate" target="_blank" rel="noopener">the website copy of this dashboard</a>' if SITE_URL else "the website copy of this dashboard"}.</p>
 '''
 claude = re.sub(r'<div id="re-national">.*?</div>\n</div>\n(<h2 id="h-rehow">)', lambda m: RE_SHORT+m.group(1), out, flags=re.S)
+# A document on Claude may hold 256 KB, and every double quote costs two bytes there. Attribute values without an apostrophe are given single quotes instead; the parsed page is identical.
+def tokens(text):
+    import html.parser as hp
+    out = []; P = type("P", (hp.HTMLParser,), dict(handle_starttag=lambda s, t, a: out.append((t, tuple(a))), handle_endtag=lambda s, t: out.append(("/", t)), handle_data=lambda s, d: out.append(d)))
+    P(convert_charrefs=True).feed(text); return out
+head_, sep_, tail_ = claude.partition("<script"); top_, cut_, rest_ = head_.partition('<div class="ei">')          # the meta and link lines at the top stay as they are
+slim = re.sub(r"<[^<>]+>", lambda m: re.sub(r'=\"([^\"\']*)\"', r"='\1'", m.group(0)), cut_+rest_)
+if cut_ and tokens(slim) == tokens(cut_+rest_): claude = top_+slim+sep_+tail_
+else: print("::warning::The page could not be slimmed for Claude; it is written as it is")
 (OUT / "index.html").write_text(claude); print(f"the copy for Claude: {len(json.dumps(dict(text=claude), ensure_ascii=False).encode())//1024} KB of 256 as a document")
 body = out.split("<script", 1)[0].replace('<link rel="stylesheet" href="page.css">', f"<style>{css}</style>")
 files = dict(tables=json.load(open(OUT / "tables.json")), history=json.load(open(OUT / "history.json")))

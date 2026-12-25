@@ -28,6 +28,7 @@ data sources ──▶ src/fetch.py ──▶ raw/ (not kept) ──▶ src/buil
 | Turning SEC filings into quarterly figures | `src/company.py` |
 | Themes: fetching measures, stage rules, IPO pipeline | `src/trends.py` |
 | Financial stress checks (and Treasury auction results) | `src/stress.py` |
+| Inflation by other methods (an estimate; the weights and the 0.28 are constants at the top of the file) | `src/methods.py` |
 | Real estate: listings by state, county and metro; state series; the map’s files | `src/realestate.py` |
 | S&P 500 options (optional section, switched in `data/sections.json`) | `src/spx.py` |
 | Page text and layout | `src/build_page.py` |
