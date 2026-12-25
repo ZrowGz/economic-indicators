@@ -73,6 +73,7 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 | `src/build_page.py` | Explanations and page layout. Writes `site/index.html`. |
 | `src/page.js`, `src/corp.js`, `src/page.css` | Charts, controls and styles. |
 | `src/standalone.js`, `src/site.css` | What the page needs to run outside Claude. |
+| `src/track.js`, `data/site.json` | Visit counting on the website: what is counted, and the switch for it. |
 | `src/claude_docs.py` | Prepares the copy of the dashboard on Claude. |
 | `tests/` | Commentary checked over thousands of combinations of readings; the risk score and cycle stages checked for look-ahead; the written notes checked for form and sources. |
 
@@ -86,7 +87,11 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 
 ## Visit counting
 
-The website loads a small script from [Umami](https://umami.is) to count visits. It sets no cookies and collects no personal data. The website id in `data/site.json` is public by design; empty it to turn counting off. The copy on Claude doesn't load the script.
+The website counts visits through [Umami](https://umami.is), so you can see which pages and cards get read. It sets no cookies and collects no names, and Umami doesn't keep IP addresses. The copy on Claude is never counted.
+
+- **On and off:** the website id in `data/site.json` is public by design; empty it to turn counting off. `domains` limits counting to the live site, so a copy opened from your computer isn't counted.
+- **What is counted** (by `src/track.js`): each page of the dashboard as a page view; one `reading` event for every 15 seconds a page is open and in use, with the heading and card on screen; `link` for links to other sites; `open` for things expanded; `button` for filters and chart periods.
+- **To leave out your own visits:** open the site once with `?count=off` at the end of the address. `?count=on` undoes it.
 
 ## Secrets
 

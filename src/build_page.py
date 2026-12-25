@@ -449,9 +449,12 @@ body = out.split("<script", 1)[0].replace('<link rel="stylesheet" href="page.css
 files = dict(tables=json.load(open(OUT / "tables.json")), history=json.load(open(OUT / "history.json")))
 safe = lambda t: t.replace("</", "<\\/")
 SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
-# Visit counting for the website only (never the copy on Claude). The id is public by design; clear it in data/site.json to turn counting off.
-CFG = json.load(open(ROOT / "data/site.json")) if (ROOT / "data/site.json").exists() else {}
-COUNTER = f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{html.escape(CFG["umami_website_id"])}"></script>' if CFG.get("umami_website_id") else ""
+# Visit counting for the website only (never the copy on Claude), through Umami: see src/track.js. The id is public by design; clear it in data/site.json to turn counting off.
+CFG = json.load(open(ROOT / "data/site.json")) if (ROOT / "data/site.json").exists() else {}; AID = CFG.get("umami_website_id", ""); DOMAINS = CFG.get("domains", "")
+assert not AID or re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", AID), "data/site.json: the website id should look like 1a2b3c4d-1a2b-1a2b-1a2b-1a2b3c4d5e6f"
+assert re.fullmatch(r"[\w.,-]*", DOMAINS), "data/site.json: domains is a list of host names with commas between them"
+COUNTER = f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{AID}" data-auto-track="false"{f' data-domains="{DOMAINS}"' if DOMAINS else ""}></script>' if AID else ""
+TRACK = f'<script>{(SRC/"track.js").read_text()}</script>' if AID else ""
 (SITE / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US economy and markets</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
@@ -459,6 +462,7 @@ COUNTER = f'<script defer src="https://cloud.umami.is/script.js" data-website-id
 <script>{(ROOT/"vendor/d3.min.js").read_text()}</script>
 <script>window.FILES={safe(json.dumps(files, separators=(",", ":"), ensure_ascii=False))};</script>
 <script>{(SRC/"standalone.js").read_text()}</script>
-<script>(() => {{{js}}})();</script></body></html>''')
+<script>(() => {{{js}}})();</script>{TRACK}</body></html>''')
 print(f"out/index.html {len(out)//1024} KB, site/index.html {(SITE/'index.html').stat().st_size//1024} KB")
+print("Visit counting on the website:", "on" if AID else "off (no website id in data/site.json)")
 print("Headline:", lead)

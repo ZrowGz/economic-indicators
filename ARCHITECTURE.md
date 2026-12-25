@@ -38,6 +38,7 @@ data sources ──▶ src/fetch.py ──▶ raw/ (not kept) ──▶ src/buil
 - One HTML page with sections (`<section class="ei-page" id="...">`). Navigation is two rows: sections on top, their pages below. `show(id)` in `page.js` switches pages.
 - **Static text is in the HTML. Anything that depends on data is drawn into an element with `data-draw="name"`** by a function registered with `dash.draw('name', fn)`. Don't write data-dependent text into the HTML, and don't let two draw functions write the same element.
 - `dash` is provided by Claude's dashboard runtime on claude.ai. On GitHub Pages, `src/standalone.js` stands in for it, so the same page code runs in both places. A new draw function that depends on width must be added to the resize list in `standalone.js`.
+- Visit counting (`src/track.js`) is added by `build_page.py` to `site/index.html` only, when `data/site.json` has a website id. It watches which `.ei-page` is visible and listens for clicks, so page code doesn't call it. It labels events from the menu text, `h2` headings and `.ei-card` `h3` titles; keep those meaningful.
 - Loader functions passed to `dash.loader` are run in isolation on Claude: they can't use anything defined outside themselves.
 - Nested values (lists, objects) inside a row can arrive as JSON text on Claude. Read them with `J(value)`.
 - Charts follow the range buttons (1Y to All) through `plot()` in `page.js`. No chart has two y-axes; use small multiples.
