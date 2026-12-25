@@ -449,10 +449,13 @@ body = out.split("<script", 1)[0].replace('<link rel="stylesheet" href="page.css
 files = dict(tables=json.load(open(OUT / "tables.json")), history=json.load(open(OUT / "history.json")))
 safe = lambda t: t.replace("</", "<\\/")
 SITE = ROOT / "site"; SITE.mkdir(exist_ok=True)
+# Visit counting for the website only (never the copy on Claude). The id is public by design; clear it in data/site.json to turn counting off.
+CFG = json.load(open(ROOT / "data/site.json")) if (ROOT / "data/site.json").exists() else {}
+COUNTER = f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{html.escape(CFG["umami_website_id"])}"></script>' if CFG.get("umami_website_id") else ""
 (SITE / "index.html").write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US economy and markets</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23257de0' stroke-width='2'/%3E%3C/svg%3E">
-<style>{(SRC/"site.css").read_text()}</style></head><body><main id="dash-root">{body}</main>
+<style>{(SRC/"site.css").read_text()}</style>{COUNTER}</head><body><main id="dash-root">{body}</main>
 <script>{(ROOT/"vendor/d3.min.js").read_text()}</script>
 <script>window.FILES={safe(json.dumps(files, separators=(",", ":"), ensure_ascii=False))};</script>
 <script>{(SRC/"standalone.js").read_text()}</script>

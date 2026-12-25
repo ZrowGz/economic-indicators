@@ -84,6 +84,10 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 - **Late series:** the build warns, and the card says so, when a series has had no new data for unusually long.
 - **`data/fallback/`** holds saved copies of the two inputs that aren't on FRED or the World Bank. They are used, with a warning, if the live ones can't be reached. Refresh them once a year or so.
 
+## Visit counting
+
+The website loads a small script from [Umami](https://umami.is) to count visits. It sets no cookies and collects no personal data. The website id in `data/site.json` is public by design; empty it to turn counting off. The copy on Claude doesn't load the script.
+
 ## Secrets
 
 The project needs none. The one optional key is `X_BEARER_TOKEN`, described above. If you add a data source that needs a key, read it from an environment variable: keep it in `.env` on your computer (ignored by git) and under **Settings → Secrets and variables → Actions** on GitHub. Never put it in the code or in anything written to `out/` or `site/`, since the page is published.
