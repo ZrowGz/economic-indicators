@@ -1,6 +1,6 @@
 {
  "id": "disc",
- "written": "2026-12-24",
+ "written": "2026-12-28",
  "headline": "Shoppers keep spending, housing is frozen, and airlines got cheaper fuel",
  "read": "Consumers feel gloomy but are still spending. November retail sales excluding gas stations were 5.1% higher than a year earlier, and retail stocks are 1% below their high. The money is going to large, low-price and online sellers rather than to homes, cars or sneakers. Homebuilders are the clear weak spot, and I see no convincing sign of a turn: orders, permits and profit margins are all still getting worse. Airlines are where price and facts disagree most, because fuel has dropped well below what the companies assumed when they cut their forecasts in October.",
  "doing": "Amazon's third-quarter revenue rose 12% to $201.9 billion with a record 14% operating margin, and it guided to $240 to $247 billion for the holiday quarter. Home Depot's sales rose 5%, but shoppers made 0.5% fewer purchases, and it expects earnings per share to grow only about 2% this year. Lennar's quarter, reported December 16, was poor: orders fell 20%, and it expects an 11% gross margin next quarter. Nike, reported December 17, had an 11% drop in revenue and a 32% fall in Greater China not counting currency moves. Delta and United grew revenue 21% and 17%, largely by raising fares, but both cut their profit forecasts because of fuel. GM's adjusted profit rose 22% to $4.1 billion, while Tesla's revenue was flat and its operating profit fell 56%.",
@@ -42,8 +42,11 @@
  ],
  "watch": [
   {
-   "text": "Canada-built cars: the US has threatened to double the tariff to 50% on January 1. No order had been published by December 23.",
-   "src": 8
+   "text": "Canada-built cars: the US has threatened to double the tariff to 50% on January 1. Canada's prime minister says a deal is close, but there was no deal and no published order as of December 28.",
+   "src": [
+    8,
+    52
+   ]
   },
   {
    "text": "Delta on January 12: its 2027 outlook will show whether cheaper fuel turns into profit or into lower fares.",
@@ -179,8 +182,11 @@
    "ticker": "GM",
    "type": "policy",
    "title": "Threatened 50% US tariff on Canada-built cars",
-   "detail": "Would hit GM and Ford trucks built in Ontario; no order had been published by December 23.",
-   "src": 8
+   "detail": "Would hit GM and Ford trucks built in Ontario. Canada's prime minister says a deal is close, but there was no deal and no published order as of December 28.",
+   "src": [
+    8,
+    52
+   ]
   },
   {
    "date": "2027-01-02",
@@ -188,8 +194,11 @@
    "ticker": "TSLA",
    "type": "other",
    "title": "Tesla fourth-quarter deliveries (expected)",
-   "detail": "Shows whether growth in Europe is making up for weak US and China demand.",
-   "src": 12
+   "detail": "Shows whether growth in Europe is making up for weak US and China demand. One widely quoted consensus is about 477,000 cars, against 418,227 a year earlier; Tesla hasn't given the date.",
+   "src": [
+    12,
+    53
+   ]
   },
   {
    "date": "2027-01-05",
@@ -579,6 +588,16 @@
    "title": "The Company Chronicle: United cuts its 2026 profit forecast",
    "url": "https://thecompanychronicle.com/story/united-airlines-q4-eps-0-50-1-50-fuel-4-80-assumption-consensus-4-35-one-dollar-gap-october-20-2026",
    "date": "2026-10-20"
+  },
+  {
+   "title": "Canadian Inquirer: Carney says Canada nearing US trade deal as 50% auto tariff threat looms",
+   "url": "https://canadianinquirer.net/2026/12/28/carney-says-canada-nearing-u-s-trade-deal-as-trumps-50-auto-tariff-threat-looms/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Admiral Markets: Tesla Q4 2026 deliveries, 477,000 consensus to beat",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/tesla-q4-2026-deliveries",
+   "date": "2026-12"
   }
  ]
 }

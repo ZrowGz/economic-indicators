@@ -1,8 +1,8 @@
 {
  "id": "tech",
- "written": "2026-12-25",
+ "written": "2026-12-28",
  "headline": "Record chip profits, but prices, funding and export rules cloud the outlook",
- "read": "Chip companies are reporting the best numbers in their history, while their shares say the best part is ending. Semiconductor stocks are 33% below their June 22 high and chip equipment is 55% below its June 30 high, although both are still up over 12 months. My read is that three worries explain the gap, and none of them shows up in last quarter's results: day-to-day memory prices have started to fall, the big cloud companies together now spend more on capital projects than their operations bring in, and Congress has passed a bill that would limit equipment sales to China. The results are not in dispute; how long they last is. Software has gone the other way, up 24% in six months, because its problem (fear that AI replaces it) has eased while its sales growth held steady.",
+ "read": "Chip companies are reporting the best numbers in their history, while their shares say the best part is ending. Semiconductor stocks are 33% below their June 22 high and chip equipment is 55% below its June 30 high, although both are still up over 12 months. My read is that three worries explain the gap, and none of them shows up in last quarter's results: day-to-day memory prices have started to fall, the big cloud companies together now spend more on capital projects than their operations bring in, and a bill that would limit equipment sales to China is about to become law. The results are not in dispute; how long they last is. Software has gone the other way, up 24% in six months, because its problem (fear that AI replaces it) has eased while its sales growth held steady.",
  "doing": "Nvidia's sales rose 103% to $115.8 billion in the quarter to October 25, and it guided to about $130 billion next, with gross margin (sales left after production costs) falling to 71-72% from 74.8%. Micron's sales rose 366% to $63.6 billion with an 83% operating margin, and it guided to about $68 billion for the quarter ending around early March. Broadcom's sales rose 97% to $35.4 billion, and it raised its AI revenue target for fiscal 2027 to $125 billion from $115 billion. Applied Materials' sales rose 53% to $10.4 billion and Lam Research's rose 54% to $8.2 billion, with both guiding higher. Microsoft's sales rose 19% to $92.3 billion with its Azure cloud unit up 48%, while Oracle's rose 38% to $22.1 billion. Apple's sales rose 12% to $114.5 billion, but it warned that costlier memory chips will pull its margin down this quarter.",
  "tailwinds": [
   {
@@ -25,11 +25,12 @@
    "src": 3
   },
   {
-   "text": "The US and China extended their trade truce by six months, to July 10, 2027. Under it, China agrees not to block rare earth exports and the US agrees not to add technology limits. My read is that signing the export bill would strain that bargain, and Reuters reported on December 23 that China is weighing wider rare earth limits, possibly a ban, in reply.",
+   "text": "The US and China extended their trade truce by six months, to July 10, 2027. Under it, China agrees not to block rare earth exports and the US agrees not to add technology limits. My read is that the export bill strains that bargain even without the president's signature, and Reuters reported on December 23 that China is weighing wider rare earth limits, possibly a ban, in reply.",
    "src": [
     76,
     77,
-    79
+    79,
+    81
    ]
   }
  ],
@@ -46,8 +47,12 @@
    "src": 5
   },
   {
-   "text": "Congress has passed a bill that tightens AI chip exports to China and pushes allies to limit chipmaking equipment sales there, and President Trump said on December 24 that he will sign it.",
-   "src": 6
+   "text": "Congress has passed a bill that tightens AI chip exports to China and pushes allies to limit chipmaking equipment sales there. It is set to become law on about January 1 without the president's signature: he said on December 27 that he would neither sign nor veto it, and called it unneeded and bad for ties with China.",
+   "src": [
+    6,
+    81,
+    82
+   ]
   },
   {
    "text": "Customers are holding far more stock than a year ago: Dell's inventories rose to $29.4 billion from $6.9 billion, likely reflecting both dearer parts and a bigger order backlog.",
@@ -56,10 +61,11 @@
  ],
  "watch": [
   {
-   "text": "Signature of the export bill, due by about January 2, and China's response; then the list of restricted equipment and factories, which Commerce and State would owe by about March 2027; Lam got 35% of its September-quarter sales from China.",
+   "text": "China's response once the export bill becomes law, on about January 1; then the list of restricted equipment and factories, which Commerce and State would owe by about March 2027; Lam got 35% of its September-quarter sales from China.",
    "src": [
     8,
-    78
+    78,
+    81
    ]
   },
   {
@@ -228,13 +234,16 @@
    "src": 46
   },
   {
-   "date": "2027-01-02",
+   "date": "2027-01-01",
    "exact": false,
    "ticker": null,
    "type": "policy",
-   "title": "Deadline to sign or veto the chip export bill",
-   "detail": "President Trump said on December 24 that he will sign it; reports differ on whether the last day is January 1 or 2.",
-   "src": 78
+   "title": "Chip export bill becomes law without the president's signature",
+   "detail": "President Trump said on December 27 that he will neither sign nor veto it. Most reports give January 1 as the day it takes effect; one says the timing depends on when the bill reached him. China has promised countermeasures but had named none by December 28.",
+   "src": [
+    81,
+    82
+   ]
   },
   {
    "date": "2027-01-05",
@@ -256,12 +265,12 @@
   },
   {
    "date": "2027-01-14",
-   "exact": false,
+   "exact": true,
    "ticker": null,
    "type": "earnings",
    "title": "TSMC fourth-quarter results",
-   "detail": "The largest contract chipmaker's 2027 spending plan is an early guide to AI chip and equipment demand; date is an estimate.",
-   "src": 49
+   "detail": "The largest contract chipmaker's 2027 spending plan is an early guide to AI chip and equipment demand.",
+   "src": 83
   },
   {
    "date": "2027-01-27",
@@ -898,6 +907,21 @@
   {
    "title": "FourWeekMBA: Samsung, SK Hynix stretch memory deals to 7 years, report",
    "url": "https://fourweekmba.com/ai-samsung-sk-hynix-stretch-memory-deals-to-7-years-report/",
+   "date": "2026-12"
+  },
+  {
+   "title": "ABC News: Trump says he won't sign chip export control bill but will let it become law",
+   "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+   "date": "2026-12-27"
+  },
+  {
+   "title": "Nikkei Asia: Trump says he'll let export control bill become law without his signature",
+   "url": "https://asia.nikkei.com/politics/international-relations/us-china-tensions/trump-says-he-ll-let-export-control-bill-become-law-without-his-signature",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "TSMC: 2026 fourth-quarter results page (conference on January 14, 2027)",
+   "url": "https://investor.tsmc.com/english/quarterly-results/2026/q4",
    "date": "2026-12"
   }
  ]
