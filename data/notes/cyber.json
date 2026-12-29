@@ -1,0 +1,624 @@
+{
+ "written": "2026-12-29",
+ "headline": "AI tools have made break-ins faster and more common; the big outages mostly had other causes",
+ "read": "Two different things are happening, and they are easy to mix up. The first is a real rise in break-ins run by AI tools. CrowdStrike reports a nearly 100-fold jump in AI-assisted intrusions since July, and dozens of US government systems were breached in December with a free tool that directs AI agents. The second is a run of large outages at the FAA, Microsoft and Schwab. Where a cause has been given, it was a fault in the system's own equipment or software and not an attack. Schwab is the exception: it took its trading app offline after a security alert and hasn't said what it found. My read is that the outages show how brittle these systems are, and the attack figures show that someone can now probe them at machine speed. On encryption, nothing in everyday use has been publicly broken. But the NSA said on December 2 that AI labs had privately shared findings that affect some encryption in use today, and that is why the move to quantum-safe methods has suddenly sped up.",
+ "watch": [
+  "Schwab: any statement on what its security review found, and whether customers were affected.",
+  "January 1: quantum-resistant methods become mandatory in new US national security purchases.",
+  "Microsoft's final reports on the December 13 and 14 outages, expected in January.",
+  "Any detail on what AI labs told the NSA about today's encryption.",
+  "A third FBI warning, or the first attack traced to a named frontier model.",
+  "February and March: results from Fortinet, Palo Alto Networks and CrowdStrike, on the Technology page."
+ ],
+ "rows": [
+  {
+   "kind": "incident",
+   "date": "2026-12-26",
+   "who": "West African Development Bank",
+   "title": "Ransomware attack confirmed",
+   "detail": "The bank confirmed the incident on December 26. The LockBit group claims it took 257 gigabytes of data and set a January 8 deadline.",
+   "tag": "Confirmed attack",
+   "tone": "bad",
+   "src": [
+    10
+   ]
+  },
+  {
+   "kind": "incident",
+   "date": "2026-12-16",
+   "who": "Charles Schwab",
+   "title": "thinkorswim desktop taken offline, with login trouble since",
+   "detail": "Schwab said routine security monitoring had 'identified activity that warranted further review' and that it took the desktop app offline itself. It said every platform was back on December 18, but users reported login failures again on December 21 and 23. Schwab has not said what the activity was or whether any data was reached. No attack has been confirmed.",
+   "tag": "Cause not given",
+   "tone": "warn",
+   "src": [
+    0,
+    1
+   ]
+  },
+  {
+   "kind": "incident",
+   "date": "2026-12-13",
+   "who": "Microsoft",
+   "title": "Azure storage and Microsoft 365 outages over two days",
+   "detail": "Microsoft's early account is that an internal security scan set off a bug in the software that manages its storage servers, hitting 26 services, and that a separate network fault in West Europe took down Microsoft 365 the next day. It found no sign of malicious activity. Final reports are still due.",
+   "tag": "No attack found",
+   "tone": "ok",
+   "src": [
+    2,
+    3
+   ]
+  },
+  {
+   "kind": "incident",
+   "date": "2026-12-10",
+   "who": "US government agencies",
+   "title": "Dozens of federal systems broken into with an AI hacking tool",
+   "detail": "Security firms counted at least 80 government systems hit with the Artex tool. NASA, the Department of Energy and the Patent and Trademark Office were reported among those compromised on December 10.",
+   "tag": "Confirmed attack",
+   "tone": "bad",
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "incident",
+   "date": "2026-12-02",
+   "who": "International Bancshares",
+   "title": "Bank tells the SEC of a material cybersecurity incident",
+   "detail": "The Texas bank judged the incident material as of December 2 and said it doesn't expect a material financial effect.",
+   "tag": "Confirmed attack",
+   "tone": "bad",
+   "src": [
+    9
+   ]
+  },
+  {
+   "kind": "incident",
+   "date": "2026-12",
+   "who": "Principal Financial, Athene, Huntington",
+   "title": "Attacks disclosed at two insurers; a claim against a bank",
+   "detail": "Principal Financial and Athene disclosed attacks in December. Huntington is investigating a claim that it was breached, which has not been confirmed.",
+   "tag": "Mixed",
+   "tone": "warn",
+   "src": [
+    11
+   ]
+  },
+  {
+   "kind": "incident",
+   "date": "2026-11-13",
+   "who": "Federal Aviation Administration",
+   "title": "Nationwide ground stop after a network failure",
+   "detail": "The contractor L3Harris traced it to two types of network router that didn't work together after a circuit was upgraded, which flooded the network with messages. Investigators have not found an attack. One expert quoted by Fortune said he doubted that the run of outages at the FAA, Microsoft and Chase was a coincidence.",
+   "tag": "No attack found",
+   "tone": "ok",
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "threat",
+   "title": "Break-ins run by AI tools have multiplied since the summer",
+   "detail": "CrowdStrike reports a nearly 100-fold jump in AI-assisted intrusions since July. Palo Alto Networks counts more than 700 organizations targeted by autonomous hacking tools since September, and Cloudflare reports a 3,000% jump in calls for help in December. Axios reports that the true number of victims is far above what has been disclosed.",
+   "src": [
+    12,
+    13
+   ]
+  },
+  {
+   "kind": "threat",
+   "title": "The main tool is free, and it works with any AI model",
+   "detail": "Artex is a testing framework that directs several AI agents to plan and carry out a break-in from a plain-language goal. It was published openly in July 2026 and withdrawn in October, but copies and a paid version still circulate. It contains no AI model of its own, so better models make it more dangerous without any change to the tool. The FBI has warned about it twice.",
+   "src": [
+    14,
+    8
+   ]
+  },
+  {
+   "kind": "threat",
+   "title": "Defenders have less time",
+   "detail": "The FBI says attackers are shrinking the gap between getting in and taking data. Monthly patch cycles were built for attackers who took weeks.",
+   "src": [
+    8
+   ]
+  },
+  {
+   "kind": "threat",
+   "title": "The labs treat their best models as hazardous for this reason",
+   "detail": "Anthropic released its strongest model in two versions in November: Fable 5.2 for the public, with safeguards against cyber and biology misuse, and Mythos 5.2 only for vetted organizations. The AI page lists what is known about models that haven't been released at all.",
+   "src": [
+    15
+   ]
+  },
+  {
+   "kind": "quantum",
+   "title": "Where things stand",
+   "detail": "No quantum computer can break today's encryption, and none is publicly close: today's machines run tens of error-corrected qubits, and about 1,400 working at once are thought necessary for the common RSA-2048 key. Two things have changed. The size of the machine thought necessary keeps falling, and the dates by which large operators plan to be safe keep moving earlier. Data stolen now can be read later, so for secrets that must last, the date that matters comes before the machine does.",
+   "src": [
+    18,
+    19
+   ]
+  },
+  {
+   "kind": "quantum",
+   "title": "The NSA's December 2 advisory was about AI as much as quantum",
+   "detail": "The NSA told operators of national security systems to speed up the move to quantum-safe methods. It said AI labs had privately shared discoveries that affect some encryption in use today, and it didn't say what they were. One cryptographer reads that as pointing to ordinary, non-quantum attacks on widely used elliptic-curve methods. The NSA, CISA and the White House said recent AI advances pose no immediate, widespread threat. Eight large technology companies backed the guidance the same day, and Cloudflare moved its own deadline from 2029 to 2027.",
+   "src": [
+    16,
+    17
+   ]
+  },
+  {
+   "kind": "estimate",
+   "when": "2025",
+   "who": "Craig Gidney, Google",
+   "detail": "Under 1 million physical qubits, down from 20 million in his 2019 estimate",
+   "src": [
+    19
+   ]
+  },
+  {
+   "kind": "estimate",
+   "when": "Early 2026",
+   "who": "Iceberg Quantum",
+   "detail": "Fewer than 100,000 physical qubits, running for about a month",
+   "src": [
+    18
+   ]
+  },
+  {
+   "kind": "estimate",
+   "when": "March 2026",
+   "who": "Caltech and Oratomic",
+   "detail": "About 11,000 to 14,000 qubits in a neutral-atom design",
+   "src": [
+    18
+   ]
+  },
+  {
+   "kind": "estimate",
+   "when": "October 2026",
+   "who": "Alice & Bob and others",
+   "detail": "About 23,000 cat qubits, running for about three days",
+   "src": [
+    18
+   ]
+  },
+  {
+   "kind": "deadline",
+   "when": "January 1, 2027",
+   "detail": "New purchases for US national security systems must use quantum-resistant methods (CNSA 2.0).",
+   "src": [
+    16
+   ]
+  },
+  {
+   "kind": "deadline",
+   "when": "2027",
+   "detail": "Cloudflare's own target to be fully post-quantum, moved up from 2029. It says 73% of the human traffic it carried on December 1 was already protected this way.",
+   "src": [
+    17,
+    21
+   ]
+  },
+  {
+   "kind": "deadline",
+   "when": "2028 to 2035",
+   "detail": "United Kingdom: plan by 2028, priority systems by 2031, finished by 2035.",
+   "src": [
+    21
+   ]
+  },
+  {
+   "kind": "deadline",
+   "when": "End of 2030",
+   "detail": "US federal high-value systems must use post-quantum key exchange, and post-quantum signatures a year later.",
+   "src": [
+    21
+   ]
+  },
+  {
+   "kind": "deadline",
+   "when": "2030 and 2035",
+   "detail": "NIST: RSA and elliptic-curve methods are deprecated after 2030 and disallowed after 2035.",
+   "src": [
+    20
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "DES",
+   "use": "Old bank and government encryption",
+   "tag": "Broken",
+   "tone": "bad",
+   "detail": "Its 56-bit key is too short. A purpose-built machine searched every key in days in 1998.",
+   "src": [
+    33
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "Triple DES",
+   "use": "Payment systems, old VPNs",
+   "tag": "Retired",
+   "tone": "bad",
+   "detail": "It works on small 64-bit blocks, so patterns repeat in long sessions and leak data (the Sweet32 attack). NIST disallowed it after 2023.",
+   "src": [
+    29,
+    25
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "RC4",
+   "use": "Old web and Wi-Fi encryption",
+   "tag": "Broken",
+   "tone": "bad",
+   "detail": "Its output is biased, so repeated messages can be recovered. It has been banned from web encryption since 2015.",
+   "src": [
+    28
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "MD5",
+   "use": "File and certificate fingerprints",
+   "tag": "Broken",
+   "tone": "bad",
+   "detail": "Two different files with the same fingerprint can be made in seconds, which has been used to forge certificates.",
+   "src": [
+    27
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "SHA-1",
+   "use": "Fingerprints, code signing, Git",
+   "tag": "Broken",
+   "tone": "bad",
+   "detail": "A real collision was produced in 2017. It survives in old systems and is being withdrawn.",
+   "src": [
+    26,
+    25
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "RSA and Diffie-Hellman at 1,024 bits",
+   "use": "Old web servers and VPNs",
+   "tag": "Weak",
+   "tone": "warn",
+   "detail": "Within reach of a well-funded attacker who does the costly groundwork once and reuses it (the Logjam finding).",
+   "src": [
+    30
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "SIKE",
+   "use": "Post-quantum candidate",
+   "tag": "Broken",
+   "tone": "bad",
+   "detail": "Broken in 2022 by ordinary mathematics, in about an hour on one computer, after years of review.",
+   "src": [
+    31
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "Rainbow",
+   "use": "Post-quantum signature candidate",
+   "tag": "Broken",
+   "tone": "bad",
+   "detail": "Broken in 2022: its keys could be recovered in a weekend on a laptop.",
+   "src": [
+    32
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "HAWK",
+   "use": "Post-quantum signature candidate",
+   "tag": "Broken",
+   "tone": "bad",
+   "detail": "Anthropic disclosed in July 2026 that an AI model recovered working keys within hours by using a symmetry in the design. It was a candidate, not a standard in use.",
+   "src": [
+    22
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "RSA-2048 and elliptic curves (P-256, X25519)",
+   "use": "Nearly all web traffic, banking, software updates",
+   "tag": "Holding, with a deadline",
+   "tone": "warn",
+   "detail": "No practical attack had been published as of early December. A large enough quantum computer would break both, and the NSA's advisory hints at AI-found weaknesses it hasn't described.",
+   "src": [
+    23,
+    16,
+    17
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "AES",
+   "use": "Encrypting stored and sent data",
+   "tag": "Holding",
+   "tone": "ok",
+   "detail": "The best attacks, one of them found by an AI model in 2026, reach only cut-down versions with 7 of 10 rounds. A quantum computer halves its strength, so the 256-bit version is preferred.",
+   "src": [
+    22
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "SHA-2 and SHA-3",
+   "use": "Fingerprints and signatures",
+   "tag": "Holding",
+   "tone": "ok",
+   "detail": "No practical attack is known.",
+   "src": [
+    25
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "ML-KEM, ML-DSA and SLH-DSA",
+   "use": "The post-quantum standards of 2024",
+   "tag": "Holding",
+   "tone": "ok",
+   "detail": "No practical attack is known. They are young, so they are usually run together with an older method in case either fails.",
+   "src": [
+    24,
+    23
+   ]
+  },
+  {
+   "kind": "crypto",
+   "title": "Classic McEliece",
+   "use": "Post-quantum key exchange",
+   "tag": "Under pressure",
+   "tone": "warn",
+   "detail": "Attacks on reduced versions advanced during 2026, and one report says Germany's security agency has advised against new uses.",
+   "src": [
+    22
+   ]
+  },
+  {
+   "kind": "coming",
+   "date": "2027-01-01",
+   "exact": true,
+   "title": "Quantum-resistant methods required in new US national security purchases",
+   "detail": "The first hard date in the CNSA 2.0 timetable.",
+   "src": [
+    16
+   ]
+  },
+  {
+   "kind": "coming",
+   "date": "2027-01-08",
+   "exact": true,
+   "title": "Ransom deadline set by the group that attacked the West African Development Bank",
+   "detail": "Stolen data is usually published when a deadline passes unpaid.",
+   "src": [
+    10
+   ]
+  },
+  {
+   "kind": "coming",
+   "date": "2027-01-12",
+   "exact": true,
+   "title": "Microsoft's monthly security fixes",
+   "detail": "The second Tuesday of the month. The number of flaws fixed, and how many were already being used by attackers, is a rough gauge of pressure.",
+   "src": [
+    35
+   ]
+  },
+  {
+   "kind": "coming",
+   "date": "2027-01-15",
+   "exact": false,
+   "title": "Microsoft's final reports on the December outages (expected in January)",
+   "detail": "These should confirm or change the early account that no attacker was involved.",
+   "src": [
+    2
+   ]
+  },
+  {
+   "kind": "coming",
+   "date": "2027-08-01",
+   "exact": false,
+   "title": "CrowdStrike and Zscaler: expected closing between August 2027 and January 2028",
+   "detail": "The $43.9 billion all-share deal needs approval from Zscaler shareholders and regulators.",
+   "src": [
+    34
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "The Company Chronicle: Schwab's thinkorswim desktop went down for hours, two days before December options expiry",
+   "url": "https://thecompanychronicle.com/story/schwab-thinkorswim-desktop-outage-december-16-2026",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "IBTimes: Thinkorswim desktop outage disrupts traders as Schwab confirms issue",
+   "url": "https://www.ibtimes.com.au/thinkorswim-desktop-outage-us-traders-1880655",
+   "date": "2026-12"
+  },
+  {
+   "title": "SecurityWeek: Microsoft security scan triggered major Azure outage",
+   "url": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Azure Blog UK: Microsoft 365 outage, 14 December 2026, explained",
+   "url": "https://azureblog.co.uk/posts/microsoft-365-outage-14-december-2026/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "CP24 / AP: Cause of FAA systems failure that grounded flights nationwide identified, contractor says",
+   "url": "https://www.cp24.com/news/world/2026/12/01/cause-of-faa-systems-failure-that-grounded-flights-nationwide-identified-contractor-says/",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Hackaday: Grounded by a router, one Friday afternoon change stopped American aviation",
+   "url": "https://hackaday.com/2026/12/10/grounded-by-a-router-one-friday-afternoon-change-stopped-american-aviation/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "Fortune: Expert on the outages at Microsoft, the FAA and Chase: 'I do not think this is simply a coincidence'",
+   "url": "https://fortune.com/2026/12/01/us-system-outages-microsoft-faa-chase-nsa-ai-patching/",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "TechCrunch: A fresh wave of AI-led hacks hit dozens of US government websites",
+   "url": "https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Nextgov/FCW: Artex and other AI hacking tools are giving government defenders less time to react",
+   "url": "https://www.nextgov.com/cybersecurity/2026/12/artex-and-other-ai-hacking-tools-are-giving-government-defenders-less-time-react/417500/",
+   "date": "2026-12"
+  },
+  {
+   "title": "International Bancshares: Form 8-K, material cybersecurity incident",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000315709/000110465926135614/iboc-20261202x8k.htm",
+   "date": "2026-12-02"
+  },
+  {
+   "title": "Afreeque: LockBit claims cyberattack against West African development bank BOAD",
+   "url": "https://afreeque.com/en/news/lockbit-claims-cyberattack-against-west-african-development-bank",
+   "date": "2026-12"
+  },
+  {
+   "title": "Reuters via Kitco: US bank stocks endure worst rout in decades as pitfalls multiply",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-17/us-bank-stocks-endure-worst-rout-decades-pitfalls-multiply",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "Axios: Hidden AI hacking wave hits thousands, far exceeding public disclosures",
+   "url": "https://www.axios.com/2026/12/10/ai-hacking-wave-thousands-cyberattacks",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "TechCrunch: Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "The Hacker News: ARTEX AI hacking tool used by cybercriminals can be hacked by its own targets",
+   "url": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "CNBC: Anthropic releases Claude Fable 5.2 and Claude Mythos 5.2",
+   "url": "https://www.cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "CyberScoop: NSA urges faster move to quantum-resistant encryption",
+   "url": "https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/",
+   "date": "2026-12"
+  },
+  {
+   "title": "VentureBeat: NSA cites AI discoveries in encryption warning, and a cryptographer says the threat may not require quantum computers",
+   "url": "https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers",
+   "date": "2026-12"
+  },
+  {
+   "title": "Quantum Network: How many qubits to break RSA-2048? 2026 estimates",
+   "url": "https://quantumnetwork.ch/knowledge-base/post-quantum-cryptography-fundamentals/how-many-qubits-to-break-rsa-2048-2026-estimates/",
+   "date": "2026"
+  },
+  {
+   "title": "Cipherstance: How many qubits to break RSA-2048, estimates over time",
+   "url": "https://cipherstance.com/knowledge/quantum-threat/how-many-qubits-to-break-rsa/",
+   "date": "2026"
+  },
+  {
+   "title": "Encryption Consulting: NIST IR 8547 is final, RSA and ECC now have an expiry date",
+   "url": "https://www.encryptionconsulting.com/nist-ir-8547-final-pqc-transition/",
+   "date": "2026"
+  },
+  {
+   "title": "Hadamard: Post-quantum cryptography deadlines by country and standard",
+   "url": "https://hadamard.com/post-quantum-tracker/standards/",
+   "date": "2026"
+  },
+  {
+   "title": "PostQuantum.com: AI broke a NIST candidate, not your encryption",
+   "url": "https://postquantum.com/security-pqc/ai-cryptanalysis-hawk-aes/",
+   "date": "2026"
+  },
+  {
+   "title": "QuSecure: Has AI broken encryption? RSA and ECC, what's confirmed",
+   "url": "https://www.qusecure.com/has-ai-broken-encryption/",
+   "date": "2026-12"
+  },
+  {
+   "title": "NIST: Post-quantum cryptography project and standards",
+   "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+   "date": ""
+  },
+  {
+   "title": "NIST SP 800-131A: Transitioning the use of cryptographic algorithms and key lengths",
+   "url": "https://csrc.nist.gov/pubs/sp/800/131/a/r2/final",
+   "date": "2019-03"
+  },
+  {
+   "title": "SHAttered: the first practical SHA-1 collision",
+   "url": "https://shattered.io/",
+   "date": "2017-02"
+  },
+  {
+   "title": "CERT: MD5 vulnerable to collision attacks",
+   "url": "https://www.kb.cert.org/vuls/id/836068",
+   "date": "2008-12"
+  },
+  {
+   "title": "IETF RFC 7465: Prohibiting RC4 cipher suites",
+   "url": "https://www.rfc-editor.org/rfc/rfc7465",
+   "date": "2015-02"
+  },
+  {
+   "title": "Sweet32: birthday attacks on 64-bit block ciphers",
+   "url": "https://sweet32.info/",
+   "date": "2016-08"
+  },
+  {
+   "title": "Logjam: how Diffie-Hellman fails in practice",
+   "url": "https://weakdh.org/",
+   "date": "2015-05"
+  },
+  {
+   "title": "Castryck and Decru: An efficient key recovery attack on SIDH",
+   "url": "https://eprint.iacr.org/2022/975",
+   "date": "2022-07"
+  },
+  {
+   "title": "Beullens: Breaking Rainbow takes a weekend on a laptop",
+   "url": "https://eprint.iacr.org/2022/214",
+   "date": "2022-02"
+  },
+  {
+   "title": "EFF: DES cracker machine",
+   "url": "https://www.eff.org/press/releases/eff-des-cracker-machine-brings-honesty-crypto-debate",
+   "date": "1998-07"
+  },
+  {
+   "title": "CrowdStrike: agreement to acquire Zscaler (SEC filing)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Microsoft: Security Update Guide",
+   "url": "https://msrc.microsoft.com/update-guide",
+   "date": ""
+  }
+ ]
+}

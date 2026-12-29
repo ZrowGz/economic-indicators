@@ -89,7 +89,7 @@ dash.draw('brief', (el) => {
 dash.draw('board', (el) => {
   const rows = ready(el, 'sectors'), ev = dash.data('events'); if (!rows) return;
   el.replaceChildren(...rows.map((r) => {
-    const next = ev.data.find((e) => e.sector === r.id && e.type === 'earnings' && !e.past), b = h('button', 'ei-textbtn', r.name); b.type = 'button'; b.addEventListener('click', () => show('s-' + r.id, true));
+    const next = ev.data.find((e) => e.sector === r.id && e.type === 'earnings' && !e.past), b = h('button', 'ei-textbtn', r.name, r.etf ? h('small', 'ei-etf', r.etf) : null); b.type = 'button'; b.addEventListener('click', () => show('s-' + r.id, true));
     const bar = h('span', 'ei-range2'), dot = h('i'); dot.style.left = (r.margin_rank ?? 0) + '%'; bar.append(dot); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `Margin is higher than ${r.margin_rank}% of its own past`);
     const t = h('tr', '', h('th', '', b), h('td', '', withDial(dial(r.phase, r.phase_before, 36, r.stage), pill(r.stage, stageTone), r.changed ? h('small', 'ei-new', 'new this month') : null)), cellR(pct(r.m3)), cellR(pct(r.m12)), cellR(pct(r.off_high)), h('td', '', pill(r.business, bizTone)), cellR(pct(r.growth)), h('td', '', bar), h('td', '', next ? `${next.name}, ${dayOf(next.date)}${next.exact ? '' : ' (expected)'}` : '—')); t.dataset.key = r.id; t.firstChild.scope = 'row'; return t;
   }));
@@ -190,7 +190,7 @@ const companyRow = (r) => { const bar = h('span', 'ei-range2'), dot = h('i'); if
     h('p', '', r.line || '', ' ', src(r.url), r.late ? h('span', 'ei-muted', ` Figures are for the quarter to ${dayOf(r.quarter_end, '%b %Y')}; newer ones aren’t in the SEC’s data feed yet.`) : null)); };
 dash.draw('sectorhead', (el) => {
   const id = el.dataset.key, s = find('sectors', 'id', id), n = find('notes', 'id', id); if (!s) return;
-  el.replaceChildren(h('p', 'ei-q', s.name), h('h2', 'ei-lead', tc(n?.headline || s.name)),
+  el.replaceChildren(h('p', 'ei-q', s.name, s.etf ? h('span', 'ei-etf', ` · main fund: ${s.etf}`) : null), h('h2', 'ei-lead', tc(n?.headline || s.name)),
     strip([['Shares', withDial(dial(s.phase, s.phase_before, 46, s.stage), pill(s.stage, stageTone))], ['Business', pill(s.business, bizTone)], ['3 months', pct(s.m3)], ['12 months', pct(s.m12)], ['Sales growth', pct(s.growth)], ['Margin vs own past', s.margin_rank === null ? '—' : withDial(meter(s.margin_rank, marginZones, 54, 'Margin against its own past'), s.margin_rank + ' / 100')]], 'hero'),
     n ? h('div', 'ei-read', h('p', 'ei-cap ei-by', 'Claude’s read · ' + written(n.written)), h('p', '', n.read)) : null);
 });

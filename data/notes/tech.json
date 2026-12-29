@@ -1,6 +1,6 @@
 {
  "id": "tech",
- "written": "2026-12-28",
+ "written": "2026-12-29",
  "headline": "Record chip profits, but prices, funding and export rules cloud the outlook",
  "read": "Chip companies are reporting the best numbers in their history, while their shares say the best part is ending. Semiconductor stocks are 33% below their June 22 high and chip equipment is 55% below its June 30 high, although both are still up over 12 months. My read is that three worries explain the gap, and none of them shows up in last quarter's results: day-to-day memory prices have started to fall, the big cloud companies together now spend more on capital projects than their operations bring in, and a bill that would limit equipment sales to China is about to become law. The results are not in dispute; how long they last is. Software has gone the other way, up 24% in six months, because its problem (fear that AI replaces it) has eased while its sales growth held steady.",
  "doing": "Nvidia's sales rose 103% to $115.8 billion in the quarter to October 25, and it guided to about $130 billion next, with gross margin (sales left after production costs) falling to 71-72% from 74.8%. Micron's sales rose 366% to $63.6 billion with an 83% operating margin, and it guided to about $68 billion for the quarter ending around early March. Broadcom's sales rose 97% to $35.4 billion, and it raised its AI revenue target for fiscal 2027 to $125 billion from $115 billion. Applied Materials' sales rose 53% to $10.4 billion and Lam Research's rose 54% to $8.2 billion, with both guiding higher. Microsoft's sales rose 19% to $92.3 billion with its Azure cloud unit up 48%, while Oracle's rose 38% to $22.1 billion. Apple's sales rose 12% to $114.5 billion, but it warned that costlier memory chips will pull its margin down this quarter.",
@@ -143,6 +143,15 @@
     7,
     34
    ]
+  },
+  "Cybersecurity": {
+   "stage": "late",
+   "why": "Security shares are at a record, up 22% in a month and 63% in a year, after the NSA's December 2 call to move to quantum-safe encryption and a wave of AI-run attacks. Sales growth at the four companies tracked here has sped up to 33%. The risk is price: by one report Palo Alto trades at about 104 times expected earnings. A quarter without faster growth would test that.",
+   "src": [
+    84,
+    87,
+    88
+   ]
   }
  },
  "companies": {
@@ -221,6 +230,32 @@
   "ANET": {
    "line": "Sales rose 58% to $3.7 billion, and it targets 38-40% growth in 2027. Management says long-term supply deals cover the memory and chips it needs.",
    "src": 32
+  },
+  "PANW": {
+   "line": "Sales rose 39% to $3.4 billion and it raised its full-year guidance, but the operating margin fell to 3% from 13% a year earlier. The shares are up about 154% in 2026.",
+   "src": [
+    85,
+    88
+   ]
+  },
+  "CRWD": {
+   "line": "Sales rose 28% to $1.58 billion, the fastest in five quarters, and it reports a nearly 100-fold jump in AI-assisted break-ins since July. It agreed on November 23 to buy Zscaler for about $43.9 billion in shares.",
+   "src": [
+    90,
+    89,
+    86
+   ]
+  },
+  "FTNT": {
+   "line": "Sales rose 21% to $2.1 billion with a 34% operating margin, the only one of the four security companies here with a large profit.",
+   "src": 91
+  },
+  "ZS": {
+   "line": "Sales rose 21% to $949 million, slower than the 25% of earlier quarters. CrowdStrike is buying it for 1.135 of its own shares per Zscaler share, with closing expected between August 2027 and January 2028.",
+   "src": [
+    92,
+    86
+   ]
   }
  },
  "events": [
@@ -501,6 +536,17 @@
     73
    ],
    "weight": 9.2
+  },
+  {
+   "kind": "risk",
+   "title": "Security shares already price in the attack wave",
+   "detail": "Cybersecurity shares are at a record after rising 22% in a month. The demand is real: sales growth at the four companies tracked here sped up to 33%. But by one report Palo Alto trades at about 104 times expected earnings, and its operating margin fell to 3%. February and March results need faster growth still to hold these prices.",
+   "src": [
+    84,
+    88,
+    85
+   ],
+   "weight": 6.7
   }
  ],
  "sources": [
@@ -922,6 +968,51 @@
   {
    "title": "TSMC: 2026 fourth-quarter results page (conference on January 14, 2027)",
    "url": "https://investor.tsmc.com/english/quarterly-results/2026/q4",
+   "date": "2026-12"
+  },
+  {
+   "title": "FRED: Nasdaq CTA Cybersecurity index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQCYBR",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Palo Alto Networks: fiscal first quarter 2027 results (SEC filing)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex991q127earningsrelease.htm",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "CrowdStrike: agreement to acquire Zscaler (SEC filing)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001535527/000110465926130785/tm2630454d1_ex99-1.htm",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "CyberScoop: NSA urges faster move to quantum-resistant encryption",
+   "url": "https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Yahoo Finance: Palo Alto Networks is up 154% in 2026 as the NSA pushes post-quantum encryption",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/palo-alto-networks-154-2026-125237056.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "Axios: Hidden AI hacking wave hits thousands, far exceeding public disclosures",
+   "url": "https://www.axios.com/2026/12/10/ai-hacking-wave-thousands-cyberattacks",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "SEC: reported financial data (CIK 1535527)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+   "date": "2026-12"
+  },
+  {
+   "title": "SEC: reported financial data (CIK 1262039)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+   "date": "2026-12"
+  },
+  {
+   "title": "SEC: reported financial data (CIK 1713683)",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
    "date": "2026-12"
   }
  ]

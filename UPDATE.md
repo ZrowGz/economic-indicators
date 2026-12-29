@@ -10,7 +10,7 @@ Instructions for Claude, run on weekday mornings (ready before 5 a.m. New York t
    - **Evening:** results and guidance released since this morning from tracked companies, FDA decisions, trial results, deals, Fed and policy news.
    - **Morning:** overnight and foreign market moves, results due before the open, economic reports due today, and anything last evening's run marked as unconfirmed.
    - **Mondays:** also check each sector for anything stale, and look for newly announced results dates, dividends and FDA dates for the next six months.
-4. Edit only the files in `data/notes/` that need it (the theme list, `data/notes/themes.json`, and the trade ideas, `data/notes/ideas.json`, are among them: see Trends and Trade ideas below), and `data/calendar.csv` when official release dates come out. Set `written` to today in each file you change, after checking that the rest of that file is still true.
+4. Edit only the files in `data/notes/` that need it (the theme list, `data/notes/themes.json`, the trade ideas, `data/notes/ideas.json`, and the AI and cyber briefings, `ai.json` and `cyber.json`, are among them: see the sections below), and `data/calendar.csv` when official release dates come out. Set `written` to today in each file you change, after checking that the rest of that file is still true.
 5. Run every test: `for t in narrative risk notes corp; do python tests/test_$t.py; done`. The notes test also checks the theme list.
 6. Read `git diff`. Commit `data/notes` and `data/calendar.csv` only, and push to `main`. The push rebuilds the website. If nothing important changed, change nothing.
 7. Refresh the copy on Claude. The scheduled prompt has its address and the steps.
@@ -51,6 +51,15 @@ The Trade ideas page (under What to do) is where the site turns into something t
 - **No price targets** and no promises. Tickers are examples of how to hold a view, not picks. Every number needs a source, as everywhere else.
 - **`proxy`** is optional: a sector id or an industry name from the Cycles page. The build then shows how that index has moved since the idea was opened, next to the whole market. Don't adjust it by hand.
 - **Update `read`** when the list changes: how the ideas fit the two-key rule today, and what they have in common.
+
+## AI and cyber risk
+
+Two briefings under the AI and cyber tab, in `data/notes/ai.json` and `data/notes/cyber.json`. Each is a headline, a read, a watch list and `rows`; a row's `kind` says which part of the page it appears in. Give each page two or three searches a run, and more on Mondays.
+
+- **Cyber risk** (`incident`, `threat`, `quantum`, `estimate`, `deadline`, `crypto`, `coming`): add attacks and unexplained outages at companies, banks, exchanges, cloud providers and agencies that matter to markets. **Never call an outage an attack unless the company, a regulator or an investigator has said so.** Use the tag to say what is known: Confirmed attack, No attack found, Cause not given, or Claimed, not confirmed. Update a row when the cause comes out. Drop incidents after about three months unless they are still unresolved. Keep the encryption table to what is broken, weak or holding, with one sentence on why, and change it only on a published result.
+- **AI** (`news`, `model`, `country`, `timeline`, `coming`, `project`): keep the model lists current (group `public`, `restricted`, `internal` or `open`), newest news first, and about ten news items. **Anything about unreleased or internal models must say where it comes from** (a company's own statement, a named outlet, a court filing) and must be worded as a report or an allegation unless the company has confirmed it. This applies to every lab, Anthropic included. Update the AI 2027 table when something happens that a row describes; quote the scenario fairly and say plainly where it was wrong. Keep five or six project ideas, and replace one when a new model or tool makes something newly practical.
+- **Both:** every row needs sources, and a date where one exists. `tone` is ok, warn or bad and only colors the tag. Move a `coming` row to news or incidents once it has happened, with what happened. Prefer primary sources (company statements, regulators, filings, standards bodies) over roundups; when only a roundup is available, say "by one report".
+- When something on these pages bears on a sector, say so there as well: the cybersecurity companies are an industry on the Technology page, and AI spending runs through Technology, Utilities and Industrials.
 
 ## Safety
 

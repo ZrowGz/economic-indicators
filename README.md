@@ -5,7 +5,7 @@ A dashboard that answers four questions: how is the economy doing, how are its c
 **Live page:** https://zrowgz.github.io/economic-indicators/
 
 - **Overview:** the downturn risk score, the most important flags, a written read of the whole picture, and the key numbers.
-- **Companies:** 11 sectors, 52 industries and 101 leading companies. Where each is in its price and business cycle, what is helping and hurting, what options markets and economists expect, and a six-month calendar of results, drug decisions, dividends and policy dates.
+- **Companies:** 11 sectors, 53 industries and 105 leading companies. Where each is in its price and business cycle, what is helping and hurting, what options markets and economists expect, and a six-month calendar of results, drug decisions, dividends and policy dates.
 - **Trends:** about 40 themes, from obesity drugs to oil reserves, each measured the same way: how much companies say about it in SEC filings, how much the public looks it up, and whether funds and IPOs are being launched on it. A list of companies that have just filed to go public. Past themes replayed through the same rules.
 - **Financial Stress:** six checks on the plumbing of the financial system (credit, banks, the Treasury market, short-term funding, volatility, jobs), each with its latest reading and the levels at which it counts as Watch or Stress.
 - **The Risk Score Over Time:** every month since 1978, colored by level; select a month to see what each indicator added to the score then.
@@ -15,6 +15,7 @@ A dashboard that answers four questions: how is the economy doing, how are its c
 - **Flags:** anything that is turning, looks risky or doesn't add up, found by rule or by Claude and marked as such.
 - **Downturn risk:** 25 indicators weighted by how well each has warned of recessions, each opening to its own history.
 - **Recession models:** 12 simple rules in three stages (early warning, turning point, confirmation) with their records since 1967, false alarms included.
+- **AI and cyber:** two briefings kept by Claude. **AI:** the public, restricted, reported-internal and open-weight models, news, other countries, a running comparison with the AI 2027 scenario, what is coming, and small projects you could build. **Cyber risk:** attacks and unexplained outages with what is known about each cause, how attacks are changing, quantum risk, and which encryption is broken, weak or holding, and why.
 - **What to do:** a two-key rule for portfolios, with an honest test of what it would have done since 1978, and **trade ideas**: short-term and long-term, each with its evidence on the site, what would confirm it and what would prove it wrong. The ideas are Claude’s, not financial advice, and closed ones stay listed with how they turned out.
 - **Seven areas:** 43 indicators with charts and a note on what each means for the economy and for markets.
 
@@ -74,7 +75,7 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 | `src/methods.py` | Inflation under earlier methods: the estimate and the official alternatives. |
 | `src/realestate.py`, `src/realestate.js`, `data/realestate/`, `vendor/us-albers.json` | The real estate section: downloads, the map’s data files (written to `out/re/` and copied to `site/re/`), the map and its detail. |
 | `src/spx.py`, `src/spx.js`, `src/vol.py`, `src/vol.js`, `data/options/putcall.csv`, `data/sections.json` | The optional S&P 500 options section: its code, its saved put/call history, and its on/off switch. |
-| `data/notes/` | Written reads, notes, events and flags, each with its sources. `ideas.json` holds the trade ideas; `src/ideas.js` draws them. |
+| `data/notes/` | Written reads, notes, events and flags, each with its sources. `ideas.json` holds the trade ideas (`src/ideas.js` draws them); `ai.json` and `cyber.json` hold the AI and cyber briefings (`src/watch.js`). |
 | `src/build_data.py` | The 43 indicators and their Calm, Watch and Stress cut-offs. Writes the two data files. |
 | `src/narrative.py` | The rules that choose the headlines and commentary. |
 | `src/build_page.py` | Explanations and page layout. Writes `site/index.html`. |

@@ -6,9 +6,11 @@ from company import D
 
 SECTORS = dict(tech=("Technology", "10"), comm=("Communications", "10101020"), disc=("Consumer discretionary", "40"), staples=("Consumer staples", "45"), health=("Health care", "20"), fin=("Financials", "30"),
     ind=("Industrials", "50"), energy=("Energy", "60"), materials=("Materials", "55"), util=("Utilities", "65"), re=("Real estate", "35"))
+# The largest US fund that holds each sector (the Select Sector SPDR funds), shown beside the sector as one way to hold it. The index charted here is Nasdaq's, not the fund's own.
+ETF = dict(tech="XLK", comm="XLC", disc="XLY", staples="XLP", health="XLV", fin="XLF", ind="XLI", energy="XLE", materials="XLB", util="XLU", re="XLRE")
 # industry: (sector, FRED index, is the index a close match?). A bare number is a Nasdaq US Benchmark code
 INDUSTRIES = {
-"AI chips": ("tech", "NASDAQSOX", 1), "Memory and storage": ("tech", "NASDAQSOX", 0), "Chip equipment": ("tech", "10102020", 1), "Software": ("tech", "10101015", 1), "Hardware": ("tech", "10102030", 1),
+"AI chips": ("tech", "NASDAQSOX", 1), "Memory and storage": ("tech", "NASDAQSOX", 0), "Chip equipment": ("tech", "10102020", 1), "Software": ("tech", "10101015", 1), "Cybersecurity": ("tech", "NASDAQNQCYBR", 1), "Hardware": ("tech", "10102030", 1),
 "Internet": ("comm", "10101020", 1), "Media": ("comm", "40301010", 1), "Telecom": ("comm", "15102015", 1), "Cable": ("comm", "15102010", 1),
 "Retail and travel": ("disc", "404010", 1), "Autos": ("disc", "4010", 1), "Homebuilders": ("disc", "40202010", 1), "Airlines": ("disc", "40501010", 1), "Restaurants": ("disc", "40501040", 1), "Hotels": ("disc", "40501025", 1),
 "Stores": ("staples", "45201010", 1), "Food and drinks": ("staples", "451010", 1), "Household and personal": ("staples", "45201020", 1), "Tobacco": ("staples", "451030", 1),
@@ -176,7 +178,7 @@ def build():
         g = lambda q, f: None if q not in b or b[q][f] is None else round(100*b[q][f], 1)
         r.update(business=k["state"] if k else None, margin_rank=round(100*k["rank"]) if k else None, growth=g(c, "growth") if c else None, growth_before=g(c-2, "growth") if c else None, margin=g(c, "margin") if c else None, margin_year_ago=g(c-4, "margin") if c else None, stock_growth=g(c, "stock") if c else None, quarter=f"Q{c%4+1} {c//4}" if c else None)
         return r
-    sectors = [dict(id=i, name=n, **summary("sector:"+i, month_end(px[fid(c)]), px[fid(c)], biz["sector:"+i])) for i, (n, c) in SECTORS.items()]
+    sectors = [dict(id=i, name=n, etf=ETF.get(i), **summary("sector:"+i, month_end(px[fid(c)]), px[fid(c)], biz["sector:"+i])) for i, (n, c) in SECTORS.items()]
     industries = [dict(id=n, name=n, sector=s, own_index=bool(ok), **summary(n, price[n], px[fid(c)], biz.get(n, {}))) for n, (s, c, ok) in INDUSTRIES.items()]
     # relative rotation: strength against the market, and whether that strength is growing
     rot = []

@@ -72,6 +72,27 @@ if n:
             elif r.get("review") and (dt.date.today()-day(r["review"])).days > 3: warn.append(f"{w}: its review date has passed; close it or set the next test")
     if len(n["ideas"]) > 10: bad.append("ideas: more than ten open")
     if (dt.date.today()-day(n["written"])).days > 7: warn.append("ideas: written more than a week ago")
+# The AI and cyber risk briefings: every row has a known kind, its text, and sources that exist
+WKINDS = dict(ai={"news", "model", "country", "timeline", "coming", "project"}, cyber={"incident", "threat", "quantum", "estimate", "deadline", "crypto", "coming"})
+for wid, kinds in WKINDS.items():
+    f = ROOT / f"data/notes/{wid}.json"; n = json.load(open(f)) if f.exists() else None
+    if not n: continue
+    day(n["written"]); prose(wid, n["headline"], n["read"], *n.get("watch", [])); S = n["sources"]
+    for k, s in enumerate(S):
+        if not re.match(r"https?://[^\s/]+\.[^\s/]+", s.get("url", "")): bad.append(f"{wid}: source {k} has no web address")
+    for j, r in enumerate(n["rows"]):
+        w = f"{wid} row {j} ({r.get('title') or r.get('when') or r.get('kind')})"
+        if r.get("kind") not in kinds: bad.append(f"{w}: kind {r.get('kind')}")
+        prose(w, *[r[k] for k in ("title", "detail", "said", "use", "why", "needs", "terms", "who", "tag") if r.get(k)])
+        if not r.get("detail"): bad.append(f"{w}: no detail")
+        if r.get("date") and not re.fullmatch(r"\d{4}-\d{2}(-\d{2})?", r["date"]): bad.append(f"{w}: date {r['date']}")
+        if r.get("tone") not in (None, "", "ok", "warn", "bad"): bad.append(f"{w}: tone {r['tone']}")
+        if r["kind"] not in ("project",) and not r.get("src"): bad.append(f"{w}: no sources")
+        for k in r.get("src", []):
+            if not isinstance(k, int) or not 0 <= k < len(S): bad.append(f"{w}: source {k} doesn't exist")
+        if r["kind"] == "model" and r.get("group") not in ("public", "restricted", "internal", "open"): bad.append(f"{w}: group {r.get('group')}")
+        if r["kind"] == "coming" and r.get("date", "9") < (dt.date.today()-dt.timedelta(days=3)).isoformat(): warn.append(f"{w}: its date has passed; move it to news or incidents, or remove it")
+    if (dt.date.today()-day(n["written"])).days > 7: warn.append(f"{wid}: written more than a week ago")
 for w in warn: print("::warning::"+w)
 if bad: sys.exit("Notes need fixing:\n  "+"\n  ".join(bad))
 print(f"notes for {len(corp.SECTORS)} sectors and the economy are well formed")

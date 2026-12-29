@@ -282,6 +282,14 @@ for status, rows in (("open", IDN["ideas"]), ("closed", IDN.get("closed", []))) 
             opened=r["opened"], review=r.get("review"), closed=r.get("closed"), result=r.get("result"), outcome=r.get("outcome"), pages=r.get("pages", []), proxy=r.get("proxy"), since=since(r.get("proxy"), r["opened"], r.get("closed")),
             sources=[dict(title=IDN["sources"][i]["title"], url=IDN["sources"][i]["url"]) for i in r.get("src", [])], written=IDN["written"]))
 if IDN and IDN.get("read"): brief.append(dict(id="ideas", written=IDN["written"], headline="", parts=[], watch=[], text=IDN["read"]))
+# AI and cyber risk: two briefings Claude keeps in data/notes/ai.json and cyber.json. Each row has a kind (news, model, incident and so on) that says where on its page it is shown.
+wtables = {}
+for wid in ("ai", "cyber"):
+    if not (NOTES / f"{wid}.json").exists(): continue
+    W = typeset(json.load(open(NOTES / f"{wid}.json"))); ws = W.get("sources", [])
+    wtables[wid] = [dict(id=f"{wid}{j}", **{k: r.get(k) for k in ("kind", "group", "date", "exact", "when", "who", "title", "detail", "said", "use", "why", "needs", "terms", "tag", "tone")},
+        sources=[dict(title=ws[i]["title"], url=ws[i]["url"]) for i in r.get("src", [])]) for j, r in enumerate(W["rows"])]
+    brief.append(dict(id=wid, written=W["written"], headline=W["headline"], parts=[], watch=W.get("watch", []), text=W["read"]))
 # Six checks on the financial system
 stables, shist, sflags = plumbing.build(load, latest); [push(k, x) for k, x in shist.items()]; flags += sflags
 # Inflation measured other ways
@@ -299,7 +307,7 @@ if spx.on():
         else: print("::warning::The S&P 500 options section has no data, so it is left out of this build")
     except Exception as e: print(f"::warning::The S&P 500 options section failed and is left out ({type(e).__name__}: {e})")
 flags += trends.flags(ttables["themes"]); flags.sort(key=lambda g: -g["weight"])
-ctables.update(notes=notes, events=events, flags=flags, brief=brief, **(dict(ideas=ideas) if ideas else {}), **ttables, **otables, **stables, **rtables, **mtables)
+ctables.update(notes=notes, events=events, flags=flags, brief=brief, **(dict(ideas=ideas) if ideas else {}), **wtables, **ttables, **otables, **stables, **rtables, **mtables)
 
 code = dict(label="Code", value="github.com/ZrowGz/economic-indicators, src/build_data.py and src/risk.py")
 fred = [dict(label="Input", value=f"FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org), downloaded {TODAY}"), code]
@@ -311,7 +319,7 @@ sec = [dict(label="Input", value=f"Quarterly and annual reports filed with the S
 idx = [dict(label="Input", value=f"Nasdaq US industry indexes from FRED and company reports filed with the SEC, downloaded {TODAY}"), code]
 pen = [dict(label="Input", value="data/notes, written by Claude from the sources linked beside each item; rule-based flags and estimated dates come from src/corp.py")]
 tables = dict(latest=latest, world=world, fedproj=fedproj, calendar=cal, **tables, **ctables)
-meta = {n: fred for n in tables} | dict(world=wb, calendar=hand) | {n: spf for n in ("risk", "drivers", "models", "episodes", "bands", "summary", "cycle")} | {n: test for n in ("rules", "states", "falls")} | {n: sec for n in ("companies",)} | {n: idx for n in ("sectors", "industries", "rotation", "stage_record", "linked")} | {n: pen for n in ("notes", "events", "flags", "brief", "ideas")}
+meta = {n: fred for n in tables} | dict(world=wb, calendar=hand) | {n: spf for n in ("risk", "drivers", "models", "episodes", "bands", "summary", "cycle")} | {n: test for n in ("rules", "states", "falls")} | {n: sec for n in ("companies",)} | {n: idx for n in ("sectors", "industries", "rotation", "stage_record", "linked")} | {n: pen for n in ("notes", "events", "flags", "brief", "ideas", "ai", "cyber")}
 json.dump(dict(tables=tables, meta=meta), open(O / "tables.json", "w"), separators=(",", ":"), allow_nan=False, ensure_ascii=False)
 json.dump(dict(series=hist, meta=fred), open(O / "history.json", "w"), separators=(",", ":"), allow_nan=False)
 json.dump(facts, open(O / "facts.json", "w"), indent=1)

@@ -146,8 +146,9 @@ SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn 
        ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
        ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]),
        *([("realestate", "Real estate", [])] if "realestate" in TABLES["tables"] else []),
-       *([("spx-all", "Options", [("spx", "At a glance"), *([("spx0", "Short-dated"), ("spxlong", "Long-dated"), ("spxcurve", "The curve over time")] if "vol_short" in TABLES["tables"] else []), ("spxmore", "Skew and put/call"), ("spxtests", "What followed")])] if "spx" in TABLES["tables"] else []), ("todo", "What to do", [("portfolio", "The two-key rule"), ("ideas", "Trade ideas")]) if "ideas" in TABLES["tables"] else ("portfolio", "What to do", [])]
-first = {"economy": "risk", "companies-all": "companies", "trends-all": "trends", "spx-all": "spx", "todo": "portfolio"}
+       *([("spx-all", "Options", [("spx", "At a glance"), *([("spx0", "Short-dated"), ("spxlong", "Long-dated"), ("spxcurve", "The curve over time")] if "vol_short" in TABLES["tables"] else []), ("spxmore", "Skew and put/call"), ("spxtests", "What followed")])] if "spx" in TABLES["tables"] else []), *([("ai-cyber", "AI and cyber", [(i, n) for i, n in (("ai", "AI"), ("cyber", "Cyber risk")) if i in TABLES["tables"]])] if "ai" in TABLES["tables"] or "cyber" in TABLES["tables"] else []),
+       ("todo", "What to do", [("portfolio", "The two-key rule"), ("ideas", "Trade ideas")]) if "ideas" in TABLES["tables"] else ("portfolio", "What to do", [])]
+first = {"economy": "risk", "companies-all": "companies", "trends-all": "trends", "spx-all": "spx", "todo": "portfolio", "ai-cyber": "ai" if "ai" in TABLES["tables"] else "cyber"}
 tab = lambda a, b: f'<button type="button" class="ei-tab" data-go="{a}" aria-pressed="false">{b}</button>'
 nav = '<div class="ei-tabs ei-main">'+"".join(f'<button type="button" class="ei-tab" data-section="{i}" data-go="{first.get(i, i)}" aria-pressed="{"true" if i == "overview" else "false"}">{n}</button>' for i, n, _ in SEC)+"</div>"
 nav += "".join(f'<div class="ei-tabs ei-sub-tabs" data-of="{i}" hidden>{"".join(tab(a, b) for a, b in ps)}</div>' for i, _, ps in SEC if ps)
@@ -597,7 +598,7 @@ wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual fig
 pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+((SRC/"ideas.js").read_text() if "ideas" in TABLES["tables"] else "")+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text()+(SRC/"vol.js").read_text() if "spx" in TABLES["tables"] else "")+((SRC/"realestate.js").read_text() if "realestate" in TABLES["tables"] else ""))
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+((SRC/"ideas.js").read_text() if "ideas" in TABLES["tables"] else "")+((SRC/"watch.js").read_text() if "ai" in TABLES["tables"] or "cyber" in TABLES["tables"] else "")+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text()+(SRC/"vol.js").read_text() if "spx" in TABLES["tables"] else "")+((SRC/"realestate.js").read_text() if "realestate" in TABLES["tables"] else ""))
 # Trade ideas: Claude's, kept in data/notes/ideas.json. The notice at the top stays with the page wherever the ideas are shown.
 ideas_page = f'''<section class="ei-page" id="ideas" hidden>
 <h2 class="ei-lead">Trade ideas</h2>
@@ -610,6 +611,36 @@ ideas_page = f'''<section class="ei-page" id="ideas" hidden>
 <div data-draw="ideasclosed" data-source="ideas"></div>
 <details class="ei-det"><summary>How these are chosen and kept</summary><p class="ei-p">Each idea starts from something on this site: a flag, a cycle stage, an option price or a forecast, and the buttons under it open those pages. An idea must say what would show it is working and what would prove it wrong, and it names a next test. There are no price targets, because the site has no single-stock prices; the tickers are examples of how to hold the view. Claude reviews the list each weekday morning and evening, closes an idea when its test is answered or its reason has gone, and says how it turned out. Where an idea follows an industry or sector from the Cycles page, the line under it shows how that index has moved since.</p></details>
 </section>''' if "ideas" in TABLES["tables"] else ""
+# AI and cyber risk: Claude's briefings from data/notes/ai.json and cyber.json, drawn by src/watch.js. The markup is kept short because the copy on Claude has a size limit.
+WS = lambda s, k, g="": f'<div data-draw="wsec" data-set="{s}" data-kind="{k}"{f" data-group={chr(34)}{g}{chr(34)}" if g else ""} data-source="{s}"></div>'
+ai_page = f'''<section class="ei-page" id="ai" hidden>
+<p class="ei-q">Artificial intelligence</p><div data-draw="whead" data-set="ai" data-source="brief"></div>
+<h2 id="h-ainews">News</h2>{WS("ai", "news")}
+<h2 id="h-aimodels">The models</h2>
+<p class="ei-p">What anyone can use, what is held back, and what is only known from reports. Entries about unreleased models say where the report comes from; treat them as unconfirmed.</p>
+<h3 class="ei-sub3">Public</h3>{WS("ai", "model", "public")}<h3 class="ei-sub3">Restricted to vetted users</h3>{WS("ai", "model", "restricted")}<h3 class="ei-sub3">Internal and unreleased, from reports</h3>{WS("ai", "model", "internal")}<h3 class="ei-sub3">Open weights: models you can download and run</h3>{WS("ai", "model", "open")}
+<h2 id="h-aiworld">Other countries</h2>{WS("ai", "country")}
+<h2 id="h-ai2027">Our timeline against AI 2027</h2>
+<p class="ei-p">AI 2027 is a scenario published in April 2025 by a group of forecasters. It walks month by month from unreliable assistants to AI that does AI research better than people by late 2027. It is a story built to be checked, so this table checks it.</p>
+{WS("ai", "timeline")}
+<h2 id="h-ainext">Coming up</h2>{WS("ai", "coming")}
+<h2 id="h-aiprojects">Things you could build</h2>
+<p class="ei-p">Small projects for personal use that the current models make practical. The list changes as the models do.</p>
+{WS("ai", "project")}
+</section>''' if "ai" in TABLES["tables"] else ""
+cyber_page = f'''<section class="ei-page" id="cyber" hidden>
+<p class="ei-q">Cyber risk</p><div data-draw="whead" data-set="cyber" data-source="brief"></div>
+<h2 id="h-cyinc">Incidents and outages</h2>
+<p class="ei-p">Attacks and unexplained failures at companies and agencies that matter to markets. The fourth column says what is known about the cause: a confirmed attack, a fault with no attack found, or no cause given.</p>
+{WS("cyber", "incident")}
+<h2 id="h-cyhow">How attacks are changing</h2>{WS("cyber", "threat")}
+<h2 id="h-cyq">Quantum risk</h2>{WS("cyber", "quantum")}<h3 class="ei-sub3">The machine thought necessary keeps shrinking</h3><p class="ei-p">These are published designs and estimates. None has been built.</p>{WS("cyber", "estimate")}<h3 class="ei-sub3">Deadlines for moving to quantum-safe methods</h3>{WS("cyber", "deadline")}
+<h2 id="h-cycrypto">Encryption: what is broken, and why</h2>
+<p class="ei-p">Broken means a practical attack exists. Weak means an attack is within reach of a well-funded attacker. Holding means no practical attack is publicly known.</p>
+{WS("cyber", "crypto")}
+<h2 id="h-cynext">Coming up</h2>{WS("cyber", "coming")}
+<p class="ei-links"><button type="button" class="ei-open" data-go="s-tech">Cybersecurity companies are on the Technology page</button></p>
+</section>''' if "cyber" in TABLES["tables"] else ""
 SETS = {n: n.replace("_", " ").capitalize() for n in TABLES["tables"]}
 loaders = "\n".join(f"dash.loader('{n}', {{description: '{d}, from the shared data file.', fn: ({{answer}}) => ({{data: answer.tables.{n}, columns: Object.keys(answer.tables.{n}[0] ?? {{}}), meta: answer.meta.{n}}})}});" for n, d in SETS.items())
 js = loaders + "\n" + js
@@ -618,7 +649,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{stress_page}{method_page}{portfolio_page}{ideas_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}{vol_pages}
+{ov}{risk_page}{models_page}{stress_page}{method_page}{portfolio_page}{ideas_page}{ai_page}{cyber_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}{vol_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''
