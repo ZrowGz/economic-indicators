@@ -39,6 +39,7 @@ INFO = dict(     # dataset: (title, description, link)
     brief=("Claude’s read", "The overview and one read for each page.", None),
     ai=("AI briefing", "Models, news, the AI 2027 comparison, what is coming and project ideas, kept by Claude with sources.", None),
     cyber=("Cyber risk briefing", "Incidents, how attacks are changing, quantum risk and the state of encryption, kept by Claude with sources.", None),
+    pairscreen=("Sector pairs found by rule", "Sectors that fit the long and short rules, with the ratio that makes both sides swing alike.", FRED),
     ideas=("Trade ideas", "Claude’s trade ideas, each with its test and what would prove it wrong. Not financial advice.", None),
     trends=("Trend section facts", "The dates and counts the trend pages quote.", None),
     themes=("Themes", "Each theme’s stage, attention, filings and Claude’s notes.", "https://efts.sec.gov/LATEST/search-index"),

@@ -142,7 +142,7 @@ th = lambda f, t, c="": f'<th scope="col"{f' class="{c}"' if c else ""}{f' data-
 BOARD = f'''<div class="ei-scroll"><table class="ei-t ei-all ei-board" data-source="sectors" data-row-key="id"><thead><tr>{th("", "Sector")}{th("stage", "Shares")}{th("m3", "3 months", "r")}{th("m12", "12 months", "r")}{th("off_high", "From high", "r")}{th("business", "Business")}{th("growth", "Sales growth", "r")}{th("", "Margin vs own past")}{th("", "Next results")}</tr></thead><tbody data-draw="board"></tbody></table></div>'''
 def driver_list(scope): return f'<div class="ei-drivers" data-draw="drivers" data-scope="{scope}" data-source="drivers"></div>'
 
-SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models"), ("stress", "Financial stress")]+[q for g in G for q in ([(g[0], g[1])]+([("inflalt", "Inflation by other methods")] if g[0] == "inflation" and "infl_alt" in TABLES["tables"] else []))]),
+SEC = [("overview", "Overview", []), ("economy", "Economy", [("risk", "Downturn risk"), ("models", "Recession models"), ("stress", "Financial stress")]+[q for g in G for q in ([(g[0], g[1])]+([("inflalt", "Inflation by other methods")] if g[0] == "inflation" and "infl_alt" in TABLES["tables"] else [])+([("yieldcurve", "Yield curve over time")] if g[0] == "rates" else []))]),
        ("companies-all", "Companies", [("companies", "At a glance"), ("cycles", "Cycles"), ("calendar", "Calendar")]+[("s-"+i, n) for i, (n, _) in corp.SECTORS.items()]),
        ("trends-all", "Trends", [("trends", "Radar"), ("themes", "Themes"), ("pipeline", "New listings"), ("themecheck", "Track record")]),
        *([("realestate", "Real estate", [])] if "realestate" in TABLES["tables"] else []),
@@ -559,6 +559,7 @@ vol_pages = "" if "spx" not in TABLES["tables"] or "vol_short" not in TABLES["ta
 <section class="ei-page" id="spxcurve" hidden>
 <p class="ei-q">How is the whole curve moving?</p>
 <h2 class="ei-lead">The curve over time</h2>
+<p class="ei-p">Each point is one of Cboe’s volatility indexes for the S&amp;P 500: VIX1D, VIX9D, the VIX itself, VIX3M, VIX6M and VIX1Y. Up the side is implied volatility in percent a year; along the bottom is the time to expiry. Each index is worked out from the prices of options at every strike for that expiry, weighted the way a variance swap is, so it is not the volatility of one strike, one delta or the at-the-money option, and it sits a little above at-the-money volatility because puts cost more.</p>
 <p class="ei-p">The orange line is implied volatility from one day to one year on the chosen day. The blue lines are the days before it, darkest most recent, so a rising curve shows as lines stacking upward. Drag the slider or press play; the dashed line is the latest day.</p>
 <div class="ei-card" data-draw="volcurve" data-source="history"></div>
 <h2 id="h-vheat">A Year at a Glance</h2>
@@ -598,18 +599,37 @@ wt = f'''<h2 id="h-econ">Major economies compared</h2><p class="ei-p">Annual fig
 pages = "".join(f'''<section class="ei-page" id="{a}" hidden><p class="ei-q">{q}</p><h2 class="ei-lead">{h}</h2><div class="ei-now"><p class="ei-p">{fill(t)}</p><p class="ei-p"><strong>For markets.</strong> {fill(m)}</p></div>{READ(a)}<div class="ei-counts">{counts(b)}</div><div class="ei-grid">{(world_extra()+world_lei if a=="world" else "")+"".join(card(i) for i in ids)+extra.get(a, ("", ""))[0]}</div>{wt if a=="world" else extra.get(a, ("", ""))[1]}</section>''' for a, b, q, h, t, m, ids in G)
 import datetime as dt
 D = dt.date.fromisoformat(F["built"]); built = f"{D:%B} {D.day}, {D.year}"
-css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+((SRC/"ideas.js").read_text() if "ideas" in TABLES["tables"] else "")+((SRC/"watch.js").read_text() if "ai" in TABLES["tables"] or "cyber" in TABLES["tables"] else "")+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text()+(SRC/"vol.js").read_text() if "spx" in TABLES["tables"] else "")+((SRC/"realestate.js").read_text() if "realestate" in TABLES["tables"] else ""))
+css = (SRC/"page.css").read_text(); js = (SRC/"page.js").read_text().replace("// @@CORP@@", (SRC/"corp.js").read_text()+((SRC/"ideas.js").read_text() if "ideas" in TABLES["tables"] else "")+(SRC/"curve.js").read_text()+((SRC/"watch.js").read_text() if "ai" in TABLES["tables"] or "cyber" in TABLES["tables"] else "")+(SRC/"stress.js").read_text()+(SRC/"trends.js").read_text()+((SRC/"spx.js").read_text()+(SRC/"vol.js").read_text() if "spx" in TABLES["tables"] else "")+((SRC/"realestate.js").read_text() if "realestate" in TABLES["tables"] else ""))
+# The Treasury yield curve over time, drawn by src/curve.js from the yc_ series in the chart history
+yc_page = f'''<section class="ei-page" id="yieldcurve" data-long hidden>
+<p class="ei-q">Which end of the curve is moving?</p>
+<h2 class="ei-lead">The yield curve over time</h2>
+<p class="ei-p">The orange line is what the Treasury pays to borrow for each length of time on the chosen date. The blue lines are the dates before it, darkest most recent. A line that slopes down to the right is an inverted curve. Drag the slider or press play to watch it invert and return, and add or remove maturities with the buttons. The dashed line is the latest date.</p>
+<div class="ei-card" data-draw="yccurve" data-source="history"></div>
+<h2 id="h-ycmoves">Which End Moved</h2>
+<p class="ei-p">A curve can steepen two ways, and they mean different things. When short rates fall, the Fed is cutting or expected to, which has often come just before a recession. When long rates rise, lenders want more pay for inflation or for the amount of debt being sold. Pick a short and a long maturity to see which it has been.</p>
+<div data-draw="ycmoves" data-source="history"></div>
+<div class="ei-grid ei-wide">
+<article class="ei-card"><div class="ei-top"><h3>The gap between the two</h3></div><p class="ei-def">Percentage points. Below zero is inverted</p><div class="ei-chart ei-tall" data-draw="chart" data-yc="gap" data-id="ycs" data-s="ycs_2y_10y" data-name="10 years less 2 years" data-unit=" pts" data-dec="2" data-ref="0" data-freq="D" data-source="history"></div></article>
+<article class="ei-card"><div class="ei-top"><h3>The two yields</h3></div><div class="ei-lg"><span><i class="ei-sw" data-i="0"></i><b data-yc="la">2 years</b></span><span><i class="ei-sw" data-i="1"></i><b data-yc="lb">10 years</b></span></div><div class="ei-chart ei-tall" data-draw="chart" data-yc="two" data-id="yc2" data-s="yc_2y,yc_10y" data-name="Treasury yields" data-unit="%" data-dec="2" data-freq="D" data-source="history"></div></article>
+</div>
+<p class="ei-src ei-gap">Daily Treasury yields at constant maturity from the Federal Reserve, shown at week-ends since 2006 and month-ends before. The 20-year has no readings from 1987 to 1993, the 30-year none from 2002 to 2006, and the 1-month starts in 2001. The charts follow the period buttons at the top.</p>
+</section>'''
 # Trade ideas: Claude's, kept in data/notes/ideas.json. The notice at the top stays with the page wherever the ideas are shown.
 ideas_page = f'''<section class="ei-page" id="ideas" hidden>
 <h2 class="ei-lead">Trade ideas</h2>
 <p class="ei-nfa"><strong>Not financial advice.</strong> These ideas are written by Claude, an AI, from the public data on this site. They are for discussion, they can be wrong, and they take no account of your money, taxes, costs or other holdings. Shorting and options can lose more than you put in. Check everything yourself before you trade.</p>
 {READ("ideas")}
-<div class="ei-mix"><span>Show</span><div class="ei-range" role="group" aria-label="Horizon"><button type="button" data-idea="all" aria-pressed="true">All</button><button type="button" data-idea="short" aria-pressed="false">Short term</button><button type="button" data-idea="long" aria-pressed="false">Long term</button></div></div>
+<div class="ei-mix"><span>Show</span><div class="ei-range" role="group" aria-label="Horizon"><button type="button" data-idea="all" aria-pressed="true">All</button><button type="button" data-idea="short" aria-pressed="false">Short term</button><button type="button" data-idea="long" aria-pressed="false">Long term</button><button type="button" data-idea="pair" aria-pressed="false">Pairs</button></div></div>
 <div class="ei-ideas" data-draw="ideas" data-source="ideas"></div>
+<h2 id="h-pairscreen">Sector pairs the rule finds</h2>
+<p class="ei-p">A screen to start from, not a list of ideas. The long side is a sector whose shares are turning up or rising while its business is steady or improving. The short side is one whose shares are stretched or turning down while its profits are at a peak or weakening. The ratio makes both sides swing by the same amount. Be warned by this site’s own record: on the Cycles page, price stages alone have been close to a coin toss, and only peak profits has usually come before lagging the market. A pair needs a reason beyond the stages.</p>
+<div data-draw="pairscreen" data-source="pairscreen"></div>
+<p class="ei-src ei-gap">“3-month gap” is the long side’s three-month change less the short side’s. “Move together” runs from 1 (the two always move alike, so the pair is well hedged) through 0 to -1. Futures are CME E-mini Select Sector contracts, with dollars per index point.</p>
 <h2 id="h-ideasclosed">Closed ideas</h2>
 <p class="ei-p">Every idea stays here after it ends, with how it turned out, right or wrong.</p>
 <div data-draw="ideasclosed" data-source="ideas"></div>
-<details class="ei-det"><summary>How these are chosen and kept</summary><p class="ei-p">Each idea starts from something on this site: a flag, a cycle stage, an option price or a forecast, and the buttons under it open those pages. An idea must say what would show it is working and what would prove it wrong, and it names a next test. There are no price targets, because the site has no single-stock prices; the tickers are examples of how to hold the view. Claude reviews the list each weekday morning and evening, closes an idea when its test is answered or its reason has gone, and says how it turned out. Where an idea follows an industry or sector from the Cycles page, the line under it shows how that index has moved since.</p></details>
+<details class="ei-det"><summary>How these are chosen, measured and kept</summary><p class="ei-p">Each idea starts from something on this site: a flag, a cycle stage, an option price or a forecast, and the buttons under it open those pages. Each has a plan with levels to add, trim, take profit and get out, a time limit, and several ways to put it on. This site has no prices for funds, shares or options, so the levels are set on what each idea follows: an industry or sector index, an exchange rate, a yield, or for a pair the gain on one side less the gain on the other. Enter your own entry price and size on a card and it works out prices and dollar amounts. Options are described by expiry and by how far the strike is from the price, not by cost. The site marks a level as reached on the first daily close beyond it. Claude reviews the list each weekday morning and evening, closes an idea when its stop, target or time limit is reached or its reason has gone, and says how it turned out.</p></details>
 </section>''' if "ideas" in TABLES["tables"] else ""
 # AI and cyber risk: Claude's briefings from data/notes/ai.json and cyber.json, drawn by src/watch.js. The markup is kept short because the copy on Claude has a size limit.
 WS = lambda s, k, g="": f'<div data-draw="wsec" data-set="{s}" data-kind="{k}"{f" data-group={chr(34)}{g}{chr(34)}" if g else ""} data-source="{s}"></div>'
@@ -649,7 +669,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
 <div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
-{ov}{risk_page}{models_page}{stress_page}{method_page}{portfolio_page}{ideas_page}{ai_page}{cyber_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}{vol_pages}
+{ov}{risk_page}{models_page}{stress_page}{method_page}{yc_page}{portfolio_page}{ideas_page}{ai_page}{cyber_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}{vol_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>
 <script src="page.js"></script>'''

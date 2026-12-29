@@ -1,9 +1,9 @@
 """Downloads every input into raw/. Exits with an error naming any series that could not be fetched."""
 import concurrent.futures as cf, gzip, json, pathlib, re, shutil, sys, time, urllib.request
-import company, corp, stress, realestate, methods
+import company, corp, ideas, stress, realestate, methods
 ROOT = pathlib.Path(__file__).resolve().parent.parent; RAW = ROOT / "raw"
 EXTRA = """USREC FEDTARMD FEDTARMDLR IRLTLT01DEM156N IRLTLT01GBM156N IRLTLT01JPM156N IRLTLT01CAM156N
-  DTB3 DGS1 DGS3 DGS5 DGS6MO DGS7 DGS20 DGS30 DGS3MO DGS2 DFF GS10 TB3MS BAA DBAA BAA10Y BAA10YM NASDAQCOM SPASTT01USM661N
+  DTB3 DGS1MO DGS1 DGS3 DGS5 DGS6MO DGS7 DGS20 DGS30 DGS3MO DGS2 DFF GS10 TB3MS BAA DBAA BAA10Y BAA10YM NASDAQCOM SPASTT01USM661N
   CCSA AWHMAN TEMPHELPS CE16OV PERMIT HSN1F W875RX1 DPCERA3M086SBEA CMRMTSPL CFNAI M2REAL WTISPLC GDPC1 A261RX1Q020SBEA
   DDURRY2Q224SBEA DNDGRY2Q224SBEA DSERRY2Q224SBEA A009RY2Q224SBEA Y033RY2Q224SBEA Y001RY2Q224SBEA A011RY2Q224SBEA
   A014RY2Q224SBEA A020RY2Q224SBEA A021RY2Q224SBEA A822RY2Q224SBEA""".split()
@@ -21,7 +21,7 @@ def fred_ids():
     """The FRED ids named in build_data.py's add(...) lines, so a new indicator is declared in one place."""
     src = (ROOT / "src/build_data.py").read_text(); ids = []
     for m in re.finditer(r'^add\("\w+", G\[\d\], "[^"]*", "[^"]*", \d, "\w", "([^"]+)"', src, re.M): ids += m[1].split()
-    return list(dict.fromkeys(ids + EXTRA + corp.FRED_IDS + stress.FRED_IDS + realestate.NATIONAL + methods.FRED_IDS))
+    return list(dict.fromkeys(ids + EXTRA + corp.FRED_IDS + ideas.FRED_IDS + stress.FRED_IDS + realestate.NATIONAL + methods.FRED_IDS))
 
 # Keep urllib's own User-Agent: FRED drops connections from made-up ones.
 def get(job):

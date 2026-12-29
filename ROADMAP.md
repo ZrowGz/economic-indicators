@@ -15,6 +15,7 @@ A copy of the economy and company sections for the rest of the world, as its own
 - Price, P/E and distance from high for each company, not only its industry.
 - The move options imply for each earnings date, compared with how far the shares moved on past ones.
 - Unusual changes in option prices, and which companies' options look cheap or expensive against their own history.
+- Implied volatility by strike: the 1-delta to 70-delta options for a chosen expiry, with history. The Options pages use Cboe’s volatility indexes, which blend every strike into one number for each horizon. A strike-by-strike picture needs the full option chain for every past day, which no free source here provides; it would take a paid history (Cboe DataShop, OptionMetrics, ORATS or similar) or saving a daily chain from a broker's feed from now on.
 - What a rising or falling P/E has meant for each industry, tested the same way as the cycle stages.
 
 ## Needs a contact address on file with the SEC

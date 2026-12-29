@@ -60,9 +60,23 @@ if n:
             w = f"idea {r.get('id')}"
             if r["id"] in seen: bad.append(f"{w}: used twice")
             seen.add(r["id"]); prose(w, r["name"], r["title"], r["trade"], r["why"], r["confirm"], r["wrong"], r["risk"], *[r[k] for k in ("trigger", "test", "outcome") if r.get(k)]); day(r["opened"])
-            if r["side"] not in ("long", "short", "hedge"): bad.append(f"{w}: side {r['side']}")
+            if r["side"] not in ("long", "short", "hedge", "pair"): bad.append(f"{w}: side {r['side']}")
             if r["horizon"] not in ("short", "long"): bad.append(f"{w}: horizon {r['horizon']}")
-            if r.get("proxy") and r["proxy"] not in PX: bad.append(f"{w}: {r['proxy']} is not a sector id or an industry on the Cycles page")
+            known = lambda k: k in PX or re.fullmatch(r"fred:(DGS10|SP500)|yen:(USD|EUR|GBP|AUD|CHF|CAD)", k or "")
+            legs = r.get("legs", []); plan = r.get("plan") or {}; ways = r.get("ways", [])
+            if r.get("kind") not in ("single", "pair", "hedge", "currency"): bad.append(f"{w}: kind {r.get('kind')}")
+            if r.get("kind") == "pair":
+                if sorted(g["side"] for g in legs) != ["long", "short"] or not all(g.get("follow") in PX for g in legs): bad.append(f"{w}: a pair needs one long and one short leg, each following a sector or an industry on the Cycles page")
+            elif not known(r.get("follow")): bad.append(f"{w}: follows {r.get('follow')}, which the site has no series for")
+            for g in legs: prose(w, g["what"])
+            if plan.get("target") is None or not plan.get("until") or (plan.get("stop") is None and r["side"] != "hedge"): bad.append(f"{w}: the plan needs a target, a time limit and, unless it is a hedge, a stop")
+            if plan.get("basis") != "level" and any(plan.get(k) is not None and not (plan[k] > 0) == (k in ("trim", "target")) for k in ("add", "trim", "target", "stop")): bad.append(f"{w}: trim and target are gains (above zero); add and stop are losses (below zero)")
+            if plan.get("until"): day(plan["until"])
+            if plan.get("note"): prose(w, plan["note"])
+            if len(ways) < 2: bad.append(f"{w}: give at least two ways to put it on")
+            for q in ways: prose(w, q["label"], q["how"], q["loss"])
+            for v in r.get("versus", []):
+                if v["ccy"] != "JPY": prose(w, v["name"], v["pair"], v["note"])
             if not r.get("pages"): bad.append(f"{w}: names no page for its data")
             if not r.get("src"): bad.append(f"{w}: no sources")
             for k in r.get("src", []):

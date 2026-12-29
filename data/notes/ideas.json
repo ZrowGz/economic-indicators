@@ -1,6 +1,6 @@
 {
  "written": "2026-12-29",
- "read": "These are ideas to test, not instructions. The two-key rule on the page before this one sets how much stock to hold. Today it says stay invested: recession risk is low even though the market's trend has slipped. So these ideas are about what to own. The common thread is that prices have moved further than results in several places, and January's reports will test most of them. Three ideas are short-term trades around dated events. Five are positions for six months or more. Two of the eight are hedges, which are meant to lose a little when nothing goes wrong.",
+ "read": "These are ideas to test, not instructions. The two-key rule on the page before this one sets how much stock to hold. Today it says stay invested: recession risk is low even though the market's trend has slipped. So these ideas are about what to own. Each card now carries a plan (where to add, trim, take profit and get out), several ways to put the trade on, and a calculator for sizes. Three of the nine are pairs, a long side against a short side, which is the cleaner way to act when prices have moved further than results in one place and less in another. Two are hedges, meant to lose a little when nothing goes wrong. Levels are set on the index, rate or yield each idea follows, because this site has no fund or option prices; enter your own price on a card and it works out the rest.",
  "ideas": [
   {
    "id": "airlines-fuel",
@@ -26,12 +26,50 @@
     1,
     2,
     3
+   ],
+   "kind": "single",
+   "follow": "Airlines",
+   "legs": [
+    {
+     "side": "long",
+     "what": "US airlines",
+     "follow": "Airlines",
+     "fund": "JETS",
+     "stocks": [
+      "DAL",
+      "UAL"
+     ]
+    }
+   ],
+   "plan": {
+    "trim": 8,
+    "target": 15,
+    "stop": -7,
+    "until": "2027-01-22",
+    "note": "This is a trade on results. Take half off at the trim level. If the first two airlines have reported and it has reached neither the target nor the stop, close it."
+   },
+   "ways": [
+    {
+     "label": "Fund",
+     "how": "Buy JETS, the fund of airline shares. The simplest version, and it spreads the bet across carriers.",
+     "loss": "About 7% of the position if you sell at the stop."
+    },
+    {
+     "label": "Shares",
+     "how": "Buy Delta (DAL), which reports first on January 12, and United (UAL), whose own fuel assumption is the evidence. Split the money evenly.",
+     "loss": "About 7% at the stop. Single shares can jump past a stop on results."
+    },
+    {
+     "label": "Options",
+     "how": "Buy DAL call options that expire on January 15, three days after its results, with a strike just above the share price. To lower the cost, sell the same number of calls about 10% higher (a call spread).",
+     "loss": "Only what the options cost. A flat result leaves them worthless."
+    }
    ]
   },
   {
    "id": "refiners-margin",
-   "name": "Refiners",
-   "side": "short",
+   "name": "Refiners against oil majors",
+   "side": "pair",
    "horizon": "short",
    "opened": "2026-12-29",
    "review": "2027-01-29",
@@ -40,17 +78,64 @@
     "s-energy",
     "cycles"
    ],
-   "title": "Refiners: the profit margin has halved and the shares haven't followed",
-   "trade": "Short refiner shares such as Valero (VLO) and Marathon Petroleum (MPC), or buy put options on them so that the loss is capped. Close it after fourth-quarter results.",
-   "why": "Refining shares are up 110% in a year and 21% below their high. The crack spread, a rough measure of the profit from turning crude oil into fuel, fell from an average of $68 a barrel in September to about $35 on December 18 (the two readings use slightly different price series). Fourth-quarter results should show how much profit has already gone.",
+   "title": "Short refiners against the oil majors: the margin halved and the shares haven't followed",
+   "trade": "Short the refiners and hold the large oil companies against them. The pair takes out most of the oil price, which is the part nobody can call.",
+   "why": "Refining shares are up 110% in a year and 21% below their high. The crack spread, a rough measure of the profit from turning crude oil into fuel, fell from an average of $68 a barrel in September to about $35 on December 18 (the two readings use slightly different price series). Fourth-quarter results should show how much profit has already gone. Holding the oil majors on the other side matters because a new strike in the Gulf would lift both, and the stated risk of this trade was exactly that.",
    "test": "Late January: refiners' fourth-quarter results",
    "confirm": "Fourth-quarter profits come in well below the third quarter's, and the companies guide lower for early 2027.",
    "wrong": "The crack spread climbs back above $50, or new refinery outages tighten fuel supply again.",
-   "risk": "This is a short during a war: one strike on a refinery or a shipping lane can double the margin. Short sellers also pay the dividend. Keep it small.",
+   "risk": "The two sides can still part ways: a refinery outage helps refiners and does nothing for the majors. Short sellers pay the dividend. XLE holds some refiners itself, so Exxon and Chevron are the cleaner long.",
    "src": [
     4,
     5,
     6
+   ],
+   "kind": "pair",
+   "legs": [
+    {
+     "side": "long",
+     "what": "Large oil companies",
+     "follow": "Integrated oil",
+     "fund": "XLE",
+     "stocks": [
+      "XOM",
+      "CVX"
+     ]
+    },
+    {
+     "side": "short",
+     "what": "Refiners",
+     "follow": "Refiners",
+     "fund": "CRAK",
+     "stocks": [
+      "VLO",
+      "MPC"
+     ]
+    }
+   ],
+   "plan": {
+    "trim": 6,
+    "target": 12,
+    "stop": -6,
+    "until": "2027-02-05",
+    "note": "Levels are on the pair: the gain on the long side less the gain on the short side, at the ratio shown. Take half off at the trim level and close the rest after fourth-quarter results."
+   },
+   "ways": [
+    {
+     "label": "Shares",
+     "how": "Short Valero (VLO) and Marathon Petroleum (MPC), and buy Exxon (XOM) and Chevron (CVX). Size the two sides with the ratio in the calculator.",
+     "loss": "About 6% of the long side if you close at the stop."
+    },
+    {
+     "label": "Short only",
+     "how": "Short VLO and MPC with nothing against them. It gains more if the margin keeps falling and loses far more if a strike or outage sends it back up. Use a stop 8% above your entry.",
+     "loss": "Open-ended above the stop: shares can jump past it overnight."
+    },
+    {
+     "label": "Options",
+     "how": "Buy VLO or MPC put options that expire on February 19, after results, with a strike about 5% below the share price. Hold the oil majors against them or leave that side out.",
+     "loss": "Only what the puts cost."
+    }
    ]
   },
   {
@@ -76,6 +161,40 @@
    "src": [
     7,
     8
+   ],
+   "kind": "hedge",
+   "follow": "fred:SP500",
+   "legs": [
+    {
+     "side": "short",
+     "what": "S&P 500",
+     "follow": "fred:SP500",
+     "fund": "SPY"
+    }
+   ],
+   "plan": {
+    "dir": -1,
+    "trim": 5,
+    "target": 10,
+    "until": "2027-03-19",
+    "note": "There is no stop: the most this can lose is what the options cost. Spend no more than about 1% of the portfolio on it in a quarter. Sell half if the index falls 5% and the rest at 10% or at expiry."
+   },
+   "ways": [
+    {
+     "label": "Put spread",
+     "how": "Buy the SPY put that expires on March 19 with a strike about 3% below the price, and sell the one about 12% below. It is cheaper than a plain put and pays in an ordinary fall.",
+     "loss": "Only what the spread costs."
+    },
+    {
+     "label": "Plain puts",
+     "how": "Buy the SPY or SPX put that expires on March 19 with a strike about 5% below the price. It costs more and keeps paying in a deep fall.",
+     "loss": "Only what the put costs."
+    },
+    {
+     "label": "Futures",
+     "how": "Sell Micro E-mini S&P 500 futures (MES, $5 a point) against part of your shares. There is nothing to pay up front, but it gives up the gain if stocks rise. I would use it only when both keys on the rule page are on.",
+     "loss": "Whatever the index rises while you are short."
+    }
    ]
   },
   {
@@ -103,6 +222,51 @@
     10,
     11,
     12
+   ],
+   "kind": "single",
+   "follow": "Banks",
+   "legs": [
+    {
+     "side": "long",
+     "what": "Large US banks",
+     "follow": "Banks",
+     "fund": "KBWB",
+     "stocks": [
+      "JPM",
+      "BAC",
+      "WFC"
+     ]
+    }
+   ],
+   "plan": {
+    "add": -5,
+    "trim": 10,
+    "target": 20,
+    "stop": -10,
+    "until": "2027-06-30",
+    "note": "Start with half. Add the rest after the January 14 to 19 results if guidance holds, or at the add level, whichever comes first. Take a third off at the trim level."
+   },
+   "ways": [
+    {
+     "label": "Fund",
+     "how": "Buy KBWB, a fund of the largest banks. XLF is the wider version, with insurers and payment companies in it.",
+     "loss": "About 10% of the position at the stop."
+    },
+    {
+     "label": "Shares",
+     "how": "Buy JPMorgan (JPM), Bank of America (BAC) and Wells Fargo (WFC) in equal amounts.",
+     "loss": "About 10% at the stop. Results days can jump past it."
+    },
+    {
+     "label": "Futures",
+     "how": "Buy E-mini Financial Select Sector futures (XAF, $250 a point). They follow the same index as XLF, so this is financials as a whole, not banks alone.",
+     "loss": "About 10% of the contract value at the stop, on a small deposit: keep the cash to cover it."
+    },
+    {
+     "label": "Options",
+     "how": "Buy XLF or JPM call options that expire on June 18 with a strike about 5% above the price. It holds the view for six months with a fixed maximum loss.",
+     "loss": "Only what the calls cost."
+    }
    ]
   },
   {
@@ -130,34 +294,188 @@
     14,
     15,
     12
+   ],
+   "kind": "single",
+   "follow": "fred:DGS10",
+   "legs": [
+    {
+     "side": "long",
+     "what": "10-year Treasuries",
+     "follow": "fred:DGS10",
+     "fund": "IEF"
+    }
+   ],
+   "plan": {
+    "basis": "level",
+    "dir": -1,
+    "per_point": 7.5,
+    "add": 5.2,
+    "trim": 4.75,
+    "target": 4.5,
+    "stop": 5.32,
+    "until": "2027-12-31",
+    "note": "Levels are the 10-year yield, because that is what this follows. A fund of 7 to 10 year Treasuries moves about 7.5% for each point of yield, the other way. The stop is a close above the October 5 high."
+   },
+   "ways": [
+    {
+     "label": "Fund",
+     "how": "Buy IEF, a fund of 7 to 10 year Treasuries. TLT holds 20-year bonds and moves about twice as much each way.",
+     "loss": "About 2% of the position at the stop with IEF, and about 4% with TLT."
+    },
+    {
+     "label": "The notes themselves",
+     "how": "Buy 10-year Treasury notes at auction or through a broker and hold them. You are paid about 5% a year and get the full amount back at the end, so the stop matters only if you may need to sell early.",
+     "loss": "Nothing if held to the end; about 2% if sold at the stop."
+    },
+    {
+     "label": "Futures",
+     "how": "Buy 10-Year Treasury Note futures (ZN, $100,000 of notes a contract). One contract moves about $650 for each tenth of a point in yield.",
+     "loss": "About $1,800 a contract at the stop."
+    },
+    {
+     "label": "Options",
+     "how": "Buy IEF or TLT call options that expire on June 18 with a strike 2% to 3% above the price.",
+     "loss": "Only what the calls cost."
+    }
    ]
   },
   {
-   "id": "health-priced-high",
-   "name": "Health care",
-   "side": "short",
+   "id": "financials-vs-health",
+   "name": "Financials against health care",
+   "kind": "pair",
+   "side": "pair",
    "horizon": "long",
    "opened": "2026-12-29",
-   "review": "2027-02-05",
-   "proxy": "health",
+   "review": "2027-01-19",
    "pages": [
+    "s-fin",
     "s-health",
     "cycles"
    ],
-   "title": "Health care: priced above technology for profit growth its biggest companies aren't promising",
-   "trade": "Trim large drugmakers and hospital owners, or short a health care fund such as XLV against the rest of your shares. It is a bet that the sector lags, not that it collapses.",
-   "why": "The sector is reported at about 19 times expected profits, against roughly 16 to 17 for technology. That price rests on forecasts of 22% profit growth in 2027. Pfizer, Johnson & Johnson and HCA have each guided to flat or lower profit. On the Cycles page drugmaker shares are Hot while their business is Weakening.",
-   "test": "Late January to early February: 2027 guidance from the large drugmakers and insurers",
-   "confirm": "Guidance from the large drugmakers and insurers comes in well short of 22% growth.",
-   "wrong": "Guidance supports the forecast, or a new wave of takeovers lifts the group. Buyers spent about $231 billion on drug company deals in 2026.",
-   "risk": "Health care is where money hides when markets fall, so this can lose at the same time as the rest of a portfolio. Takeover bids come without warning.",
+   "title": "Long financials, short health care: one is priced for trouble, the other for growth it isn't promising",
+   "trade": "Buy the financial sector and short the health care sector against it. If the whole market falls, the two sides offset; the bet is only on the gap between them.",
+   "why": "Large bank shares trade near 9.7 times expected profit by one estimate, against a ten-year average near 12, while loans grow at the fastest pace since 2023. Health care is reported at about 19 times expected profits, a price that rests on forecasts of 22% profit growth in 2027, and Pfizer, Johnson & Johnson and HCA have each guided to flat or lower profit. On the Cycles page financials are Turning down with a Steady business, and drugmaker shares are Hot with a Weakening one. One side is priced for trouble its results don't show, and the other for growth its largest companies aren't promising.",
+   "test": "January 14 to 19: bank results. Late January to early February: 2027 guidance from drugmakers and insurers",
+   "confirm": "Banks guide to steady or higher lending income, and health care guidance comes in well short of 22% growth. Either one helps; both would close most of the gap.",
+   "wrong": "Bank guidance for lower lending income or rising loan losses, or health care guidance that supports the forecast.",
+   "risk": "If a recession arrives, banks fall hardest and money hides in health care, so both sides lose together. A takeover wave in drugmakers would hurt the short side without warning.",
+   "legs": [
+    {
+     "side": "long",
+     "what": "Financials",
+     "follow": "fin",
+     "fund": "XLF"
+    },
+    {
+     "side": "short",
+     "what": "Health care",
+     "follow": "health",
+     "fund": "XLV"
+    }
+   ],
+   "plan": {
+    "trim": 6,
+    "target": 12,
+    "stop": -6,
+    "until": "2027-06-30",
+    "note": "Levels are on the pair: the gain on financials less the gain on health care, at the ratio shown. Take half off at the trim level. If bank results on January 14 to 19 disappoint, close it without waiting for the stop."
+   },
+   "ways": [
+    {
+     "label": "Funds",
+     "how": "Buy XLF and short XLV. Size the two sides with the ratio in the calculator.",
+     "loss": "About 6% of the long side if you close at the stop."
+    },
+    {
+     "label": "Futures",
+     "how": "Buy E-mini Financial Select Sector futures (XAF, $250 a point) and sell E-mini Health Care Select Sector futures (XAV, $100 a point), both for March. Enter the two futures prices in the calculator for the number of contracts. Roll them each quarter.",
+     "loss": "About 6% of the long side at the stop, on a small deposit: keep the cash to cover it."
+    },
+    {
+     "label": "Options",
+     "how": "Buy XLF call options and XLV put options that expire on June 18, each with a strike about 5% away from the price. No short sale is needed.",
+     "loss": "Only what the two sets of options cost. Both can expire worthless if the gap doesn’t move."
+    }
+   ],
    "src": [
+    9,
+    10,
+    11,
+    12,
     16,
     17,
     18,
     19,
     20,
     21
+   ]
+  },
+  {
+   "id": "utilities-vs-tech",
+   "name": "Utilities against technology",
+   "kind": "pair",
+   "side": "pair",
+   "horizon": "long",
+   "opened": "2026-12-29",
+   "review": "2027-01-28",
+   "pages": [
+    "s-util",
+    "s-tech",
+    "cycles",
+    "ai"
+   ],
+   "title": "Long utilities, short technology: signed contracts against peak margins",
+   "trade": "Buy the utilities sector and short the technology sector against it, for one to two quarters.",
+   "why": "Both sectors live on the AI build-out, from opposite ends. Utilities have turned up, 11% higher in three months, with a steady business and 20-year power contracts already signed with data-center owners. Technology has turned down, 14% lower in three months, with margins at a peak, which is the one stage on the Cycles page that has usually come before lagging the market. The largest flags on this site are in technology: the big cloud companies now spend more than their operations bring in, and flash memory prices have started to fall. If spending plans are trimmed in late January, the side with peak margins has more to lose than the side with signed contracts.",
+   "test": "Late January: 2027 spending plans from Alphabet, Amazon, Meta and Microsoft",
+   "confirm": "Cloud companies hold or trim their 2027 spending plans, chip guidance softens, and power contracts keep being signed.",
+   "wrong": "A strong rise in 2027 spending plans that sends chip shares sharply up, or the 10-year Treasury yield breaking above its October high of 5.31%, which hurts utilities most.",
+   "risk": "Technology is already 16% below its high, so a relief rally would be sharp. A real cut in AI spending would hurt both sides: power producers are already 36% below their high.",
+   "legs": [
+    {
+     "side": "long",
+     "what": "Utilities",
+     "follow": "util",
+     "fund": "XLU"
+    },
+    {
+     "side": "short",
+     "what": "Technology",
+     "follow": "tech",
+     "fund": "XLK"
+    }
+   ],
+   "plan": {
+    "trim": 7,
+    "target": 14,
+    "stop": -7,
+    "until": "2027-03-31",
+    "note": "Levels are on the pair, at the ratio shown. The ratio is far from one for one because technology moves much more than utilities. Take half off at the trim level, and close it at the end of March whatever it has done."
+   },
+   "ways": [
+    {
+     "label": "Funds",
+     "how": "Buy XLU and short XLK. Size the two sides with the ratio in the calculator.",
+     "loss": "About 7% of the long side if you close at the stop."
+    },
+    {
+     "label": "Futures",
+     "how": "Buy E-mini Utilities Select Sector futures (XAU, $100 a point) and sell E-mini Technology Select Sector futures (XAK, $100 a point), both for March. Enter the two futures prices in the calculator for the number of contracts.",
+     "loss": "About 7% of the long side at the stop, on a small deposit: keep the cash to cover it."
+    },
+    {
+     "label": "Options",
+     "how": "Buy XLK put options that expire on March 19 with a strike about 5% below the price, and hold XLU shares against them. The short side then has a fixed cost.",
+     "loss": "What the puts cost, plus any fall in XLU."
+    }
+   ],
+   "src": [
+    22,
+    12,
+    23,
+    24,
+    25,
+    26
    ]
   },
   {
@@ -181,10 +499,101 @@
    "wrong": "The Fed keeps raising rates and the dollar passes 165 yen with no response from Tokyo.",
    "risk": "Holding yen costs the gap between US and Japanese interest rates, roughly two and a half points a year, for as long as nothing happens.",
    "src": [
-    22,
-    23,
-    24,
-    25
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "kind": "currency",
+   "follow": "yen:USD",
+   "legs": [
+    {
+     "side": "long",
+     "what": "Japanese yen",
+     "follow": "yen:USD",
+     "fund": "FXY"
+    }
+   ],
+   "plan": {
+    "dir": -1,
+    "trim": 3,
+    "target": 5,
+    "stop": -2,
+    "until": "2027-06-30",
+    "note": "Levels are the exchange rate: yen for one unit of the other currency, so a lower number is a stronger yen. Against the dollar the stop is at about 165, where the idea said Tokyo should have acted. The rates here come from the Federal Reserve and run a few days behind the market. Sell half at the trim level."
+   },
+   "versus": [
+    {
+     "ccy": "JPY",
+     "rate": 1.5
+    },
+    {
+     "ccy": "USD",
+     "name": "US dollar",
+     "pair": "USD/JPY",
+     "rate": 4.14,
+     "fund": "the dollar itself",
+     "note": "The standard version, and the one that gains most if US rate expectations turn down."
+    },
+    {
+     "ccy": "EUR",
+     "name": "Euro",
+     "pair": "EUR/JPY",
+     "rate": 2.75,
+     "fund": "FXE",
+     "note": "About half the carrying cost. The European Central Bank is still raising rates, which works against it."
+    },
+    {
+     "ccy": "GBP",
+     "name": "British pound",
+     "pair": "GBP/JPY",
+     "rate": 4.0,
+     "fund": "FXB",
+     "note": "Costs about as much to carry as the dollar version. The Bank of England held its rate in December on a five to four vote."
+    },
+    {
+     "ccy": "AUD",
+     "name": "Australian dollar",
+     "pair": "AUD/JPY",
+     "rate": 4.85,
+     "fund": "FXA",
+     "note": "My read is that this is the version most tied to markets: the Australian dollar has tended to fall hardest when investors run from risk. It also costs the most to carry."
+    },
+    {
+     "ccy": "CHF",
+     "name": "Swiss franc",
+     "pair": "CHF/JPY",
+     "rate": 0.0,
+     "fund": "FXF",
+     "note": "Both are havens, so it moves least in a sell-off, and you are paid to hold it. This is a bet on Japan alone."
+    },
+    {
+     "ccy": "CAD",
+     "name": "Canadian dollar",
+     "pair": "CAD/JPY",
+     "rate": 2.75,
+     "fund": "FXC",
+     "note": "Low carrying cost. The Canadian dollar follows oil, so a spike in oil works against it."
+    }
+   ],
+   "ways": [
+    {
+     "label": "Currency account or futures",
+     "how": "Sell the pair you chose (for example USD/JPY) in a currency account, or buy CME Japanese yen futures (6J, 12.5 million yen a contract) for the dollar version. The other pairs trade as cross-rate futures and in any currency account.",
+     "loss": "About 2% of the position at the stop, plus the carrying cost while you wait."
+    },
+    {
+     "label": "Funds",
+     "how": "Buy FXY, the yen fund, for the dollar version. For another currency, also short that currency’s fund in the same dollar amount: the fund is named in the calculator.",
+     "loss": "About 2% at the stop, plus the carrying cost."
+    },
+    {
+     "label": "Options",
+     "how": "Buy FXY call options that expire on June 18 with a strike about 2% above the price. Insurance bought this way has a fixed cost, which suits a hedge.",
+     "loss": "Only what the calls cost."
+    }
    ]
   },
   {
@@ -209,10 +618,50 @@
    "wrong": "Lam or the cloud companies cut their 2027 spending plans, or memory makers delay new factories.",
    "risk": "This means buying a falling price in the industry at the center of the largest risk flag on this site. Margins are at a peak, the one stage that has usually come before lagging the market.",
    "src": [
-    26,
-    27,
-    28,
-    29
+    33,
+    34,
+    35,
+    23
+   ],
+   "kind": "single",
+   "follow": "Chip equipment",
+   "legs": [
+    {
+     "side": "long",
+     "what": "Chip equipment makers",
+     "follow": "Chip equipment",
+     "fund": "SMH",
+     "stocks": [
+      "LRCX",
+      "AMAT",
+      "KLAC"
+     ]
+    }
+   ],
+   "plan": {
+    "add": -7,
+    "trim": 15,
+    "target": 30,
+    "stop": -12,
+    "until": "2027-12-31",
+    "note": "Nothing to do yet. Once the trigger is met, the levels count from your own entry. Start with half and add at the add level."
+   },
+   "ways": [
+    {
+     "label": "Shares",
+     "how": "Buy Lam Research (LRCX), Applied Materials (AMAT) and KLA (KLAC) in equal amounts. There is no large fund of equipment makers alone.",
+     "loss": "About 12% of the position at the stop."
+    },
+    {
+     "label": "Fund",
+     "how": "Buy SMH or SOXX. These hold all chip companies, so they also carry the memory and AI chip risks this idea is trying to avoid.",
+     "loss": "About 12% at the stop."
+    },
+    {
+     "label": "Options",
+     "how": "After the trigger, buy LRCX or AMAT call options that expire on June 18 with a strike about 10% above the price.",
+     "loss": "Only what the calls cost."
+    }
    ]
   }
  ],
@@ -329,6 +778,31 @@
    "date": "2026-12"
   },
   {
+   "title": "Vistra: Form 8-K on Beaver Valley agreement with Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001692819/000114036126048913/ef20088225_8k.htm",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "SEC: Alphabet reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "SEC: Amazon reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+   "date": "2026-10-30"
+  },
+  {
+   "title": "TrendForce: NAND flash price outlook for 2027",
+   "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "CME Group: E-mini S&P Select Sector futures",
+   "url": "https://www.cmegroup.com/trading/equity-index/e-mini-sp-select-sector-futures.html",
+   "date": ""
+  },
+  {
    "title": "investingLive: Asia-Pacific market news, Asia stocks shrug off Cuba strikes",
    "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/",
    "date": "2026-12-29"
@@ -349,6 +823,16 @@
    "date": "2026-12-19"
   },
   {
+   "title": "House of Commons Library: Interest rates and monetary policy, economic indicators",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/sn02802/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Liquidity Dashboard: central bank rates",
+   "url": "https://liquiditydashboard.net/central-bank-rates",
+   "date": "2026-12"
+  },
+  {
    "title": "SEMI: Global equipment sales projected to reach $279 billion in 2028",
    "url": "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports",
    "date": "2026-12-09"
@@ -362,11 +846,6 @@
    "title": "ABC News: Trump says he won't sign chip export control bill but will let it become law",
    "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
    "date": "2026-12-27"
-  },
-  {
-   "title": "SEC: Alphabet reported financial data",
-   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
-   "date": "2026-10-29"
   }
  ]
 }
