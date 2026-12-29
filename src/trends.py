@@ -75,18 +75,21 @@ def fetch_pipeline(C, log):
         a, b = by(n), by(o); inds = {}
         for code in set(a) | set(b):
             name = SIC.get(code, f"Other (code {code})"); r = inds.setdefault(name, [0, 0]); r[0] += a.get(code, 0); r[1] += b.get(code, 0)
-        filers = {}
-        for page in range(4):
-            hits = sec("", FORMS["ipos"], (TODAY-dt.timedelta(days=45)).isoformat(), TODAY.isoformat(), f"&from={100*page}")["hits"]["hits"]
-            for h in hits:
-                s = h["_source"]; name = (s.get("display_names") or [""])[0]
-                if not name or "(CIK" not in name or s.get("form") not in ("S-1", "F-1"): continue      # first filings only, not amendments
-                listed = name.count("(") > 1                                                             # a ticker in brackets means it already trades
-                cik = name.split("(CIK ")[1].rstrip(") "); adsh = s.get("adsh", ""); doc = h["_id"].split(":")[-1]
-                filers.setdefault(cik, dict(name=name.split("  (")[0].strip(), listed=listed, form=s["form"], date=s["file_date"], sic=(s.get("sics") or [""])[0], url=f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{adsh.replace('-', '')}/{doc}"))
+        docs = []
+        for page in range(12):                                                                           # every document of the 90 days, a hundred at a time
+            hits = sec("", FORMS["ipos"], *now, f"&from={100*page}")["hits"]["hits"]; docs += hits
             if len(hits) < 100: break
-        C["pipeline"] = dict(as_of=TODAY.isoformat(), total=n["hits"]["total"]["value"], total_before=o["hits"]["total"]["value"], industries=sorted(([k, *v] for k, v in inds.items()), key=lambda r: -r[1]), filers=sorted(filers.values(), key=lambda r: r["date"], reverse=True))
-        log(f"IPO filings: {C['pipeline']['total']} in 90 days, {C['pipeline']['total_before']} a year earlier, {len(filers)} first filings in 45 days")
+        filers, cos = {}, {}; recent = (TODAY-dt.timedelta(days=45)).isoformat()
+        for h in sorted(docs, key=lambda h: h["_source"].get("file_date", ""), reverse=True):             # newest first, so each company keeps its latest document
+            s = h["_source"]; parts = (s.get("display_names") or [""])[0].split("  (")                    # "Name  (TICKER)  (CIK 0001234567)"
+            if len(parts) < 2 or not parts[-1].startswith("CIK "): continue
+            listed = len(parts) > 2                                                                      # a ticker in brackets means it already trades
+            cik = parts[-1][4:].rstrip(") "); adsh = s.get("adsh", ""); doc = h["_id"].split(":")[-1]; first = s.get("form") in ("S-1", "F-1")
+            row = dict(name=parts[0].strip(), listed=listed, form=s.get("form", ""), date=s["file_date"], sic=(s.get("sics") or [""])[0], url=f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{adsh.replace('-', '')}/{doc}")
+            c = cos.setdefault(cik, dict(row, ticker=parts[1].rstrip(") ") if listed else "", n=0, new=False)); c["n"] += 1; c["new"] = c["new"] or first
+            if first and row["date"] >= recent: filers.setdefault(cik, row)                             # first filings only, not amendments
+        C["pipeline"] = dict(as_of=TODAY.isoformat(), total=n["hits"]["total"]["value"], total_before=o["hits"]["total"]["value"], industries=sorted(([k, *v] for k, v in inds.items()), key=lambda r: -r[1]), filers=sorted(filers.values(), key=lambda r: r["date"], reverse=True), companies=sorted(cos.values(), key=lambda r: r["date"], reverse=True))
+        log(f"IPO filings: {C['pipeline']['total']} in 90 days from {len(cos)} companies, {C['pipeline']['total_before']} a year earlier, {len(filers)} first filings in 45 days")
     except Exception as e: log(f"::warning::IPO filings could not be read ({type(e).__name__})")
 
 def fetch_wiki(C, T, log, budget=150):
@@ -235,7 +238,9 @@ def build(industries, latest, peaks=None):
     P = C.get("pipeline") or {}; inds = [dict(id=n, industry=n, now=a, before=b, change=a-b) for n, a, b in P.get("industries", []) if a+b >= 4]
     filers = [dict(id=f["url"], **f, industry=SIC.get(f["sic"], "Other")) for f in P.get("filers", []) if not f["listed"]][:40]
     info = dict(id="now", month=m, updated=C.get("updated"), ipo_total=P.get("total"), ipo_before=P.get("total_before"), ipo_as_of=P.get("as_of"), crowd_measures=sorted({k for r in rows for k in r["has"] if k in ("wiki", "news", "x")}), x_on=any("x" in r["has"] for r in rows))
-    return dict(trends=[info], themes=rows, past_themes=past, ipo_industries=sorted(inds, key=lambda r: -r["now"])[:18], ipo_filers=filers), hist
+    inds = sorted(inds, key=lambda r: -r["now"])[:18]; shown = {r["industry"] for r in inds}; named = lambda c: SIC.get(c["sic"], f"Other (code {c['sic']})")
+    filings = [dict(id=c["url"], name=c["name"], industry=named(c), form=c["form"], date=c["date"], docs=c["n"], new=c["new"], ticker=c.get("ticker", "")) for c in P.get("companies", []) if named(c) in shown]   # who is behind each industry's count
+    return dict(trends=[info], themes=rows, past_themes=past, ipo_industries=inds, ipo_filings=filings, ipo_filers=filers), hist
 
 FLAGS_ON = False                                                       # rule-based trend flags stay off until the attention measures have been checked against a few weeks of readings
 def flags(rows):

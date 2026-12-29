@@ -272,7 +272,9 @@ ttables, thist = trends.build(ctables["industries"], latest, peaks)
 for k, x in thist.items(): push(k, x)
 for r in ttables["themes"]:
     n = TN["themes"].get(r["id"], {}); r.update(read=n.get("read"), view=n.get("view"), confirm=n.get("confirm"), deny=n.get("deny"), plays=n.get("plays", []), watch=n.get("watch", []), pick=r["id"] in TN.get("picks", []),
-        evidence=[dict(date=e.get("date", ""), text=e["text"], url=link(tsrc, e.get("src"))) for e in n.get("evidence", [])], written=TN.get("written"))
+        evidence=[dict(date=e.get("date", ""), text=e["text"], url=link(tsrc, e.get("src"))) for e in n.get("evidence", [])], written=TN.get("written"),
+        names=[dict(name=x["name"], ticker=x.get("ticker", ""), exchange=x.get("exchange", ""), kind=x["kind"], role=x["role"], url=link(tsrc, x.get("src")), cik=x.get("cik"),     # the companies and funds in the theme; ones followed here link to their sector page
+                    page="s-"+secof[x["ticker"]] if x.get("ticker") in secof and not x.get("exchange") else None) for x in n.get("names", [])])
 if TN.get("read"): brief.append(dict(id="trends", written=TN["written"], headline="", parts=[], watch=[], text=TN["read"]))
 for g in TN.get("flags", []): flags.append(dict(id=f"n-tr-{len(flags)}", kind=g["kind"], page="trends", weight=g.get("weight", 7), title=g["title"], detail=g["detail"], source="Claude", url=link(tsrc, g.get("src"))))
 # Trade ideas: Claude's ideas, plans and ways to hold them, from data/notes/ideas.json; src/ideas.py adds the tracking, pair ratios and currency versions

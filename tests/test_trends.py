@@ -41,5 +41,14 @@ if N:
         for e in n.get("evidence", []):
             for i in (e["src"] if isinstance(e["src"], list) else [e["src"]]): assert i is None or 0 <= i < len(src), f"{k}: source {i} doesn't exist"
         assert not re.search(r"price target|target price|\b(overweight|underweight|outperform|strong buy)\b", json.dumps(n), re.I), f"{k}: mentions analyst ratings or price targets"
+        seen = set()
+        for x in n.get("names", []):                                   # the companies and funds named on the card
+            who = f"{k}: {x.get('name')}"; assert x.get("name") and x["name"] not in seen, f"{who} is missing or listed twice"; seen.add(x["name"])
+            assert x.get("kind") in ("small", "large", "private", "fund"), f"{who}: kind must be small, large, private or fund"
+            assert 20 <= len(x.get("role", "")) <= 240 and not re.search(r"\b(None|TODO|nan)\b|<[a-z]", x["role"]), f"{who}: needs one plain sentence on what it does in the theme"
+            assert re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]{0,9}", x.get("ticker") or "A"), f"{who}: odd ticker {x.get('ticker')}"; assert not (x["kind"] == "private" and x.get("ticker")), f"{who}: a private company has no ticker"
+            assert x.get("exchange") or x["kind"] in ("private",) or x.get("ticker"), f"{who}: a listed company or fund needs its ticker"
+            assert x.get("cik") is None or (isinstance(x["cik"], int) and x["cik"] > 0), f"{who}: cik must be the SEC number"
+            i = x.get("src"); assert i is None or 0 <= i < len(src), f"{who}: source {i} doesn't exist"; assert i is not None or x["kind"] in ("large", "fund"), f"{who}: a small or private company needs a source"
     for s in src: assert re.match(r"https?://", s.get("url", "")), s
 print(f"{len(active)} themes followed, {sum(r['crowd'] is not None for r in T['themes'])} with an attention reading; stage rules and no-look-ahead hold")

@@ -43,11 +43,21 @@ dash.draw('thememap', (el) => {
 // One card per theme. Charts are drawn when a card is opened.
 const themePick = {now: 'All'}, themeOpen = new Set(), themeSeen = {v: false};
 const themeChart = (box, r, kind, title, o) => { const c = h('div', 'ei-chart ei-short'); box.append(h('div', '', h('p', 'ei-def', title), c)); return () => plot(c, {id: `t_${r.id}_${kind}`, s: `t_${r.id}_${kind}`, name: title, dec: 0, freq: kind === 'x' ? 'D' : 'M', ...o}); };
+// The companies and funds in a theme: small ones built on it first, since those are the ones worth looking up one by one
+const NAME_KINDS = [['small', 'Small companies built on it'], ['large', 'Large companies'], ['private', 'Private, not listed'], ['fund', 'Funds']], namesOpen = new Set();
+const themeNames = (r) => { const all = J(r.names); if (!all.length) return [];
+  const mark = (x) => x.ticker ? (x.exchange ? `${x.ticker} · ${x.exchange}` : x.ticker) : '', order = NAME_KINDS.flatMap(([k]) => all.filter((x) => x.kind === k));
+  const d = h('details', 'ei-det ei-namesdet', h('summary', '', `Companies and funds (${all.length})`)); d.open = namesOpen.has(r.id); d.addEventListener('toggle', () => { d.open ? namesOpen.add(r.id) : namesOpen.delete(r.id); });
+  d.append(...NAME_KINDS.flatMap(([k, title]) => { const rows = all.filter((x) => x.kind === k); return rows.length ? [h('h4', '', title), h('ul', 'ei-names', ...rows.map((x) => h('li', '', h('p', '', h('strong', '', x.name), mark(x) ? h('span', 'ei-tick', mark(x)) : null), h('p', 'ei-role', x.role),
+    h('p', 'ei-evfoot', x.cik ? src(`https://www.sec.gov/edgar/browse/?CIK=${x.cik}`, 'SEC filings') : null, x.page ? goTo(x.page, 'On this site') : null, src(x.url, 'Source')))))] : []; }),
+    h('p', 'ei-src', 'Named because they are in the business, not as recommendations. Small companies can fail or be bought; check each one before acting on it.'));
+  return [h('p', 'ei-namechips', ...order.slice(0, 12).map((x) => { const s = h('span', 'ei-tick', x.ticker && !x.exchange ? x.ticker : x.name); s.title = x.name; if (x.kind === 'small') s.dataset.k = 'small'; return s; }), order.length > 12 ? h('small', '', `+${order.length - 12} more`) : null), d]; };
 const themeCard = (r) => {
   const has = J(r.has), ev = J(r.evidence), open = themeOpen.has(r.id), c = h('article', 'ei-card ei-theme'); c.id = themeId(r);
   c.append(h('div', 'ei-top', h('h3', '', r.name), r.pick ? h('span', 'ei-badge', 'Claude’s pick') : null), h('div', 'ei-dials', r.view ? h('div', '', h('small', '', 'Claude’s view'), pill(cap(r.view), themeTone)) : null, h('div', '', h('small', '', 'By the numbers'), h('span', 'ei-view', r.stage || '—')), h('div', '', h('small', '', 'Public attention'), crowd(r, 50))));
   c.append(strip([['Company filings', pct(r.filings_yoy), r.filings_yoy >= 25 ? 'Green' : ''], ['Fund and IPO filings', r.heat === null ? '—' : `${r.heat} in 6 months`, r.heat_yoy >= 50 ? 'Amber' : ''], ['Page views', pct(r.wiki_yoy)], ...(r.x_posts ? [['Posts on X a day', d3.format(',')(r.x_posts)]] : []), ...(r.price_name ? [[r.price_name + ', 12 months', pct(r.price_12m)]] : [])], 'six'));
   if (r.read) c.append(h('p', 'ei-gap', r.read));
+  c.append(...themeNames(r));
   const d = h('details', 'ei-det'), box = h('div', 'ei-themebody'); d.open = open; d.append(h('summary', '', 'Evidence, what to watch and charts'), box); c.append(d);
   const fill = () => { if (box.childElementCount) return; const go = [];
     if (ev.length) box.append(h('h4', '', 'Evidence'), h('ul', 'ei-points', ...ev.map((e) => h('li', '', e.date ? h('span', 'ei-muted', (e.date.length > 7 ? dayOf(e.date, '%b %-d, %Y') : monthOf(e.date)) + ' · ') : null, e.text, ' ', src(e.url)))));
@@ -77,7 +87,19 @@ $('[data-stage]').forEach((b) => b.addEventListener('click', () => { themePick.n
 body('pastthemes', 'past_themes', (rows) => rows.map((r) => { const t = tr(r.id, [[r.name], [monthOf(r.attention_peak)], [monthOf(r.ipo_peak)], [monthOf(r.filings_peak)], [monthOf(r.price_peak)]]); t.append(h('td', 'ei-muted', r.what || '', ' ', src(r.url))); return t; }), 6);
 
 // Companies filing to sell shares to the public
-body('ipoind', 'ipo_industries', (rows) => rows.map((r) => tr(r.id, [[r.industry], [String(r.now), 'r'], [String(r.before), 'r'], [(r.change > 0 ? '+' : '') + r.change, 'r']])), 4);
+const ipoOpen = new Set();
+const ipoList = (name) => { const all = dash.data('ipo_filings'), rows = all.status === 'ok' ? all.data.filter((f) => f.industry === name) : [];
+  if (!rows.length) return h('p', 'ei-hint', all.status === 'ok' && !all.data.length ? 'The list of filings will be here after the next update.' : 'No filings to show for this industry.');
+  const docs = d3.sum(rows, (f) => f.docs), fresh = rows.filter((f) => f.new).length;
+  return h('div', '', h('p', 'ei-src', `${rows.length} ${rows.length === 1 ? 'company' : 'companies'} filed ${docs} ${docs === 1 ? 'document' : 'documents'} in the 90 days${fresh ? `; ${fresh} of them filed for the first time in that period` : ''}. Each name opens its latest document at the SEC. A ticker means one has been assigned, not that the shares trade yet.`),
+    h('ul', 'ei-filings', ...rows.map((f) => h('li', '', h('span', '', src(f.id, f.name), f.new ? h('small', 'ei-fnew', ' first filing') : h('small', '', ' amended filing'), f.ticker ? h('small', '', ` · ticker ${f.ticker}`) : null), h('small', '', `${f.form} · ${dayOf(f.date)}${f.docs > 1 ? ` · ${f.docs} documents` : ''}`))))); };
+dash.draw('ipoind', (el) => {
+  const d = dash.data('ipo_industries'); if (d.status !== 'ok') return;
+  el.replaceChildren(...d.data.flatMap((r) => { const open = ipoOpen.has(r.id), b = h('button', 'ei-rowbtn', h('span', 'ei-caret', open ? '−' : '+'), r.industry); b.type = 'button'; b.setAttribute('aria-expanded', open);
+    const row = h('tr', '', h('th', '', b), cellR(String(r.now)), cellR(String(r.before)), cellR((r.change > 0 ? '+' : '') + r.change)); row.dataset.key = encodeURIComponent(r.id);
+    b.addEventListener('click', () => { ipoOpen.has(r.id) ? ipoOpen.delete(r.id) : ipoOpen.add(r.id); dash.draw('ipoind'); });
+    if (!open) return [row]; const cell = h('td', '', ipoList(r.industry)); cell.colSpan = 4; return [row, h('tr', 'ei-subrow', cell)]; }));
+});
 dash.draw('ipofilers', (el) => {
   const rows = ready(el, 'ipo_filers'); if (!rows) return;
   el.replaceChildren(rows.length ? h('ul', 'ei-events', ...rows.map((f) => { const li = h('li', 'ei-event', h('time', '', h('b', '', dayOf(f.date)), h('small', '', f.form)), h('div', '', h('p', '', h('strong', '', f.name)), h('p', 'ei-evfoot', h('span', 'ei-muted', f.industry), src(f.url, 'Filing')))); return li; })) : h('p', 'ei-hint', 'No first filings found in the last 45 days.'));

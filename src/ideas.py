@@ -12,6 +12,8 @@ from series import load
 FUTURES = dict(tech=("XAK", 100), comm=("XAZ", 250), disc=("XAY", 100), staples=("XAP", 100), health=("XAV", 100), fin=("XAF", 250), ind=("XAI", 100), energy=("XAE", 100), materials=("XAB", 100), util=("XAU", 100), re=("XAR", 250))
 # yen per one unit of another currency, from the Federal Reserve's daily rates: yen per dollar, times or divided by that currency's dollar rate
 FX = dict(USD=(None, 1), EUR=("DEXUSEU", 1), GBP=("DEXUSUK", 1), AUD=("DEXUSAL", 1), CHF=("DEXSZUS", -1), CAD=("DEXCAUS", -1))
+# CME currency futures, quoted in dollars for one unit of the currency: (symbol, units in a contract, micro symbol, units in a micro contract), and the fund that holds the currency
+FXFUT = dict(JPY=("6J", 12_500_000, "MJY", 1_250_000, "FXY"), EUR=("6E", 125_000, "M6E", 12_500, "FXE"), GBP=("6B", 62_500, "M6B", 6_250, "FXB"), AUD=("6A", 100_000, "M6A", 10_000, "FXA"), CHF=("6S", 125_000, "MSF", 12_500, "FXF"), CAD=("6C", 100_000, "MCD", 10_000, "FXC"))
 FRED_IDS = ["DEXJPUS", "DGS10", "SP500"]+[s for s, _ in FX.values() if s]
 LONG_STAGES, LONG_BIZ = {"Turning up", "Rising"}, {"Recovering", "Improving", "Steady"}             # the screen's rule: a rising price with a business that isn't at its peak,
 SHORT_STAGES, SHORT_BIZ = {"Turning down", "Hot"}, {"Peak profits", "Weakening"}                    # against a stretched or falling price with a business at its peak or slipping
@@ -21,6 +23,17 @@ def yen(ccy):
     j = dict(load("DEXJPUS")); s, power = FX[ccy]
     if not s: return sorted(j.items())
     o = dict(load(s)); return [(d, round(j[d]*o[d]**power, 4)) for d in sorted(j) if d in o]
+def dollars(ccy):
+    """Dollars for one unit of a currency, by day."""
+    if ccy == "JPY": return [(d, 1/v) for d, v in sorted(dict(load("DEXJPUS")).items())]
+    s, power = FX[ccy]; return [(d, v**power) for d, v in sorted(dict(load(s)).items())]
+def leg(ccy, other=None):
+    """What a futures or fund position in a currency is worth and how it moves against the dollar: for sizing the two sides of a currency trade today."""
+    x = dollars(ccy); sym, size, micro, msize, fund = FXFUT[ccy]; r = dict(ccy=ccy, usd=round(x[-1][1], 7 if ccy == "JPY" else 5), on=x[-1][0], swing=round(sd(swings(x, x[-1][0]))*math.sqrt(252)*100, 1), future=sym, size=size, micro=micro, micro_size=msize, fund=fund)
+    if other:                                                                                      # how closely the two currencies have moved together against the dollar
+        a, b = dict(x), dict(dollars(other)); days = [d for d in sorted(a) if d in b][-DAYS-1:]; p = [a[k]/a[j]-1 for j, k in zip(days, days[1:])]; q = [b[k]/b[j]-1 for j, k in zip(days, days[1:])]
+        mp, mq = sum(p)/len(p), sum(q)/len(q); r["together"] = round(sum((u-mp)*(v-mq) for u, v in zip(p, q))/math.sqrt(sum((u-mp)**2 for u in p)*sum((v-mq)**2 for v in q)), 2)
+    return r
 def at(x, day): return next(((d, v) for d, v in reversed(x) if d <= day), None)
 def swings(x, end, n=DAYS):
     """Daily percent changes over the n trading days up to a date."""
@@ -77,9 +90,9 @@ def build(notes, chist, sectors, etf):
                 base = next((w.get("rate") for w in r.get("versus", []) if w["ccy"] == "JPY"), None)
                 for v in (w for w in r.get("versus", []) if w["ccy"] != "JPY"):                        # the same plan against other currencies
                     fx = yen(v["ccy"]); versus.append(dict(ccy=v["ccy"], name=v["name"], pair=v["pair"], fund=v.get("fund"), note=v.get("note"), rate=v.get("rate"), carry=None if base is None or v.get("rate") is None else round(v["rate"]-base, 2),
-                        swing=round(sd(swings(fx, r["opened"]))*math.sqrt(252)*100, 1), track=None if waiting else track(fx, plan, direction, r["opened"], r.get("closed"))))
+                        swing=round(sd(swings(fx, r["opened"]))*math.sqrt(252)*100, 1), track=None if waiting else track(fx, plan, direction, r["opened"], r.get("closed")), leg=leg(v["ccy"], "JPY") if v["ccy"] != "USD" else None))
             rows.append(dict(id=r["id"], status=status, kind=r.get("kind", "single"), name=r["name"], side=r["side"], horizon=r["horizon"], title=r["title"], trade=r.get("trade"), trigger=r.get("trigger"), why=r["why"], test=r.get("test"), confirm=r["confirm"], wrong=r["wrong"], risk=r["risk"],
-                opened=r["opened"], review=r.get("review"), closed=r.get("closed"), result=r.get("result"), outcome=r.get("outcome"), pages=r.get("pages", []), legs=legs, pair=pair, plan=plan, follows=name, unit=unit, track=t, versus=versus, ways=r.get("ways", []),
+                opened=r["opened"], review=r.get("review"), closed=r.get("closed"), result=r.get("result"), outcome=r.get("outcome"), pages=r.get("pages", []), legs=legs, pair=pair, plan=plan, follows=name, unit=unit, track=t, versus=versus, yen=leg("JPY") if versus else None, ways=r.get("ways", []),
                 sources=[dict(title=src[i]["title"], url=src[i]["url"]) for i in r.get("src", [])], written=notes["written"]))
     # Sector pairs found by rule, with the ratio that makes both sides swing alike
     by = {s["id"]: s for s in sectors}; longs = [s for s in sectors if s["stage"] in LONG_STAGES and s["business"] in LONG_BIZ]; shorts = [s for s in sectors if s["stage"] in SHORT_STAGES and s["business"] in SHORT_BIZ]; screen = []

@@ -361,8 +361,8 @@ trend_pages = f'''<section class="ei-page" id="trends" hidden>
 <h2 class="ei-lead">Who is coming to market</h2>
 <p class="ei-p">Companies must file with the SEC before they can sell shares to the public, so these documents show what is about to be listed before the marketing starts. A rush of listings in one industry is a sign of heat: owners sell when buyers are keen. <span data-draw="ipoinfo" data-source="trends"></span></p>
 <h2 id="h-ipoind">Which industries are filing</h2>
-<div class="ei-scroll"><table class="ei-t ei-all" data-source="ipo_industries" data-row-key="id"><thead><tr>{th("industry", "Industry")}{th("now", "Last 90 days", "r")}{th("before", "A year earlier", "r")}{th("change", "Change", "r")}</tr></thead><tbody data-draw="ipoind"></tbody></table></div>
-<p class="ei-src ei-gap">Counts are S-1 and F-1 documents, including amended ones, so a single listing can count several times. Blank-check companies are shells that raise money to buy a business later.</p>
+<div class="ei-scroll"><table class="ei-t ei-ipo" data-source="ipo_industries ipo_filings" data-row-key="id"><thead><tr>{th("industry", "Industry")}{th("now", "Last 90 days", "r")}{th("before", "A year earlier", "r")}{th("change", "Change", "r")}</tr></thead><tbody data-draw="ipoind"></tbody></table></div>
+<p class="ei-src ei-gap">Select an industry to see the companies behind its count, each linked to its latest document. Counts are S-1 and F-1 documents, including amended ones, so a single listing can count several times. Industries are the codes companies gave the SEC, which can lag a change of business. Blank-check companies are shells that raise money to buy a business later.</p>
 <h2 id="h-ipofilers">First filings by companies that aren’t listed yet</h2>
 <p class="ei-p">From the last 45 days, newest first. Some are small or will never list; the filing itself has the details. Drafts that companies file in confidence aren’t public and don’t appear here.</p>
 <div data-draw="ipofilers" data-source="ipo_filers"></div>

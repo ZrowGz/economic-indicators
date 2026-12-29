@@ -44,6 +44,96 @@
      "text": "Nuclear and uranium funds lost a net $186 million in the month to December 8, by one fund tracker's count.",
      "src": 3
     }
+   ],
+   "names": [
+    {
+     "name": "Constellation Energy",
+     "kind": "large",
+     "role": "Largest US owner of nuclear plants; it is working to bring the closed Crane reactor (Three Mile Island Unit 1) in Pennsylvania back into service.",
+     "ticker": "CEG",
+     "cik": 1868275
+    },
+    {
+     "name": "GE Vernova",
+     "kind": "large",
+     "role": "Sells the BWRX-300 small reactor, the first of which is being built at Darlington in Ontario, plus turbines and services for existing plants.",
+     "ticker": "GEV",
+     "cik": 1996810
+    },
+    {
+     "name": "BWX Technologies",
+     "kind": "large",
+     "role": "Builds reactors for the US Navy and makes parts and special fuel for new designs; it plans to nearly quadruple output of TRISO pebble fuel in Virginia.",
+     "ticker": "BWXT",
+     "cik": 1486957,
+     "src": 279
+    },
+    {
+     "name": "NuScale Power",
+     "kind": "small",
+     "role": "Has the only small reactor design approved by the US regulator, but no plant built yet; shares fell about 80% in 2026 as firm orders failed to arrive.",
+     "ticker": "SMR",
+     "cik": 1822966,
+     "src": 280
+    },
+    {
+     "name": "Oklo",
+     "kind": "small",
+     "role": "Develops small fast reactors that it would own, selling the power itself; its first plant, in Idaho, is targeted for 2028 to 2029. No revenue yet.",
+     "ticker": "OKLO",
+     "cik": 1849056,
+     "src": 281
+    },
+    {
+     "name": "X-energy",
+     "kind": "small",
+     "role": "Listed in 2026. Its Xe-100 gas-cooled small reactor won regulatory approval in December for a plant powering a Dow chemical site in Texas.",
+     "ticker": "XE",
+     "cik": 2088896,
+     "src": 282
+    },
+    {
+     "name": "Nano Nuclear Energy",
+     "kind": "small",
+     "role": "Designs very small 'micro' reactors for remote sites and data centers; still at the design and licensing stage, with nothing on sale. Shares fell 37% in one month.",
+     "ticker": "NNE",
+     "cik": 1923891,
+     "src": 283
+    },
+    {
+     "name": "Terrestrial Energy",
+     "kind": "small",
+     "role": "Develops a small reactor cooled by molten salt; listed on Nasdaq in October 2025 and won up to $7.9 million from Texas for a pilot plant.",
+     "ticker": "IMSR",
+     "cik": 2019804,
+     "src": 284
+    },
+    {
+     "name": "Centrus Energy",
+     "kind": "small",
+     "role": "Enriches uranium in Ohio and makes HALEU, the stronger fuel most new small reactors need; won a $900 million federal order in January 2026.",
+     "ticker": "LEU",
+     "cik": 1065059,
+     "src": 285
+    },
+    {
+     "name": "TerraPower",
+     "kind": "private",
+     "role": "Backed by Bill Gates and Nvidia's venture arm. Began building its Natrium reactor at Kemmerer, Wyoming in April 2026, with completion expected in 2030.",
+     "src": 286
+    },
+    {
+     "name": "Holtec",
+     "kind": "private",
+     "role": "Founder-controlled owner of the Palisades plant in Michigan, which it is restarting, and designer of a small reactor; it withdrew a planned stock listing in September 2026.",
+     "src": 287
+    },
+    {
+     "name": "General Matter",
+     "kind": "private",
+     "role": "Startup backed by Founders Fund that plans a uranium enrichment plant at Paducah, Kentucky; won a $900 million federal order in January 2026. Nothing built yet.",
+     "src": 285
+    }
    ]
   },
   "uranium": {
@@ -75,6 +165,98 @@
      "date": "2026",
      "text": "Utilities had signed contracts for more than 83 million pounds so far in 2026, against about 48 million by the end of October 2025, according to a uranium explorer (an interested party).",
      "src": 5
+    }
+   ],
+   "names": [
+    {
+     "name": "Sprott Physical Uranium Trust",
+     "kind": "fund",
+     "role": "Trust that holds physical uranium and nothing else, so its units follow the metal's price; its purchases also take supply off the market.",
+     "ticker": "U.UN",
+     "exchange": "Toronto"
+    },
+    {
+     "name": "Global X Uranium ETF",
+     "kind": "fund",
+     "role": "Fund holding uranium miners and nuclear equipment makers around the world.",
+     "ticker": "URA"
+    },
+    {
+     "name": "Sprott Uranium Miners ETF",
+     "kind": "fund",
+     "role": "Fund focused on uranium miners and on holders of physical uranium.",
+     "ticker": "URNM"
+    },
+    {
+     "name": "Cameco",
+     "kind": "large",
+     "role": "One of the two largest uranium miners, with rich mines in Saskatchewan; sells mostly under long-term contracts and part-owns reactor builder Westinghouse.",
+     "ticker": "CCJ",
+     "cik": 1009001
+    },
+    {
+     "name": "Kazatomprom",
+     "kind": "large",
+     "role": "Kazakhstan's state miner and the world's largest producer; its 2027 output depends on supplies of sulfuric acid, which it uses to dissolve uranium underground.",
+     "ticker": "KAP",
+     "exchange": "London",
+     "src": 288
+    },
+    {
+     "name": "NexGen Energy",
+     "kind": "small",
+     "role": "Developing Rook I in Saskatchewan, one of the largest undeveloped uranium deposits; first ore is targeted around 2030, so it is a builder, not yet a producer.",
+     "ticker": "NXE",
+     "cik": 1698535,
+     "src": 289
+    },
+    {
+     "name": "Denison Mines",
+     "kind": "small",
+     "role": "Building the Phoenix mine in Saskatchewan, which will dissolve uranium underground instead of digging it out; construction began in July 2026, first output targeted for late 2028.",
+     "ticker": "DNN",
+     "cik": 1063259,
+     "src": 289
+    },
+    {
+     "name": "Paladin Energy",
+     "kind": "small",
+     "role": "Runs the restarted Langer Heinrich mine in Namibia and owns development projects in Canada; the mine's return to full output has been uneven.",
+     "ticker": "PDN",
+     "exchange": "Sydney",
+     "src": 290
+    },
+    {
+     "name": "Uranium Energy Corp",
+     "kind": "small",
+     "role": "US producer that mines through wells in Wyoming and Texas and sells at the daily market price; reported 80,399 pounds produced in its latest quarter.",
+     "ticker": "UEC",
+     "cik": 1334933,
+     "src": 291
+    },
+    {
+     "name": "enCore Energy",
+     "kind": "small",
+     "role": "Texas producer that extracts uranium through wells; began extraction at its new Upper Spring Creek project on December 1, 2026.",
+     "ticker": "EU",
+     "cik": 1500881,
+     "src": 292
+    },
+    {
+     "name": "Energy Fuels",
+     "kind": "small",
+     "role": "Owns the only working conventional uranium mill in the US, in Utah, and mines uranium in the Southwest; it is also moving into rare earths.",
+     "ticker": "UUUU",
+     "cik": 1385849,
+     "src": 293
+    },
+    {
+     "name": "Boss Energy",
+     "kind": "small",
+     "role": "Runs the Honeymoon mine in South Australia and holds a minority stake in enCore's Alta Mesa project in Texas; it is redrawing its Honeymoon plan.",
+     "ticker": "BOE",
+     "exchange": "Sydney",
+     "src": 294
     }
    ]
   },
@@ -132,6 +314,78 @@
      "text": "The agency said restoring crude stocks drawn down in 2026 could take until 2028.",
      "src": 9
     }
+   ],
+   "names": [
+    {
+     "name": "United States Oil Fund",
+     "kind": "fund",
+     "role": "Fund that tracks US crude oil (WTI) through near-dated futures contracts.",
+     "ticker": "USO",
+     "cik": 1327068
+    },
+    {
+     "name": "United States Brent Oil Fund",
+     "kind": "fund",
+     "role": "Fund that tracks Brent crude, the world price most affected by the strait, through futures contracts.",
+     "ticker": "BNO",
+     "cik": 1472494
+    },
+    {
+     "name": "Energy Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund holding the large US oil and gas companies; Exxon and Chevron make up a large share of it.",
+     "ticker": "XLE"
+    },
+    {
+     "name": "SPDR S&P Oil & Gas Exploration & Production ETF",
+     "kind": "fund",
+     "role": "Fund that spreads its money evenly across US oil and gas producers, so smaller drillers count as much as the giants.",
+     "ticker": "XOP"
+    },
+    {
+     "name": "Exxon Mobil",
+     "kind": "large",
+     "role": "Largest US oil company; most of its growth comes from Texas shale and Guyana, outside the Gulf, though it has gas interests in Qatar.",
+     "ticker": "XOM",
+     "cik": 2115436
+    },
+    {
+     "name": "Chevron",
+     "kind": "large",
+     "role": "Second-largest US oil company, with most output in the Americas, Kazakhstan and Australia, so higher prices help more than the blockade hurts.",
+     "ticker": "CVX",
+     "cik": 93410
+    },
+    {
+     "name": "Valero Energy",
+     "kind": "large",
+     "role": "Largest independent US refiner; it earns the gap between crude costs and fuel prices, which widens when fuel from Gulf refineries is cut off.",
+     "ticker": "VLO",
+     "cik": 1035002
+    },
+    {
+     "name": "Marathon Petroleum",
+     "kind": "large",
+     "role": "Large US refiner and fuel distributor; like Valero it runs mostly North American crude, so it gains from tight world fuel supply.",
+     "ticker": "MPC",
+     "cik": 1510295
+    },
+    {
+     "name": "Frontline",
+     "kind": "large",
+     "role": "One of the largest owners of crude tankers; longer voyages and trapped ships have pushed its daily earnings to records.",
+     "ticker": "FRO",
+     "cik": 913290,
+     "src": 295
+    },
+    {
+     "name": "International Seaways",
+     "kind": "small",
+     "role": "US-based owner of crude and fuel tankers whose income rises and falls with daily shipping rates.",
+     "ticker": "INSW",
+     "cik": 1679049,
+     "src": 295
+    }
    ]
   },
   "lng": {
@@ -170,6 +424,75 @@
      "text": "European gas storage was only 55.87% full early in winter.",
      "src": 12
     }
+   ],
+   "names": [
+    {
+     "name": "Cheniere Energy",
+     "kind": "large",
+     "role": "Largest US exporter of liquefied natural gas, from Sabine Pass in Louisiana and Corpus Christi in Texas; most output is sold on long contracts.",
+     "ticker": "LNG",
+     "cik": 3570
+    },
+    {
+     "name": "Venture Global",
+     "kind": "large",
+     "role": "Second-largest US exporter, with three Louisiana plants; it sells more of its gas at current market prices than Cheniere, so overseas prices matter more.",
+     "ticker": "VG",
+     "cik": 2007855,
+     "src": 296
+    },
+    {
+     "name": "NextDecade",
+     "kind": "small",
+     "role": "Building the Rio Grande export plant in Texas, its only business; first LNG is expected in the second quarter of 2027.",
+     "ticker": "NEXT",
+     "cik": 1612720,
+     "src": 297
+    },
+    {
+     "name": "Excelerate Energy",
+     "kind": "small",
+     "role": "Owns floating import terminals, ships that turn LNG back into gas for countries without their own plants; reported record third-quarter 2026 earnings.",
+     "ticker": "EE",
+     "cik": 1888447,
+     "src": 298
+    },
+    {
+     "name": "Golar LNG",
+     "kind": "small",
+     "role": "Owns floating plants that liquefy gas at sea, off West Africa now and Argentina next; a way to add supply faster than building on land.",
+     "ticker": "GLNG",
+     "cik": 1207179,
+     "src": 299
+    },
+    {
+     "name": "Shell",
+     "kind": "large",
+     "role": "The world's largest trader of LNG cargoes, with its own plants in several countries; it gains when cargoes are scarce and prices differ between regions.",
+     "ticker": "SHEL",
+     "cik": 1306965
+    },
+    {
+     "name": "EQT",
+     "kind": "large",
+     "role": "Largest US natural gas producer, in the Appalachian region; rising exports create more demand for its gas.",
+     "ticker": "EQT",
+     "cik": 33213
+    },
+    {
+     "name": "Expand Energy",
+     "kind": "large",
+     "role": "Large US gas producer with fields in Louisiana close to the export plants, and supply deals with exporters.",
+     "ticker": "EXE",
+     "cik": 895126
+    },
+    {
+     "name": "United States Natural Gas Fund",
+     "kind": "fund",
+     "role": "Fund that tracks US natural gas futures (the Henry Hub price); it follows the cheap American side of the market, not overseas prices.",
+     "ticker": "UNG",
+     "cik": 1376227
+    }
    ]
   },
   "gold": {
@@ -207,6 +530,69 @@
      "text": "A record 33% of fund managers in the Bank of America survey called gold undervalued, according to a summary posted on X.",
      "src": 16
     }
+   ],
+   "names": [
+    {
+     "name": "SPDR Gold Shares",
+     "kind": "fund",
+     "role": "The largest fund backed by gold bars held in a vault; its shares follow the gold price.",
+     "ticker": "GLD",
+     "cik": 1222333
+    },
+    {
+     "name": "iShares Gold Trust",
+     "kind": "fund",
+     "role": "Fund backed by physical gold, like GLD but with a lower yearly fee.",
+     "ticker": "IAU",
+     "cik": 1278680
+    },
+    {
+     "name": "VanEck Gold Miners ETF",
+     "kind": "fund",
+     "role": "Fund holding the large gold mining companies; miners' profits swing more than the gold price itself.",
+     "ticker": "GDX"
+    },
+    {
+     "name": "VanEck Junior Gold Miners ETF",
+     "kind": "fund",
+     "role": "Fund holding smaller gold miners and developers, which move more sharply than the large ones.",
+     "ticker": "GDXJ"
+    },
+    {
+     "name": "Newmont",
+     "kind": "large",
+     "role": "The world's largest gold miner, with mines in the Americas, Africa and Australia.",
+     "ticker": "NEM",
+     "cik": 1164727
+    },
+    {
+     "name": "Agnico Eagle Mines",
+     "kind": "large",
+     "role": "Large gold miner with most of its mines in Canada, plus Australia, Finland and Mexico.",
+     "ticker": "AEM",
+     "cik": 2809
+    },
+    {
+     "name": "Barrick Mining",
+     "kind": "large",
+     "role": "Large gold miner that also has a growing copper business; formerly called Barrick Gold.",
+     "ticker": "B",
+     "cik": 756894
+    },
+    {
+     "name": "iShares Silver Trust",
+     "kind": "fund",
+     "role": "Fund backed by physical silver, which tends to follow gold but with bigger swings because industry also uses it.",
+     "ticker": "SLV",
+     "cik": 1330568
+    },
+    {
+     "name": "abrdn Physical Platinum Shares ETF",
+     "kind": "fund",
+     "role": "Fund backed by physical platinum, a precious metal used mainly in vehicle exhaust cleaners and jewellery.",
+     "ticker": "PPLT",
+     "cik": 1460235
+    }
    ]
   },
   "copper": {
@@ -243,6 +629,75 @@
      "date": "2026-12",
      "text": "The yearly fee miners pay smelters fell from $88 a tonne in 2023 to zero in 2026, a sign that ore is scarce.",
      "src": 20
+    }
+   ],
+   "names": [
+    {
+     "name": "United States Copper Index Fund",
+     "kind": "fund",
+     "role": "Fund that tracks the copper price through futures contracts.",
+     "ticker": "CPER",
+     "cik": 1479247
+    },
+    {
+     "name": "Global X Copper Miners ETF",
+     "kind": "fund",
+     "role": "Fund holding copper mining companies worldwide; it fell about 34% over three months to December 2026, more than the metal.",
+     "ticker": "COPX",
+     "src": 300
+    },
+    {
+     "name": "Freeport-McMoRan",
+     "kind": "large",
+     "role": "Largest listed copper miner, with mines in the US, Peru and Indonesia; its giant Grasberg mine is still recovering from a 2025 accident.",
+     "ticker": "FCX",
+     "cik": 831259,
+     "src": 301
+    },
+    {
+     "name": "Southern Copper",
+     "kind": "large",
+     "role": "Large, low-cost copper miner in Mexico and Peru with some of the biggest reserves in the industry.",
+     "ticker": "SCCO",
+     "cik": 1001838
+    },
+    {
+     "name": "Antofagasta",
+     "kind": "large",
+     "role": "Chilean copper miner whose yearly fee talks with smelters help set the industry benchmark.",
+     "ticker": "ANTO",
+     "exchange": "London"
+    },
+    {
+     "name": "Anglo American",
+     "kind": "large",
+     "role": "Merging with Canada's Teck to form a copper-heavy miner; the deal was still proposed in late December 2026, with China attaching supply conditions.",
+     "ticker": "AAL",
+     "exchange": "London",
+     "src": 302
+    },
+    {
+     "name": "Trekor Metals (formerly Taseko Mines)",
+     "kind": "small",
+     "role": "Opened Florence Copper in Arizona, the first major new US copper operation in 20 years; it reached commercial production in October 2026. Also runs Gibraltar in Canada.",
+     "ticker": "TGB",
+     "cik": 878518,
+     "src": 303
+    },
+    {
+     "name": "Hudbay Minerals",
+     "kind": "small",
+     "role": "Copper miner in Peru and Canada; with partner Mitsubishi it approved building the $2.1 billion Copper World mine in Arizona.",
+     "ticker": "HBM",
+     "cik": 1322422,
+     "src": 304
+    },
+    {
+     "name": "Aurubis",
+     "kind": "large",
+     "role": "Europe's largest copper smelter. Smelters are paid fees to turn ore into metal, and those fees have collapsed because ore is scarce.",
+     "ticker": "NDA",
+     "exchange": "Frankfurt"
     }
    ]
   },
@@ -305,6 +760,98 @@
      "text": "China supplied nearly 94% of the European Union's rare earth magnets in 2025, a European Commission report found.",
      "src": 24
     }
+   ],
+   "names": [
+    {
+     "name": "MP Materials",
+     "kind": "large",
+     "role": "Owns Mountain Pass in California, the only large US rare earth mine, and has begun making magnets in Texas; the Pentagon is a shareholder.",
+     "ticker": "MP",
+     "cik": 1801368,
+     "src": 305
+    },
+    {
+     "name": "Lynas Rare Earths",
+     "kind": "large",
+     "role": "Largest producer outside China, mining in Australia and refining in Malaysia; made a record 2,082 tonnes of magnet rare earths in the September 2026 quarter.",
+     "ticker": "LYC",
+     "exchange": "Sydney",
+     "src": 306
+    },
+    {
+     "name": "Iluka Resources",
+     "kind": "large",
+     "role": "Mineral sands miner building Australia's first full rare earth refinery at Eneabba with a A$1.65 billion government loan; production is due to begin in 2027.",
+     "ticker": "ILU",
+     "exchange": "Sydney",
+     "src": 307
+    },
+    {
+     "name": "USA Rare Earth",
+     "kind": "small",
+     "role": "Makes rare earth magnets at a plant in Stillwater, Oklahoma that started up in March 2026, and owns the undeveloped Round Top deposit in Texas.",
+     "ticker": "USAR",
+     "cik": 1970622,
+     "src": 308
+    },
+    {
+     "name": "Energy Fuels",
+     "kind": "small",
+     "role": "Uranium miner that also processes rare earths at its Utah mill; agreed in June 2026 to acquire German magnet maker VAC, with closing expected in early 2027.",
+     "ticker": "UUUU",
+     "cik": 1385849,
+     "src": 309
+    },
+    {
+     "name": "Arafura Rare Earths",
+     "kind": "small",
+     "role": "Developing the Nolans mine and refinery in Australia's Northern Territory with government backing; early construction was beginning in late 2026. No production yet.",
+     "ticker": "ARU",
+     "exchange": "Sydney",
+     "src": 306
+    },
+    {
+     "name": "Critical Metals Corp",
+     "kind": "small",
+     "role": "Controls Tanbreez in Greenland, a large deposit rich in the scarcer 'heavy' rare earths; Greenland approved its mining plan in October 2026. Not yet built.",
+     "ticker": "CRML",
+     "cik": 1951089,
+     "src": 310
+    },
+    {
+     "name": "Neo Performance Materials",
+     "kind": "small",
+     "role": "Separates rare earths and makes magnets at a new plant in Estonia, where its first carmaker program entered commercial production in September 2026.",
+     "ticker": "NEO",
+     "exchange": "Toronto",
+     "src": 311
+    },
+    {
+     "name": "Ucore Rare Metals",
+     "kind": "small",
+     "role": "Building a rare earth separation plant in Louisiana; agreed in March 2026 to supply Vulcan Elements' magnet plants. Not yet producing.",
+     "ticker": "UCU",
+     "exchange": "Toronto Venture",
+     "src": 312
+    },
+    {
+     "name": "Vulcan Elements",
+     "kind": "private",
+     "role": "North Carolina magnet startup backed by a $620 million Pentagon loan; the US Army chose it in September 2026 to supply magnets for small drones.",
+     "src": 313
+    },
+    {
+     "name": "Noveon Magnetics",
+     "kind": "private",
+     "role": "Texas company making magnets partly from recycled material at San Marcos; it shares a US Army magnet contract with Vulcan Elements.",
+     "src": 314
+    },
+    {
+     "name": "VanEck Rare Earth and Strategic Metals ETF",
+     "kind": "fund",
+     "role": "Fund holding miners and refiners of rare earths and other strategic metals worldwide, including Chinese producers.",
+     "ticker": "REMX"
+    }
    ]
   },
   "reshoring": {
@@ -343,6 +890,99 @@
      "text": "The main US factory survey read 55.4 in November, its 11th month of growth (above 50 means growth).",
      "src": 28
     }
+   ],
+   "names": [
+    {
+     "name": "Rockwell Automation",
+     "kind": "large",
+     "role": "Largest US-based maker of factory control systems and software; its orders follow how much manufacturers spend on new and modernized plants.",
+     "ticker": "ROK",
+     "cik": 1024478,
+     "src": 160
+    },
+    {
+     "name": "Emerson Electric",
+     "kind": "large",
+     "role": "Sells the control systems, valves and measuring tools that run process plants such as chemical, energy and drug factories.",
+     "ticker": "EMR",
+     "cik": 32604
+    },
+    {
+     "name": "Eaton",
+     "kind": "large",
+     "role": "Makes the electrical gear (switchboards, breakers, power distribution) that every new factory and data center needs.",
+     "ticker": "ETN",
+     "cik": 1551182
+    },
+    {
+     "name": "Nucor",
+     "kind": "large",
+     "role": "Largest US steelmaker, melting recycled scrap; supplies beams and sheet steel for new plants and gains when buyers favor US-made metal.",
+     "ticker": "NUE",
+     "cik": 73309
+    },
+    {
+     "name": "Sterling Infrastructure",
+     "kind": "large",
+     "role": "Prepares the ground for very large building sites; data center and chip plant work drove revenue up 127% in the third quarter of 2026.",
+     "ticker": "STRL",
+     "cik": 874238,
+     "src": 161
+    },
+    {
+     "name": "Powell Industries",
+     "kind": "small",
+     "role": "Builds custom switchgear, the big electrical cabinets that distribute power in plants, gas export terminals and data centers; orders on hand reached $2.7 billion.",
+     "ticker": "POWL",
+     "cik": 80420,
+     "src": 162
+    },
+    {
+     "name": "Cognex",
+     "kind": "small",
+     "role": "Makes cameras and software that let factory machines inspect and guide parts; agreed in September 2026 to acquire robot-vision firm RealSense for about $500 million.",
+     "ticker": "CGNX",
+     "cik": 851205,
+     "src": 163
+    },
+    {
+     "name": "ATS Corporation",
+     "kind": "small",
+     "role": "Canadian builder of custom automated production lines, now mostly for drug and medical-device makers; revenue fell and it posted a small loss in its latest quarter.",
+     "ticker": "ATS",
+     "exchange": "Toronto and New York",
+     "src": 164
+    },
+    {
+     "name": "Hammond Power Solutions",
+     "kind": "small",
+     "role": "Canadian maker of dry-type transformers with plants in Mexico and a new one planned in Texas; US and Mexico sales rose about 88% in the third quarter.",
+     "ticker": "HPS.A",
+     "exchange": "Toronto",
+     "src": 165
+    },
+    {
+     "name": "Corporacion Inmobiliaria Vesta",
+     "kind": "small",
+     "role": "Owns and builds factory and warehouse buildings in Mexico, rented mostly in dollars to manufacturers serving the US; 93.9% of its space was let in the third quarter.",
+     "ticker": "VTMX",
+     "cik": 1969373,
+     "src": 166
+    },
+    {
+     "name": "Tema U.S. Manufacturing & Reshoring ETF",
+     "kind": "fund",
+     "role": "Fund built around this theme, known as RSHO until June 2026; holds US industrial firms including Rockwell Automation and Powell Industries.",
+     "ticker": "WELD",
+     "src": 167
+    },
+    {
+     "name": "First Trust RBA American Industrial Renaissance ETF",
+     "kind": "fund",
+     "role": "Fund of small and mid-size US industrial companies and community banks that earn most of their sales at home.",
+     "ticker": "AIRR",
+     "src": 168
+    }
    ]
   },
   "defense": {
@@ -380,6 +1020,98 @@
      "date": "2026-12-23",
      "text": "That bill was stuck in the Senate, where a vote to move ahead failed.",
      "src": 31
+    }
+   ],
+   "names": [
+    {
+     "name": "Lockheed Martin",
+     "kind": "large",
+     "role": "Largest US arms maker: F-35 jets, PAC-3 and THAAD interceptor missiles and rocket artillery that governments are reordering.",
+     "ticker": "LMT",
+     "cik": 936468
+    },
+    {
+     "name": "Rheinmetall",
+     "kind": "large",
+     "role": "Germany's biggest arms maker (tanks, artillery shells, air defense); orders on hand hit 78 billion euros, yet its shares fell 46.6% in 2026 to mid-December.",
+     "ticker": "RHM",
+     "exchange": "Frankfurt",
+     "src": 29
+    },
+    {
+     "name": "Czechoslovak Group (CSG)",
+     "kind": "large",
+     "role": "Czech maker of artillery shells and armored vehicles that listed in January 2026; shares hit a record low in November after it cut its profit margin forecast.",
+     "ticker": "CSG",
+     "exchange": "Amsterdam",
+     "src": 169
+    },
+    {
+     "name": "AeroVironment",
+     "kind": "small",
+     "role": "Makes Switchblade attack drones, small scouting drones and counter-drone systems for the US military and allies; funded orders on hand reached about $2 billion in October 2026.",
+     "ticker": "AVAV",
+     "cik": 1368622,
+     "src": 170
+    },
+    {
+     "name": "Kratos Defense & Security Solutions",
+     "kind": "small",
+     "role": "Builds low-cost jet drones such as Valkyrie, target drones and rockets for hypersonic missile tests; won its first Valkyrie production contract and holds $2.6 billion of orders.",
+     "ticker": "KTOS",
+     "cik": 1069258,
+     "src": 171
+    },
+    {
+     "name": "Karman Space & Defense",
+     "kind": "small",
+     "role": "Makes rocket motor nozzles, protective nose covers and other parts for missiles and space launches; signed a roughly $300 million nozzle supply deal with L3Harris in December 2026.",
+     "ticker": "KRMN",
+     "cik": 2040127,
+     "src": 172
+    },
+    {
+     "name": "National Presto Industries",
+     "kind": "small",
+     "role": "Known for kitchen appliances, but most sales now come from its defense arm, which makes 40mm ammunition and fuzes; defense orders on hand were about $1.94 billion.",
+     "ticker": "NPK",
+     "cik": 80172,
+     "src": 173
+    },
+    {
+     "name": "Chemring Group",
+     "kind": "small",
+     "role": "British maker of decoy flares that protect aircraft and of explosives and propellants for missiles; that business had about 1.25 billion pounds of orders at end-October 2026.",
+     "ticker": "CHG",
+     "exchange": "London",
+     "src": 174
+    },
+    {
+     "name": "Red Cat Holdings",
+     "kind": "small",
+     "role": "Makes small Black Widow scouting drones for the US Army; withdrew its 2026 sales forecast in November and was sued by shareholders in December.",
+     "ticker": "RCAT",
+     "cik": 748268,
+     "src": 175
+    },
+    {
+     "name": "Anduril Industries",
+     "kind": "private",
+     "role": "Private maker of drones, missiles and battlefield software, backed by Thrive Capital and Andreessen Horowitz; raised $5 billion in May 2026 and builds Fury drone jets in Ohio.",
+     "src": 176
+    },
+    {
+     "name": "iShares U.S. Aerospace & Defense ETF",
+     "kind": "fund",
+     "role": "Fund of US aerospace and defense companies, weighted toward the largest contractors and jet-engine makers.",
+     "ticker": "ITA"
+    },
+    {
+     "name": "Select STOXX Europe Aerospace & Defense ETF",
+     "kind": "fund",
+     "role": "US-listed fund of about two dozen large European aerospace and defense firms; most of its money sits in its five biggest holdings.",
+     "ticker": "EUAD",
+     "src": 177
     }
    ]
   },
@@ -424,6 +1156,94 @@
      "text": "Congress passed a bill tightening chip export controls, with a 331-0 House vote; the president had not signed it.",
      "src": 21
     }
+   ],
+   "names": [
+    {
+     "name": "iShares China Large-Cap ETF",
+     "kind": "fund",
+     "role": "Fund of the 50 largest Chinese companies listed in Hong Kong, weighted toward banks, internet and energy.",
+     "ticker": "FXI"
+    },
+    {
+     "name": "KraneShares CSI China Internet ETF",
+     "kind": "fund",
+     "role": "Fund of Chinese internet companies such as Tencent, Alibaba and PDD; moves sharply on US-China headlines.",
+     "ticker": "KWEB"
+    },
+    {
+     "name": "iShares MSCI China ETF",
+     "kind": "fund",
+     "role": "Broad fund of several hundred Chinese companies across Hong Kong, mainland and US listings.",
+     "ticker": "MCHI"
+    },
+    {
+     "name": "BYD",
+     "kind": "large",
+     "role": "China's largest electric-car maker and a major battery maker, at the centre of the export surge and of new tariffs abroad.",
+     "ticker": "1211",
+     "exchange": "Hong Kong"
+    },
+    {
+     "name": "CATL",
+     "kind": "large",
+     "role": "World's largest maker of electric-car batteries, supplying Chinese and foreign carmakers; also listed in Hong Kong.",
+     "ticker": "300750",
+     "exchange": "Shenzhen"
+    },
+    {
+     "name": "SMIC",
+     "kind": "large",
+     "role": "China's largest contract chipmaker and the main vehicle for its effort to make advanced chips without US tools.",
+     "ticker": "981",
+     "exchange": "Hong Kong"
+    },
+    {
+     "name": "Nvidia",
+     "kind": "large",
+     "role": "The chip export bill passed in December 2026 bans sales of its more advanced Blackwell chips to China and requires Congress to be told of approved sales.",
+     "ticker": "NVDA",
+     "cik": 1045810,
+     "src": 277
+    },
+    {
+     "name": "Lam Research",
+     "kind": "large",
+     "role": "Chip equipment maker with about 35% of sales in China, exposed to the bill's ban on exporting key chipmaking tools.",
+     "ticker": "LRCX",
+     "cik": 707549,
+     "src": 239
+    },
+    {
+     "name": "KLA",
+     "kind": "large",
+     "role": "Maker of chip inspection machines, also with about 35% of sales in China.",
+     "ticker": "KLAC",
+     "cik": 319201,
+     "src": 239
+    },
+    {
+     "name": "Applied Materials",
+     "kind": "large",
+     "role": "Largest US chip equipment maker; about a quarter of its sales go to China.",
+     "ticker": "AMAT",
+     "cik": 6951,
+     "src": 239
+    },
+    {
+     "name": "MP Materials",
+     "kind": "small",
+     "role": "Owns the only large rare earth mine in the US; matters here because Beijing's promised retaliation could include limits on rare earth exports.",
+     "ticker": "MP",
+     "cik": 1801368,
+     "src": 278
+    },
+    {
+     "name": "Lynas Rare Earths",
+     "kind": "large",
+     "role": "Australian miner and the largest rare earth producer outside China, with processing in Malaysia.",
+     "ticker": "LYC",
+     "exchange": "Sydney"
+    }
    ]
   },
   "us-debt": {
@@ -461,6 +1281,51 @@
      "date": "2026-10",
      "text": "China's Treasury holdings fell to $558.7 billion, the lowest since 2008.",
      "src": 37
+    }
+   ],
+   "names": [
+    {
+     "name": "iShares 20+ Year Treasury Bond ETF",
+     "kind": "fund",
+     "role": "Holds long-dated US government bonds; its price falls when long-term borrowing costs rise and gains when they fall.",
+     "ticker": "TLT"
+    },
+    {
+     "name": "iShares 0-3 Month Treasury Bond ETF",
+     "kind": "fund",
+     "role": "Holds very short US government bills; pays close to the Fed's rate with almost no price swings, a place to wait.",
+     "ticker": "SGOV"
+    },
+    {
+     "name": "SPDR Bloomberg 1-3 Month T-Bill ETF",
+     "kind": "fund",
+     "role": "Another fund of very short US government bills, used like cash that earns interest.",
+     "ticker": "BIL"
+    },
+    {
+     "name": "SPDR Gold Shares",
+     "kind": "fund",
+     "role": "Holds gold bars; investors often turn to gold when they doubt a government's ability to manage its debt without inflation.",
+     "ticker": "GLD",
+     "cik": 1222333
+    },
+    {
+     "name": "SPDR S&P Homebuilders ETF",
+     "kind": "fund",
+     "role": "Fund of US homebuilders and building-product makers, which suffer when high long-term rates push mortgage costs up.",
+     "ticker": "XHB"
+    },
+    {
+     "name": "SPDR S&P Regional Banking ETF",
+     "kind": "fund",
+     "role": "Fund of smaller US banks, whose bond holdings lose value and whose funding costs climb when rates rise.",
+     "ticker": "KRE"
+    },
+    {
+     "name": "Utilities Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of large US power and gas utilities, which borrow heavily and are often owned for their dividends, so they are sensitive to bond yields.",
+     "ticker": "XLU"
     }
    ]
   },
@@ -500,6 +1365,48 @@
      "text": "The dollar index was near 106 after an eight-week winning streak ended.",
      "src": 40
     }
+   ],
+   "names": [
+    {
+     "name": "Invesco DB US Dollar Index Bullish Fund",
+     "kind": "fund",
+     "role": "Tracks the dollar against a basket of major currencies using futures; it rises when the dollar strengthens.",
+     "ticker": "UUP",
+     "cik": 1383151
+    },
+    {
+     "name": "iShares MSCI Emerging Markets ETF",
+     "kind": "fund",
+     "role": "Fund of shares in developing countries, which tend to do better when the dollar weakens and worse when it rallies.",
+     "ticker": "EEM"
+    },
+    {
+     "name": "VanEck J.P. Morgan EM Local Currency Bond ETF",
+     "kind": "fund",
+     "role": "Holds government bonds of developing countries in their own currencies, so its value moves directly against the dollar.",
+     "ticker": "EMLC"
+    },
+    {
+     "name": "SPDR Gold Shares",
+     "kind": "fund",
+     "role": "Holds gold bars; central banks that move reserves out of dollars have been steady buyers of gold.",
+     "ticker": "GLD",
+     "cik": 1222333
+    },
+    {
+     "name": "Invesco CurrencyShares Euro Trust",
+     "kind": "fund",
+     "role": "Holds euros, the largest alternative to the dollar in central bank reserves; it rises when the euro gains on the dollar.",
+     "ticker": "FXE",
+     "cik": 1328598
+    },
+    {
+     "name": "Invesco CurrencyShares Japanese Yen Trust",
+     "kind": "fund",
+     "role": "Holds Japanese yen; it rises when the yen gains against the dollar.",
+     "ticker": "FXY",
+     "cik": 1353613
+    }
    ]
   },
   "yen": {
@@ -537,6 +1444,55 @@
      "date": "2026-12-16",
      "text": "Futures traders were only slightly short the yen, by about 4,800 contracts, as yen buyers cut back and the dollar passed 162 yen.",
      "src": 43
+    }
+   ],
+   "names": [
+    {
+     "name": "Invesco CurrencyShares Japanese Yen Trust",
+     "kind": "fund",
+     "role": "Holds Japanese yen, so it is the most direct way to follow the currency; it rises when the yen strengthens against the dollar.",
+     "ticker": "FXY",
+     "cik": 1353613
+    },
+    {
+     "name": "iShares MSCI Japan ETF",
+     "kind": "fund",
+     "role": "Fund of large Japanese shares priced in dollars with no currency protection, so a stronger yen adds to its return.",
+     "ticker": "EWJ"
+    },
+    {
+     "name": "WisdomTree Japan Hedged Equity Fund",
+     "kind": "fund",
+     "role": "Fund of Japanese exporters with the yen's moves stripped out; it has tended to do best when the yen is weak.",
+     "ticker": "DXJ"
+    },
+    {
+     "name": "Mitsubishi UFJ Financial Group",
+     "kind": "large",
+     "role": "Japan's largest bank; higher Japanese interest rates widen what it earns on loans, and its half-year profit to September 2026 was a record 1.63 trillion yen.",
+     "ticker": "MUFG",
+     "cik": 67088,
+     "src": 178
+    },
+    {
+     "name": "Sumitomo Mitsui Financial Group",
+     "kind": "large",
+     "role": "Japan's second-largest bank group; like its rivals it earns more on loans as Japanese interest rates rise.",
+     "ticker": "SMFG",
+     "cik": 1022837
+    },
+    {
+     "name": "ProShares VIX Short-Term Futures ETF",
+     "kind": "fund",
+     "role": "Tracks futures on the VIX, a gauge of expected stock market swings; it jumps in a panic, such as a sudden yen surge might cause, but decays otherwise.",
+     "ticker": "VIXY",
+     "cik": 1415311
+    },
+    {
+     "name": "Invesco QQQ Trust",
+     "kind": "fund",
+     "role": "Fund of the 100 largest Nasdaq companies, mostly US technology; these widely held shares are exposed if investors who borrowed cheap yen have to sell.",
+     "ticker": "QQQ"
     }
    ]
   },
@@ -576,6 +1532,52 @@
      "text": "The US lost 6,000 jobs in November, though unemployment fell to 4.0%.",
      "src": 47
     }
+   ],
+   "names": [
+    {
+     "name": "iShares TIPS Bond ETF",
+     "kind": "fund",
+     "role": "Holds US government bonds whose value is adjusted upward with consumer prices, giving protection against inflation.",
+     "ticker": "TIP"
+    },
+    {
+     "name": "iShares 0-5 Year TIPS Bond ETF",
+     "kind": "fund",
+     "role": "Holds shorter inflation-protected US government bonds, which follow inflation closely with smaller price swings than longer bonds.",
+     "ticker": "STIP"
+    },
+    {
+     "name": "Invesco DB Commodity Index Tracking Fund",
+     "kind": "fund",
+     "role": "Holds futures on a basket of oil, metals and farm goods, the raw materials whose prices usually rise with inflation.",
+     "ticker": "DBC",
+     "cik": 1328237
+    },
+    {
+     "name": "Energy Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of large US oil and gas companies, whose profits rise with energy prices.",
+     "ticker": "XLE"
+    },
+    {
+     "name": "SPDR Gold Shares",
+     "kind": "fund",
+     "role": "Holds gold bars; gold has tended to do well when inflation is high and growth is weak, as in the 1970s.",
+     "ticker": "GLD",
+     "cik": 1222333
+    },
+    {
+     "name": "Consumer Staples Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of makers and sellers of everyday goods such as food and household products, which people keep purchasing when growth is weak.",
+     "ticker": "XLP"
+    },
+    {
+     "name": "Health Care Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of large US drug makers, insurers and medical-device firms, whose sales depend little on the economy.",
+     "ticker": "XLV"
+    }
    ]
   },
   "market-top": {
@@ -608,6 +1610,58 @@
      "date": "2026-12-16",
      "text": "Small investors were split: 39.2% bullish and 40.2% bearish, with bears above their average for 46 straight weeks.",
      "src": 51
+    }
+   ],
+   "names": [
+    {
+     "name": "SPDR S&P 500 ETF Trust",
+     "kind": "fund",
+     "role": "Tracks the 500 largest US companies; the index the 'last rally, then a fall' forecasts are about.",
+     "ticker": "SPY",
+     "cik": 884394
+    },
+    {
+     "name": "Invesco QQQ Trust",
+     "kind": "fund",
+     "role": "Tracks the 100 largest Nasdaq companies, mostly technology, which have led the rally and usually fall hardest in a sell-off.",
+     "ticker": "QQQ"
+    },
+    {
+     "name": "ProShares VIX Short-Term Futures ETF",
+     "kind": "fund",
+     "role": "Tracks futures on the VIX, a gauge of expected stock market swings; it jumps when shares drop sharply but loses value in calm markets.",
+     "ticker": "VIXY",
+     "cik": 1415311
+    },
+    {
+     "name": "Health Care Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of large US health care companies, which have usually fallen less than the market in downturns.",
+     "ticker": "XLV"
+    },
+    {
+     "name": "Consumer Staples Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of everyday-goods companies such as food and household products, another group that tends to hold up when markets fall.",
+     "ticker": "XLP"
+    },
+    {
+     "name": "Utilities Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of US power and gas utilities, whose steady demand makes them a traditional shelter in falling markets.",
+     "ticker": "XLU"
+    },
+    {
+     "name": "iShares 0-3 Month Treasury Bond ETF",
+     "kind": "fund",
+     "role": "Holds very short US government bills; the closest thing to cash in a fund, earning interest while waiting.",
+     "ticker": "SGOV"
+    },
+    {
+     "name": "iShares 20+ Year Treasury Bond ETF",
+     "kind": "fund",
+     "role": "Holds long-dated US government bonds, which usually rise when shares fall on growth fears, though not when inflation is the worry.",
+     "ticker": "TLT"
     }
    ]
   },
@@ -646,6 +1700,56 @@
      "text": "The economy grew at a 4.3% yearly pace in the third quarter.",
      "src": 45
     }
+   ],
+   "names": [
+    {
+     "name": "iShares 7-10 Year Treasury Bond ETF",
+     "kind": "fund",
+     "role": "Holds medium-term US government bonds, which usually gain when the economy weakens and the Fed is expected to cut rates.",
+     "ticker": "IEF"
+    },
+    {
+     "name": "iShares 20+ Year Treasury Bond ETF",
+     "kind": "fund",
+     "role": "Holds long-dated US government bonds, which move more than shorter bonds when recession fears push yields down.",
+     "ticker": "TLT"
+    },
+    {
+     "name": "Health Care Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of large US health care companies, whose sales depend little on the state of the economy.",
+     "ticker": "XLV"
+    },
+    {
+     "name": "Consumer Staples Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of makers and sellers of everyday goods such as food and household products, which hold up when households cut back.",
+     "ticker": "XLP"
+    },
+    {
+     "name": "Utilities Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of US power and gas utilities, whose demand stays steady in a downturn.",
+     "ticker": "XLU"
+    },
+    {
+     "name": "iShares Russell 2000 ETF",
+     "kind": "fund",
+     "role": "Fund of 2,000 smaller US companies, which carry more debt and depend more on the home economy, so they are hit first in a slowdown.",
+     "ticker": "IWM"
+    },
+    {
+     "name": "SPDR S&P Regional Banking ETF",
+     "kind": "fund",
+     "role": "Fund of smaller US banks, which suffer when borrowers struggle to repay loans in a recession.",
+     "ticker": "KRE"
+    },
+    {
+     "name": "SPDR S&P Retail ETF",
+     "kind": "fund",
+     "role": "Fund of US retailers, whose sales fall quickly when people lose jobs and spend less.",
+     "ticker": "XRT"
+    }
    ]
   },
   "hormuz-bypass": {
@@ -678,6 +1782,83 @@
      "date": "2026-12",
      "text": "Iraq, Saudi Arabia and the UAE together aim for 7 to 8 million barrels a day of export capacity outside the strait by 2028.",
      "src": 55
+    }
+   ],
+   "names": [
+    {
+     "name": "Tenaris",
+     "kind": "large",
+     "role": "Leading maker of steel pipe for oil and gas, with a Saudi mill; management said Gulf oil companies may want more export pipelines that avoid the strait.",
+     "ticker": "TS",
+     "cik": 1190723,
+     "src": 318
+    },
+    {
+     "name": "Vallourec",
+     "kind": "large",
+     "role": "French maker of steel tubes with large Middle East sales; the war cut its third-quarter 2026 pipe volumes 9.6%, and it expects customers to restock.",
+     "ticker": "VK",
+     "exchange": "Paris",
+     "src": 319
+    },
+    {
+     "name": "Saipem",
+     "kind": "large",
+     "role": "Italian contractor that builds pipelines and offshore oil projects across the Gulf; won a $500 million Aramco pipeline contract in February 2026.",
+     "ticker": "SPM",
+     "exchange": "Milan",
+     "src": 320
+    },
+    {
+     "name": "Larsen & Toubro",
+     "kind": "large",
+     "role": "Indian engineering group ranked first among Middle East oil contractors in 2026; it is laying large-diameter pipeline for Aramco.",
+     "ticker": "LT",
+     "exchange": "Mumbai",
+     "src": 320
+    },
+    {
+     "name": "NMDC Energy",
+     "kind": "small",
+     "role": "Abu Dhabi contractor that builds pipelines and offshore platforms, mostly for ADNOC and Aramco; named among firms building Gulf routes that avoid the strait.",
+     "ticker": "NMDCENR",
+     "exchange": "Abu Dhabi",
+     "src": 320
+    },
+    {
+     "name": "Arabian Pipes",
+     "kind": "small",
+     "role": "Saudi maker of large welded steel pipe; signed a $35 million supply contract with Aramco on December 21, 2026, not tied to a named pipeline.",
+     "ticker": "2200",
+     "exchange": "Riyadh",
+     "src": 321
+    },
+    {
+     "name": "Enppi",
+     "kind": "private",
+     "role": "Egyptian state-owned engineering firm hired in 2024 to manage the building of the UAE's second pipeline to Fujairah.",
+     "src": 322
+    },
+    {
+     "name": "China Petroleum Pipeline Engineering",
+     "kind": "private",
+     "role": "Unit of China's state oil company CNPC, reported to be doing construction work on the UAE's second pipeline to Fujairah.",
+     "src": 322
+    },
+    {
+     "name": "Chevron",
+     "kind": "large",
+     "role": "Signed non-binding deals in Iraq in July 2026 and is reported to lead plans to revive the Kirkuk to Baniyas pipeline to the Mediterranean.",
+     "ticker": "CVX",
+     "cik": 93410,
+     "src": 323
+    },
+    {
+     "name": "Baker Hughes",
+     "kind": "large",
+     "role": "Makes the pumps, compressors and valves that long pipelines and export terminals need, with a large Gulf business.",
+     "ticker": "BKR",
+     "cik": 1701605
     }
    ]
   },
@@ -719,6 +1900,50 @@
      "text": "The International Energy Agency said rebuilding world crude stocks could take until 2028.",
      "src": 9
     }
+   ],
+   "names": [
+    {
+     "name": "United States 12 Month Oil Fund",
+     "kind": "fund",
+     "role": "Fund that spreads its money across oil contracts for each of the next 12 months, so it reflects later delivery prices more than USO does.",
+     "ticker": "USL",
+     "cik": 1405528
+    },
+    {
+     "name": "United States Oil Fund",
+     "kind": "fund",
+     "role": "Fund that tracks US crude through near-dated futures; the simplest way to follow the oil price itself.",
+     "ticker": "USO",
+     "cik": 1327068
+    },
+    {
+     "name": "Enterprise Products Partners",
+     "kind": "large",
+     "role": "Owns Gulf Coast pipelines, storage tanks and export docks that crude passes through on its way to and from the reserve's salt caverns.",
+     "ticker": "EPD",
+     "cik": 1061219
+    },
+    {
+     "name": "Energy Transfer",
+     "kind": "large",
+     "role": "Large US pipeline and storage owner with crude terminals on the Texas and Louisiana coast near the reserve sites.",
+     "ticker": "ET",
+     "cik": 1276187
+    },
+    {
+     "name": "Plains All American Pipeline",
+     "kind": "large",
+     "role": "Crude oil pipeline and storage company that moves barrels from Texas fields to Gulf Coast hubs.",
+     "ticker": "PAA",
+     "cik": 1070423
+    },
+    {
+     "name": "Occidental Petroleum",
+     "kind": "large",
+     "role": "Large producer in Texas and the US Gulf of Mexico, the offshore region whose heavier crude is the kind the reserve mostly stores.",
+     "ticker": "OXY",
+     "cik": 797468
+    }
    ]
   },
   "el-nino": {
@@ -752,6 +1977,59 @@
      "text": "Panama's canal will cut the depth allowed for its largest ships to 49 feet from December 27, after a record-dry November.",
      "src": 60
     }
+   ],
+   "names": [
+    {
+     "name": "Invesco DB Agriculture Fund",
+     "kind": "fund",
+     "role": "Holds futures on a basket of farm goods including sugar, cocoa, coffee, grains and cattle, so it follows food commodity prices broadly.",
+     "ticker": "DBA",
+     "cik": 1383082
+    },
+    {
+     "name": "Teucrium Sugar Fund",
+     "kind": "fund",
+     "role": "Holds sugar futures, so it follows the world sugar price, one of the crops most sensitive to El Nino dryness in India and Southeast Asia.",
+     "ticker": "CANE",
+     "cik": 1471824
+    },
+    {
+     "name": "Adecoagro",
+     "kind": "small",
+     "role": "Grows sugar cane, rice and grains in Brazil, Argentina and Uruguay and makes ethanol and fertilizer; reported rice prices recovering in its November 2026 results.",
+     "ticker": "AGRO",
+     "cik": 1499505,
+     "src": 179
+    },
+    {
+     "name": "Bunge Global",
+     "kind": "large",
+     "role": "One of the world's largest crop traders and oilseed crushers; it earns more when harvests are disrupted and prices swing between regions.",
+     "ticker": "BG",
+     "cik": 1996862
+    },
+    {
+     "name": "Archer-Daniels-Midland",
+     "kind": "large",
+     "role": "Large US trader and processor of grains and oilseeds, moving crops from regions with good harvests to regions with poor ones.",
+     "ticker": "ADM",
+     "cik": 7084
+    },
+    {
+     "name": "Wilmar International",
+     "kind": "large",
+     "role": "Asia's biggest processor and trader of palm oil, also in sugar and rice; it mostly refines and trades instead of growing, so price spikes cut both ways.",
+     "ticker": "F34",
+     "exchange": "Singapore"
+    },
+    {
+     "name": "SD Guthrie",
+     "kind": "large",
+     "role": "Malaysian palm oil planter, among the world's largest by planted area; El Nino dryness usually cuts palm harvests months later, which tends to lift prices.",
+     "ticker": "5285",
+     "exchange": "Kuala Lumpur",
+     "src": 180
+    }
    ]
   },
   "coal-revival": {
@@ -783,6 +2061,61 @@
      "date": "2026-12",
      "text": "Wood Mackenzie expects prices above $140 a ton through January, then easing toward $120 by April.",
      "src": 63
+    }
+   ],
+   "names": [
+    {
+     "name": "Whitehaven Coal",
+     "kind": "small",
+     "role": "Australian coal miner selling high-quality power-station coal to Japan, Korea and Taiwan, plus steelmaking coal from Queensland.",
+     "ticker": "WHC",
+     "exchange": "Sydney",
+     "src": 315
+    },
+    {
+     "name": "New Hope",
+     "kind": "small",
+     "role": "Australian miner that sells almost only power-station coal, mainly to Asian utilities.",
+     "ticker": "NHC",
+     "exchange": "Sydney",
+     "src": 315
+    },
+    {
+     "name": "Yancoal Australia",
+     "kind": "small",
+     "role": "One of Australia's largest coal exporters, majority-owned by China's Yankuang group; sells power-station and steelmaking coal across Asia.",
+     "ticker": "YAL",
+     "exchange": "Sydney",
+     "src": 316
+    },
+    {
+     "name": "Glencore",
+     "kind": "large",
+     "role": "Mining and trading giant that is among the world's largest exporters of power-station coal, from Australia, Colombia and South Africa.",
+     "ticker": "GLEN",
+     "exchange": "London"
+    },
+    {
+     "name": "Peabody Energy",
+     "kind": "large",
+     "role": "Largest US coal producer, with mines in Wyoming and Australia; its Australian mines sell into the Asian market.",
+     "ticker": "BTU",
+     "cik": 1064728
+    },
+    {
+     "name": "Core Natural Resources",
+     "kind": "large",
+     "role": "Large US producer that exports power-station and steelmaking coal, partly through its own terminal in Baltimore.",
+     "ticker": "CNR",
+     "cik": 1710366
+    },
+    {
+     "name": "Alliance Resource Partners",
+     "kind": "small",
+     "role": "US producer selling power-station coal mainly to American utilities, so it gains more from US demand than from Asian prices.",
+     "ticker": "ARLP",
+     "cik": 1086600,
+     "src": 317
     }
    ]
   },
@@ -817,6 +2150,49 @@
      "text": "Pointing the other way, Japan's total US Treasury holdings rose by about $31 billion in October to $1.094 trillion.",
      "src": 65
     }
+   ],
+   "names": [
+    {
+     "name": "Dai-ichi Life Holdings",
+     "kind": "large",
+     "role": "One of Japan's biggest listed life insurers; it plans to swap more than 1 trillion yen of older, low-paying Japanese government bonds for higher-paying ones this year.",
+     "ticker": "8750",
+     "exchange": "Tokyo",
+     "src": 181
+    },
+    {
+     "name": "Nippon Life Insurance",
+     "kind": "private",
+     "role": "Japan's largest life insurer, owned by its policyholders and not listed; it replaced 1.1 trillion yen of bonds between April and September 2026.",
+     "src": 181
+    },
+    {
+     "name": "Japan Post Insurance",
+     "kind": "large",
+     "role": "Large life insurer part-owned by the state-backed Japan Post group, and one of the country's biggest holders of Japanese government bonds.",
+     "ticker": "7181",
+     "exchange": "Tokyo"
+    },
+    {
+     "name": "Mitsubishi UFJ Financial Group",
+     "kind": "large",
+     "role": "Japan's largest bank and a major holder of both Japanese and foreign bonds; higher yields at home raise what it earns on new lending and bonds.",
+     "ticker": "MUFG",
+     "cik": 67088
+    },
+    {
+     "name": "iShares 20+ Year Treasury Bond ETF",
+     "kind": "fund",
+     "role": "Holds long-dated US government bonds, the kind Japanese insurers have long bought and are now letting run off.",
+     "ticker": "TLT"
+    },
+    {
+     "name": "Invesco CurrencyShares Japanese Yen Trust",
+     "kind": "fund",
+     "role": "Holds Japanese yen; money returning home means selling foreign currency for yen, which would lift it.",
+     "ticker": "FXY",
+     "cik": 1353613
+    }
    ]
   },
   "tanker-glut": {
@@ -848,6 +2224,86 @@
      "date": "2026-11-27",
      "text": "The largest crude carriers on order equal about 33% of the current fleet, shipowner CMB.Tech said.",
      "src": 68
+    }
+   ],
+   "names": [
+    {
+     "name": "Frontline",
+     "kind": "large",
+     "role": "One of the largest owners of crude tankers, with a young fleet; its dividend rises and falls with daily shipping rates.",
+     "ticker": "FRO",
+     "cik": 913290,
+     "src": 295
+    },
+    {
+     "name": "DHT Holdings",
+     "kind": "small",
+     "role": "Owns only the largest crude tankers, so its earnings and dividend follow the daily rates for those ships more closely than any other owner listed in New York.",
+     "ticker": "DHT",
+     "cik": 1331284,
+     "src": 295
+    },
+    {
+     "name": "International Seaways",
+     "kind": "small",
+     "role": "US-based owner of crude and fuel tankers, with one of the larger fleets listed in New York; it has been renewing its fleet of the largest crude carriers.",
+     "ticker": "INSW",
+     "cik": 1679049,
+     "src": 295
+    },
+    {
+     "name": "Okeanis Eco Tankers",
+     "kind": "small",
+     "role": "Greek owner of a small, modern fleet of large crude tankers; pays out most of its earnings, so its dividend tracks shipping rates closely.",
+     "ticker": "ECO",
+     "cik": 1964954,
+     "src": 324
+    },
+    {
+     "name": "CMB.Tech",
+     "kind": "large",
+     "role": "Belgian shipping group that absorbed tanker owner Euronav; it said in November 2026 that the largest crude carriers on order equal about a third of the fleet.",
+     "ticker": "CMBT",
+     "cik": 1604481,
+     "src": 68
+    },
+    {
+     "name": "Scorpio Tankers",
+     "kind": "small",
+     "role": "Owns tankers that carry refined fuels such as diesel and petrol, not crude; it has ordered few new ships compared with rivals.",
+     "ticker": "STNG",
+     "cik": 1483934,
+     "src": 325
+    },
+    {
+     "name": "HD Hyundai Heavy Industries",
+     "kind": "large",
+     "role": "Korean shipbuilder, one of the world's largest; a flood of tanker orders fills its yards for years whatever happens to shipping rates.",
+     "ticker": "329180",
+     "exchange": "Seoul"
+    },
+    {
+     "name": "Hanwha Ocean",
+     "kind": "large",
+     "role": "Korean shipbuilder with one of the largest order books for the biggest crude tankers; its building slots are reported booked nearly five years ahead.",
+     "ticker": "042660",
+     "exchange": "Seoul",
+     "src": 326
+    },
+    {
+     "name": "Hengli Heavy Industry",
+     "kind": "large",
+     "role": "Chinese shipyard that took about half of the world's orders for the largest crude tankers in early 2026 and holds the biggest backlog, 81 ships.",
+     "exchange": "Shanghai",
+     "src": 326
+    },
+    {
+     "name": "Breakwave Tanker Shipping ETF",
+     "kind": "fund",
+     "role": "Fund that holds tanker freight futures, which are bets on daily shipping rates; it does not hold shipowners' shares and can swing violently.",
+     "ticker": "BWET",
+     "cik": 1610940,
+     "src": 327
     }
    ]
   },
@@ -881,6 +2337,94 @@
      "date": "2026",
      "text": "About 90 gigawatts of on-site data-center power has been announced in the US, but only about 2 gigawatts is running, by research firm Cleanview's count.",
      "src": 76
+    }
+   ],
+   "names": [
+    {
+     "name": "GE Vernova",
+     "kind": "large",
+     "role": "Largest maker of big gas turbines; its orders plus paid reservations for future turbines reached 122 gigawatts in the third quarter of 2026.",
+     "ticker": "GEV",
+     "cik": 1996810,
+     "src": 75
+    },
+    {
+     "name": "Siemens Energy",
+     "kind": "large",
+     "role": "German rival to GE Vernova in large gas turbines and grid equipment.",
+     "ticker": "ENR",
+     "exchange": "Frankfurt"
+    },
+    {
+     "name": "Vistra",
+     "kind": "large",
+     "role": "Texas-based owner of gas and nuclear plants that sells power in open markets, so it earns more when supply is short.",
+     "ticker": "VST",
+     "cik": 1692819
+    },
+    {
+     "name": "Constellation Energy",
+     "kind": "large",
+     "role": "Largest US owner of nuclear plants; sells long-term power contracts directly to data-center companies.",
+     "ticker": "CEG",
+     "cik": 1868275
+    },
+    {
+     "name": "Talen Energy",
+     "kind": "large",
+     "role": "Owns a Pennsylvania nuclear plant next to an Amazon data-center campus and gas plants in the PJM grid, where prices hit the cap.",
+     "ticker": "TLN",
+     "cik": 1622536
+    },
+    {
+     "name": "Eaton",
+     "kind": "large",
+     "role": "Makes the switchgear, transformers and backup systems that connect data centers to their power supply.",
+     "ticker": "ETN",
+     "cik": 1551182
+    },
+    {
+     "name": "Caterpillar",
+     "kind": "large",
+     "role": "Sells gas engines and smaller turbines that data centers install on site when they cannot wait for a grid connection.",
+     "ticker": "CAT",
+     "cik": 18230
+    },
+    {
+     "name": "Bloom Energy",
+     "kind": "large",
+     "role": "Makes fuel cells that turn natural gas into electricity on site; third-quarter 2026 revenue rose 138% to $1.24 billion, with Oracle among its data-center customers.",
+     "ticker": "BE",
+     "cik": 1664703,
+     "src": 229
+    },
+    {
+     "name": "Solaris Energy Infrastructure",
+     "kind": "small",
+     "role": "Former oilfield supplier that now rents out gas turbines to data centers; it reported about 2,200 megawatts under long-term contracts with technology customers in 2026.",
+     "ticker": "SEI",
+     "cik": 1697500,
+     "src": 230
+    },
+    {
+     "name": "Liberty Energy",
+     "kind": "small",
+     "role": "Oilfield services company building a second business supplying gas-fired power plants to data centers; most of its revenue is still from fracking.",
+     "ticker": "LBRT",
+     "cik": 1694028,
+     "src": 231
+    },
+    {
+     "name": "VoltaGrid",
+     "kind": "private",
+     "role": "Houston company that builds and runs gas power plants on data-center sites; customers reported include Vantage Data Centers and Oracle.",
+     "src": 231
+    },
+    {
+     "name": "Utilities Select Sector SPDR Fund",
+     "kind": "fund",
+     "role": "Fund of large US electric utilities and power producers, including Vistra and Constellation.",
+     "ticker": "XLU"
     }
    ]
   },
@@ -920,6 +2464,88 @@
      "date": "2026-12-14",
      "text": "Oracle's free cash flow was minus $24.4 billion in the quarter that ended November 30.",
      "src": 79
+    }
+   ],
+   "names": [
+    {
+     "name": "Oracle",
+     "kind": "large",
+     "role": "Borrows on its own books to build data centers for AI customers; its free cash flow was minus $24.4 billion in the quarter ended November 30, 2026.",
+     "ticker": "ORCL",
+     "cik": 1341439,
+     "src": 79
+    },
+    {
+     "name": "CoreWeave",
+     "kind": "large",
+     "role": "Rents out Nvidia chips and funds them with loans secured on the chips; among the borrowers Forbes named in December 2026 as most exposed if lenders pull back.",
+     "ticker": "CRWV",
+     "cik": 1769628,
+     "src": 232
+    },
+    {
+     "name": "Meta Platforms",
+     "kind": "large",
+     "role": "Funded its Hyperion data center through a joint venture that raised about $27 billion of debt, keeping the borrowing off its own balance sheet.",
+     "ticker": "META",
+     "cik": 1326801,
+     "src": 232
+    },
+    {
+     "name": "Blue Owl Capital",
+     "kind": "large",
+     "role": "Investment manager that owns 80% of Meta's Hyperion venture and is a leading provider of private loans for data centers.",
+     "ticker": "OWL",
+     "cik": 1823945,
+     "src": 232
+    },
+    {
+     "name": "Amazon",
+     "kind": "large",
+     "role": "The only big cloud company seen selling debt in the month to mid-December 2026, and it chose a bond that can convert into shares.",
+     "ticker": "AMZN",
+     "cik": 1018724,
+     "src": 78
+    },
+    {
+     "name": "Applied Digital",
+     "kind": "small",
+     "role": "Builds data centers leased to AI cloud companies and pays for them with privately placed bonds, the corner of the market where lenders have grown choosier.",
+     "ticker": "APLD",
+     "cik": 1144879,
+     "src": 233
+    },
+    {
+     "name": "Anthropic",
+     "kind": "large",
+     "role": "AI model developer that raised about $81 billion in its Nasdaq listing on November 19, 2026, showing share sales can fund AI when bond buyers hesitate.",
+     "ticker": "ANT",
+     "cik": 2130357,
+     "src": 234
+    },
+    {
+     "name": "OpenAI",
+     "kind": "private",
+     "role": "Largest single buyer of promised AI computing capacity, backed by Microsoft and SoftBank; its annualized revenue was reported flat at about $50 billion in December 2026.",
+     "src": 80
+    },
+    {
+     "name": "PIMCO",
+     "kind": "private",
+     "role": "Bond manager owned by German insurer Allianz; with Blue Owl, a leading buyer of privately placed bonds that fund pre-leased data centers.",
+     "src": 233
+    },
+    {
+     "name": "iShares iBoxx $ Investment Grade Corporate Bond ETF",
+     "kind": "fund",
+     "role": "Large fund of high-grade US company bonds, where the big technology issuers' new debt ends up.",
+     "ticker": "LQD"
+    },
+    {
+     "name": "SPDR Bloomberg Convertible Securities ETF",
+     "kind": "fund",
+     "role": "Fund of convertible bonds, debt that can turn into shares, which AI borrowers have turned to as ordinary bond buyers became choosier.",
+     "ticker": "CWB"
     }
    ]
   },
@@ -965,6 +2591,91 @@
      "text": "Micron's shares were about 40% below their June peak, partly on worry about CXMT.",
      "src": 84
     }
+   ],
+   "names": [
+    {
+     "name": "Micron Technology",
+     "kind": "large",
+     "role": "Only large US memory maker; reported record quarterly revenue of $63.61 billion on December 17, 2026.",
+     "ticker": "MU",
+     "cik": 723125,
+     "src": 81
+    },
+    {
+     "name": "SK Hynix",
+     "kind": "large",
+     "role": "Korean leader in the high-speed memory stacked next to AI chips; shares were about 39% below their high at the December 28, 2026 close.",
+     "ticker": "000660",
+     "exchange": "Seoul",
+     "src": 235
+    },
+    {
+     "name": "Samsung Electronics",
+     "kind": "large",
+     "role": "World's largest memory maker by capacity, also a phone and appliance company, so its shares follow the memory cycle less closely.",
+     "ticker": "005930",
+     "exchange": "Seoul"
+    },
+    {
+     "name": "Sandisk",
+     "kind": "large",
+     "role": "Flash storage maker split from Western Digital in 2025; sells almost only flash, so it tracks flash prices. Shares were 70% below their high on December 28, 2026.",
+     "ticker": "SNDK",
+     "cik": 2023554,
+     "src": 235
+    },
+    {
+     "name": "Kioxia",
+     "kind": "large",
+     "role": "Japan's flash memory maker; announced a share buyback of up to 2.2 trillion yen and a planned US listing on December 4, 2026.",
+     "ticker": "285A",
+     "exchange": "Tokyo",
+     "src": 236
+    },
+    {
+     "name": "ChangXin Memory Technologies (CXMT)",
+     "kind": "large",
+     "role": "China's main maker of working memory chips and the low-cost rival investors fear; listed in Shanghai on July 27, 2026.",
+     "ticker": "688825",
+     "exchange": "Shanghai",
+     "src": 237
+    },
+    {
+     "name": "Nanya Technology",
+     "kind": "small",
+     "role": "Taiwan maker of older-generation working memory; third-quarter 2026 revenue jumped 62% from the prior quarter as the big makers left that market short.",
+     "ticker": "2408",
+     "exchange": "Taipei",
+     "src": 238
+    },
+    {
+     "name": "Winbond Electronics",
+     "kind": "small",
+     "role": "Taiwan maker of specialty memory for cars, appliances and industrial gear; also reported rising prices in late 2026.",
+     "ticker": "2344",
+     "exchange": "Taipei",
+     "src": 238
+    },
+    {
+     "name": "Lam Research",
+     "kind": "large",
+     "role": "Sells the etching and layering machines memory makers need to add capacity; about 35% of its sales go to China.",
+     "ticker": "LRCX",
+     "cik": 707549,
+     "src": 239
+    },
+    {
+     "name": "iShares MSCI South Korea ETF",
+     "kind": "fund",
+     "role": "Korea country fund whose two largest holdings are Samsung Electronics and SK Hynix, the simplest US-listed way to hold both.",
+     "ticker": "EWY"
+    },
+    {
+     "name": "VanEck Semiconductor ETF",
+     "kind": "fund",
+     "role": "Broad chip fund that holds Micron and the equipment makers; memory is a minority of it.",
+     "ticker": "SMH"
+    }
    ]
   },
   "ai-agents": {
@@ -1002,6 +2713,93 @@
      "date": "2026-12-11",
      "text": "OpenAI's annualized revenue was reported flat at about $50 billion, while newly public Anthropic was valued near $1.5 trillion.",
      "src": 80
+    }
+   ],
+   "names": [
+    {
+     "name": "Salesforce",
+     "kind": "large",
+     "role": "Sells customer-management software by the seat and its own agent product, Agentforce; stopped reporting that product's recurring revenue in December 2026.",
+     "ticker": "CRM",
+     "cik": 1108524,
+     "src": 85
+    },
+    {
+     "name": "ServiceNow",
+     "kind": "large",
+     "role": "Sells workflow software for IT and office tasks, charged partly per user; a test of whether agents add revenue or replace seats.",
+     "ticker": "NOW",
+     "cik": 1373715
+    },
+    {
+     "name": "Adobe",
+     "kind": "large",
+     "role": "Design software sold by subscription per user, seen as exposed if AI tools let fewer people do the same creative work.",
+     "ticker": "ADBE",
+     "cik": 796343
+    },
+    {
+     "name": "Snowflake",
+     "kind": "large",
+     "role": "Data storage and analysis software billed by usage, not seats; its shares rose in early December 2026 as Salesforce fell.",
+     "ticker": "SNOW",
+     "cik": 1640147,
+     "src": 86
+    },
+    {
+     "name": "Infosys",
+     "kind": "large",
+     "role": "Indian IT outsourcing company; cut its yearly growth forecast to 1% to 2% in October 2026 even as AI work reached 10.5% of revenue.",
+     "ticker": "INFY",
+     "cik": 1067491,
+     "src": 87
+    },
+    {
+     "name": "Accenture",
+     "kind": "large",
+     "role": "World's largest IT consulting and outsourcing company, paid largely for staff hours that agents could reduce.",
+     "ticker": "ACN",
+     "cik": 1467373
+    },
+    {
+     "name": "Anthropic",
+     "kind": "large",
+     "role": "Maker of the Claude AI models used to build coding and office agents; listed on Nasdaq on November 19, 2026.",
+     "ticker": "ANT",
+     "cik": 2130357,
+     "src": 234
+    },
+    {
+     "name": "OpenAI",
+     "kind": "private",
+     "role": "Maker of ChatGPT and agent tools for consumers and companies, backed by Microsoft and SoftBank; annualized revenue reported flat at about $50 billion in December 2026.",
+     "src": 80
+    },
+    {
+     "name": "UiPath",
+     "kind": "small",
+     "role": "Sells software robots that automate office tasks and is rebuilding its product around AI agents; revenue grew 12% to $461 million in the quarter to October 31, 2026.",
+     "ticker": "PATH",
+     "cik": 1734722,
+     "src": 240
+    },
+    {
+     "name": "Cognition",
+     "kind": "private",
+     "role": "Maker of Devin, an AI agent that writes software on its own; backed by Andreessen Horowitz and Accel, with yearly revenue pace reported near $900 million in 2026.",
+     "src": 241
+    },
+    {
+     "name": "Sierra",
+     "kind": "private",
+     "role": "Builds customer-service agents for large companies; co-founded by Bret Taylor and reported to have raised $950 million in May 2026, led by GV and Tiger Global.",
+     "src": 241
+    },
+    {
+     "name": "iShares Expanded Tech-Software Sector ETF",
+     "kind": "fund",
+     "role": "Fund of large US software companies, the simplest measure of how investors price the threat from agents.",
+     "ticker": "IGV"
     }
    ]
   },
@@ -1042,6 +2840,93 @@
      "text": "China announced that exporters of certain advanced legged robots, joints and software will need licenses from December 29.",
      "src": 91
     }
+   ],
+   "names": [
+    {
+     "name": "Unitree Robotics",
+     "kind": "large",
+     "role": "China's best-known maker of humanoid and four-legged robots; listed in Shanghai on August 19, 2026 and has swung widely since.",
+     "ticker": "688836",
+     "exchange": "Shanghai",
+     "src": 90
+    },
+    {
+     "name": "Agility Robotics",
+     "kind": "small",
+     "role": "Maker of Digit, a two-legged warehouse robot; began trading on Nasdaq on November 5, 2026 after merging with a blank-check company, raising about $465 million.",
+     "ticker": "AGLT",
+     "cik": 2074973,
+     "src": 242
+    },
+    {
+     "name": "UBTech Robotics",
+     "kind": "small",
+     "role": "Shenzhen maker of Walker humanoids used in car factories; one of the few listed companies whose business is mainly humanoid robots.",
+     "ticker": "9880",
+     "exchange": "Hong Kong",
+     "src": 243
+    },
+    {
+     "name": "Tesla",
+     "kind": "large",
+     "role": "Developing the Optimus humanoid and promising factory-scale output; robots are still a tiny part of a carmaker's business.",
+     "ticker": "TSLA",
+     "cik": 1318605
+    },
+    {
+     "name": "Figure AI",
+     "kind": "private",
+     "role": "California developer of general-purpose humanoids, valued at $39 billion in a funding round announced in September 2025 that raised over $1 billion.",
+     "src": 244
+    },
+    {
+     "name": "Apptronik",
+     "kind": "private",
+     "role": "Texas maker of the Apollo humanoid for factories and warehouses; added $520 million to its funding round in February 2026, at a value above $5 billion.",
+     "src": 244
+    },
+    {
+     "name": "1X Technologies",
+     "kind": "private",
+     "role": "Norwegian-American maker of NEO, a humanoid for the home; opened a California factory in 2026.",
+     "src": 244
+    },
+    {
+     "name": "AgiBot",
+     "kind": "private",
+     "role": "Shanghai maker and one of the largest shippers of humanoids; told Chinese media in July 2026 that it had started preparing a Hong Kong listing.",
+     "src": 245
+    },
+    {
+     "name": "Harmonic Drive Systems",
+     "kind": "small",
+     "role": "Japanese maker of compact precision gears that go into robot joints; a parts supplier to many humanoid makers and 5.4% of the HUMN fund in November 2026.",
+     "ticker": "6324",
+     "exchange": "Tokyo",
+     "src": 243
+    },
+    {
+     "name": "Leader Harmonious Drive Systems",
+     "kind": "small",
+     "role": "Chinese maker of the same kind of precision joint gears, supplying domestic robot makers; held by both humanoid funds.",
+     "ticker": "688017",
+     "exchange": "Shanghai",
+     "src": 243
+    },
+    {
+     "name": "KraneShares humanoid robotics ETF",
+     "kind": "fund",
+     "role": "Equal-weighted fund of robot makers and parts suppliers worldwide, leaning toward suppliers such as gear and motor makers.",
+     "ticker": "KOID",
+     "src": 246
+    },
+    {
+     "name": "Roundhill Humanoid Robotics ETF",
+     "kind": "fund",
+     "role": "More concentrated fund; in November 2026 its largest position was Unitree at 8.9%, held through a contract with a bank, followed by Harmonic Drive, Tesla and Agility.",
+     "ticker": "HUMN",
+     "src": 243
+    }
    ]
   },
   "quantum": {
@@ -1081,6 +2966,100 @@
      "text": "IBM and the University of Chicago reported a calculation on error-protected circuits that they say shows an advantage over ordinary computers.",
      "src": 95
     }
+   ],
+   "names": [
+    {
+     "name": "IonQ",
+     "kind": "large",
+     "role": "Builds computers from electrically trapped atoms; bought US chip factory SkyWater on July 31, 2026, which now supplies a large part of its revenue.",
+     "ticker": "IONQ",
+     "cik": 1824920,
+     "src": 247
+    },
+    {
+     "name": "Quantinuum",
+     "kind": "large",
+     "role": "Trapped-atom computer maker spun out of Honeywell, which keeps about 48% of the votes; listed on Nasdaq in June 2026 and is the most valuable quantum specialist.",
+     "ticker": "QNT",
+     "cik": 2110105,
+     "src": 248
+    },
+    {
+     "name": "Rigetti Computing",
+     "kind": "small",
+     "role": "Makes quantum chips from superconducting circuits, the same approach as IBM and Google, and sells machines and cloud access; valued near $4 billion in December 2026.",
+     "ticker": "RGTI",
+     "cik": 1838359,
+     "src": 248
+    },
+    {
+     "name": "D-Wave Quantum",
+     "kind": "small",
+     "role": "Sells annealing machines, a specialised type of quantum computer for scheduling and routing problems; its shares were down 61% in 2026 as of mid-December.",
+     "ticker": "QBTS",
+     "cik": 1907982,
+     "src": 249
+    },
+    {
+     "name": "Infleqtion",
+     "kind": "small",
+     "role": "Builds quantum computers, clocks and sensors from laser-held neutral atoms; listed on the New York Stock Exchange in February 2026 by merging with a blank-check company.",
+     "ticker": "INFQ",
+     "cik": 2007825,
+     "src": 250
+    },
+    {
+     "name": "Xanadu Quantum Technologies",
+     "kind": "small",
+     "role": "Canadian company building quantum computers that use light; listed on Nasdaq and in Toronto in March 2026 through a blank-check merger.",
+     "ticker": "XNDU",
+     "cik": 2097163,
+     "src": 251
+    },
+    {
+     "name": "Horizon Quantum",
+     "kind": "small",
+     "role": "Singapore company writing the programming tools for quantum computers, not the machines; listed on Nasdaq in March 2026 and has agreed to take an IonQ system.",
+     "ticker": "HQ",
+     "cik": 2088256,
+     "src": 251
+    },
+    {
+     "name": "Pasqal",
+     "kind": "small",
+     "role": "French neutral-atom computer maker; listed on Nasdaq in late August 2026 through a blank-check merger that valued it at about $2 billion.",
+     "ticker": "PSQL",
+     "cik": 2119292,
+     "src": 252
+    },
+    {
+     "name": "IQM Quantum Computers",
+     "kind": "small",
+     "role": "Finnish maker of superconducting quantum computers sold to research centres; reported to have listed in the US and Helsinki in 2026.",
+     "ticker": "IQMX",
+     "cik": 2113060,
+     "src": 253
+    },
+    {
+     "name": "PsiQuantum",
+     "kind": "private",
+     "role": "Aims to build a very large light-based quantum computer using ordinary chip factories; most often reported as valued at $7 billion after a $1 billion funding round.",
+     "src": 254
+    },
+    {
+     "name": "IBM",
+     "kind": "large",
+     "role": "Runs the largest fleet of quantum computers open to customers; in July 2026 reported, with the University of Chicago, an error-protected calculation beyond ordinary computers.",
+     "ticker": "IBM",
+     "cik": 51143,
+     "src": 95
+    },
+    {
+     "name": "Defiance Quantum ETF",
+     "kind": "fund",
+     "role": "Fund holding quantum specialists alongside the larger chip and computing companies that work on the technology.",
+     "ticker": "QTUM"
+    }
    ]
   },
   "space": {
@@ -1119,6 +3098,98 @@
      "text": "Ten SpaceX-linked ETFs launched as the stock began trading.",
      "src": 99
     }
+   ],
+   "names": [
+    {
+     "name": "SpaceX",
+     "kind": "large",
+     "role": "Dominant rocket launcher and owner of the Starlink satellite internet network; listed in June 2026.",
+     "ticker": "SPCX",
+     "cik": 1181412,
+     "src": 96
+    },
+    {
+     "name": "Rocket Lab",
+     "kind": "large",
+     "role": "Second most active US launcher and a satellite builder; its order backlog reached about $3.57 billion in the third quarter of 2026.",
+     "ticker": "RKLB",
+     "cik": 1819994,
+     "src": 97
+    },
+    {
+     "name": "AST SpaceMobile",
+     "kind": "large",
+     "role": "Building very large satellites that connect directly to ordinary mobile phones, in partnership with phone carriers.",
+     "ticker": "ASTS",
+     "cik": 1780312
+    },
+    {
+     "name": "Firefly Aerospace",
+     "kind": "small",
+     "role": "Texas maker of the Alpha rocket and Blue Ghost moon landers; reported a record $1.7 billion backlog for the third quarter of 2026.",
+     "ticker": "FLY",
+     "cik": 1860160,
+     "src": 255
+    },
+    {
+     "name": "Voyager Technologies",
+     "kind": "small",
+     "role": "Defense and space contractor leading the Starlab private space station; third-quarter 2026 revenue was $89 million and backlog $742 million after buying moon-lander firm Astrobotic.",
+     "ticker": "VOYG",
+     "cik": 1788060,
+     "src": 256
+    },
+    {
+     "name": "York Space Systems",
+     "kind": "small",
+     "role": "Builds satellites mainly for US military networks; listed in New York in January 2026 at $34 a share and traded near $3.90 on December 28.",
+     "ticker": "YSS",
+     "cik": 2086587,
+     "src": 257
+    },
+    {
+     "name": "Redwire",
+     "kind": "small",
+     "role": "Makes spacecraft parts such as solar arrays, plus drones; third-quarter 2026 revenue was about $109 million and backlog a record $619.7 million.",
+     "ticker": "RDW",
+     "cik": 1819810,
+     "src": 258
+    },
+    {
+     "name": "MDA Space",
+     "kind": "small",
+     "role": "Canadian builder of communications satellites and space robot arms, and one of the largest holdings of the NASA fund in mid-2026.",
+     "ticker": "MDA",
+     "exchange": "Toronto",
+     "src": 259
+    },
+    {
+     "name": "Karman Space & Defense",
+     "kind": "small",
+     "role": "Supplies structural and propulsion parts for rockets, missiles and spacecraft, selling to most launch companies.",
+     "ticker": "KRMN",
+     "cik": 2040127,
+     "src": 260
+    },
+    {
+     "name": "Tema Space Innovators ETF",
+     "kind": "fund",
+     "role": "Actively managed space fund launched March 30, 2026 that held SpaceX before its listing; it gathered about $2.6 billion in two months.",
+     "ticker": "NASA",
+     "src": 98
+    },
+    {
+     "name": "ARK Space & Defense Innovation ETF",
+     "kind": "fund",
+     "role": "Actively managed fund of space, satellite and defense technology companies.",
+     "ticker": "ARKX"
+    },
+    {
+     "name": "Procure Space ETF",
+     "kind": "fund",
+     "role": "Index fund that concentrates on companies earning most of their revenue from space, such as satellite operators and launchers.",
+     "ticker": "UFO"
+    }
    ]
   },
   "private-credit": {
@@ -1151,6 +3222,72 @@
      "date": "2026-09",
      "text": "Fifty borrowers with $2.93 billion of loans moved to paying at least part of their interest in extra debt in the third quarter, up from 32 with $1.34 billion in the first.",
      "src": 100
+    }
+   ],
+   "names": [
+    {
+     "name": "Apollo Global Management",
+     "kind": "large",
+     "role": "Investors asked to withdraw 13.3% of the shares in its main private lending fund in the fourth quarter of 2026, down from 14.7%.",
+     "ticker": "APO",
+     "cik": 1858681,
+     "src": 219
+    },
+    {
+     "name": "Blackstone",
+     "kind": "large",
+     "role": "Runs the largest private lending fund for individuals, where withdrawal requests were about 9% of shares in the fourth quarter of 2026, from about 10%.",
+     "ticker": "BX",
+     "cik": 1393818,
+     "src": 219
+    },
+    {
+     "name": "BlackRock",
+     "kind": "large",
+     "role": "Owns HPS, whose corporate lending fund received withdrawal requests for 9.4% of shares and expected to meet about 53% of them.",
+     "ticker": "BLK",
+     "cik": 2012383,
+     "src": 219
+    },
+    {
+     "name": "Ares Management",
+     "kind": "large",
+     "role": "One of the largest managers of private loans; it also manages Ares Capital, the biggest listed lending fund.",
+     "ticker": "ARES",
+     "cik": 1176948
+    },
+    {
+     "name": "Blue Owl Capital",
+     "kind": "large",
+     "role": "Manager built around direct lending, with many loans to software companies and funds sold widely to wealthy individuals.",
+     "ticker": "OWL",
+     "cik": 1823945
+    },
+    {
+     "name": "Ares Capital",
+     "kind": "large",
+     "role": "The largest listed business development company, a fund that lends to mid-size private companies and reports its loan values each quarter.",
+     "ticker": "ARCC",
+     "cik": 1287750
+    },
+    {
+     "name": "Blue Owl Capital Corporation",
+     "kind": "large",
+     "role": "Listed lending fund managed by Blue Owl; its quarterly loan values and unpaid-interest figures are a public window on private loans.",
+     "ticker": "OBDC",
+     "cik": 1655888
+    },
+    {
+     "name": "Cliffwater",
+     "kind": "private",
+     "role": "Privately owned manager of a large private-loan fund for individuals; one of four big funds whose withdrawal requests analysts track each quarter.",
+     "src": 219
+    },
+    {
+     "name": "VanEck BDC Income ETF",
+     "kind": "fund",
+     "role": "Exchange-traded fund holding the listed business development companies, the publicly traded part of private lending.",
+     "ticker": "BIZD"
     }
    ]
   },
@@ -1190,6 +3327,75 @@
      "text": "The US clearing house DTCC started its tokenized securities service with 20 participants.",
      "src": 104
     }
+   ],
+   "names": [
+    {
+     "name": "Circle Internet Group",
+     "kind": "large",
+     "role": "Issues USDC, the second-largest dollar stablecoin, and earns most of its income from interest on the reserves that back the coins.",
+     "ticker": "CRCL",
+     "cik": 1876042
+    },
+    {
+     "name": "Coinbase",
+     "kind": "large",
+     "role": "Crypto exchange that shares the interest income on USDC with Circle and is a main place the coin is held.",
+     "ticker": "COIN",
+     "cik": 1679788
+    },
+    {
+     "name": "Visa",
+     "kind": "large",
+     "role": "Card network that lets some banks and payment firms settle with it in stablecoins instead of bank transfers.",
+     "ticker": "V",
+     "cik": 1403161
+    },
+    {
+     "name": "Mastercard",
+     "kind": "large",
+     "role": "Card network adding stablecoin settlement and card links to crypto wallets.",
+     "ticker": "MA",
+     "cik": 1141391
+    },
+    {
+     "name": "PayPal",
+     "kind": "large",
+     "role": "Offers its own dollar stablecoin, PayPal USD, which is issued for it by Paxos.",
+     "ticker": "PYPL",
+     "cik": 1633917
+    },
+    {
+     "name": "Figure Technology Solutions",
+     "kind": "small",
+     "role": "Blockchain-based lender that also issues YLDS, a dollar-pegged token registered with the SEC that pays interest to holders.",
+     "ticker": "FIGR",
+     "cik": 2064124,
+     "src": 220
+    },
+    {
+     "name": "Tether",
+     "kind": "private",
+     "role": "Issuer of USDT, the largest stablecoin, run from outside the US; in January 2026 it launched USAT, a US-regulated coin issued through Anchorage Digital Bank.",
+     "src": 221
+    },
+    {
+     "name": "Paxos",
+     "kind": "private",
+     "role": "Issues PayPal's dollar coin and others; it won conditional approval for a national trust bank charter in December 2025, alongside Circle and Ripple.",
+     "src": 222
+    },
+    {
+     "name": "Stripe",
+     "kind": "private",
+     "role": "Payments company that acquired stablecoin firm Bridge for $1.1 billion in 2025 and helped start Tempo, a payments blockchain that went live in March 2026.",
+     "src": 223
+    },
+    {
+     "name": "SPDR Bloomberg 1-3 Month T-Bill ETF",
+     "kind": "fund",
+     "role": "Holds very short-term US Treasury bills, the asset that stablecoin issuers hold most as reserves.",
+     "ticker": "BIL"
+    }
    ]
   },
   "bitcoin-treasury": {
@@ -1222,6 +3428,71 @@
      "date": "2026-12-21",
      "text": "US bitcoin funds had lost about $7.67 billion in 2026 after withdrawals.",
      "src": 107
+    }
+   ],
+   "names": [
+    {
+     "name": "Strategy",
+     "kind": "large",
+     "role": "The largest corporate holder of bitcoin, paid for by selling shares, debt and preferred stock; in 2026 its shares fell to around the value of its coins.",
+     "ticker": "MSTR",
+     "cik": 1050446,
+     "src": 224
+    },
+    {
+     "name": "iShares Bitcoin Trust ETF",
+     "kind": "fund",
+     "role": "The largest fund that simply holds bitcoin; its inflows and outflows show investor demand without company debt in the way.",
+     "ticker": "IBIT",
+     "cik": 1980994
+    },
+    {
+     "name": "Metaplanet",
+     "kind": "small",
+     "role": "Japan's largest corporate bitcoin holder; on December 4, 2026 it dropped its 100,000 bitcoin goal and gave itself room to sell up to 15% of its coins.",
+     "ticker": "3350",
+     "exchange": "Tokyo",
+     "src": 225
+    },
+    {
+     "name": "Twenty One Capital",
+     "kind": "small",
+     "role": "Bitcoin holding company backed by Tether and SoftBank; trackers show roughly 44,000 bitcoin, among the largest corporate holdings.",
+     "ticker": "XXI",
+     "cik": 2070457,
+     "src": 226
+    },
+    {
+     "name": "Strive",
+     "kind": "small",
+     "role": "Asset manager turned bitcoin holder that was reported still adding coins in December 2026 while several rivals sold.",
+     "ticker": "ASST",
+     "cik": 1920406,
+     "src": 227
+    },
+    {
+     "name": "The Smarter Web Company",
+     "kind": "small",
+     "role": "UK-listed bitcoin holder that sold 805 bitcoin on December 7, 2026 to repay a loan from Coinbase, an early case of forced selling.",
+     "ticker": "SWC",
+     "exchange": "London",
+     "src": 225
+    },
+    {
+     "name": "MARA Holdings",
+     "kind": "large",
+     "role": "The largest listed bitcoin miner and a big holder of coins; it sold part of its holdings in 2026 to pay down debt.",
+     "ticker": "MARA",
+     "cik": 1507605,
+     "src": 224
+    },
+    {
+     "name": "BitMine Immersion Technologies",
+     "kind": "small",
+     "role": "Holds mostly ether, the second-largest cryptocurrency, not bitcoin; it is the largest corporate holder of that coin, so it rises and falls with ether.",
+     "ticker": "BMNR",
+     "cik": 1829311,
+     "src": 228
     }
    ]
   },
@@ -1262,6 +3533,74 @@
      "text": "Lilly plans to file its stronger next drug, retatrutide, with the FDA in early 2027.",
      "src": 111
     }
+   ],
+   "names": [
+    {
+     "name": "Eli Lilly",
+     "kind": "large",
+     "role": "Sells Zepbound and the Foundayo obesity pill, and is developing a stronger follow-up drug called retatrutide.",
+     "ticker": "LLY",
+     "cik": 59478
+    },
+    {
+     "name": "Novo Nordisk",
+     "kind": "large",
+     "role": "Sells Wegovy, as an injection and as a pill, and Ozempic; Lilly's main rival in obesity and diabetes drugs.",
+     "ticker": "NVO",
+     "cik": 353278
+    },
+    {
+     "name": "Amgen",
+     "kind": "large",
+     "role": "Developing MariTide, an obesity injection designed to be given monthly or less often.",
+     "ticker": "AMGN",
+     "cik": 318154
+    },
+    {
+     "name": "Hims & Hers Health",
+     "kind": "large",
+     "role": "Telehealth company that sells weight loss treatments online, including GLP-1 drugs, to patients who pay cash.",
+     "ticker": "HIMS",
+     "cik": 1773751
+    },
+    {
+     "name": "Viking Therapeutics",
+     "kind": "small",
+     "role": "Developing VK2735 as both an injection and a pill; the injection is in two late-stage obesity trials.",
+     "ticker": "VKTX",
+     "cik": 1607678,
+     "src": 206
+    },
+    {
+     "name": "Structure Therapeutics",
+     "kind": "small",
+     "role": "Developing aleniglipron, a once-daily obesity pill reported to be in late-stage trials in December 2026.",
+     "ticker": "GPCR",
+     "cik": 1888886,
+     "src": 207
+    },
+    {
+     "name": "Kailera Therapeutics",
+     "kind": "small",
+     "role": "Listed in 2026 in one of the year's largest biotech IPOs; developing an obesity injection and a pill, with late-stage pill trials planned for first-half 2027.",
+     "ticker": "KLRA",
+     "cik": 2096997,
+     "src": 206
+    },
+    {
+     "name": "Zealand Pharma",
+     "kind": "small",
+     "role": "Danish developer of obesity drugs that work differently from GLP-1, including petrelintide, which it is developing with Roche.",
+     "ticker": "ZEAL",
+     "exchange": "Copenhagen",
+     "src": 208
+    },
+    {
+     "name": "Roundhill GLP-1 & Weight Loss ETF",
+     "kind": "fund",
+     "role": "Exchange-traded fund that holds makers and developers of obesity drugs, with Lilly and Novo as its biggest positions.",
+     "ticker": "OZEM"
+    }
    ]
   },
   "biotech": {
@@ -1300,6 +3639,80 @@
      "text": "Even so, 19 biotechs shut down during 2026.",
      "src": 113
     }
+   ],
+   "names": [
+    {
+     "name": "SPDR S&P Biotech ETF",
+     "kind": "fund",
+     "role": "Holds US biotech stocks in roughly equal amounts, so small and mid-size companies, the usual takeover targets, drive it.",
+     "ticker": "XBI"
+    },
+    {
+     "name": "iShares Biotechnology ETF",
+     "kind": "fund",
+     "role": "Holds US biotech stocks weighted by size, so the largest established companies dominate.",
+     "ticker": "IBB"
+    },
+    {
+     "name": "Sanofi",
+     "kind": "large",
+     "role": "Agreed on November 24, 2026 to acquire Insmed for about $41 billion, the year's largest drug takeover, to replace sales it will lose on its top medicine.",
+     "ticker": "SNY",
+     "cik": 1121404,
+     "src": 209
+    },
+    {
+     "name": "Insmed",
+     "kind": "large",
+     "role": "Maker of lung disease medicines that Sanofi agreed to acquire for $175 a share in cash; an example of the mid-size companies large drugmakers are paying up for.",
+     "ticker": "INSM",
+     "cik": 1104506,
+     "src": 210
+    },
+    {
+     "name": "Merck",
+     "kind": "large",
+     "role": "Faces the loss of patent protection on its top cancer drug later this decade, which makes it a regular acquirer of smaller drug developers.",
+     "ticker": "MRK",
+     "cik": 310158
+    },
+    {
+     "name": "Pfizer",
+     "kind": "large",
+     "role": "Large drugmaker replacing older products through acquisitions, including in cancer and obesity.",
+     "ticker": "PFE",
+     "cik": 78003
+    },
+    {
+     "name": "Parabilis Medicines",
+     "kind": "small",
+     "role": "Cancer drug developer, formerly FogPharma, whose 2026 listing was the year's largest biotech IPO according to trackers.",
+     "ticker": "PBLS",
+     "cik": 1657677,
+     "src": 211
+    },
+    {
+     "name": "ADARx Pharmaceuticals",
+     "kind": "small",
+     "role": "Developer of medicines that switch off disease-causing genes using RNA; its 2026 listing was among the three largest biotech IPOs of the year.",
+     "ticker": "ADRX",
+     "cik": 1802369,
+     "src": 211
+    },
+    {
+     "name": "Thermo Fisher Scientific",
+     "kind": "large",
+     "role": "Sells lab equipment and supplies and runs drug trials for clients, so it gains when biotechs raise money and spend it.",
+     "ticker": "TMO",
+     "cik": 97745
+    },
+    {
+     "name": "Charles River Laboratories",
+     "kind": "large",
+     "role": "Runs early safety testing for drug developers; its orders tend to follow biotech funding.",
+     "ticker": "CRL",
+     "cik": 1100682
+    }
    ]
   },
   "drug-pricing": {
@@ -1332,6 +3745,73 @@
      "date": "2026-11",
      "text": "The matching rule for pharmacy drugs, GUARD, had not been finalized.",
      "src": 116
+    }
+   ],
+   "names": [
+    {
+     "name": "Pfizer",
+     "kind": "large",
+     "role": "Sells discounted cash-price medicines through a Pfizer storefront run by GoodRx that links from TrumpRx, the government's drug price website.",
+     "ticker": "PFE",
+     "cik": 78003,
+     "src": 212
+    },
+    {
+     "name": "Merck",
+     "kind": "large",
+     "role": "One of nine drugmakers that announced pricing deals at the White House in December 2025.",
+     "ticker": "MRK",
+     "cik": 310158,
+     "src": 213
+    },
+    {
+     "name": "Eli Lilly",
+     "kind": "large",
+     "role": "Sells its obesity drugs directly to cash-paying patients, the kind of direct sale the pricing deals encourage.",
+     "ticker": "LLY",
+     "cik": 59478
+    },
+    {
+     "name": "McKesson",
+     "kind": "large",
+     "role": "Largest US drug wholesaler; its fees are linked to list prices, so broad price cuts or direct sales by drugmakers would change how it is paid.",
+     "ticker": "MCK",
+     "cik": 927653
+    },
+    {
+     "name": "Cencora",
+     "kind": "large",
+     "role": "Drug wholesaler with a large business in clinic-given medicines, the category covered by Medicare's new GLOBE pricing model.",
+     "ticker": "COR",
+     "cik": 1140859
+    },
+    {
+     "name": "CVS Health",
+     "kind": "large",
+     "role": "Owns Caremark, one of three big middlemen that negotiate drug rebates for health plans; cash-price sales and pricing rules cut across that role.",
+     "ticker": "CVS",
+     "cik": 64803
+    },
+    {
+     "name": "Cigna",
+     "kind": "large",
+     "role": "Owns Express Scripts, another of the three big drug-benefit middlemen exposed to changes in how rebates and list prices work.",
+     "ticker": "CI",
+     "cik": 1739940
+    },
+    {
+     "name": "GoodRx",
+     "kind": "small",
+     "role": "Runs the pricing technology behind many brand-name drug listings on TrumpRx, the government's cash-price website that launched in February 2026.",
+     "ticker": "GDRX",
+     "cik": 1809519,
+     "src": 212
+    },
+    {
+     "name": "VanEck Pharmaceutical ETF",
+     "kind": "fund",
+     "role": "Exchange-traded fund holding the largest US and foreign drugmakers plus the big wholesalers.",
+     "ticker": "PPH"
     }
    ]
   },
@@ -1371,6 +3851,98 @@
      "text": "J&J took an option worth up to $2.58 billion to buy Sail Biomedicines, which targets autoimmune disease.",
      "src": 120
     }
+   ],
+   "names": [
+    {
+     "name": "Eli Lilly",
+     "kind": "large",
+     "role": "The most active acquirer: it agreed in 2026 to acquire Orna Therapeutics (February) and Kelonia (April), whose myeloma treatment is in early human trials.",
+     "ticker": "LLY",
+     "cik": 59478,
+     "src": 144
+    },
+    {
+     "name": "AbbVie",
+     "kind": "large",
+     "role": "Acquired Capstan Therapeutics for up to $2.1 billion in 2025 and holds an option to license Umoja Biopharma's lead injected CAR-T programs.",
+     "ticker": "ABBV",
+     "cik": 1551152,
+     "src": 182
+    },
+    {
+     "name": "Gilead Sciences",
+     "kind": "large",
+     "role": "Its Kite cell therapy unit acquired Interius BioTherapeutics for $350 million in 2025 and signed a deal worth up to $1.6 billion with China's Pregene.",
+     "ticker": "GILD",
+     "cik": 882095,
+     "src": 183
+    },
+    {
+     "name": "AstraZeneca",
+     "kind": "large",
+     "role": "Acquired Belgium's EsoBiotec for up to $1 billion in 2025; its lead treatment for multiple myeloma gave some of the first published human results for this approach.",
+     "ticker": "AZN",
+     "cik": 901832,
+     "src": 184
+    },
+    {
+     "name": "Johnson & Johnson",
+     "kind": "large",
+     "role": "Took an option in July 2026, worth up to $2.58 billion in total, to acquire Sail Biomedicines, which aims the approach at autoimmune disease.",
+     "ticker": "JNJ",
+     "cik": 200406,
+     "src": 120
+    },
+    {
+     "name": "Legend Biotech",
+     "kind": "large",
+     "role": "Sells Carvykti, a conventional CAR-T made outside the body, and is testing its own injected version, LB2501, in lymphoma; 12 patients treated as of April 1, 2026.",
+     "ticker": "LEGN",
+     "cik": 1801198,
+     "src": 185
+    },
+    {
+     "name": "Sana Biotechnology",
+     "kind": "small",
+     "role": "Developing SG293, a one-time injection meant to make cancer-fighting CAR-T cells inside the body; it showed monkey data in May 2026 and planned a first human trial.",
+     "ticker": "SANA",
+     "cik": 1770121,
+     "src": 186
+    },
+    {
+     "name": "Tempest Therapeutics",
+     "kind": "small",
+     "role": "Licensed rights outside China to an injected CAR-T for multiple myeloma from Hebei Senlang, now in an early human trial. A penny stock that received Nasdaq delisting warnings.",
+     "ticker": "TPST",
+     "cik": 1544227,
+     "src": 187
+    },
+    {
+     "name": "Umoja Biopharma",
+     "kind": "private",
+     "role": "Seattle developer with early human trials of injected CAR-T for blood cancers in the US and China; AbbVie holds an option on its lead programs.",
+     "src": 188
+    },
+    {
+     "name": "Create Medicines",
+     "kind": "private",
+     "role": "Developer of injected RNA treatments that reprogram immune cells inside the body; raised $122 million in May 2026 from Newpath Partners, ARCH Venture Partners and Hatteras Venture Partners.",
+     "src": 189
+    },
+    {
+     "name": "Sail Biomedicines",
+     "kind": "private",
+     "role": "Developer aiming injected CAR-T at autoimmune disease; Johnson & Johnson holds an option to acquire it in a deal worth up to $2.58 billion.",
+     "src": 120
+    },
+    {
+     "name": "Oxford Biomedica",
+     "kind": "small",
+     "role": "UK contract maker of lentiviral vectors, the engineered viruses that several injected CAR-T programs use for delivery; it markets production capacity for this work.",
+     "ticker": "OXB",
+     "exchange": "London",
+     "src": 190
+    }
    ]
   },
   "solid-state-transformers": {
@@ -1405,6 +3977,98 @@
      "text": "Startups have stepped up investment, and Heron Power raised $140 million in February.",
      "src": 123
     }
+   ],
+   "names": [
+    {
+     "name": "Heron Power",
+     "kind": "private",
+     "role": "US startup founded by former Tesla executive Drew Baglino; raised $140 million in February 2026 to build grid-voltage units for data centers, solar farms and batteries.",
+     "src": 261
+    },
+    {
+     "name": "DG Matrix",
+     "kind": "private",
+     "role": "US startup selling a transformer with several ports, so one box can link grid, batteries and server racks; raised $60 million in February 2026 with ABB among investors.",
+     "src": 261
+    },
+    {
+     "name": "Amperesand",
+     "kind": "private",
+     "role": "Singapore startup building silicon carbide units for AI data centers; raised $80 million in November 2025, led by Walden Catalyst and Temasek.",
+     "src": 262
+    },
+    {
+     "name": "Delta Electronics",
+     "kind": "large",
+     "role": "Taiwan power-supply maker and the furthest along in volume: it expects to have shipped about 100 units by the end of 2026, with a larger ramp in 2028.",
+     "ticker": "2308",
+     "exchange": "Taipei",
+     "src": 121
+    },
+    {
+     "name": "Eaton",
+     "kind": "large",
+     "role": "Bought the startup Resilient Power Systems in 2025 to get this technology, and showed a second-generation grid-voltage unit in June 2026.",
+     "ticker": "ETN",
+     "cik": 1551182,
+     "src": 263
+    },
+    {
+     "name": "Vertiv",
+     "kind": "large",
+     "role": "Data-center power and cooling supplier whose 800-volt product line, planned for the second half of 2026, includes a solid-state transformer.",
+     "ticker": "VRT",
+     "cik": 1674101,
+     "src": 264
+    },
+    {
+     "name": "Sungrow Power Supply",
+     "kind": "large",
+     "role": "Chinese solar-inverter giant that launched a 3-megawatt unit in July 2026 and signed a 30-megawatt supply agreement with deliveries in 2026 and 2027.",
+     "ticker": "300274",
+     "exchange": "Shenzhen",
+     "src": 265
+    },
+    {
+     "name": "Enphase Energy",
+     "kind": "small",
+     "role": "Home-solar electronics maker moving into this field: it began building transformer modules in Texas in September 2026, with customer trials planned for 2027 and volume in 2028.",
+     "ticker": "ENPH",
+     "cik": 1463101,
+     "src": 266
+    },
+    {
+     "name": "SolarEdge Technologies",
+     "kind": "small",
+     "role": "Solar-inverter maker developing a data-center unit with chipmaker Infineon; it told investors in its third-quarter 2026 report that live demonstrations are drawing interest from possible customers.",
+     "ticker": "SEDG",
+     "cik": 1419612,
+     "src": 267
+    },
+    {
+     "name": "Navitas Semiconductor",
+     "kind": "small",
+     "role": "Makes gallium nitride and silicon carbide power chips, the fast switches inside these transformers, and is a named Nvidia partner for 800-volt data-center power.",
+     "ticker": "NVTS",
+     "cik": 1821769,
+     "src": 268
+    },
+    {
+     "name": "Wolfspeed",
+     "kind": "small",
+     "role": "Silicon carbide chip maker, rebuilt after a 2025 bankruptcy, selling a 10,000-volt switch aimed at the grid side of these transformers.",
+     "ticker": "WOLF",
+     "cik": 895419,
+     "src": 269
+    },
+    {
+     "name": "Infineon Technologies",
+     "kind": "large",
+     "role": "Europe's biggest power-chip maker; supplies silicon carbide switches and is SolarEdge's partner on a 2 to 5 megawatt data-center transformer.",
+     "ticker": "IFX",
+     "exchange": "Frankfurt",
+     "src": 263
+    }
    ]
   },
   "compute-futures": {
@@ -1436,6 +4100,87 @@
      "date": "2026-12-05",
      "text": "Renting an Nvidia H100 chip cost about $3.18 an hour, up 61% in a year, by Silicon Data's index.",
      "src": 126
+    }
+   ],
+   "names": [
+    {
+     "name": "CME Group",
+     "kind": "large",
+     "role": "World's largest futures exchange; its two contracts on Nvidia chip rental prices missed an October 5 start and are under regulatory review until January 8, 2027.",
+     "ticker": "CME",
+     "cik": 1156375,
+     "src": 124
+    },
+    {
+     "name": "Intercontinental Exchange",
+     "kind": "large",
+     "role": "Owner of the New York Stock Exchange; said in May 2026 it would list chip-rental futures tied to Ornn's price index, with no start date given.",
+     "ticker": "ICE",
+     "cik": 1571949,
+     "src": 270
+    },
+    {
+     "name": "Silicon Data",
+     "kind": "private",
+     "role": "Publishes the daily index of Nvidia chip rental prices that CME's contracts would settle against; backed by Chicago trading firm DRW.",
+     "src": 125
+    },
+    {
+     "name": "Ornn",
+     "kind": "private",
+     "role": "Rival index provider: its chip-rental price index is carried on Bloomberg terminals and is the benchmark for ICE's planned futures. Raised $5.7 million in October 2025.",
+     "src": 270
+    },
+    {
+     "name": "Compute Desk",
+     "kind": "private",
+     "role": "Publishes chip-rental price indexes for one-year contracts; futures settling on them began trading on an EU-regulated venue on December 3, 2026.",
+     "src": 271
+    },
+    {
+     "name": "Perpetuals.com",
+     "kind": "small",
+     "role": "Small Nasdaq-listed operator of an EU-regulated trading venue, which on December 3, 2026 listed the first compute futures there, settled on Compute Desk's indexes.",
+     "ticker": "PDC",
+     "cik": 1944399,
+     "src": 272
+    },
+    {
+     "name": "Architect Financial Technologies",
+     "kind": "private",
+     "role": "Runs a Bermuda-regulated exchange that already trades open-ended futures on chip and memory rental rates, using Ornn's prices; it also plans a US exchange.",
+     "src": 273
+    },
+    {
+     "name": "Nodal Exchange",
+     "kind": "private",
+     "role": "US power-futures exchange that said in September 2026 it would list chip-rental futures settled on Compute Desk's indexes, cleared beside its electricity contracts.",
+     "src": 274
+    },
+    {
+     "name": "Kalshi",
+     "kind": "private",
+     "role": "US prediction market that lets users bet on the direction of Nvidia chip rental prices, an early regulated way to trade the price of computing.",
+     "src": 275
+    },
+    {
+     "name": "Hyperbolic",
+     "kind": "private",
+     "role": "Startup run by a former Citadel quantitative trader; operates a marketplace for chip clusters and is building futures that end in delivery of actual computing time.",
+     "src": 275
+    },
+    {
+     "name": "Compute Exchange",
+     "kind": "private",
+     "role": "Marketplace for buying and selling chip capacity, backed by trading firm DRW like Silicon Data, and preparing futures settled by delivering computing time.",
+     "src": 276
+    },
+    {
+     "name": "CoreWeave",
+     "kind": "large",
+     "role": "Largest listed company that rents out Nvidia chips; a natural user of these contracts because its income and its loans depend on rental prices.",
+     "ticker": "CRWV",
+     "cik": 1769628
     }
    ]
   },
@@ -1471,6 +4216,63 @@
      "text": "AtaiBeckley shares rose about 25% after a presidential order to speed up research and review.",
      "src": 129
     }
+   ],
+   "names": [
+    {
+     "name": "Compass Pathways",
+     "kind": "small",
+     "role": "Its psilocybin treatment COMP360 for depression that other drugs have not helped is under FDA priority review, with a decision date of July 4, 2027.",
+     "ticker": "CMPS",
+     "cik": 1816590,
+     "src": 191
+    },
+    {
+     "name": "Definium Therapeutics",
+     "kind": "small",
+     "role": "Formerly MindMed. Its LSD-based tablet DT120 succeeded in three late-stage trials for anxiety and depression in 2026; it plans an FDA filing in the first half of 2027.",
+     "ticker": "DFTX",
+     "cik": 1813814,
+     "src": 192
+    },
+    {
+     "name": "Helus Pharma",
+     "kind": "small",
+     "role": "Formerly Cybin. Developing HLP003, a modified form of psilocybin for major depression, in late-stage trials; it plans a US filing in 2028.",
+     "ticker": "HELP",
+     "cik": 1833141,
+     "src": 193
+    },
+    {
+     "name": "GH Research",
+     "kind": "small",
+     "role": "Irish developer of GH001, an inhaled fast-acting psychedelic for hard-to-treat depression; the FDA lifted its hold in January 2026 and the final-stage trials are being planned.",
+     "ticker": "GHRS",
+     "cik": 1855129,
+     "src": 194
+    },
+    {
+     "name": "Eli Lilly",
+     "kind": "large",
+     "role": "Completed its takeover of AtaiBeckley on September 11, 2026, gaining BPL-003, a nasal spray psychedelic for hard-to-treat depression that is entering late-stage trials.",
+     "ticker": "LLY",
+     "cik": 59478,
+     "src": 195
+    },
+    {
+     "name": "AbbVie",
+     "kind": "large",
+     "role": "Acquired bretisilocin, a short-acting psychedelic for depression, from private Gilgamesh Pharmaceuticals in August 2025 in a deal worth up to $1.2 billion.",
+     "ticker": "ABBV",
+     "cik": 1551152,
+     "src": 196
+    },
+    {
+     "name": "AdvisorShares Psychedelics ETF",
+     "kind": "fund",
+     "role": "Small exchange-traded fund of psychedelic drug developers; its largest holdings in December 2026 were Compass Pathways, Definium and Helus Pharma.",
+     "ticker": "PSIL",
+     "src": 197
+    }
    ]
   },
   "offshore-reinsurance": {
@@ -1504,6 +4306,80 @@
      "text": "Policyholders sued three advisory firms over a failed Bermuda insurer, claiming about $223 million in losses.",
      "src": 132
     }
+   ],
+   "names": [
+    {
+     "name": "Apollo Global Management",
+     "kind": "large",
+     "role": "Owns Athene, a leading annuity seller that reinsures through its own Bermuda companies. Bermuda is outside the proposed charge, and Athene opposed Cayman's bid for US recognition.",
+     "ticker": "APO",
+     "cik": 1858681,
+     "src": 214
+    },
+    {
+     "name": "KKR",
+     "kind": "large",
+     "role": "Owns Global Atlantic, an annuity seller and reinsurer that invests policyholder money in KKR's private loans.",
+     "ticker": "KKR",
+     "cik": 1404912
+    },
+    {
+     "name": "Brookfield",
+     "kind": "large",
+     "role": "Its insurance arm, Brookfield Wealth Solutions, owns annuity sellers American Equity and American National and invests their money in Brookfield's private assets.",
+     "ticker": "BN",
+     "cik": 2161815
+    },
+    {
+     "name": "Lincoln National",
+     "kind": "large",
+     "role": "Life and annuity insurer that has moved blocks of business to its own Bermuda reinsurer and to outside partners to free up capital.",
+     "ticker": "LNC",
+     "cik": 59558
+    },
+    {
+     "name": "Corebridge Financial",
+     "kind": "large",
+     "role": "Large annuity seller that agreed in March 2026 to merge with Equitable Holdings in an all-stock deal; it said in November the deal should close by year-end.",
+     "ticker": "CRBG",
+     "cik": 1889539,
+     "src": 215
+    },
+    {
+     "name": "Reinsurance Group of America",
+     "kind": "large",
+     "role": "US life reinsurer that takes over blocks of annuity and life policies from insurers, competing with the offshore vehicles.",
+     "ticker": "RGA",
+     "cik": 898174
+    },
+    {
+     "name": "Brighthouse Financial",
+     "kind": "small",
+     "role": "Annuity and life insurer whose $4.1 billion sale to private investor Aquarian Capital was called off in December 2026 after state insurance approvals stalled.",
+     "ticker": "BHF",
+     "cik": 1685040,
+     "src": 216
+    },
+    {
+     "name": "F&G Annuities & Life",
+     "kind": "small",
+     "role": "Annuity seller that passes business to Cayman-based reinsurers. A critic's analysis names Fort Greene Re, backed by Blackstone-managed funds, among them; check the figures in F&G's own filings.",
+     "ticker": "FG",
+     "cik": 1934850,
+     "src": 217
+    },
+    {
+     "name": "Everlake Life",
+     "kind": "private",
+     "role": "The former Allstate life insurance business, owned by Blackstone-managed funds; a rating agency says much of its reinsured business is passed to two affiliated Cayman companies.",
+     "src": 218
+    },
+    {
+     "name": "SPDR S&P Insurance ETF",
+     "kind": "fund",
+     "role": "Holds US insurers in roughly equal amounts, including life and annuity companies; a broad view of the sector, not this specific risk.",
+     "ticker": "KIE"
+    }
    ]
   },
   "peptide-clinics": {
@@ -1536,6 +4412,64 @@
      "date": "2026-07",
      "text": "An FDA advisory panel only narrowly backed allowing the peptides.",
      "src": 135
+    }
+   ],
+   "names": [
+    {
+     "name": "Hims & Hers Health",
+     "kind": "large",
+     "role": "Telehealth company that launched Peptides+ in November 2026 with compounded sermorelin and similar products; it plans to add BPC-157 and TB-500 as rules allow.",
+     "ticker": "HIMS",
+     "cik": 1773751,
+     "src": 198
+    },
+    {
+     "name": "LifeMD",
+     "kind": "small",
+     "role": "Telehealth company with its own licensed compounding pharmacy; told investors on its third-quarter 2026 call it plans to launch the six newly allowed peptides in early 2027.",
+     "ticker": "LFMD",
+     "cik": 948320,
+     "src": 199
+    },
+    {
+     "name": "Fagron",
+     "kind": "small",
+     "role": "Belgian supplier of ingredients to compounding pharmacies that also runs US compounding sites; management called the newly allowed peptides a major growth opportunity.",
+     "ticker": "FAGR",
+     "exchange": "Brussels",
+     "src": 200
+    },
+    {
+     "name": "Olympia Pharmaceuticals",
+     "kind": "private",
+     "role": "Privately held compounding pharmacy that said in November 2026 it would start making BPC-157 and other covered peptides, aiming to supply patients by December.",
+     "src": 201
+    },
+    {
+     "name": "Superpower",
+     "kind": "private",
+     "role": "Health testing startup that began taking orders in November 2026 for prescribed BPC-157, TB-500 and MOTS-c, tied to its blood test membership.",
+     "src": 202
+    },
+    {
+     "name": "Noom",
+     "kind": "private",
+     "role": "Weight loss app company that launched a brand called OpenRx in November 2026, starting with four products including the peptide sermorelin.",
+     "src": 203
+    },
+    {
+     "name": "Bachem",
+     "kind": "large",
+     "role": "Swiss maker of peptide drug ingredients that reported very strong demand and new plant capacity in first-half 2026. Its customers are mainly drugmakers, not clinics.",
+     "ticker": "BANB",
+     "exchange": "Zurich",
+     "src": 204
+    },
+    {
+     "name": "PolyPeptide Group",
+     "kind": "private",
+     "role": "Swiss peptide ingredient maker being taken over by Samsung Biologics, which won about 98% of the shares in a cash offer and plans to delist it.",
+     "src": 205
     }
    ]
   }
@@ -2377,6 +5311,846 @@
    "title": "investingLive: Asia-Pacific market news, Asia stocks shrug off Cuba strikes",
    "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/",
    "date": "2026-12-29"
+  },
+  {
+   "title": "Zacks: 3 Robotics Stocks for 2027 as Factories Invest in Smarter Automation",
+   "url": "https://www.zacks.com/stock/news/3046191/3-robotics-stocks-for-2027-as-factories-invest-in-smarter-automation",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "Sterling Infrastructure: Sterling Reports Record Third Quarter Results and Raises Full Year 2026 Guidance",
+   "url": "https://www.strlco.com/news/sterling-reports-record-third-quarter-results-and-raises-full-year-2026-guidance/",
+   "date": "2026-10-28"
+  },
+  {
+   "title": "Powell Industries (SEC filing): Fiscal 2026 fourth quarter results",
+   "url": "https://www.sec.gov/Archives/edgar/data/80420/000008042026000139/ex991-powlq4xfy2026earning.htm",
+   "date": "2026-11-16"
+  },
+  {
+   "title": "Investing.com: Cognex to acquire RealSense for $500 million in cash deal",
+   "url": "https://www.investing.com/news/company-news/cognex-to-acquire-realsense-for-500-million-in-cash-deal-93CH-4910439",
+   "date": "2026-09-22"
+  },
+  {
+   "title": "Business Wire: ATS Reports Second Quarter Fiscal 2027 Results",
+   "url": "https://www.businesswire.com/news/home/20261104846579/en/ATS-Reports-Second-Quarter-Fiscal-2027-Results",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Yahoo Finance: Hammond Power Solutions Reports Record Third Quarter 2026 Financial Results",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/hammond-power-solutions-reports-record-221500961.html",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Vesta: Corporacion Inmobiliaria Vesta Reports Third Quarter 2026 Earnings Results",
+   "url": "https://ir.vesta.com.mx/news-events/press-releases/detail/157/corporacin-inmobiliaria-vesta-reports-third-quarter-2026-earnings-results",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Tema ETFs: U.S. Manufacturing & Reshoring ETF (WELD)",
+   "url": "https://temaetfs.com/weld",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "First Trust: RBA American Industrial Renaissance ETF (AIRR)",
+   "url": "https://www.ftportfolios.com/Retail/Etf/EtfSummary.aspx?Print=Y&Ticker=AIRR",
+   "date": "2026-09-30"
+  },
+  {
+   "title": "Prague Stock Exchange: CSG shares in Amsterdam fall by more than 20 pct to new low",
+   "url": "https://www.pse.cz/en/news/csg-shares-in-amsterdam-fall-by-more-than-20-pct-to-new-low",
+   "date": "2026-11-11"
+  },
+  {
+   "title": "Motley Fool: AeroVironment (AVAV) Q2 2027 Earnings Call Transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/12/09/aerovironment-avav-q2-2027-earnings-call-transcript/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Benzinga: Kratos Defense & Security Q3 2026 Earnings Call Transcript",
+   "url": "https://www.benzinga.com/news/26/11/62962576/kratos-defense-security-q3-2026-earnings-call-transcript",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "The Defense Post: Karman Wins $300M L3Harris Deal for Solid Rocket Motor Nozzles",
+   "url": "https://thedefensepost.com/2026/12/10/karman-solid-rocket-motor-nozzles/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "StockTitan: National Presto Industries (NPK) boosts earnings on defense growth and tariff refunds",
+   "url": "https://www.stocktitan.net/sec-filings/NPK/10-q-national-presto-industries-inc-quarterly-earnings-report-0ceb8454b9d0.html",
+   "date": "2026-11"
+  },
+  {
+   "title": "6ix: Chemring Group, Results for the year ended 31 October 2026",
+   "url": "https://6ix.com/news/results-for-the-year-ended-31-october-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "DroneXL: Red Cat Sued by Investors Over Military Pipeline Behind Its $150M Goal",
+   "url": "https://dronexl.co/2026/12/08/red-cat-securities-class-action-military-sales-pipeline/",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "TechCrunch: Anduril raises $5B, doubles valuation to $61B",
+   "url": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/",
+   "date": "2026-05-13"
+  },
+  {
+   "title": "Seeking Alpha: EUAD, A Primer For The Select STOXX Europe Aerospace & Defense ETF",
+   "url": "https://seekingalpha.com/article/4920904-euad-primer-for-select-stoxx-europe-aerospace-and-defense-etf",
+   "date": "2026-07-25"
+  },
+  {
+   "title": "FSM Global: MUFG, Record First Half, With The Rate-hike Dividend Far From Over",
+   "url": "https://fsm.global/sg/article/rcms412500/mufg-record-first-half-with-the-rate-hike-dividend-far-from-over",
+   "date": "2026-11"
+  },
+  {
+   "title": "Motley Fool: Adecoagro (AGRO) Q3 2026 Earnings Call Transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/12/adecoagro-agro-q3-2026-earnings-call-transcript/",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "The Star: El Nino to tighten palm oil supply, lift CPO prices",
+   "url": "https://www.thestar.com.my/business/business-news/2026/06/30/el-nino-to-tighten-palm-oil-supply-lift-cpo-prices",
+   "date": "2026-06-30"
+  },
+  {
+   "title": "Nippon.com/Jiji Press: Japan Life Insurers Reshuffling JGB Portfolios as Yields Rise",
+   "url": "https://www.nippon.com/en/news/yjj2026102600991/",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "William Blair: Back to the Future: Revisiting the In Vivo CAR-T Landscape",
+   "url": "https://www.williamblair.com/-/media/downloads/eqr/2026/williamblair_cellect-horizons-back-to-the-future.pdf",
+   "date": "2026"
+  },
+  {
+   "title": "Fierce Biotech: Lilly picks up another in vivo CAR-T company with Kelonia buyout worth up to $7B",
+   "url": "https://www.fiercebiotech.com/biotech/lilly-picks-another-vivo-car-t-company-7b-deal-kelonia",
+   "date": "2026-04-20"
+  },
+  {
+   "title": "Contrary Research: Big pharma is buying in vivo CAR-T platforms before the clinical data are in",
+   "url": "https://research.contrary.com/cutting-edges/2026/big-pharma-buying-vivo-car-t-platforms-before-clinical",
+   "date": "2026"
+  },
+  {
+   "title": "SEC: Legend Biotech Corp Form 6-K, Exhibit 99.1",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001801198/000117184326003866/exh_991.htm",
+   "date": "2026-06"
+  },
+  {
+   "title": "Sana Biotechnology: Sana Biotechnology Presents Preclinical Data for In Vivo CAR T Cell Therapy SG293 Surrogate Demonstrating Cell-Specific Delivery, Potent CAR T Cell Generation, and Deep B Cell Depletion in NHPs",
+   "url": "https://ir.sana.com/news-releases/news-release-details/sana-biotechnology-presents-preclinical-data-vivo-car-t-cell",
+   "date": "2026-05-12"
+  },
+  {
+   "title": "GlobeNewswire: Tempest Therapeutics Exercises Option to License Senlang's CD7-Targeted Lentiviral In Vivo CAR-T Platform Following Initial Phase 1 Results with Lead BCMA/GPRC5D Candidate",
+   "url": "https://www.globenewswire.com/news-release/2026/11/11/3400717/0/en/tempest-therapeutics-exercises-option-to-license-senlang-s-cd7-targeted-lentiviral-in-vivo-car-t-platform-following-initial-phase-1-results-with-lead-bcma-gprc5d-candidate.html",
+   "date": "2026-11-11"
+  },
+  {
+   "title": "ClinicalTrials.gov: A Phase 1 Study of UB-VV111 With and Without Rapamycin in Relapsed/Refractory CD19+ B-cell Malignancies",
+   "url": "https://clinicaltrials.gov/study/NCT06528301",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "TAMradar: CREATE Medicines Raises $122M Series B for In Vivo CAR Therapies",
+   "url": "https://www.tamradar.com/funding-rounds/create-medicines-series-b-122m",
+   "date": "2026-05"
+  },
+  {
+   "title": "OXB: Leading the way in cell & gene therapy as a global CDMO (capital markets presentation)",
+   "url": "https://oxb.com/wp-content/uploads/2026/06/CME-2026-All-Presentations.pdf",
+   "date": "2026-06"
+  },
+  {
+   "title": "Compass Pathways: Compass Pathways Announces FDA Acceptance of COMP360 New Drug Application for Treatment-Resistant Depression",
+   "url": "https://s204.q4cdn.com/927483861/files/doc_news/Compass-Pathways-Announces-FDA-Acceptance-of-COMP360-New-Drug-Application-for-Treatment-Resistant-Depression-2026.pdf",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Yahoo Finance: Definium Therapeutics Announces Positive Topline Results from Phase 3 Panorama Study of DT120 ODT in Generalized Anxiety Disorder",
+   "url": "https://finance.yahoo.com/healthcare/articles/definium-therapeutics-announces-positive-topline-110000568.html",
+   "date": "2026-09"
+  },
+  {
+   "title": "Investing.com: Cybin rebrands to Helus Pharma, ticker symbol unchanged",
+   "url": "https://www.investing.com/news/company-news/cybin-rebrands-to-helus-pharma-ticker-symbol-unchanged-93CH-4927214",
+   "date": "2026-10"
+  },
+  {
+   "title": "GlobeNewswire: GH Research Announces FDA Lifts Clinical Hold on GH001, Clearing Path for Global Phase 3 Initiation in 2026",
+   "url": "https://www.globenewswire.com/news-release/2026/01/05/3212617/0/en/gh-research-announces-fda-lifts-clinical-hold-on-gh001-clearing-path-for-global-phase-3-initiation-in-2026.html",
+   "date": "2026-01-05"
+  },
+  {
+   "title": "Eli Lilly: Lilly completes acquisition of AtaiBeckley to advance therapies for treatment-resistant depression and other mental health conditions",
+   "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-completes-acquisition-ataibeckley-advance-therapies",
+   "date": "2026-09-11"
+  },
+  {
+   "title": "Wikipedia: Gilgamesh Pharmaceuticals",
+   "url": "https://en.wikipedia.org/wiki/Gilgamesh_Pharmaceuticals",
+   "date": "2026"
+  },
+  {
+   "title": "Stock Analysis: PSIL Holdings List - AdvisorShares Psychedelics ETF",
+   "url": "https://stockanalysis.com/etf/psil/holdings/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Yahoo Finance: Hims & Hers Health (HIMS) Launches Peptides+ Longevity Platform Across The U.S.",
+   "url": "https://finance.yahoo.com/healthcare/articles/hims-hers-health-hims-launches-070953722.html",
+   "date": "2026-11"
+  },
+  {
+   "title": "Yahoo Finance: LifeMD, Inc. Q3 2026 Earnings Call Summary",
+   "url": "https://finance.yahoo.com/healthcare/articles/lifemd-inc-q3-2026-earnings-133000587.html",
+   "date": "2026-11"
+  },
+  {
+   "title": "Investing.com: Earnings call transcript: Fagron posts strong H1 2026 growth as North America lags",
+   "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-fagron-posts-strong-h1-2026-growth-as-north-america-lags-93CH-4822655",
+   "date": "2026"
+  },
+  {
+   "title": "GlobeNewswire: Olympia Pharmaceuticals to Compound Select Peptides Under HHS Interim Enforcement Policy",
+   "url": "https://www.globenewswire.com/news-release/2026/11/12/3401699/0/en/olympia-pharmaceuticals-to-compound-select-peptides-under-hhs-interim-enforcement-policy.html",
+   "date": "2026-11-12"
+  },
+  {
+   "title": "PR Newswire via Morningstar: Superpower Launches Peptides, Connecting Prescription Peptide Care With Comprehensive Blood Testing",
+   "url": "https://www.morningstar.com/news/pr-newswire/20261102sf85978/superpower-launches-peptides-connecting-prescription-peptide-care-with-comprehensive-blood-testing",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "JD Supra: Noom, Hims & Hers Launch Peptide Offerings after HHS Loosens Policy",
+   "url": "https://www.jdsupra.com/legalnews/noom-hims-hers-launch-peptide-offerings-3626064/",
+   "date": "2026-11"
+  },
+  {
+   "title": "Investing.com: Earnings call transcript: Bachem posts H1 2026 growth as new capacity ramps",
+   "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-bachem-posts-h1-2026-growth-as-new-capacity-ramps-93CH-4822876",
+   "date": "2026"
+  },
+  {
+   "title": "Samsung Biologics: Samsung Biologics Publishes Definitive End Result for PolyPeptide Tender Offer with 97.99 Participation Rate",
+   "url": "https://samsungbiologics.com/media/company-news/samsung-biologics-finalizes-polypeptide-tender-offer-at-97-point-99-percent-participation",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Oninvest: Motley Fool sees big risks and big upside in anti-obesity drugmakers Viking, Kailera",
+   "url": "https://en.oninvest.com/article/motley-fool-sees-big-risks-and-big-upside-in-anti-obesity-drugmakers-viking-kailera",
+   "date": "2026-12"
+  },
+  {
+   "title": "Zacks: 3 Obesity Drug Stocks for 2027 as Oral Treatments Reshape the Market",
+   "url": "https://www.zacks.com/stock/news/3048256/3-obesity-drug-stocks-for-2027-as-oral-treatments-reshape-the-market",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "BioSpace: Myriad catalysts on deck for obesity's brightest stars as market continues to accelerate",
+   "url": "https://www.biospace.com/drug-development/myriad-catalysts-on-deck-for-obesitys-brightest-stars-as-market-continues-to-accelerate",
+   "date": "2026"
+  },
+  {
+   "title": "Sanofi: Press Release: Sanofi to acquire Insmed in strategic step that strengthens long-term future",
+   "url": "https://www.sanofi.com/en/media-room/press-releases/2026/2026-11-24-06-30-00-3409002",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "STAT: Sanofi to buy Insmed for $41B, picking up two lung disease medicines",
+   "url": "https://www.statnews.com/2026/11/24/sanofi-insmed-acquisition-dupixent-rare-disease-inflammation/",
+   "date": "2026-11-24"
+  },
+  {
+   "title": "BioSpace: Biotech notches 31 IPOs already this year, with 4 more joining queue",
+   "url": "https://www.biospace.com/business/biotech-notches-31-ipos-already-this-year-with-4-more-joining-queue",
+   "date": "2026-12"
+  },
+  {
+   "title": "GoodRx: GoodRx Powers Pricing for Leading Brand Medications on TrumpRx",
+   "url": "https://investors.goodrx.com/news-releases/news-release-details/goodrx-powers-pricing-leading-brand-medications-trumprx/",
+   "date": "2026-02-06"
+  },
+  {
+   "title": "Axios: Nine more drugmakers meet Trump on pricing plans",
+   "url": "https://www.axios.com/2025/12/19/trump-merck-sanofi-drug-price-deal",
+   "date": "2025-12-19"
+  },
+  {
+   "title": "Caymanian Journal: Athene Opposes Cayman's Bid for U.S. Reinsurance Status",
+   "url": "https://www.caymanianjournal.ky/business-finance/athene-opposes-caymans-bid-for-us-reinsurance-status",
+   "date": "2026"
+  },
+  {
+   "title": "SEC: Corebridge Financial, Inc. Form 425",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001889539/000114036126044501/ef20085858_425.htm",
+   "date": "2026-11-17"
+  },
+  {
+   "title": "Business Wire via FinancialContent: Aquarian Capital Comments on Termination of Brighthouse Financial Transaction",
+   "url": "https://www.financialcontent.com/article/bizwire-2026-12-7-aquarian-capital-comments-on-termination-of-brighthouse-financial-transaction",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Rod Dubitsky on Substack: Blackstone Linked Fidelity and Guaranty Life Insurance: Three Key Issues Raise Doubts",
+   "url": "https://roddubitsky.substack.com/p/blackstone-linked-fidelity-and-guaranty",
+   "date": "2026"
+  },
+  {
+   "title": "Beinsure: AM Best affirms Everlake Life Group ratings at A",
+   "url": "https://beinsure.com/news/am-best-affirms-everlake-life-group-ratings-a/",
+   "date": "2026"
+  },
+  {
+   "title": "Reuters via Kitco: Private credit roundup: As 2026 closes, redemptions ease and loan stress rises",
+   "url": "http://www.kitco.com/news/off-the-wire/2026-12-24/private-credit-roundup-2026-closes-redemptions-ease-and-loan-stress",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Figure: $YLDS explained: First SEC-registered yield-bearing stablecoin",
+   "url": "https://www.figure.com/blog/ylds-explained-first-sec-registered-yield-bearing-stablecoin/",
+   "date": "2026"
+  },
+  {
+   "title": "Tracee Group: Stablecoin Market 2026: Issuers, Regulation, Settlement, and Risk",
+   "url": "https://traceegroup.com/reports/stablecoin-market-2026/",
+   "date": "2026"
+  },
+  {
+   "title": "Cryptonews.net: GENIUS Act: Ripple, Circle and Paxos Face Five-Week Stablecoin Licensing Deadline",
+   "url": "https://cryptonews.net/news/legal/33900532/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Upshift: Stablecoin infrastructure companies: 14 compared for 2026",
+   "url": "https://www.upshift.finance/blog/stablecoin-infrastructure-companies",
+   "date": "2026"
+  },
+  {
+   "title": "The Block: Crypto DATs in 2026: A year of reckoning and changing business models",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-25-crypto-dats-in-2026-a-year-of-reckoning-and-changing-business-models-455765",
+   "date": "2026-12-25"
+  },
+  {
+   "title": "Forbes: Bitcoin Treasury Companies Selling: Metaplanet, GameStop, Strategy",
+   "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/09/bitcoin-treasury-companies-are-cracking-who-dumps-coins-next/",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Bitcoin Magazine: Twenty One (XXI) Becomes No. 2 Public Bitcoin Holder",
+   "url": "https://bitcoinmagazine.com/news/twenty-one-capital-xxi-second-bitcoin",
+   "date": "2026-12"
+  },
+  {
+   "title": "Forbes: Bitcoin Treasury Companies 2027: Forced Selling, Mergers, Risks",
+   "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/23/bitcoin-treasury-companies-hit-a-wall-who-survives-2027/",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "KuCoin News: Twenty One Capital Buys 154.32 BTC for $10M; Bitmine's Holdings Drop $25B in a Week",
+   "url": "https://www.kucoin.com/news/flash/twenty-one-capital-buys-154-32-btc-for-10m-bitmine-s-holdings-drop-25b-in-a-week",
+   "date": "2026-11"
+  },
+  {
+   "title": "MarketBeat: What Bloom Energy (BE) said on its Q3 earnings call",
+   "url": "https://www.marketbeat.com/instant-alerts/transcript-what-bloom-energy-be-said-on-its-q3-earnings-call-2026-10-22/",
+   "date": "2026-10-22"
+  },
+  {
+   "title": "Solaris Energy Infrastructure: 2026 results release (Form 8-K exhibit)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001697500/000119312526205278/d70943dex991.htm",
+   "date": "2026"
+  },
+  {
+   "title": "Measured AI (Substack): Bring your own generation: the oilfield companies powering AI data centers",
+   "url": "https://measuredai.substack.com/p/bring-your-own-generation",
+   "date": "2026"
+  },
+  {
+   "title": "Forbes: New risks emerge as AI debt reaches $680 billion",
+   "url": "https://www.forbes.com/sites/petercohan/2026/12/14/new-risks-emerge-as-ai-debt-reaches-680-billion/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Bisnow: Wall Street is funding the AI build-out with bonds the SEC never sees",
+   "url": "https://www.bisnow.com/news/national/data-center-development/a-quiet-corner-of-private-credit-has-fueled-60b-in-data-center-development-134982",
+   "date": "2026"
+  },
+  {
+   "title": "CNN: Anthropic valued at $1.76 trillion after historic first day of trading",
+   "url": "https://www.cnn.com/2026/11/19/business/live-news/anthropic-ipo",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "Yahoo Finance: 5 memory stocks are down 39% to 70% from their highs",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/5-memory-stocks-down-39-190829792.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "Bloomberg: Kioxia shares advance after $14 billion buyback announcement",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/kioxia-shares-poised-to-advance-after-14-billion-buyback-plans",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Admiral Markets: CXMT IPO explained: inside the record STAR Market listing",
+   "url": "https://admiralmarkets.com/education/articles/shares/cxmt-ipo",
+   "date": "2026"
+  },
+  {
+   "title": "TrendForce: Nanya DRAM ASP seen rising 10% in 4Q26; Winbond also sees further price gains",
+   "url": "https://www.trendforce.com/news/2026/10/06/news-nanya-dram-asp-seen-rising-10-in-4q26-winbond-also-sees-further-price-gains-as-memory-supply-stays-tight/",
+   "date": "2026-10-06"
+  },
+  {
+   "title": "Chip Dispatch: 35% China exposure leaves chip toolmakers facing export bill passage",
+   "url": "https://chipdispatch.com/articles/35-china-exposure-leaves-chip-toolmakers-facing-export-bill-passage",
+   "date": "2026-12"
+  },
+  {
+   "title": "UiPath: UiPath reports third quarter fiscal 2027 financial results",
+   "url": "https://ir.uipath.com/news/detail/485/uipath-reports-third-quarter-fiscal-2027-financial-results",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Uvik: Hottest AI startups 2026: funding, valuations and data",
+   "url": "https://uvik.net/blog/hottest-ai-startups/",
+   "date": "2026"
+  },
+  {
+   "title": "SiliconANGLE: Humanoid robot maker Agility Robotics debuts on the Nasdaq after SPAC merger",
+   "url": "https://siliconangle.com/2026/11/05/humanoid-robot-maker-agility-robotics-debuts-on-the-nasdaq-after-spac-merger/",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "RobotETFs: HUMN ETF review 2026: holdings, fees, returns and risks",
+   "url": "https://robotetfs.com/humn-etf-review",
+   "date": "2026-11"
+  },
+  {
+   "title": "Robonomy: Major players in 2026: Apptronik raises $935M, 1X opens California factory",
+   "url": "https://robonomy.net/news_briefs/major-players-2026-figure-ai-39b-1x-factory",
+   "date": "2026"
+  },
+  {
+   "title": "RoboSelect360: Humanoid robot stocks 2026: pure-plays vs picks and shovels",
+   "url": "https://roboselect360.com/en/ressources/humanoid-robot-stocks.html",
+   "date": "2026"
+  },
+  {
+   "title": "The Robotic Life: KOID vs HUMN: which humanoid robotics ETF is better in 2026?",
+   "url": "https://theroboticlife.com/koid-vs-humn/",
+   "date": "2026"
+  },
+  {
+   "title": "IonQ: quarterly report for the period ended June 30, 2026 (Form 10-Q)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001824920/000119312526341001/ionq-20260630.htm",
+   "date": "2026-08"
+  },
+  {
+   "title": "Motley Fool: Quantum computing stocks sold off",
+   "url": "https://www.fool.com/investing/2026/12/22/quantum-computing-stocks-sold-off-are-they-buys-for-2027/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "24/7 Wall St.: D-Wave Quantum jumps 8% as quantum stocks rally, but QBTS is still down 61% in 2026",
+   "url": "https://247wallst.com/investing/2026/12/18/d-wave-quantum-jumps-8-as-quantum-stocks-rally-for-another-session-but-qbts-stock-is-still-down-61-in-2026/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "Motley Fool: 3 quantum computing stocks that went public in 2026 that you may have missed",
+   "url": "https://www.fool.com/investing/2026/05/10/3-quantum-computing-stocks-that-went-public-2026/",
+   "date": "2026-05-10"
+  },
+  {
+   "title": "Motley Fool: What's next for these 4 quantum computing IPO stocks?",
+   "url": "https://www.fool.com/investing/2026/07/27/whats-next-for-these-4-quantum-computing-ipo-stock/",
+   "date": "2026-07-27"
+  },
+  {
+   "title": "Uclic: Pasqal raises $360M with its Nasdaq listing",
+   "url": "https://uclic.fr/en/fundraising/pasqal-ipo-nasdaq-360m-quantum-2026",
+   "date": "2026-08"
+  },
+  {
+   "title": "Wikipedia: IQM Quantum Computers",
+   "url": "https://en.wikipedia.org/wiki/IQM_Quantum_Computers",
+   "date": "2026"
+  },
+  {
+   "title": "Admiral Markets: PsiQuantum IPO: status, valuation and what to know",
+   "url": "https://admiralmarkets.com/education/articles/shares/psiquantum-ipo",
+   "date": "2026"
+  },
+  {
+   "title": "Firefly Aerospace: third-quarter 2026 results (Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001860160/000186016026000030/fly-ex99_1.htm",
+   "date": "2026-11-10"
+  },
+  {
+   "title": "Voyager Technologies: Voyager reports record third quarter 2026 revenue, bookings and backlog",
+   "url": "https://voyagertechnologies.com/press-releases/voyager-reports-record-third-quarter-2026-revenue-bookings-and-backlog/",
+   "date": "2026-11-02"
+  },
+  {
+   "title": "MarketBeat: York Space Systems (NYSE:YSS) stock falls 5.8%",
+   "url": "https://www.marketbeat.com/instant-alerts/price-york-space-systems-nyse-yss-stock-falls-58-whats-next-2026-12-28/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Motley Fool: 2 space stocks for 2027 (Redwire results)",
+   "url": "https://www.fool.com/investing/2026/12/05/2-space-stocks-that-could-make-you-richer-in-2027/",
+   "date": "2026-12-05"
+  },
+  {
+   "title": "MDA Space: MDA Space reports third quarter 2026 results",
+   "url": "https://mda-en.investorroom.com/2026-11-05-MDA-SPACE-REPORTS-THIRD-QUARTER-2026-RESULTS",
+   "date": "2026-11-05"
+  },
+  {
+   "title": "Karman Holdings: third-quarter 2026 results (Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002040127/000119312526449899/krmn-ex99_1.htm",
+   "date": "2026-11"
+  },
+  {
+   "title": "TechCrunch: Why investors are going gaga over solid-state transformers",
+   "url": "https://techcrunch.com/2026/02/20/why-investors-are-going-gaga-over-solid-state-transformers/",
+   "date": "2026-02-20"
+  },
+  {
+   "title": "MGRID: Amperesand raises $80 million Series A led by Walden Catalyst and Temasek",
+   "url": "https://mgrid.org/2025/11/18/amperesand-raises-80-million-series-a-led-by-walden-catalyst-and-temasek-for-ai-data-center-solid-state-transformers/",
+   "date": "2025-11-18"
+  },
+  {
+   "title": "HIITIO: Top 10 solid-state transformer suppliers for data centers in 2026",
+   "url": "https://www.hiitio.com/top-10-solid-state-transformer-suppliers-for-data-centers/",
+   "date": "2026"
+  },
+  {
+   "title": "Inside Deep Tech: 800 VDC for AI data centers: vendors, readiness and 2027 roadmap",
+   "url": "https://www.insidedeeptech.com/800-vdc-power-distribution-ai-data-centers-full-guide/",
+   "date": "2026"
+  },
+  {
+   "title": "pv magazine: Sungrow launches 3 MW solid-state transformer",
+   "url": "https://www.pv-magazine.com/2026/07/10/sungrow-launches-3-mw-solid-state-transformer/",
+   "date": "2026-07-10"
+  },
+  {
+   "title": "24/7 Wall St.: Enphase rises 5% as solid-state transformer modules enter Texas production",
+   "url": "https://247wallst.com/investing/2026/09/08/enphase-energy-rises-5-as-solid-state-transformer-modules-enter-texas-production-solaredge-jumps-6/",
+   "date": "2026-09-08"
+  },
+  {
+   "title": "SolarEdge: third-quarter 2026 results (Form 8-K exhibit)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001419612/000117891326004999/exhibit_99-1.htm",
+   "date": "2026-11"
+  },
+  {
+   "title": "CMC Markets: NVTS stock: Navitas' return to growth",
+   "url": "https://www.cmcmarkets.com/en-gb/opto/nvts-stock-navitas-return-to-growth",
+   "date": "2026"
+  },
+  {
+   "title": "36Kr: AI can't save silicon carbide: the reality unveiled",
+   "url": "https://eu.36kr.com/en/p/3834596786499975",
+   "date": "2026"
+  },
+  {
+   "title": "Dave Friedman (Substack): Compute derivatives market primer",
+   "url": "https://davefriedman.substack.com/p/compute-derivatives-market-primer",
+   "date": "2026"
+  },
+  {
+   "title": "ACCESS Newswire: Perpetuals.com and Compute Desk bring benchmark-settled GPU compute futures to an EU-regulated trading venue",
+   "url": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/perpetuals.com-and-compute-desk-bring-benchmark-settled-gpu-compu-1548988",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Stock Titan: Perpetuals.com powers live EU GPU compute futures",
+   "url": "https://www.stocktitan.net/news/PDC/perpetuals-com-and-compute-desk-bring-benchmark-settled-gpu-compute-wvvg9ap6vqru.html",
+   "date": "2026-12-03"
+  },
+  {
+   "title": "Architect: What GPU compute price data is revealing",
+   "url": "https://architect.co/insights/articles/gpu-compute-price-data/",
+   "date": "2026"
+  },
+  {
+   "title": "FourWeekMBA: Kalshi taps Compute Desk as B200 rents rise 24% in 90 days",
+   "url": "https://fourweekmba.com/ai-kalshi-taps-compute-desk-as-b200-rents-rise-24-in-90-days/",
+   "date": "2026-11"
+  },
+  {
+   "title": "CNBC: Cracking AI trade has Wall Street looking for a hedge. An ex-Citadel quant may have the answer",
+   "url": "https://www.cnbc.com/2026/10/26/gpu-futures-ai-hedge-hyperbolic.html",
+   "date": "2026-10-26"
+  },
+  {
+   "title": "David Levy (Substack): The compute exchange is (already) open",
+   "url": "https://dslevy.substack.com/p/the-compute-exchange-is-already-open",
+   "date": "2026"
+  },
+  {
+   "title": "CNBC: Tougher U.S. chip curbs put Washington and Beijing's trade truce to test",
+   "url": "https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "Washington Times: China vows retaliation for new U.S. curbs on exports of advanced computer chips",
+   "url": "https://www.washingtontimes.com/news/2026/dec/22/china-vows-retaliation-new-us-curbs-exports-advanced-computer-chips/",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "World Nuclear News (Uranium & Fuel section): BWXT to 'nearly quadruple' TRISO capacity at Virginia plant",
+   "url": "https://world-nuclear-news.org/uranium-fuel",
+   "date": "2026-12"
+  },
+  {
+   "title": "24/7 Wall St.: Small Nuclear Reactors Were Supposed to Solve AI's Energy Crisis. The Numbers Aren't Adding Up.",
+   "url": "https://247wallst.com/investing/2026/12/16/small-nuclear-reactors-were-supposed-to-solve-ais-energy-crisis-the-numbers-arent-adding-up/",
+   "date": "2026-12-16"
+  },
+  {
+   "title": "SEC: Oklo Inc. Form 10-Q for the quarter ended September 30, 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001849056/000162828026071319/oklo-20260930.htm",
+   "date": "2026-11"
+  },
+  {
+   "title": "Foreign Policy Journal: 60-Year Nuclear First Puts X-Energy (NYSE: XE), NuScale (NYSE: SMR), And Oklo (NYSE: OKLO) In Focus For AI Power Investors",
+   "url": "https://www.foreignpolicyjournal.com/2026/12/14/60-year-nuclear-first-puts-x-energy-nyse-xe-nuscale-nyse-smr-and-oklo-nyse-oklo-in-focus-for-ai-power-investors/",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "24/7 Wall St.: Oklo Has Lost 26% in a Month Despite Teaming Up With NVIDIA and Los Alamos to Speed Up Nuclear Fuel Development",
+   "url": "https://247wallst.com/investing/2026/12/11/oklo-has-lost-26-in-a-month-despite-teaming-up-with-nvidia-and-los-alamos-to-speed-up-nuclear-fuel-development-what-will-it-take-to-get-oklo-stock-back-to-25/",
+   "date": "2026-12-11"
+  },
+  {
+   "title": "Stockhouse: Texas Advanced Nuclear Energy Office (TANEO) Awards Terrestrial Energy Up to $7.9 Million",
+   "url": "https://stockhouse.com/news/press-releases/2026/12/10/texas-advanced-nuclear-energy-office-taneo-awards-terrestrial-energy-up-to-7-9",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "ANS Nuclear Newswire: DOE awards $2.7B for HALEU and LEU enrichment",
+   "url": "https://www.ans.org/news/article-7652/doe-awards-27b-for-haleu-and-leu-enrichment/",
+   "date": "2026-01"
+  },
+  {
+   "title": "ANS Nuclear Newswire: TerraPower begins construction on Natrium power plant in Kemmerer",
+   "url": "https://www.ans.org/news/2026-04-24/article-7975/terrapower-begins-construction-on-natrium-power-plant-in-kemmerer/",
+   "date": "2026-04-24"
+  },
+  {
+   "title": "Axios Pro: Scoop: Holtec IPO derailed by valuation, revenue challenges",
+   "url": "https://www.axios.com/pro/climate-deals/2026/10/21/holtec-ipo-canceled-valuation-smrs-palisades",
+   "date": "2026-10-21"
+  },
+  {
+   "title": "Kazatomprom: Kazatomprom announces 1H2026 Financial Results",
+   "url": "https://www.kazatomprom.kz/en/media/view/Kazatomprom%20announces%201H2026%20Financial%20Results",
+   "date": "2026-08"
+  },
+  {
+   "title": "Canadian Mining Report: Uranium Stocks in Canada Compared: Producers to Explorers",
+   "url": "https://www.canadianminingreport.com/blog/canadian-uranium-stocks-compared-producers-developers-and-explorers",
+   "date": "2026"
+  },
+  {
+   "title": "Kalkine Media: Uranium Price Doubling? NexGen (ASX:NXG) and Paladin in Focus",
+   "url": "https://kalkinemedia.com/au/stocks/energy/uranium-price-doubling-nexgen-asxnxg-and-paladin-in-focus",
+   "date": "2026-12-04"
+  },
+  {
+   "title": "MarketBeat: UEC News Today",
+   "url": "https://www.marketbeat.com/stocks/NYSEAMERICAN/UEC/news/",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "PR Newswire: enCore Energy Commences Initial Uranium Extraction Operations at Upper Spring Creek",
+   "url": "https://www.prnewswire.com/news-releases/encore-energy-commences-initial-uranium-extraction-operations-at-upper-spring-creek-302956372.html",
+   "date": "2026-12"
+  },
+  {
+   "title": "SEC: Energy Fuels Inc. Form 10-Q for the quarter ended September 30, 2026",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001385849/000138584926000037/efr-20260930.htm",
+   "date": "2026-11"
+  },
+  {
+   "title": "Kalkine Media: Boss Energy (ASX:BOE): ASX Listed Uranium Producer Reshapes Honeymoon for the Future",
+   "url": "https://kalkinemedia.com/au/stocks/energy/boss-energy-asxboe-asx-listed-uranium-producer-reshapes-honeymoon-for-the-future",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "Kalkine: Top 5 Tanker Rally Stocks (NYSE:FRO), (NYSE:DHT), (NYSE:INSW), (NYSE:CMBT), (NYSE:NMM): Which Stands Out?",
+   "url": "https://kalkine.com/news/industrials/top-5-tanker-rally-stocks-nysefro-nysedht-nyseinsw-nysecmbt-nysenmm-which-stands-out",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "SEC: Venture Global, Inc. Form 8-K, first quarter 2026 earnings release",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002007855/000200785526000042/vgincq12026earningsrelease.htm",
+   "date": "2026-05"
+  },
+  {
+   "title": "Nasdaq: NextDecade Provides Third Quarter 2026 Business Update",
+   "url": "https://www.nasdaq.com/press-release/nextdecade-provides-third-quarter-2026-business-update-2026-10-29",
+   "date": "2026-10-29"
+  },
+  {
+   "title": "Business Wire: Excelerate Energy Reports Strong Third Quarter 2026 Results",
+   "url": "https://www.businesswire.com/news/home/20261104142659/en/Excelerate-Energy-Reports-Strong-Third-Quarter-2026-Results",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "The Motley Fool: Golar LNG (GLNG) Q3 2026 Earnings Call Transcript",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/11/18/golar-lng-glng-q3-2026-earnings-call-transcript/",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Gilaver: Copper miners, December 2026: worst month since 2011",
+   "url": "https://gilaver.com/research/copper-mining-stocks-december-2026",
+   "date": "2026-12"
+  },
+  {
+   "title": "24/7 Wall St.: Freeport Stock Is 36% Off Its High With a 15% Copper Tariff Hanging Over New Year's",
+   "url": "https://247wallst.com/investing/2026/12/28/freeport-stock-is-36-off-its-high-with-a-15-copper-tariff-hanging-over-new-years/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Kitco: 2027 copper market outlook",
+   "url": "http://www.kitco.com/news/article/2026-12-29/2027-copper-market-outlook",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "North American Mining Magazine: Florence Copper enters commercial production",
+   "url": "https://northamericanmining.com/index.php/2026/10/07/florence-copper-enters-commercial-production/",
+   "date": "2026-10-07"
+  },
+  {
+   "title": "Mining.com: Hudbay, Mitsubishi approve Copper World construction",
+   "url": "https://www.mining.com/hudbay-mitsubishi-approve-copper-world-construction/",
+   "date": "2026-10"
+  },
+  {
+   "title": "Startup Fortune: Rare earth stocks MP and USA Rare Earth jump as China chip bill nears law",
+   "url": "https://startupfortune.com/rare-earth-stocks-mp-and-usa-rare-earth-jump-as-china-chip-bill-nears-law/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Minstrata: Lynas makes a record 2,082t of NdPr as Iluka and Arafura build Australia's next rare earths refineries",
+   "url": "https://minstrata.com/commodities/2026/11/lynas-iluka-arafura-rare-earths-separation-outside-china/",
+   "date": "2026-11"
+  },
+  {
+   "title": "ABC News: Australia's first fully integrated rare earths refinery to begin production next year",
+   "url": "https://www.abc.net.au/news/2026-12-22/first-australian-rare-earths-refinery-illuka-resources-wa/107516768",
+   "date": "2026-12-22"
+  },
+  {
+   "title": "Critical Strategic Metals: Rare Earth Magnet Makers: Companies and Plants 2026",
+   "url": "https://criticalstrategicmetals.com/companies/magnet-makers/",
+   "date": "2026"
+  },
+  {
+   "title": "Zacks: MP vs. UUUU: Which Rare Earth Stock is a Better Pick Now?",
+   "url": "https://www.zacks.com/stock/news/3048384/mp-vs-uuuu-which-rare-earth-stock-is-a-better-pick-now",
+   "date": "2026-12-21"
+  },
+  {
+   "title": "Critical Metals Corp: Tanbreez mining approvals (company release)",
+   "url": "https://www.criticalmetalscorp.com/wp-content/uploads/2026/10/CRML-Tanbreez-Mining-Approvals-05.10.2026.pdf",
+   "date": "2026-10-05"
+  },
+  {
+   "title": "Macroplane: Rare Earth Stocks: The Complete Investor Guide (Nov 2026)",
+   "url": "https://macroplane.com/blog/rare-earth-stocks",
+   "date": "2026-11"
+  },
+  {
+   "title": "Nasdaq: Ucore and Vulcan Elements Join Forces to Build Domestic Rare Earth Magnet Supply Chain for Defense and Commercial Applications",
+   "url": "https://www.nasdaq.com/press-release/ucore-and-vulcan-elements-join-forces-build-domestic-rare-earth-magnet-supply-chain",
+   "date": "2026-03"
+  },
+  {
+   "title": "Rare Earth Exchanges: Vulcan Elements",
+   "url": "https://rareearthexchanges.com/companies/vulcan-elements/",
+   "date": "2026"
+  },
+  {
+   "title": "Rare Earth Exchanges: US Rare Earth Companies: Who Mines, Separates, Makes Magnets",
+   "url": "https://rareearthexchanges.com/best-rare-earth-mining-companies-in-the-usa/",
+   "date": "2026"
+  },
+  {
+   "title": "Kalkine: 3 ASX Coal Stocks Gain Today: New Hope, Yancoal and Whitehaven in Focus",
+   "url": "https://kalkine.com.au/stock-analysis/energy/3-asx-coal-stocks-gain-today-new-hope-yancoal-and-whitehaven-in-focus",
+   "date": "2026-12-01"
+  },
+  {
+   "title": "Kalkine Media: Yancoal (ASX:YAL): ASX 200 Coal Producer Draws Coal Market Interest",
+   "url": "https://kalkinemedia.com/au/stocks/energy/yancoal-asxyal-asx-200-coal-producer-draws-coal-market-interest",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "StockScan: Top Thermal Coal Stocks in 2026",
+   "url": "https://stockscan.io/thermal-coal",
+   "date": "2026"
+  },
+  {
+   "title": "Investing.com: Earnings call transcript: Tenaris Q1 2026 shows resilience amid geopolitical tensions",
+   "url": "https://uk.investing.com/news/stock-market-news/earnings-call-transcript-tenaris-q1-2026-shows-resilience-amid-geopolitical-tensions-93CH-4675624",
+   "date": "2026"
+  },
+  {
+   "title": "IndexBox: Vallourec Q3 2026 Results: Pipe Volumes Down 9.6%, EBITDA at $181M",
+   "url": "https://www.indexbox.io/blog/vallourec-q3-2026-pipe-sales-fall-96-to-274000-tonnes-ebitda-down-258/",
+   "date": "2026-11"
+  },
+  {
+   "title": "Oil & Gas Middle East: Pipeline contractors: 9 ranked firms",
+   "url": "https://www.oilandgasmiddleeast.com/news/pipeline-contractors-ranked",
+   "date": "2026"
+  },
+  {
+   "title": "Tube & Pipe India: Arabian Pipes Secures USD 35.36 million Steel Pipe Supply Contract from Saudi Aramco",
+   "url": "https://tubepipeindia.com/arabian-pipes-secures-2",
+   "date": "2026-12"
+  },
+  {
+   "title": "MEED: Adnoc's West-East pipeline to be operational in 2027",
+   "url": "https://www.meed.com/adnocs-west-east-pipeline-to-be-operational-in-2027",
+   "date": "2026"
+  },
+  {
+   "title": "Quartz: Chevron signs Iraq oil field deals, eyes Hormuz bypass pipeline",
+   "url": "https://qz.com/chevron-iraq-oil-fields-hormuz-bypass-pipeline-071726",
+   "date": "2026-07-17"
+  },
+  {
+   "title": "Kalkine: Why Did Tanker Stocks Slide, With Okeanis Down 7.49%, DHT Down 6.59% and Frontline Down 6.49%?",
+   "url": "https://kalkine.com/news/energy/why-did-tanker-stocks-slide-with-okeanis-down-749-dht-down-659-and-frontline-down-649",
+   "date": "2026-12-14"
+  },
+  {
+   "title": "Stake: Top 10 tanker stocks to watch in 2026",
+   "url": "https://hellostake.com/au/blog/trending/top-tanker-stocks",
+   "date": "2026"
+  },
+  {
+   "title": "Ship2Shore: New VLCC orders set to break all previous records in 2026",
+   "url": "https://www.ship2shore.it/en/new-vlcc-orders-set-to-break-all-previous-records-in-2026",
+   "date": "2026"
+  },
+  {
+   "title": "MarketBeat: Tanker Rate Surge: ECO, INSW Stocks and BWET ETF in Focus",
+   "url": "https://www.marketbeat.com/articles/oil-tanker-rates-top-1-million-a-day3-ways-investors-can-trade-the-surge/",
+   "date": "2026"
   }
  ],
  "flags": [

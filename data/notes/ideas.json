@@ -581,12 +581,12 @@
    "ways": [
     {
      "label": "Currency account or futures",
-     "how": "Sell the pair you chose (for example USD/JPY) in a currency account, or buy CME Japanese yen futures (6J, 12.5 million yen a contract) for the dollar version. The other pairs trade as cross-rate futures and in any currency account.",
+     "how": "Sell the pair you chose (for example EUR/JPY) in a currency account, or use CME futures: buy yen futures (6J, or the micro MJY) and, for a currency other than the dollar, sell that currency’s future against it. The set-up above gives the number of each and what they are worth.",
      "loss": "About 2% of the position at the stop, plus the carrying cost while you wait."
     },
     {
      "label": "Funds",
-     "how": "Buy FXY, the yen fund, for the dollar version. For another currency, also short that currency’s fund in the same dollar amount: the fund is named in the calculator.",
+     "how": "Buy FXY, the yen fund, for the dollar version. For another currency, also short that currency’s fund in the same dollar amount. Choose Funds in the set-up above and enter the two share prices for the number of shares.",
      "loss": "About 2% at the stop, plus the carrying cost."
     },
     {

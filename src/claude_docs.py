@@ -45,6 +45,7 @@ INFO = dict(     # dataset: (title, description, link)
     themes=("Themes", "Each theme’s stage, attention, filings and Claude’s notes.", "https://efts.sec.gov/LATEST/search-index"),
     past_themes=("Past themes", "Earlier themes run through the same rules.", None),
     ipo_industries=("IPO filings by industry", "S-1 and F-1 documents in the last 90 days against a year earlier.", "https://www.sec.gov/edgar/search/"),
+    ipo_filings=("Companies behind the IPO filings", "Each company that filed an S-1 or F-1 in the last 90 days, in the industries shown, with its latest document.", "https://www.sec.gov/edgar/search/"),
     ipo_filers=("New IPO filers", "First filings by companies that aren’t listed yet.", "https://www.sec.gov/edgar/search/"),
     spx=("S&P 500 options, summary", "What index options price now, in a few numbers.", "https://www.cboe.com/tradable_products/vix/vix_historical_data/"),
     spx_gauges=("S&P 500 options gauges", "Each measure against its own past five years.", "https://www.cboe.com/us/options/market_statistics/daily/"),
