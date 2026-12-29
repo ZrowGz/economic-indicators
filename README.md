@@ -15,7 +15,7 @@ A dashboard that answers four questions: how is the economy doing, how are its c
 - **Flags:** anything that is turning, looks risky or doesn't add up, found by rule or by Claude and marked as such.
 - **Downturn risk:** 25 indicators weighted by how well each has warned of recessions, each opening to its own history.
 - **Recession models:** 12 simple rules in three stages (early warning, turning point, confirmation) with their records since 1967, false alarms included.
-- **What to do:** a two-key rule for portfolios, with an honest test of what it would have done since 1978.
+- **What to do:** a two-key rule for portfolios, with an honest test of what it would have done since 1978, and **trade ideas**: short-term and long-term, each with its evidence on the site, what would confirm it and what would prove it wrong. The ideas are Claude’s, not financial advice, and closed ones stay listed with how they turned out.
 - **Seven areas:** 43 indicators with charts and a note on what each means for the economy and for markets.
 
 It rebuilds itself on weekdays at about 4:50 a.m., 9:50 a.m. and 5:20 p.m. New York time from [FRED](https://fred.stlouisfed.org), [SEC filings](https://www.sec.gov/edgar), the [World Bank](https://data.worldbank.org) and the [Philadelphia Fed](https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters). No API keys, packages or servers are needed.
@@ -74,7 +74,7 @@ The methods are standard and public: logistic models of the yield curve (Estrell
 | `src/methods.py` | Inflation under earlier methods: the estimate and the official alternatives. |
 | `src/realestate.py`, `src/realestate.js`, `data/realestate/`, `vendor/us-albers.json` | The real estate section: downloads, the map’s data files (written to `out/re/` and copied to `site/re/`), the map and its detail. |
 | `src/spx.py`, `src/spx.js`, `src/vol.py`, `src/vol.js`, `data/options/putcall.csv`, `data/sections.json` | The optional S&P 500 options section: its code, its saved put/call history, and its on/off switch. |
-| `data/notes/` | Written reads, notes, events and flags, each with its sources. |
+| `data/notes/` | Written reads, notes, events and flags, each with its sources. `ideas.json` holds the trade ideas; `src/ideas.js` draws them. |
 | `src/build_data.py` | The 43 indicators and their Calm, Watch and Stress cut-offs. Writes the two data files. |
 | `src/narrative.py` | The rules that choose the headlines and commentary. |
 | `src/build_page.py` | Explanations and page layout. Writes `site/index.html`. |

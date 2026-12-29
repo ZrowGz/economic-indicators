@@ -269,6 +269,19 @@ for r in ttables["themes"]:
         evidence=[dict(date=e.get("date", ""), text=e["text"], url=link(tsrc, e.get("src"))) for e in n.get("evidence", [])], written=TN.get("written"))
 if TN.get("read"): brief.append(dict(id="trends", written=TN["written"], headline="", parts=[], watch=[], text=TN["read"]))
 for g in TN.get("flags", []): flags.append(dict(id=f"n-tr-{len(flags)}", kind=g["kind"], page="trends", weight=g.get("weight", 7), title=g["title"], detail=g["detail"], source="Claude", url=link(tsrc, g.get("src"))))
+# Trade ideas: Claude's, from data/notes/ideas.json. Where an idea follows an industry or sector on the Cycles page, the build adds how that index has moved since the idea was opened.
+IDN = typeset(json.load(open(NOTES / "ideas.json"))) if (NOTES / "ideas.json").exists() else None; ideas = []
+def since(px, start, end=None):
+    x = chist.get(f"x_{px}") if px else None; m = chist["x_market"]
+    if not x: return None
+    at = lambda s, day: next((v for d, v in reversed(s) if d <= day), None); last = end or x[-1][0]; a, b = at(x, start), at(m, start)
+    return dict(move=round((at(x, last)/a-1)*100, 1), market=round((at(m, last)/b-1)*100, 1), to=min(last, x[-1][0])) if a and b and x[-1][0] > start else None
+for status, rows in (("open", IDN["ideas"]), ("closed", IDN.get("closed", []))) if IDN else ():
+    for r in rows:
+        ideas.append(dict(id=r["id"], status=status, name=r["name"], side=r["side"], horizon=r["horizon"], title=r["title"], trade=r["trade"], trigger=r.get("trigger"), why=r["why"], test=r.get("test"), confirm=r["confirm"], wrong=r["wrong"], risk=r["risk"],
+            opened=r["opened"], review=r.get("review"), closed=r.get("closed"), result=r.get("result"), outcome=r.get("outcome"), pages=r.get("pages", []), proxy=r.get("proxy"), since=since(r.get("proxy"), r["opened"], r.get("closed")),
+            sources=[dict(title=IDN["sources"][i]["title"], url=IDN["sources"][i]["url"]) for i in r.get("src", [])], written=IDN["written"]))
+if IDN and IDN.get("read"): brief.append(dict(id="ideas", written=IDN["written"], headline="", parts=[], watch=[], text=IDN["read"]))
 # Six checks on the financial system
 stables, shist, sflags = plumbing.build(load, latest); [push(k, x) for k, x in shist.items()]; flags += sflags
 # Inflation measured other ways
@@ -286,7 +299,7 @@ if spx.on():
         else: print("::warning::The S&P 500 options section has no data, so it is left out of this build")
     except Exception as e: print(f"::warning::The S&P 500 options section failed and is left out ({type(e).__name__}: {e})")
 flags += trends.flags(ttables["themes"]); flags.sort(key=lambda g: -g["weight"])
-ctables.update(notes=notes, events=events, flags=flags, brief=brief, **ttables, **otables, **stables, **rtables, **mtables)
+ctables.update(notes=notes, events=events, flags=flags, brief=brief, **(dict(ideas=ideas) if ideas else {}), **ttables, **otables, **stables, **rtables, **mtables)
 
 code = dict(label="Code", value="github.com/ZrowGz/economic-indicators, src/build_data.py and src/risk.py")
 fred = [dict(label="Input", value=f"FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org), downloaded {TODAY}"), code]
@@ -298,7 +311,7 @@ sec = [dict(label="Input", value=f"Quarterly and annual reports filed with the S
 idx = [dict(label="Input", value=f"Nasdaq US industry indexes from FRED and company reports filed with the SEC, downloaded {TODAY}"), code]
 pen = [dict(label="Input", value="data/notes, written by Claude from the sources linked beside each item; rule-based flags and estimated dates come from src/corp.py")]
 tables = dict(latest=latest, world=world, fedproj=fedproj, calendar=cal, **tables, **ctables)
-meta = {n: fred for n in tables} | dict(world=wb, calendar=hand) | {n: spf for n in ("risk", "drivers", "models", "episodes", "bands", "summary", "cycle")} | {n: test for n in ("rules", "states", "falls")} | {n: sec for n in ("companies",)} | {n: idx for n in ("sectors", "industries", "rotation", "stage_record", "linked")} | {n: pen for n in ("notes", "events", "flags", "brief")}
+meta = {n: fred for n in tables} | dict(world=wb, calendar=hand) | {n: spf for n in ("risk", "drivers", "models", "episodes", "bands", "summary", "cycle")} | {n: test for n in ("rules", "states", "falls")} | {n: sec for n in ("companies",)} | {n: idx for n in ("sectors", "industries", "rotation", "stage_record", "linked")} | {n: pen for n in ("notes", "events", "flags", "brief", "ideas")}
 json.dump(dict(tables=tables, meta=meta), open(O / "tables.json", "w"), separators=(",", ":"), allow_nan=False, ensure_ascii=False)
 json.dump(dict(series=hist, meta=fred), open(O / "history.json", "w"), separators=(",", ":"), allow_nan=False)
 json.dump(facts, open(O / "facts.json", "w"), indent=1)

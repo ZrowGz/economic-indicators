@@ -37,6 +37,7 @@
   const section = (el) => {
     let top = el; while (top?.parentElement && !top.parentElement.classList.contains('ei-page')) top = top.parentElement;
     if (!top?.parentElement) return '';
+    if (top.matches('details.ei-fold')) return clip(top.querySelector('summary h2')?.textContent);          // a folded section carries its own heading
     for (let s = top; s; s = s.previousElementSibling) if (s.tagName === 'H2' && !s.classList.contains('ei-lead')) return clip(s.textContent);
     return 'Top of the page';
   };
@@ -61,7 +62,7 @@
   }, 1000);
 
   // Clicks: links to other sites, things opened, and buttons. Moving between pages is already counted as a view.
-  const GROUP = {y: 'Chart period', stage: 'Theme stage', cal: 'Calendar type', when: 'Calendar dates', mix: 'Portfolio mix', color: 'Colors'};
+  const GROUP = {y: 'Chart period', stage: 'Theme stage', cal: 'Calendar type', when: 'Calendar dates', mix: 'Portfolio mix', color: 'Colors', idea: 'Idea horizon'};
   addEventListener('click', (e) => {
     const el = e.target.closest?.('a[href], button, summary, [aria-expanded], [role="button"]'); if (!el || !page) return;
     const sec = section(el) || 'Menu or footer', at = {section: sec, block: block(el) || sec}, was = page, key = Object.keys(el.dataset)[0];

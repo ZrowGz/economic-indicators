@@ -289,6 +289,9 @@ const show = (id, jump) => {
 $('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go, true)));
 $('[data-y]').forEach((b) => b.addEventListener('click', () => { years[current()?.hasAttribute('data-long') ? 'long' : 'area'] = +b.dataset.y; ranges(); redraw.forEach((n) => dash.draw(n)); dash.draw('drivers'); }));
 if (location.hash) show(location.hash.slice(1));
+// Folded sections (history, back-tests, method) are drawn when they are opened, since a closed one has no width
+const drawIn = (d) => new Set([...d.querySelectorAll('[data-draw]')].map((el) => el.dataset.draw)).forEach((n) => dash.draw(n));
+$('.ei-fold').forEach((d) => d.addEventListener('toggle', () => { if (d.open) drawIn(d); }));
 let open = null;
-window.addEventListener('beforeprint', () => { open ??= [...$('.ei-page')].find((p) => !p.hidden)?.id; $('.ei-page').forEach((p) => { p.hidden = false; }); });
+window.addEventListener('beforeprint', () => { open ??= [...$('.ei-page')].find((p) => !p.hidden)?.id; $('.ei-page').forEach((p) => { p.hidden = false; }); $('.ei-fold').forEach((d) => { d.open = true; }); });
 window.addEventListener('afterprint', () => { if (open) show(open); open = null; });

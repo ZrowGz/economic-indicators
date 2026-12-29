@@ -37,6 +37,7 @@ INFO = dict(     # dataset: (title, description, link)
     events=("Calendar", "Company results, drug decisions, dividends and policy dates.", None),
     flags=("Flags", "Risks, possible opportunities and turning points, by rule and by Claude.", None),
     brief=("Claude’s read", "The overview and one read for each page.", None),
+    ideas=("Trade ideas", "Claude’s trade ideas, each with its test and what would prove it wrong. Not financial advice.", None),
     trends=("Trend section facts", "The dates and counts the trend pages quote.", None),
     themes=("Themes", "Each theme’s stage, attention, filings and Claude’s notes.", "https://efts.sec.gov/LATEST/search-index"),
     past_themes=("Past themes", "Earlier themes run through the same rules.", None),

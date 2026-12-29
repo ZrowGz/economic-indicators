@@ -1,0 +1,372 @@
+{
+ "written": "2026-12-29",
+ "read": "These are ideas to test, not instructions. The two-key rule on the page before this one sets how much stock to hold. Today it says stay invested: recession risk is low even though the market's trend has slipped. So these ideas are about what to own. The common thread is that prices have moved further than results in several places, and January's reports will test most of them. Three ideas are short-term trades around dated events. Five are positions for six months or more. Two of the eight are hedges, which are meant to lose a little when nothing goes wrong.",
+ "ideas": [
+  {
+   "id": "airlines-fuel",
+   "name": "Airlines",
+   "side": "long",
+   "horizon": "short",
+   "opened": "2026-12-29",
+   "review": "2027-01-13",
+   "proxy": "Airlines",
+   "pages": [
+    "s-disc",
+    "cycles"
+   ],
+   "title": "Airlines into January results: fuel is far cheaper than their forecasts assume",
+   "trade": "Airline shares such as Delta (DAL) and United (UAL), or a fund of them such as JETS. Hold through the first results and outlooks.",
+   "why": "United set its fourth-quarter forecast with jet fuel at $4.80 a gallon. Gulf Coast jet fuel has averaged about $3.82 this quarter and $2.95 in December. By my arithmetic a 70-cent saving is worth roughly $1.75 a share, against a forecast of $0.50 to $1.50. Airline shares are still 17.5% below their high and down about 3% in a month, so little of this looks to be in the price.",
+   "test": "January 12: Delta's results and 2027 outlook",
+   "confirm": "Delta beats its own range and guides for 2027 without giving the fuel saving back in lower fares.",
+   "wrong": "Airlines say fares fell as fast as fuel did, or jet fuel climbs back above $4 a gallon. I would close it after the first two airlines report if the shares haven't moved.",
+   "risk": "A flare-up in the Gulf can lift fuel prices within days. Households are gloomy, so weak demand could be the surprise.",
+   "src": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "refiners-margin",
+   "name": "Refiners",
+   "side": "short",
+   "horizon": "short",
+   "opened": "2026-12-29",
+   "review": "2027-01-29",
+   "proxy": "Refiners",
+   "pages": [
+    "s-energy",
+    "cycles"
+   ],
+   "title": "Refiners: the profit margin has halved and the shares haven't followed",
+   "trade": "Short refiner shares such as Valero (VLO) and Marathon Petroleum (MPC), or buy put options on them so that the loss is capped. Close it after fourth-quarter results.",
+   "why": "Refining shares are up 110% in a year and 21% below their high. The crack spread, a rough measure of the profit from turning crude oil into fuel, fell from an average of $68 a barrel in September to about $35 on December 18 (the two readings use slightly different price series). Fourth-quarter results should show how much profit has already gone.",
+   "test": "Late January: refiners' fourth-quarter results",
+   "confirm": "Fourth-quarter profits come in well below the third quarter's, and the companies guide lower for early 2027.",
+   "wrong": "The crack spread climbs back above $50, or new refinery outages tighten fuel supply again.",
+   "risk": "This is a short during a war: one strike on a refinery or a shipping lane can double the margin. Short sellers also pay the dividend. Keep it small.",
+   "src": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "index-protection",
+   "name": "S&P 500 protection",
+   "side": "hedge",
+   "horizon": "short",
+   "opened": "2026-12-29",
+   "review": "2027-01-28",
+   "proxy": null,
+   "pages": [
+    "spx",
+    "spxmore",
+    "portfolio"
+   ],
+   "title": "Protection on the S&P 500 is cheap for a month with this much in it",
+   "trade": "Put options on the S&P 500 (SPX or SPY) one to three months out and near the current level, sized as insurance for shares you already hold. A put spread costs less.",
+   "why": "One-month options price a move of about 4.5% either way, which is low for the past five years (the VIX is 15.4). They price less movement than the index actually showed over the past month, which is rare. Yet the next five weeks hold the chip export law on about January 1, bank results from January 14 and a Fed meeting on January 27 that could bring a third rate rise. The trend key on the rule page is already on. One exception: far-below-market puts are expensive (the SKEW index is high), so stay near the current level.",
+   "test": "January 27: the Fed's decision",
+   "confirm": "Nothing has to confirm it. It pays only if the index falls, and in most months it will expire worthless. That is the cost of the insurance.",
+   "wrong": "The VIX moves back above 20. Protection is no longer cheap then, so stop adding.",
+   "risk": "The whole premium is lost if markets stay calm, which is the usual result.",
+   "src": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "banks-value",
+   "name": "Large banks",
+   "side": "long",
+   "horizon": "long",
+   "opened": "2026-12-29",
+   "review": "2027-01-19",
+   "proxy": "Banks",
+   "pages": [
+    "s-fin",
+    "cycles",
+    "rates"
+   ],
+   "title": "Large banks: priced for trouble that the results don't show",
+   "trade": "Large US banks such as JPMorgan (JPM), Bank of America (BAC) and Wells Fargo (WFC), or a fund of them such as KBWB. Build it in parts, with the first results as the first check.",
+   "why": "By one estimate, large bank shares trade near 9.7 times expected profit, against a ten-year average near 12. Loans are growing at the fastest pace since 2023 and the FDIC says loan quality is stable. The bank index is 18% below its high and fell 6% in the past month. The fear has a real cause: the gap between 2-year and 10-year Treasury yields shrank from 0.51 points in August to 0.17, and that gap is a large part of what banks earn.",
+   "test": "January 14 to 19: results from JPMorgan, Wells Fargo, Citigroup, Bank of America and Goldman Sachs",
+   "confirm": "The big banks guide to steady or higher lending income for 2027, with no jump in loan losses.",
+   "wrong": "Guidance for lower lending income, a clear rise in money set aside for bad loans, or the 2-year yield moving above the 10-year.",
+   "risk": "Banks fall hardest if a recession does arrive. The record on the Cycles page also says that a falling share price by itself tells you little about the next year.",
+   "src": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "treasuries-5pct",
+   "name": "10-year Treasuries",
+   "side": "long",
+   "horizon": "long",
+   "opened": "2026-12-29",
+   "review": "2027-01-27",
+   "proxy": null,
+   "pages": [
+    "rates",
+    "inflation",
+    "companies"
+   ],
+   "title": "Ten-year Treasuries at 5%: paid well to wait",
+   "trade": "Ten-year Treasury notes, or a fund of 7 to 10 year Treasuries such as IEF. Inflation-protected Treasuries (TIPS) are the version that doesn't depend on inflation falling.",
+   "why": "The 10-year Treasury yields 5.04%. Bond prices imply inflation of about 2.2% a year over the next decade, so the yield after inflation is close to 3%. Economists surveyed by the Philadelphia Fed expect the 10-year to average 4.88% in 2027, and Fed officials project a lower policy rate than bond prices imply. Hiring has slowed to a crawl, so the next surprise on growth is more likely to be down than up.",
+   "test": "January 13: December consumer prices. January 27: the Fed",
+   "confirm": "Core inflation stops rising and the 10-year yield drifts below 5%.",
+   "wrong": "The 10-year yield closes above its October 5 high of 5.31%, or expected inflation over ten years climbs past 2.5%.",
+   "risk": "Core inflation is 3.4% on the Fed's preferred measure and the Fed is still raising rates. A ten-year note loses roughly 7% to 8% of its price for each one-point rise in its yield.",
+   "src": [
+    13,
+    14,
+    15,
+    12
+   ]
+  },
+  {
+   "id": "health-priced-high",
+   "name": "Health care",
+   "side": "short",
+   "horizon": "long",
+   "opened": "2026-12-29",
+   "review": "2027-02-05",
+   "proxy": "health",
+   "pages": [
+    "s-health",
+    "cycles"
+   ],
+   "title": "Health care: priced above technology for profit growth its biggest companies aren't promising",
+   "trade": "Trim large drugmakers and hospital owners, or short a health care fund such as XLV against the rest of your shares. It is a bet that the sector lags, not that it collapses.",
+   "why": "The sector is reported at about 19 times expected profits, against roughly 16 to 17 for technology. That price rests on forecasts of 22% profit growth in 2027. Pfizer, Johnson & Johnson and HCA have each guided to flat or lower profit. On the Cycles page drugmaker shares are Hot while their business is Weakening.",
+   "test": "Late January to early February: 2027 guidance from the large drugmakers and insurers",
+   "confirm": "Guidance from the large drugmakers and insurers comes in well short of 22% growth.",
+   "wrong": "Guidance supports the forecast, or a new wave of takeovers lifts the group. Buyers spent about $231 billion on drug company deals in 2026.",
+   "risk": "Health care is where money hides when markets fall, so this can lose at the same time as the rest of a portfolio. Takeover bids come without warning.",
+   "src": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ]
+  },
+  {
+   "id": "yen-hedge",
+   "name": "Yen",
+   "side": "hedge",
+   "horizon": "long",
+   "opened": "2026-12-29",
+   "review": "2027-01-27",
+   "proxy": null,
+   "pages": [
+    "themes",
+    "world",
+    "rates"
+   ],
+   "title": "The yen: a cheap hedge that few still hold",
+   "trade": "A small long position in the yen against the dollar, through a fund such as FXY or currency futures. It is insurance against a rush out of bets funded with borrowed yen, not a view on Japan.",
+   "why": "The yen is near 162.7 to the dollar, around the levels where Japan stepped in last July with an estimated $87 billion. The Bank of Japan raised its rate to 1.5% in December, and Japan's 10-year yield is about 2.77% and rising. Traders who had bet on a stronger yen have mostly given up: futures positions were close to flat in mid-December. When few people hold a position, a sharp move in its favor hurts everyone else the most.",
+   "test": "January 27: the Fed. Any day: action by Japan to support the yen",
+   "confirm": "Japan steps in, or US rate expectations turn down, and the dollar falls back below 155 yen.",
+   "wrong": "The Fed keeps raising rates and the dollar passes 165 yen with no response from Tokyo.",
+   "risk": "Holding yen costs the gap between US and Japanese interest rates, roughly two and a half points a year, for as long as nothing happens.",
+   "src": [
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "chip-equipment",
+   "name": "Chip equipment",
+   "side": "long",
+   "horizon": "long",
+   "opened": "2026-12-29",
+   "review": "2027-01-27",
+   "proxy": "Chip equipment",
+   "pages": [
+    "s-tech",
+    "cycles",
+    "trends"
+   ],
+   "title": "Chip equipment: halved while forecasts rose, but wait for the late-January test",
+   "trade": "Chip equipment makers such as Lam Research (LRCX), Applied Materials (AMAT) and KLA (KLAC), or a chip fund such as SMH for a wider version.",
+   "trigger": "Not yet. Wait for Lam's results around January 27 and the first list of restricted equipment under the new export law.",
+   "why": "Chip equipment shares are 55% below their June high and fell 35% in three months. In December the industry body SEMI raised its forecasts and now sees 2027 equipment sales up about 32%. Either the shares have fallen too far or the forecasts are too high. Three things could make the forecasts wrong: flash memory prices have started to fall, the big cloud companies now spend more than their operations bring in, and the export law takes effect on about January 1, with Lam getting 35% of its sales from China.",
+   "test": "Around January 27: Lam Research's results",
+   "confirm": "Lam repeats or raises its view that 2027 equipment spending tops $200 billion, and the export rules turn out narrower than feared.",
+   "wrong": "Lam or the cloud companies cut their 2027 spending plans, or memory makers delay new factories.",
+   "risk": "This means buying a falling price in the industry at the center of the largest risk flag on this site. Margins are at a peak, the one stage that has usually come before lagging the market.",
+   "src": [
+    26,
+    27,
+    28,
+    29
+   ]
+  }
+ ],
+ "closed": [],
+ "sources": [
+  {
+   "title": "United Airlines (SEC filing): Q4 2026 investor update and fuel assumption",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000100517/000010051726000184/ual_erx09302026xex992.htm",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "The Company Chronicle: United cuts its 2026 profit forecast",
+   "url": "https://thecompanychronicle.com/story/united-airlines-q4-eps-0-50-1-50-fuel-4-80-assumption-consensus-4-35-one-dollar-gap-october-20-2026",
+   "date": "2026-10-20"
+  },
+  {
+   "title": "Energy Information Administration (via FRED): Gulf Coast jet fuel spot price",
+   "url": "https://fred.stlouisfed.org/series/DJFUELUSGULF",
+   "date": "2026-12-24"
+  },
+  {
+   "title": "Nasdaq (via FRED): US airline stock index",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB40501010",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Global Oil Shock: 3-2-1 crack spread averaged $68.23 in September 2026",
+   "url": "https://globaloilshock.com/en/data/crack-spread-chart/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Whittaker: 3-2-1 crack spread $34.68 a barrel on Dec 18",
+   "url": "https://whittakertec.com/futures/3-2-1-crack-spread/",
+   "date": "2026-12-18"
+  },
+  {
+   "title": "FRED: Nasdaq US Benchmark industry indexes (closes to Dec 23)",
+   "url": "https://fred.stlouisfed.org/series/NASDAQNQUSB",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Cboe: VIX historical data",
+   "url": "https://www.cboe.com/tradable_products/vix/vix_historical_data/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Cboe: daily market statistics (put/call ratios)",
+   "url": "https://www.cboe.com/us/options/market_statistics/daily/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "The Private Banker: KBW Bank Index falls more than 20% below its August peak",
+   "url": "https://leprivatebanker.com/2026/12/12/kbw-bank-index-falls-more-than-20-below-its-august-peak-as-fed-hikes-and-new-capital-rules-fail-to-stem-the-slide/",
+   "date": "2026-12-12"
+  },
+  {
+   "title": "FDIC: Quarterly Banking Profile, third quarter 2026",
+   "url": "https://www.fdic.gov/news/speeches/2026/fdic-quarterly-banking-profile-third-quarter-2026",
+   "date": "2026-11"
+  },
+  {
+   "title": "Nasdaq/Zacks: JPMorgan targets 2027 growth amid rising expenses",
+   "url": "https://www.nasdaq.com/articles/jpmorgan-targets-2027-growth-amid-rising-expenses-whats-ahead",
+   "date": "2026-12-10"
+  },
+  {
+   "title": "US Treasury: Daily Treasury par yield curve rates",
+   "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026",
+   "date": "2026-12-23"
+  },
+  {
+   "title": "FRED: 10-year Treasury yield",
+   "url": "https://fred.stlouisfed.org/series/DGS10",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "FRED: 10-year expected inflation from Treasury prices",
+   "url": "https://fred.stlouisfed.org/series/T10YIE",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Philadelphia Fed: Survey of Professional Forecasters",
+   "url": "https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters",
+   "date": "2026-11"
+  },
+  {
+   "title": "NAI500: Healthcare valuations surpass tech",
+   "url": "https://nai500.com/blog/2026/12/healthcare-valuations-surpass-tech-but-quality-undervalued-stocks-remain/",
+   "date": "2026-12"
+  },
+  {
+   "title": "Invezz: Healthcare stocks gain as investors rotate out of AI",
+   "url": "https://invezz.com/news/2026/12/07/healthcare-stocks-gain-as-investors-rotate-out-of-ai-3-stocks-to-consider/",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "Pfizer: Provides full-year 2027 guidance",
+   "url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-reaffirms-full-year-2026-guidance-and-provides-full",
+   "date": "2026-12-15"
+  },
+  {
+   "title": "Johnson & Johnson: 2026 business review press release (SEC Form 8-K)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000200406/000020040626000207/a2026ebrpressrelease1282.htm",
+   "date": "2026-12-08"
+  },
+  {
+   "title": "Reuters via Yahoo Finance: HCA signals flat 2027 earnings as Medicaid payments drop",
+   "url": "https://finance.yahoo.com/healthcare/articles/hca-healthcare-beats-quarterly-profit-110520058.html",
+   "date": "2026-10-27"
+  },
+  {
+   "title": "BioSpace: The year in biopharma M&A, when Sanofi broke the megadeal floodgate",
+   "url": "https://www.biospace.com/business/the-year-in-biopharma-m-a-when-sanofi-broke-the-megadeal-floodgate",
+   "date": "2026-12"
+  },
+  {
+   "title": "investingLive: Asia-Pacific market news, Asia stocks shrug off Cuba strikes",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "NAI500: Tokyo's rate hike barely moved yen or stocks",
+   "url": "https://nai500.com/blog/2026/12/tokyo-s-rate-hike-barely-moved-yen-or-stocks/",
+   "date": "2026-12"
+  },
+  {
+   "title": "PIIE: In trying to prop up the yen, the US wants to have its cake and eat it too",
+   "url": "https://www.piie.com/blogs/realtime-economics/2026/trying-prop-yen-us-wants-have-its-cake-and-eat-it-too",
+   "date": "2026-08"
+  },
+  {
+   "title": "FXStreet: CFTC Report, JPY bulls head for the exit as CAD shorts deepen",
+   "url": "https://www.fxstreet.com/analysis/cftc-report-jpy-bulls-head-for-the-exit-as-cad-shorts-deepen-202612191629",
+   "date": "2026-12-19"
+  },
+  {
+   "title": "SEMI: Global equipment sales projected to reach $279 billion in 2028",
+   "url": "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "Benzinga: Lam Research September quarter call transcript",
+   "url": "https://www.benzinga.com/news/26/10/62514820/lam-research-q1-2027-earnings-call-transcript",
+   "date": ""
+  },
+  {
+   "title": "ABC News: Trump says he won't sign chip export control bill but will let it become law",
+   "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+   "date": "2026-12-27"
+  },
+  {
+   "title": "SEC: Alphabet reported financial data",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+   "date": "2026-10-29"
+  }
+ ]
+}

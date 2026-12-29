@@ -49,6 +49,29 @@ else:
     for g in n["flags"]: flag("economy", g)
     missing = {"risk", "portfolio", "companies", "growth", "inflation", "labor", "households", "rates", "markets", "world"}-set(n["areas"])
     if missing: bad.append(f"economy: no read for {', '.join(sorted(missing))}")
+# Trade ideas: each must say what to trade, why, what would confirm it and what would prove it wrong, with sources
+f = ROOT / "data/notes/ideas.json"; n = json.load(open(f)) if f.exists() else None
+if n:
+    day(n["written"]); prose("ideas", n["read"]); S = n["sources"]; PX = set(corp.SECTORS) | set(corp.INDUSTRIES); seen = set()
+    for k, s in enumerate(S):
+        if not re.match(r"https?://[^\s/]+\.[^\s/]+", s.get("url", "")): bad.append(f"ideas: source {k} has no web address")
+    for status, rows in (("open", n["ideas"]), ("closed", n.get("closed", []))):
+        for r in rows:
+            w = f"idea {r.get('id')}"
+            if r["id"] in seen: bad.append(f"{w}: used twice")
+            seen.add(r["id"]); prose(w, r["name"], r["title"], r["trade"], r["why"], r["confirm"], r["wrong"], r["risk"], *[r[k] for k in ("trigger", "test", "outcome") if r.get(k)]); day(r["opened"])
+            if r["side"] not in ("long", "short", "hedge"): bad.append(f"{w}: side {r['side']}")
+            if r["horizon"] not in ("short", "long"): bad.append(f"{w}: horizon {r['horizon']}")
+            if r.get("proxy") and r["proxy"] not in PX: bad.append(f"{w}: {r['proxy']} is not a sector id or an industry on the Cycles page")
+            if not r.get("pages"): bad.append(f"{w}: names no page for its data")
+            if not r.get("src"): bad.append(f"{w}: no sources")
+            for k in r.get("src", []):
+                if not isinstance(k, int) or not 0 <= k < len(S): bad.append(f"{w}: source {k} doesn't exist")
+            if status == "closed":
+                if r.get("result") not in ("right", "wrong", "mixed") or not r.get("outcome") or not r.get("closed"): bad.append(f"{w}: a closed idea needs closed, result (right, wrong or mixed) and outcome")
+            elif r.get("review") and (dt.date.today()-day(r["review"])).days > 3: warn.append(f"{w}: its review date has passed; close it or set the next test")
+    if len(n["ideas"]) > 10: bad.append("ideas: more than ten open")
+    if (dt.date.today()-day(n["written"])).days > 7: warn.append("ideas: written more than a week ago")
 for w in warn: print("::warning::"+w)
 if bad: sys.exit("Notes need fixing:\n  "+"\n  ".join(bad))
 print(f"notes for {len(corp.SECTORS)} sectors and the economy are well formed")

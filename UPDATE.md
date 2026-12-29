@@ -10,7 +10,7 @@ Instructions for Claude, run on weekday mornings (ready before 5 a.m. New York t
    - **Evening:** results and guidance released since this morning from tracked companies, FDA decisions, trial results, deals, Fed and policy news.
    - **Morning:** overnight and foreign market moves, results due before the open, economic reports due today, and anything last evening's run marked as unconfirmed.
    - **Mondays:** also check each sector for anything stale, and look for newly announced results dates, dividends and FDA dates for the next six months.
-4. Edit only the files in `data/notes/` that need it (the theme list, `data/notes/themes.json`, is one of them: see Trends below), and `data/calendar.csv` when official release dates come out. Set `written` to today in each file you change, after checking that the rest of that file is still true.
+4. Edit only the files in `data/notes/` that need it (the theme list, `data/notes/themes.json`, and the trade ideas, `data/notes/ideas.json`, are among them: see Trends and Trade ideas below), and `data/calendar.csv` when official release dates come out. Set `written` to today in each file you change, after checking that the rest of that file is still true.
 5. Run every test: `for t in narrative risk notes corp; do python tests/test_$t.py; done`. The notes test also checks the theme list.
 6. Read `git diff`. Commit `data/notes` and `data/calendar.csv` only, and push to `main`. The push rebuilds the website. If nothing important changed, change nothing.
 7. Refresh the copy on Claude. The scheduled prompt has its address and the steps.
@@ -39,6 +39,18 @@ The Trends pages try to catch a theme while specialists discuss it and before th
 - **Picks:** `picks` holds at most five themes worth looking at now. Prefer themes with hard evidence that the crowd hasn't reached. Change a pick when a better one appears or when its question is answered, and say in the overall read what changed and why.
 - **`view`** is one of early, building, crowded, fading, quiet. Signs of a crowd count as evidence: new funds on the theme, a rush of IPOs, magazine covers, retail frenzy.
 - **People's forecasts:** name a person only for something they said in public that you found in a source, and link it.
+
+## Trade ideas
+
+The Trade ideas page (under What to do) is where the site turns into something to act on. It is in `data/notes/ideas.json`. It is not advice, and the page says so; don't remove that notice.
+
+- **Each run:** check every open idea against the news and the new numbers. Update `why` when a figure in it changes, and set `test` and `review` to the next dated test once one has passed. If an idea's `trigger` has been met, remove the trigger and say so in `why`.
+- **Close an idea** when its test is answered, when what would prove it wrong has happened, or when its reason has gone. Move it from `ideas` to `closed` with `closed` (the date), `result` (right, wrong or mixed) and `outcome`: one or two sentences with the numbers. Say plainly when it was wrong. Closed ideas are never deleted.
+- **Open an idea** only when something on the site supports it: a flag, a cycle stage, an option price, a forecast, a theme. Name those pages in `pages`. Give it `side` (long, short or hedge), `horizon` (short: days to a few weeks; long: six months or more), what to trade in plain words with example tickers or funds, why, the next test, what would show it is working, what would prove it wrong, and the main risk. Use `trigger` when the right move is to wait.
+- **Keep it balanced and short:** at most ten open, with both short-term and long-term ideas, and at least one hedge while the list leans one way. Shorts and options must say how the loss is limited.
+- **No price targets** and no promises. Tickers are examples of how to hold a view, not picks. Every number needs a source, as everywhere else.
+- **`proxy`** is optional: a sector id or an industry name from the Cycles page. The build then shows how that index has moved since the idea was opened, next to the whole market. Don't adjust it by hand.
+- **Update `read`** when the list changes: how the ideas fit the two-key rule today, and what they have in common.
 
 ## Safety
 
