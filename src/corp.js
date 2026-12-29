@@ -200,7 +200,7 @@ dash.draw('sector', (el) => {
   later2.length = 0; const secs = J(n?.sources);
   el.replaceChildren(
     ...(n ? [h('h2', '', 'What the Businesses Have Been Doing'), h('p', 'ei-p', n.doing), h('div', 'ei-winds', h('section', 'ei-tail', h('h3', '', 'Helping'), list(n.tailwinds)), h('section', 'ei-head', h('h3', '', 'Hurting'), list(n.headwinds))), h('h2', '', 'What to Watch'), list(n.watch)] : []),
-    h('h2', '', 'Where Each Industry Is in Its Cycle'), h('div', 'ei-grid ei-wide', ...inds.filter((r) => r.sector === id).map(industryCard)),
+    h('h2', '', 'Where Each Industry Is in Its Cycle'), ...periodGrid('industries', h('div', 'ei-grid ei-wide', ...inds.filter((r) => r.sector === id).map(industryCard))),
     h('h2', '', 'Leading Companies'), h('p', 'ei-p', 'The five small bars are sales growth over the last five quarters. The marker shows where today’s profit margin sits between the lowest and highest of the company’s past ten years or so.'), h('div', 'ei-cos', ...cos.filter((r) => r.sector === id).map(companyRow)),
     secs.length ? (() => { const d = h('details', 'ei-det', h('summary', '', `Sources for this page (${secs.length})`), h('ol', 'ei-srcs', ...secs.map((q) => h('li', '', src(q.url, q.title) || q.title, q.date ? ` (${q.date})` : '')))); return d; })() : null);
   later2.forEach((f) => f());

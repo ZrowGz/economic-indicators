@@ -238,7 +238,7 @@ def model_card(m):
 {strip([("Now", c("reading", m["unit"], m["decimals"]), state), ("Signals when", f'<span class="ei-word">{m["trigger_words"]}</span>'), ("Recessions caught", f'{c("caught")}<small> of {c("of")}</small>'), ("False alarms", c("false_alarms"), "Amber" if m["false_alarms"] > 1 else ""), ("Typical lead", c("lead", "mo", 0)), ("Range", f'{c("lead_min", "mo", 0)}<small> to </small>{c("lead_max", "mo", 0)}')], "six")}
 <div class="ei-chart" data-draw="chart" data-id="m_{i}" data-s="m_{i}" data-name="{m["model"]}" data-unit="{m["unit"]}" data-dec="{m["decimals"]}" data-ref="{m["trigger"]}" data-lane="{i}" data-source="history episodes"></div>
 <dl class="ei-why"><dt>How it’s built</dt><dd>{m["how"]}</dd><dt>How to read it</dt><dd>{m["read"]}</dd></dl><p class="ei-src">Since {m["since"]} · {src}</p></article>'''
-def stage(n, name): return f'<h2 id="h-stage{n}">{n}. {name}</h2><div class="ei-grid ei-wide">{"".join(model_card(m) for m in MODELS if m["stage"] == name)}</div>'
+def stage(n, name): return f'<h2 id="h-stage{n}">{n}. {name}</h2><div class="ei-grid ei-wide" data-pkey="models">{"".join(model_card(m) for m in MODELS if m["stage"] == name)}</div>'
 cyc_card = lambda kind, title, text, leg, src: f'<article class="ei-card" id="cycle-{kind}" data-embeddable><h3>{title}</h3><p class="ei-def">{text}</p>{leg}<div class="ei-chart ei-tall" data-draw="cycle" data-kind="{kind}" data-source="cycle"></div>{src}</article>'
 CL = '<div class="ei-lg"><span><i class="ei-sw" data-i="0"></i>Now</span><span><i class="ei-sw ei-avg"></i>Average of earlier ones</span><span><i class="ei-key" data-k="range"></i>Highest and lowest</span></div>'
 models_page = f'''<section class="ei-page" id="models" data-long hidden>
@@ -613,7 +613,7 @@ yc_page = f'''<section class="ei-page" id="yieldcurve" data-long hidden>
 <article class="ei-card"><div class="ei-top"><h3>The gap between the two</h3></div><p class="ei-def">Percentage points. Below zero is inverted</p><div class="ei-chart ei-tall" data-draw="chart" data-yc="gap" data-id="ycs" data-s="ycs_2y_10y" data-name="10 years less 2 years" data-unit=" pts" data-dec="2" data-ref="0" data-freq="D" data-source="history"></div></article>
 <article class="ei-card"><div class="ei-top"><h3>The two yields</h3></div><div class="ei-lg"><span><i class="ei-sw" data-i="0"></i><b data-yc="la">2 years</b></span><span><i class="ei-sw" data-i="1"></i><b data-yc="lb">10 years</b></span></div><div class="ei-chart ei-tall" data-draw="chart" data-yc="two" data-id="yc2" data-s="yc_2y,yc_10y" data-name="Treasury yields" data-unit="%" data-dec="2" data-freq="D" data-source="history"></div></article>
 </div>
-<p class="ei-src ei-gap">Daily Treasury yields at constant maturity from the Federal Reserve, shown at week-ends since 2006 and month-ends before. The 20-year has no readings from 1987 to 1993, the 30-year none from 2002 to 2006, and the 1-month starts in 2001. The charts follow the period buttons at the top.</p>
+<p class="ei-src ei-gap">Daily Treasury yields at constant maturity from the Federal Reserve, shown at week-ends since 2006 and month-ends before. The 20-year has no readings from 1987 to 1993, the 30-year none from 2002 to 2006, and the 1-month starts in 2001. The buttons above the two charts set how far back they go; the slider under the curve has its own.</p>
 </section>'''
 # Trade ideas: Claude's, kept in data/notes/ideas.json. The notice at the top stays with the page wherever the ideas are shown.
 ideas_page = f'''<section class="ei-page" id="ideas" hidden>
@@ -668,7 +668,7 @@ out = f'''<meta name="dash-one-writer"><meta name="dash-form" content="dashboard
 <link rel="stylesheet" href="page.css">
 <div class="ei">
 <header><h1>US economy and markets</h1><p class="ei-sub">How the economy and its companies are doing, what is changing, and what to do about it. Updated {built}.</p></header>
-<div class="ei-bar"><nav aria-label="Pages">{nav}</nav><div class="ei-range" role="group" aria-label="Chart period"><button type="button" data-y="1" aria-pressed="false">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="10" aria-pressed="false">10Y</button><button type="button" data-y="25" aria-pressed="false">25Y</button><button type="button" data-y="99" aria-pressed="false">All</button></div></div>
+<div class="ei-bar"><nav aria-label="Pages">{nav}</nav></div>
 {ov}{risk_page}{models_page}{stress_page}{method_page}{yc_page}{portfolio_page}{ideas_page}{ai_page}{cyber_page}{pages}{company_pages}{re_pages}{trend_pages}{spx_pages}{vol_pages}
 <footer class="ei-src ei-foot">Shaded bands are US recessions dated by the NBER. Daily series are drawn weekly, or monthly before 2006; headline numbers use the latest day. ISM surveys are left out because their data is licensed and not on FRED. Company figures come from SEC filings and industry share prices from Nasdaq’s US indexes on FRED, to {dt.date.fromisoformat(CI["prices_to"]):%B %-d}.</footer>
 </div>

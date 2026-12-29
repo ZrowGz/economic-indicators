@@ -54,7 +54,7 @@ const themeCard = (r) => {
     if (r.confirm || r.deny) box.append(h('dl', 'ei-notes', ...(r.confirm ? [h('dt', '', 'Would confirm it'), h('dd', '', r.confirm)] : []), ...(r.deny ? [h('dt', '', 'Would end it'), h('dd', '', r.deny)] : [])));
     if (J(r.watch).length) box.append(h('h4', '', 'Coming up'), h('ul', 'ei-points', ...J(r.watch).map((w) => h('li', '', w))));
     if (J(r.plays).length) box.append(h('p', 'ei-def', 'Where it shows up: ' + J(r.plays).join(', ') + '.'));
-    const grid = h('div', 'ei-minis'); box.append(grid);
+    const grid = h('div', 'ei-minis'); box.append(...(has.length ? periodGrid('themes', grid) : [grid]));
     if (has.includes('filings')) go.push(themeChart(grid, r, 'filings', 'Company reports that mention it, a month', {type: 'bar'}));
     if (has.includes('wiki')) go.push(themeChart(grid, r, 'wiki', 'Wikipedia page views, per million of all views', {dec: 1}));
     if (has.includes('news')) go.push(themeChart(grid, r, 'news', 'Share of news coverage, %', {dec: 3, unit: '%'}));

@@ -81,8 +81,20 @@ body('falls', 'falls', (rows) => rows.map((r) => tr(r.peak, [[mon(new Date(r.pea
 body('gdpparts', 'gdpparts', (rows) => rows.map((r) => tr(r.part, [[r.part], ...[0, 1, 2, 3, 4].map((j) => { const v = r['q' + j], total = r.part === 'GDP growth'; return [total ? fmt(v, '%', 1) : signed(v, 2), v < 0 ? 'r ei-down' : 'r']; })])), 6);
 
 // Charts
-const years = {area: 3, long: 99};
-const pageOf = (el) => el.closest('.ei-page')?.hasAttribute('data-long') ? 'long' : 'area';
+// The chart period belongs to each group of charts, not to the page: a group is a grid of cards, one card, or whatever a drawing marks with data-pkey (groups with the same key move together and remember the choice).
+const PERIODS = [[1, '1Y'], [3, '3Y'], [10, '10Y'], [25, '25Y'], [99, 'All']], periodMem = {};
+const periodBar = (scope, label = 'Charts show') => { const bar = document.createElement('div'), tag = document.createElement('span'), set = document.createElement('div'); bar.className = 'ei-mix ei-period'; tag.textContent = label; set.className = 'ei-range'; set.setAttribute('role', 'group'); set.setAttribute('aria-label', 'Chart period');
+  const paint = () => set.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.y === +scope.dataset.period));
+  for (const [y, name] of PERIODS) { const b = document.createElement('button'); b.type = 'button'; b.dataset.y = y; b.textContent = name; set.append(b);
+    b.addEventListener('click', () => { const key = scope.dataset.pkey; if (key) periodMem[key] = y;
+      for (const s of key ? document.querySelectorAll(`.ei [data-pkey="${key}"]`) : [scope]) { s.dataset.period = y; s._paint?.(); s.querySelectorAll('.ei-chart').forEach((c) => { if (c._o && !c.classList.contains('ei-mini')) plot(c, c._o); }); } }); }
+  scope._bar = bar; scope._paint = paint; bar.append(tag, set); return bar; };
+const periodGrid = (key, grid, label) => { grid.dataset.pkey = key; return [periodBar(grid, label), grid]; };
+const periodOf = (el) => { let s = el.closest('[data-period],[data-pkey]');
+  if (!s) s = el.dataset.draw === 'chart' ? el.closest('.ei-grid') || el.closest('.ei-card') || el.parentElement : el.closest('[data-draw]') || el.parentElement;
+  if (!s._bar) { const bar = periodBar(s), lead = el.previousElementSibling?.classList.contains('ei-lg') ? el.previousElementSibling : el; if (s.matches('.ei-card') || s === el.parentElement) lead.before(bar); else s.before(bar); }
+  if (!s.dataset.period) s.dataset.period = (s.dataset.pkey && periodMem[s.dataset.pkey]) || (s.closest('.ei-page')?.hasAttribute('data-long') ? 99 : 3);      // long-history pages start on everything, the rest on three years
+  s._paint(); return +s.dataset.period; };
 let from = null, byS = null;
 const series = (rows) => { if (rows !== from) { from = rows; byS = d3.group(rows.map((r) => ({s: r.s, t: new Date(r.d), v: +r.v})), (r) => r.s); } return byS; };
 const names = {g_us: 'US', g_uk: 'UK', g_ca: 'Canada', g_de: 'Germany', g_jp: 'Japan', eq_hold: 'Hold', eq_half: 'Cut half', eq_all: 'Cut all', gdp_actual: 'Official', gdp_implied: 'Implied'};
@@ -99,7 +111,7 @@ function plot(el, o) {
   if (h.status !== 'ok') { el.textContent = h.status === 'error' ? 'This chart could not be loaded.' : ''; return; }
   const all = series(h.data), info = o.name ? {indicator: o.name, unit: o.unit || '', decimals: +o.dec || 0, freq: o.freq || (o.id === 'm_weekly' ? 'D' : 'M')} : row(o) || {unit: '%', decimals: 1, freq: 'M', indicator: '10-year government yields'};
   const keys = o.s.split(','), end = d3.max([...all.values()], (p) => p.at(-1).t), own = d3.min(keys, (k) => all.get(k)?.[0].t);
-  let start = d3.utcYear.offset(end, -(mini ? 3 : years[pageOf(el)])); if (own && start < own) start = own;
+  el._o = o; let start = d3.utcYear.offset(end, -(mini ? 3 : periodOf(el))); if (own && start < own) start = own;
   const lines = keys.map((k, i) => ({k, i, pts: (all.get(k) || []).filter((d) => d.t >= start)})).filter((l) => l.pts.length);
   el.replaceChildren(); if (!lines.length) return;
   const lane = o.lane ? 16 : 0, tall = el.classList.contains('ei-tall'), W = Math.max(120, el.clientWidth), H = mini ? 44 : (tall ? 240 : 150) + lane, bar = o.type === 'bar', num_ = (v) => v === undefined ? null : +v, ref = num_(o.ref);
@@ -239,7 +251,7 @@ const detail = (r) => {
   const c = el_('div', 'ei-chart'), src = el_('p', 'ei-src');
   src.append(`Track record: how often a reading before a recession looked worse than a calm one (50 is a coin toss). Data to ${mon(new Date(r.as_of))}. `);
   if (r.fred_series) { src.append('FRED '); r.fred_series.split(' ').forEach((q) => { const a = el_('a', '', q); a.href = 'https://fred.stlouisfed.org/series/' + q; a.target = '_blank'; a.rel = 'noopener'; src.append(a, ' '); }); } else src.append('Philadelphia Fed, Survey of Professional Forecasters');
-  b.append(s, c, src);
+  b.dataset.pkey = 'drivers'; b.append(s, periodBar(b, 'Chart shows'), c, src);
   return [b, () => plot(c, {id: 'r_' + r.id, s: 'r_' + r.id, name: r.indicator, unit: r.unit, dec: r.decimals, amber: r.amber_at ?? undefined, red: r.red_at ?? undefined})];
 };
 dash.draw('drivers', (el) => {
@@ -270,24 +282,22 @@ const tc = (text) => { const w = String(text || '').split(' '); return w.map((wo
   if (i && i < w.length - 1 && SMALL.has(core.toLowerCase()) && !/[:.?!]$/.test(prev)) return word.toLowerCase() === word || core.length <= 4 ? word.replace(core, core.toLowerCase()) : word;
   if (/[A-Z]/.test(core.slice(1))) return word;
   return word.replace(/(^|[-\/(“"‘])([a-z])/g, (m, a, b, at) => (at && SMALL.has(word.slice(at + 1).replace(/[^A-Za-z].*$/, '').toLowerCase()) && a !== '(' && a !== '“') ? m : a + b.toUpperCase()); }).join(' '); };
-const redraw = ['chart'];      // every drawing that depends on width or on the chart period: redone when a page is shown
+const redraw = ['chart'];      // every drawing that depends on width: redone when a page is shown
 // @@CORP@@
 $('.ei-sw[data-i]').forEach((s) => { s.style.background = dash.colors[+s.dataset.i]; });
 
-// Areas and chart period
+// Areas
 const current = () => [...$('.ei-page')].find((p) => !p.hidden);
-const ranges = () => { const p = current(), y = years[p?.hasAttribute('data-long') ? 'long' : 'area']; $('[data-y]').forEach((c) => c.setAttribute('aria-pressed', +c.dataset.y === y)); };
 const show = (id, jump) => {
   if (![...$('.ei-page')].some((p) => p.id === id)) return;
   $('.ei-page').forEach((p) => { p.hidden = p.id !== id; });
   const sub = [...$('.ei-sub-tabs')].find((t) => [...t.children].some((b) => b.dataset.go === id)), sec = sub?.dataset.of || id;
   $('.ei-sub-tabs').forEach((t) => { t.hidden = t !== sub; });
   $('.ei-tab').forEach((b) => b.setAttribute('aria-pressed', b.dataset.section ? b.dataset.section === sec : b.dataset.go === id));
-  ranges(); redraw.forEach((n) => dash.draw(n));
+  redraw.forEach((n) => dash.draw(n));
   if (jump) { dash.setLink(id); document.querySelector('.ei')?.scrollIntoView({block: 'start'}); }
 };
 $('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go, true)));
-$('[data-y]').forEach((b) => b.addEventListener('click', () => { years[current()?.hasAttribute('data-long') ? 'long' : 'area'] = +b.dataset.y; ranges(); redraw.forEach((n) => dash.draw(n)); dash.draw('drivers'); }));
 if (location.hash) show(location.hash.slice(1));
 // Folded sections (history, back-tests, method) are drawn when they are opened, since a closed one has no width
 const drawIn = (d) => new Set([...d.querySelectorAll('[data-draw]')].map((el) => el.dataset.draw)).forEach((n) => dash.draw(n));
