@@ -1,6 +1,6 @@
 {
  "id": "health",
- "written": "2026-12-24",
+ "written": "2026-12-29",
  "headline": "Health care leads on deals and approvals, but 2027 guidance is mixed",
  "read": "Health care stocks rose about 16% over the past six months while the whole US market was flat, technology fell 6% and chip stocks fell 27%. Three things came together: money leaving crowded artificial-intelligence stocks, a year of drug company takeovers that far outpaced 2025, and fewer fears about US drug pricing after most large drugmakers signed pricing deals with the government. Approvals and trial results gave buyers real news to act on, but the gains are narrow: large biotechs are up 20% in six months while small ones are down 2%. My read is that prices have moved ahead of the results at several big companies, because Pfizer, Johnson & Johnson and HCA all guided to flat or lower profit in 2027. The sector's lead now depends on guidance in late January and early February, and on a few very large trial and Medicare decisions.",
  "doing": "Eli Lilly remains the growth engine: third-quarter revenue rose 39% to $24.4 billion, with 53% more volume sold at prices 15% lower, and it raised its 2026 revenue forecast to $91 billion to $92 billion. Johnson & Johnson grew sales 6% to $25.4 billion and guided to $105 billion to $106 billion for 2027, but with adjusted profit per share about level with 2026. Pfizer expects 2027 revenue of $58 billion to $61 billion, down from $62 billion to $64 billion in 2026, as patents run out. UnitedHealth is giving up members to rebuild its margins and forecasts 2027 adjusted profit above $23.50 a share, against about $20.75 for 2026. HCA grew revenue 4% to $19.8 billion but said more uninsured patients cost it about $400 million before tax in the quarter. Big companies also kept buying: Sanofi agreed to pay $41 billion for Insmed, and Vertex closed its purchase of Crinetics on September 1.",
@@ -128,8 +128,11 @@
    "src": 29
   },
   "MRNA": {
-   "line": "The best-performing S&P 500 stock of 2026, up about 745%, after its personalized cancer vaccine with Merck succeeded in melanoma. It is worth roughly $100 billion on about $2.5 billion of sales over four quarters, with an FDA decision due June 28.",
-   "src": 30
+   "line": "The best-performing S&P 500 stock of 2026, up about 680% even after an 8% fall on December 28, after its personalized cancer vaccine with Merck succeeded in melanoma. It is worth more than $90 billion on about $2.5 billion of sales over four quarters, with an FDA decision due June 28.",
+   "src": [
+    30,
+    80
+   ]
   },
   "LLY": {
    "line": "Mounjaro and Zepbound brought in $16 billion of its $24.4 billion quarter. Its obesity and diabetes pill Foundayo is off to a slower start at $184 million, but gained approval for type 2 diabetes on December 11.",
@@ -498,11 +501,12 @@
   {
    "kind": "risk",
    "title": "Moderna's price is far ahead of its sales",
-   "detail": "The stock is up about 745% this year to a value near $100 billion, roughly 40 times its last four quarters of sales, and it lost money over that period. The June 28 FDA decision and results in other cancers would have to turn one successful melanoma trial into a much larger business.",
+   "detail": "The stock is up about 680% this year, even after an 8% fall on December 28, to a value above $90 billion, more than 35 times its last four quarters of sales, and it lost money over that period. The June 28 FDA decision and results in other cancers would have to turn one successful melanoma trial into a much larger business.",
    "src": [
     30,
     19,
-    65
+    65,
+    80
    ],
    "weight": 7.2
   },
@@ -944,6 +948,11 @@
    "title": "Cogent Biosciences: FDA update on review of bezuclastinib (safety program required, delay expected)",
    "url": "https://www.globenewswire.com/news-release/2026/12/07/3416860/0/en/cogent-biosciences-announces-fda-update-on-ongoing-review-of-bezuclastinib-nda-for-nonadvanced-systemic-mastocytosis-patients.html",
    "date": "2026-12-07"
+  },
+  {
+   "title": "CNBC: Stocks making the biggest moves Monday, Moderna and more",
+   "url": "https://www.cnbc.com/2026/12/28/stocks-moving-the-most-today-live-updates.html",
+   "date": "2026-12-28"
   }
  ]
 }

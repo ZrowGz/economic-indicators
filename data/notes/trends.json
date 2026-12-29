@@ -1,5 +1,5 @@
 {
- "written": "2026-12-28",
+ "written": "2026-12-29",
  "read": "Three things stand out. First, the loudest themes of the past two years are now crowded or fading: power for AI, humanoid robots, quantum computing, space and obesity drugs. Their prices move on headlines more than on new evidence. Second, the freshest themes come out of the war and the rate rises: refilling drained oil reserves, pipelines that avoid the Strait of Hormuz, Japanese money going home now that bonds there pay, and a tanker order boom that could end in a glut. Few investors discuss them yet. Third, in medicine and technology the early signs are in company filings, not headlines. Reports that mention cell therapy made inside the body went from 21 to 82 in a year, and solid-state transformers from 4 to 27. The call you keep hearing, one last rally and then a fall in 2027, is real but split on timing, and it isn't how most professionals are positioned. These measures are new here, so treat the stage readings as provisional for the first few weeks.",
  "picks": [
   "in-vivo-cart",
@@ -94,6 +94,14 @@
     "Any US-Iran talks or strikes (undated)"
    ],
    "evidence": [
+    {
+     "date": "2026-12-28",
+     "text": "Two tankers were struck by projectiles near Oman and one crew member was hurt. Brent still settled lower, at $90.15.",
+     "src": [
+      153,
+      152
+     ]
+    },
     {
      "date": "2026-12-24",
      "text": "Another tanker reported an incident while leaving the strait. Iran blames mines for recent damage; the US says that is false.",
@@ -239,7 +247,7 @@
    ]
   },
   "rare-earths": {
-   "read": "In one week China was reported to be weighing a total export ban, and then a trade truce was extended. The stocks jumped, then sank. The dependence is real: China supplies nearly all of Europe's rare earth magnets. My read is that the problem will last for years but the shares now trade on headlines, which is a mark of a crowded theme.",
+   "read": "In one week China was reported to be weighing a total export ban, and then a trade truce was extended. The stocks jumped, sank, and jumped again when the US chip bill was set to become law. The dependence is real: China supplies nearly all of Europe's rare earth magnets. My read is that the problem will last for years but the shares now trade on headlines, which is a mark of a crowded theme.",
    "view": "crowded",
    "confirm": "China carries out new limits, or Western buyers sign long contracts at guaranteed prices.",
    "deny": "The truce holds and licenses flow normally, so buyers stop paying extra for non-Chinese supply.",
@@ -250,9 +258,23 @@
    ],
    "watch": [
     "Whether China acts once the chip export bill becomes law, on about January 1",
+    "January 10: whether China renews the pause on its wider controls, which its notice still ends on that day",
     "Trade truce expiry, July 10, 2027"
    ],
    "evidence": [
+    {
+     "date": "2026-12-28",
+     "text": "USA Rare Earth rose more than 10% and MP Materials 2% to 4% on bets that China will answer the chip law.",
+     "src": [
+      157,
+      158
+     ]
+    },
+    {
+     "date": "2026-12",
+     "text": "China's published notice pausing its wider controls still ends on January 10, by one report, although the truce now runs to July 10. The ministry has said new notices will follow.",
+     "src": 156
+    },
     {
      "date": "2026-12-27",
      "text": "The president said he won't sign or veto the chip export bill, so it becomes law on about January 1. Beijing had named no countermeasure by December 28.",
@@ -481,7 +503,7 @@
    ]
   },
   "yen": {
-   "read": "Japan raised rates to 1.5% and the yen hardly moved. It is still near 161 to 162 per dollar, even after Japan and the US stepped in together last summer. Borrowing cheap yen to buy higher-paying assets elsewhere (the carry trade) still pays, because the US raised rates too. My read is that this is a quiet risk: traders who bet on a stronger yen have just been giving up, so a sharp rise would catch many off guard.",
+   "read": "Japan raised rates to 1.5% and the yen hardly moved. It is still near 162 to 163 per dollar, even after Japan and the US stepped in together last summer. Borrowing cheap yen to buy higher-paying assets elsewhere (the carry trade) still pays, because the US raised rates too. My read is that this is a quiet risk: traders who bet on a stronger yen have just been giving up, so a sharp rise would catch many off guard.",
    "view": "quiet",
    "confirm": "The yen strengthens quickly after a rate move or intervention, forcing traders to sell other assets.",
    "deny": "The gap between US and Japanese rates stays wide and the yen drifts weaker without stress.",
@@ -496,6 +518,11 @@
     "New intervention if the yen weakens past recent lows (undated)"
    ],
    "evidence": [
+    {
+     "date": "2026-12-29",
+     "text": "The yen traded near 162.70 per dollar in Asia, and Japan's 10-year yield rose to about 2.77%.",
+     "src": 159
+    },
     {
      "date": "2026-12-18",
      "text": "The Bank of Japan raised its rate to 1.5% from 1.25%, and the yen ended about 0.1% stronger at 161.29 per dollar.",
@@ -669,6 +696,14 @@
     "First scheduled oil returns, 2027 (dates not confirmed)"
    ],
    "evidence": [
+    {
+     "date": "2026-12-25",
+     "text": "The US reserve fell another 3.7 million barrels to 255.7 million, its fourth weekly record low in a row. One report says the Energy Information Administration expects it to bottom near 241 million in the first half of 2027.",
+     "src": [
+      154,
+      155
+     ]
+    },
     {
      "date": "2026-12-11",
      "text": "The US reserve fell to 263.1 million barrels.",
@@ -2302,6 +2337,46 @@
    "title": "ABC News: Trump says he won't sign chip export control bill but will let it become law",
    "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
    "date": "2026-12-27"
+  },
+  {
+   "title": "The Star / Reuters: Oil prices settle lower, shaking off US strike on Cuba",
+   "url": "https://www.thestar.com.my/business/2026/12/29/oil-prices-settle-lower-shaking-off-us-strike-on-cuba",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "GMA News / Reuters: Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says",
+   "url": "https://www.gmanetwork.com/news/topstories/world/1013985/two-tankers-struck-by-projectiles-near-oman-while-transiting-hormuz-ukmto-says/story/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "BOE Report / Reuters: Oil stocks in US Strategic Petroleum Reserve fall to lowest level on record",
+   "url": "https://boereport.com/2026/12/28/oil-stocks-in-us-strategic-petroleum-reserve-fall-to-lowest-level-on-record-3/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Stock Analysis: Strategic Petroleum Reserve falls to 255.7M barrels, fourth straight weekly record low",
+   "url": "https://stockanalysis.com/news/strategic-petroleum-reserve-record-low-december-2026/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "investingLive: China vows chip-law retaliation, but January 10 is the first real rare earth test",
+   "url": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/",
+   "date": "2026-12"
+  },
+  {
+   "title": "24/7 Wall St.: MP Materials and USA Rare Earth jump after Trump says the chip export bill will become law",
+   "url": "https://247wallst.com/investing/2026/12/28/mp-materials-climbs-5-and-usa-rare-earth-jumps-10-after-trump-says-hell-let-the-china-chip-export-bill-become-law-without-his-signature/",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "Yahoo Finance: Rare earth stocks jump on prospects of US-China trade tension flare-up",
+   "url": "https://finance.yahoo.com/markets/article/rare-earth-stocks-jump-on-prospects-of-us-china-trade-tension-flare-up-143202666.html",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "investingLive: Asia-Pacific market news, Asia stocks shrug off Cuba strikes",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/",
+   "date": "2026-12-29"
   }
  ],
  "flags": [
