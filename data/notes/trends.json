@@ -1,5 +1,5 @@
 {
- "written": "2026-12-29",
+ "written": "2026-12-30",
  "read": "Three things stand out. First, the loudest themes of the past two years are now crowded or fading: power for AI, humanoid robots, quantum computing, space and obesity drugs. Their prices move on headlines more than on new evidence. Second, the freshest themes come out of the war and the rate rises: refilling drained oil reserves, pipelines that avoid the Strait of Hormuz, Japanese money going home now that bonds there pay, and a tanker order boom that could end in a glut. Few investors discuss them yet. Third, in medicine and technology the early signs are in company filings, not headlines. Reports that mention cell therapy made inside the body went from 21 to 82 in a year, and solid-state transformers from 4 to 27. The call you keep hearing, one last rally and then a fall in 2027, is real but split on timing, and it isn't how most professionals are positioned. These measures are new here, so treat the stage readings as provisional for the first few weeks.",
  "picks": [
   "in-vivo-cart",
@@ -2566,6 +2566,11 @@
     "Samsung and SK Hynix fourth-quarter results, January 2027"
    ],
    "evidence": [
+    {
+     "date": "2026-12-29",
+     "text": "TrendForce cut its forecast for early 2027: prices of the main type of memory are expected to rise 3% to 8%, down from 10% to 15% this quarter, and storage memory to fall 3% to 8%. Micron\u2019s shares fell for a seventh day.",
+     "src": 328
+    },
     {
      "date": "2026-12-23",
      "text": "Korean press reported that Samsung and SK Hynix are signing supply deals of up to seven years, up from five. Neither has confirmed it.",
@@ -6151,6 +6156,11 @@
    "title": "MarketBeat: Tanker Rate Surge: ECO, INSW Stocks and BWET ETF in Focus",
    "url": "https://www.marketbeat.com/articles/oil-tanker-rates-top-1-million-a-day3-ways-investors-can-trade-the-surge/",
    "date": "2026"
+  },
+  {
+   "title": "TIKR: Micron falls 5% on softer memory price outlook as Pentagon delists China rival",
+   "url": "https://www.tikr.com/blog/micron-falls-5-on-softer-memory-price-outlook-as-pentagon-delists-china-rival",
+   "date": "2026-12-29"
   }
  ],
  "flags": [

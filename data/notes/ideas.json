@@ -1,5 +1,5 @@
 {
- "written": "2026-12-29",
+ "written": "2026-12-30",
  "read": "These are ideas to test, not instructions. The two-key rule on the page before this one sets how much stock to hold. Today it says stay invested: recession risk is low even though the market's trend has slipped. So these ideas are about what to own. Each card now carries a plan (where to add, trim, take profit and get out), several ways to put the trade on, and a calculator for sizes. Three of the nine are pairs, a long side against a short side, which is the cleaner way to act when prices have moved further than results in one place and less in another. Two are hedges, meant to lose a little when nothing goes wrong. Levels are set on the index, rate or yield each idea follows, because this site has no fund or option prices; enter your own price on a card and it works out the rest.",
  "ideas": [
   {
@@ -284,7 +284,7 @@
    ],
    "title": "Ten-year Treasuries at 5%: paid well to wait",
    "trade": "Ten-year Treasury notes, or a fund of 7 to 10 year Treasuries such as IEF. Inflation-protected Treasuries (TIPS) are the version that doesn't depend on inflation falling.",
-   "why": "The 10-year Treasury yields 5.04%. Bond prices imply inflation of about 2.2% a year over the next decade, so the yield after inflation is close to 3%. Economists surveyed by the Philadelphia Fed expect the 10-year to average 4.88% in 2027, and Fed officials project a lower policy rate than bond prices imply. Hiring has slowed to a crawl, so the next surprise on growth is more likely to be down than up.",
+   "why": "The 10-year Treasury yielded 5.07% on December 29, up from 5.04% at entry, after the year’s last auctions drew weak demand: the 7-year note sold at 4.985% with the thinnest bidding since December 2021. That is a small move against this idea, still short of the 5.20% level where the plan adds. Bond prices imply inflation of about 2.2% a year over the next decade, so the yield after inflation is close to 3%. Economists surveyed by the Philadelphia Fed expect the 10-year to average 4.88% in 2027, and Fed officials project a lower policy rate than bond prices imply. Hiring has slowed to a crawl, so the next surprise on growth is more likely to be down than up.",
    "test": "January 13: December consumer prices. January 27: the Fed",
    "confirm": "Core inflation stops rising and the 10-year yield drifts below 5%.",
    "wrong": "The 10-year yield closes above its October 5 high of 5.31%, or expected inflation over ten years climbs past 2.5%.",
@@ -293,7 +293,9 @@
     13,
     14,
     15,
-    12
+    12,
+    36,
+    37
    ],
    "kind": "single",
    "follow": "fred:DGS10",
@@ -493,7 +495,7 @@
    ],
    "title": "The yen: a cheap hedge that few still hold",
    "trade": "A small long position in the yen against the dollar, through a fund such as FXY or currency futures. It is insurance against a rush out of bets funded with borrowed yen, not a view on Japan.",
-   "why": "The yen is near 162.7 to the dollar, around the levels where Japan stepped in last July with an estimated $87 billion. The Bank of Japan raised its rate to 1.5% in December, and Japan's 10-year yield is about 2.77% and rising. Traders who had bet on a stronger yen have mostly given up: futures positions were close to flat in mid-December. When few people hold a position, a sharp move in its favor hurts everyone else the most.",
+   "why": "The yen touched 162.91 to the dollar on December 28, a five-month low, and was near 162.7 on December 30, around the levels where Japan stepped in last July with an estimated $87 billion. No new intervention has been confirmed, and strategists quoted this week think Tokyo may wait for 165, which is where this idea’s stop sits. The Bank of Japan raised its rate to 1.5% in December, and Japan's 10-year yield is about 2.77% and rising. Traders who had bet on a stronger yen have mostly given up: futures positions were close to flat in mid-December. When few people hold a position, a sharp move in its favor hurts everyone else the most.",
    "test": "January 27: the Fed. Any day: action by Japan to support the yen",
    "confirm": "Japan steps in, or US rate expectations turn down, and the dollar falls back below 155 yen.",
    "wrong": "The Fed keeps raising rates and the dollar passes 165 yen with no response from Tokyo.",
@@ -504,7 +506,8 @@
     29,
     30,
     31,
-    32
+    32,
+    38
    ],
    "kind": "currency",
    "follow": "yen:USD",
@@ -846,6 +849,21 @@
    "title": "ABC News: Trump says he won't sign chip export control bill but will let it become law",
    "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
    "date": "2026-12-27"
+  },
+  {
+   "title": "Seeking Alpha: U.S. 7-year notes draw weakest demand in years at the final 2026 coupon auction",
+   "url": "https://seekingalpha.com/news/4687340-u-s-7-year-notes-draw-weakest-demand-in-years-at-final-2026-coupon-auction",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "The Company Chronicle: 10-year yield hits 5.07% as the S&P 500 and Dow slip",
+   "url": "https://thecompanychronicle.com/story/stocks-close-death-cross-sp500-dow-yields-5-07-december-29-2026",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "FXStreet: Japanese yen hovers near a five-month low at 162.91",
+   "url": "https://www.fxstreet.com/analysis/japanese-yen-hovers-near-a-five-month-low-at-16291-and-164-is-next-202612291343",
+   "date": "2026-12-29"
   }
  ]
 }

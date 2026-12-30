@@ -1,6 +1,6 @@
 {
  "id": "tech",
- "written": "2026-12-29",
+ "written": "2026-12-30",
  "headline": "Record chip profits, but prices, funding and export rules cloud the outlook",
  "read": "Chip companies are reporting the best numbers in their history, while their shares say the best part is ending. Semiconductor stocks are 33% below their June 22 high and chip equipment is 55% below its June 30 high, although both are still up over 12 months. My read is that three worries explain the gap, and none of them shows up in last quarter's results: day-to-day memory prices have started to fall, the big cloud companies together now spend more on capital projects than their operations bring in, and a bill that would limit equipment sales to China is about to become law. The results are not in dispute; how long they last is. Software has gone the other way, up 24% in six months, because its problem (fear that AI replaces it) has eased while its sales growth held steady.",
  "doing": "Nvidia's sales rose 103% to $115.8 billion in the quarter to October 25, and it guided to about $130 billion next, with gross margin (sales left after production costs) falling to 71-72% from 74.8%. Micron's sales rose 366% to $63.6 billion with an 83% operating margin, and it guided to about $68 billion for the quarter ending around early March. Broadcom's sales rose 97% to $35.4 billion, and it raised its AI revenue target for fiscal 2027 to $125 billion from $115 billion. Applied Materials' sales rose 53% to $10.4 billion and Lam Research's rose 54% to $8.2 billion, with both guiding higher. Microsoft's sales rose 19% to $92.3 billion with its Azure cloud unit up 48%, while Oracle's rose 38% to $22.1 billion. Apple's sales rose 12% to $114.5 billion, but it warned that costlier memory chips will pull its margin down this quarter.",
@@ -36,10 +36,18 @@
  ],
  "headwinds": [
   {
-   "text": "Day-to-day (spot) prices of NAND flash (storage memory) have fallen more than 20%, and research firm TrendForce expects contract prices, still rising this quarter, to slip 0-5% in the first quarter as Chinese cloud firms cut orders.",
+   "text": "Day-to-day (spot) prices of NAND flash (storage memory) have fallen more than 20%, and research firm TrendForce expects contract prices, still rising this quarter, to fall 3-8% in the first quarter, steeper than the 0-5% it forecast earlier, as Chinese cloud firms cut orders.",
    "src": [
     74,
-    75
+    75,
+    93
+   ]
+  },
+  {
+   "text": "The Pentagon removed CXMT, China\u2019s largest memory maker, from its list of companies tied to the Chinese military on December 28, which could let US customers buy from it. Micron\u2019s shares fell 4.5% on December 29, their seventh straight decline.",
+   "src": [
+    93,
+    94
    ]
   },
   {
@@ -69,8 +77,11 @@
    ]
   },
   {
-   "text": "DRAM contract prices for January to March: TrendForce expects a slight further rise, so an outright fall would show the turn has spread from NAND to the larger memory market.",
-   "src": 9
+   "text": "DRAM contract prices for January to March: TrendForce now expects a rise of 3-8%, down from 10-15% this quarter, so an outright fall would show the turn has spread from NAND to the larger memory market.",
+   "src": [
+    9,
+    93
+   ]
   },
   {
    "text": "Lam Research's call around January 27: it said in October that 2027 spending on wafer factory equipment would top $200 billion, up from the mid-$150 billions, so a cut to that figure would back the stock market's view.",
@@ -1014,6 +1025,16 @@
    "title": "SEC: reported financial data (CIK 1713683)",
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
    "date": "2026-12"
+  },
+  {
+   "title": "TIKR: Micron falls 5% on softer memory price outlook as Pentagon delists China rival",
+   "url": "https://www.tikr.com/blog/micron-falls-5-on-softer-memory-price-outlook-as-pentagon-delists-china-rival",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "The Motley Fool: Why Micron stock keeps falling",
+   "url": "https://www.fool.com/investing/2026/12/29/why-micron-stock-keeps-falling/",
+   "date": "2026-12-29"
   }
  ]
 }

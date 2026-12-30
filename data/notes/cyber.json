@@ -1,8 +1,9 @@
 {
- "written": "2026-12-29",
+ "written": "2026-12-30",
  "headline": "AI tools have made break-ins faster and more common; the big outages mostly had other causes",
  "read": "Two different things are happening, and they are easy to mix up. The first is a real rise in break-ins run by AI tools. CrowdStrike reports a nearly 100-fold jump in AI-assisted intrusions since July, and dozens of US government systems were breached in December with a free tool that directs AI agents. The second is a run of large outages at the FAA, Microsoft and Schwab. Where a cause has been given, it was a fault in the system's own equipment or software and not an attack. Schwab is the exception: it took its trading app offline after a security alert and hasn't said what it found. My read is that the outages show how brittle these systems are, and the attack figures show that someone can now probe them at machine speed. On encryption, nothing in everyday use has been publicly broken. But the NSA said on December 2 that AI labs had privately shared findings that affect some encryption in use today, and that is why the move to quantum-safe methods has suddenly sped up.",
  "watch": [
+  "December 31: weekly jobless claims. The attacks on state unemployment systems mean some states\u2019 figures may be estimates.",
   "Schwab: any statement on what its security review found, and whether customers were affected.",
   "January 1: quantum-resistant methods become mandatory in new US national security purchases.",
   "Microsoft's final reports on the December 13 and 14 outages, expected in January.",
@@ -25,6 +26,18 @@
   },
   {
    "kind": "incident",
+   "date": "2026-12-25",
+   "who": "Maybank Singapore",
+   "title": "Web banking restricted after unauthorized transfers",
+   "detail": "The bank found unusual transactions on December 24 and restricted web banking the next day. About S$227,000 was moved out of customer accounts without permission, and the bank says it will repay the losses. Singapore\u2019s central bank is following up.",
+   "tag": "Confirmed attack",
+   "tone": "bad",
+   "src": [
+    36
+   ]
+  },
+  {
+   "kind": "incident",
    "date": "2026-12-16",
    "who": "Charles Schwab",
    "title": "thinkorswim desktop taken offline, with login trouble since",
@@ -34,6 +47,19 @@
    "src": [
     0,
     1
+   ]
+  },
+  {
+   "kind": "incident",
+   "date": "2026-12-14",
+   "who": "State unemployment systems",
+   "title": "Benefit systems disrupted in at least 17 states",
+   "detail": "Maine took its system offline on December 14 after a surge of suspicious activity, and Connecticut\u2019s site was still down on December 29 with thousands waiting for payments. The Labor Department\u2019s inspector general is leading a criminal investigation with the federal cybersecurity agency and the FBI.",
+   "tag": "Confirmed attack",
+   "tone": "bad",
+   "src": [
+    37,
+    38
    ]
   },
   {
@@ -619,6 +645,21 @@
    "title": "Microsoft: Security Update Guide",
    "url": "https://msrc.microsoft.com/update-guide",
    "date": ""
+  },
+  {
+   "title": "Reuters via Yahoo Finance: Malaysia's Maybank restricts web banking in Singapore after cyberattack",
+   "url": "https://finance.yahoo.com/technology/ai/articles/malaysias-maybank-restricts-banking-singapore-024138915.html",
+   "date": "2026-12-28"
+  },
+  {
+   "title": "CNBC: Cyberattacks disrupt unemployment claims and payments",
+   "url": "https://www.cnbc.com/2026/12/17/cyberattacks-unemployment-benefits.html",
+   "date": "2026-12-17"
+  },
+  {
+   "title": "WFSB: Thousands in Connecticut still waiting on unemployment checks after cyberattack",
+   "url": "https://wfsb.com/2026/12/29/thousands-connecticut-still-waiting-unemployment-checks-after-cyberattack",
+   "date": "2026-12-29"
   }
  ]
 }

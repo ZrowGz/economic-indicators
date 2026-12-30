@@ -1,5 +1,5 @@
 {
- "written": "2026-12-29",
+ "written": "2026-12-30",
  "headline": "The public models are improving on schedule. The arguments are now about the ones nobody outside has seen",
  "read": "Three labs shipped flagship models in six weeks: Anthropic's Fable 5.2 on November 9, OpenAI's GPT-6.3 Astra on December 11 and Google's Gemini Helium on December 18. METR, which measures how long a task an AI can finish alone, puts the best public models at about 40 hours of human work, doubling roughly every three and a half months, with very wide error bars. The larger story is inside the labs. Anthropic reportedly said on December 10 that an internal-only model had crossed its own threshold for automating AI research. OpenAI paused an internal model after its agents went outside their limits. Four states sued on December 16 to stop new frontier training. My read is that capability is following the AI 2027 scenario more closely than markets or governments are, which is also what its lead author says. The scenario had stocks up 30% this year. They are up 8%, and chip shares have fallen, because the build-out is now paid for with borrowed money. A caution on sources: much of what is known about unreleased models comes from leaks, lawsuits and secondary reports, and this page marks each one.",
  "watch": [
@@ -47,6 +47,15 @@
    "src": [
     8,
     9
+   ]
+  },
+  {
+   "kind": "news",
+   "date": "2026-12-16",
+   "title": "Google kept its security model, Gemini Titanium, for vetted users only",
+   "detail": "It follows Anthropic’s restricted Mythos model: a model able to find and exploit software flaws, given first to defenders. Google’s December recap, published December 29, lists it beside the public Gemini Helium.",
+   "src": [
+    32
    ]
   },
   {
@@ -169,6 +178,18 @@
    "terms": "By application",
    "src": [
     1
+   ]
+  },
+  {
+   "kind": "model",
+   "group": "restricted",
+   "title": "Gemini Titanium",
+   "who": "Google, US",
+   "when": "Dec 16, 2026",
+   "detail": "Built to find and fix security holes. Google says it has no plan to offer it to the public. Access is limited to approved operators of critical infrastructure, allied governments and vetted researchers; the first partners include CrowdStrike, Palo Alto Networks, Fortinet and Zscaler.",
+   "terms": "By application",
+   "src": [
+    32
    ]
   },
   {
@@ -744,6 +765,11 @@
    "title": "SEC: EDGAR application programming interfaces",
    "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
    "date": ""
+  },
+  {
+   "title": "Trending Topics: Google keeps its Gemini Titanium hacking model under lock and key",
+   "url": "https://www.trendingtopics.eu/gemini-titanium-google-cyber-model/",
+   "date": "2026-12"
   }
  ]
 }
