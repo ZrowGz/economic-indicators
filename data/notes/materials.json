@@ -1,6 +1,6 @@
 {
  "id": "materials",
- "written": "2026-12-24",
+ "written": "2026-12-31",
  "headline": "Not one commodity cycle: gold and copper fell while steel kept rising",
  "read": "The idea that commodities ran up on deglobalization and inflation fears and then pulled back is half right. It fits gold, which hit a record near $5,600 an ounce in January and is now about $3,650, and copper, which peaked in September and touched a one-year low in December. It doesn't fit steel, where US prices are the highest since 2022 because tariffs of 50% keep imports out. It also misses why gold fell: inflation never went away (3.8% in November on the Fed's preferred measure), but the Federal Reserve answered it with two rate increases, and higher real interest rates (rates after inflation) make gold less attractive. My read is that the long-term buyers haven't left, since central banks bought more gold in the third quarter than in any quarter since late 2024, so this looks like an interest-rate setback more than the end of the trend.",
  "doing": "Newmont turned high gold prices into a third-quarter record $1.9 billion of free cash flow, and expects to produce 5.3 million ounces in 2026 at an all-in cost of about $1,520 an ounce. Freeport is restarting its Grasberg mine in Indonesia after the September 2025 mud rush: the mill is running at about 67% of normal, and the company expects copper sales to rise from about 3.0 to 3.7 billion pounds in 2027. Nucor guides to $6.70-$6.80 a share for the fourth quarter, up from $1.64 a year earlier, on higher steel prices but lower volumes. Dow's sales grew 13%, its first growth in five quarters, as plastics prices rose after Middle East supply was cut. Linde grew 9% and expects full-year earnings per share to rise 8% to 9%. Sherwin-Williams raised prices 8% on September 1 but describes demand as softer for longer, into 2027.",
@@ -42,8 +42,11 @@
  ],
  "watch": [
   {
-   "text": "The refined copper tariff: the Commerce Department recommended 15% from January 1, 2027 and 30% in 2028, but I found no decision. A 'no' could send stockpiled metal back onto the world market.",
-   "src": 8
+   "text": "The refined copper tariff is now decided: the president signed it on December 30, at 15% from January 1, 2027 and 30% from January 1, 2028. Watch whether metal keeps flowing into US warehouses through 2027 to beat the higher rate, which would tighten supply elsewhere, and whether trade deals win exemptions.",
+   "src": [
+    43,
+    44
+   ]
   },
   {
    "text": "January 27: the Fed's rate decision. Traders put the odds of another increase at about 85%. Gold's late-November low was about $3,430, so a break under that would mean the slide has resumed.",
@@ -134,12 +137,15 @@
  "events": [
   {
    "date": "2027-01-01",
-   "exact": false,
+   "exact": true,
    "ticker": null,
    "type": "policy",
-   "title": "Proposed start of refined copper tariff",
-   "detail": "The recommended 15% duty would begin on this date, but I found no decision announced as of late December.",
-   "src": 8
+   "title": "Refined copper tariff of 15% begins",
+   "detail": "Signed on December 30. The rate doubles to 30% on January 1, 2028, and countries that sign a trade agreement with the US by then may get a pause or a change.",
+   "src": [
+    43,
+    44
+   ]
   },
   {
    "date": "2027-01-27",
@@ -455,6 +461,16 @@
    "title": "CNBC: 10-year Treasury yield rises to 5.02% as inflation remains elevated",
    "url": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html",
    "date": "2026-12-23"
+  },
+  {
+   "title": "The White House: Further strengthening actions taken to adjust imports of copper into the United States",
+   "url": "https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/",
+   "date": "2026-12-30"
+  },
+  {
+   "title": "Reuters via Global Banking and Finance: Trump sets 15% tariff on refined copper imports in 2027",
+   "url": "https://www.globalbankingandfinance.com/trump-imposes-15-tariff-refined-copper-imports-january-1/",
+   "date": "2026-12-30"
   }
  ]
 }

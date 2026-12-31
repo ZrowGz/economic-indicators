@@ -1,6 +1,6 @@
 {
  "id": "comm",
- "written": "2026-12-24",
+ "written": "2026-12-31",
  "headline": "Ads are booming, AI bills are bigger, and phone companies are steady",
  "read": "Alphabet and Meta are growing fast on advertising and cloud, with revenue up 25% and 26% last quarter. The worry is the cost of AI: both spent more on equipment than their operations brought in, and internet stocks are still 17% below their May 13 high even after an 8% bounce in the past month. My read is that Meta's collapse in margin is mostly a one-time legal charge, but the slower squeeze from AI costs underneath it is real. Phone companies are the calm part of the sector: small growth, rising cash, and shares up 8% in a month. Media looks mature: Netflix has record margins, yet its growth has slowed for three quarters in a row and its shares carry a much lower valuation than they used to.",
  "doing": "Alphabet's third-quarter revenue rose 25% to $127.6 billion. Google Cloud doubled to $30.7 billion, and the company kept its 2026 spending plan at $195 to $205 billion. Meta's revenue rose 26% to $64.6 billion, and it guided to $73 to $76 billion for the fourth quarter. Netflix grew 12% with a 35% operating margin, then cut its 2026 advertising forecast to about $2.7 billion from about $3 billion. Disney's revenue rose 16%, helped by an extra week, and streaming profit doubled to $824 million. Verizon added 406,000 monthly-bill phone customers and raised its 2026 guidance for the third time, while AT&T added 379,000 and kept its goal of at least $18 billion of free cash flow.",
@@ -23,6 +23,13 @@
   }
  ],
  "headwinds": [
+  {
+   "text": "Alphabet disclosed on December 29 that a hacker used an employee\u2019s login to copy code for two Gemini AI models from a testing system on December 24 and 25. It says customer data, training data and unreleased models were not reached, but has not said how much was taken or what it may cost.",
+   "src": [
+    37,
+    38
+   ]
+  },
   {
    "text": "AI spending has outrun cash: free cash flow in the third quarter was minus $9.1 billion at Alphabet and minus $2.1 billion at Meta, and neither bought back stock in the first nine months of the year.",
    "src": 3
@@ -454,6 +461,16 @@
    "title": "Deadline: Charter internet subscriber losses worsen",
    "url": "https://deadline.com/2026/11/charter-stock-sinks-internet-subscriber-comcast-1237215464/",
    "date": ""
+  },
+  {
+   "title": "Reuters via Investing.com: Google says hacker stole code of two Gemini AI models in data breach",
+   "url": "https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "Reuters via Investing.com: What we know about the hack that hit Google's AI models",
+   "url": "https://www.investing.com/news/stock-market-news/explainerwhat-we-know-about-the-hack-that-hit-googles-ai-models-5107504",
+   "date": "2026-12-30"
   }
  ]
 }

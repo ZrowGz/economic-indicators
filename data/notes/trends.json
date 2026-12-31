@@ -1,5 +1,5 @@
 {
- "written": "2026-12-30",
+ "written": "2026-12-31",
  "read": "Three things stand out. First, the loudest themes of the past two years are now crowded or fading: power for AI, humanoid robots, quantum computing, space and obesity drugs. Their prices move on headlines more than on new evidence. Second, the freshest themes come out of the war and the rate rises: refilling drained oil reserves, pipelines that avoid the Strait of Hormuz, Japanese money going home now that bonds there pay, and a tanker order boom that could end in a glut. Few investors discuss them yet. Third, in medicine and technology the early signs are in company filings, not headlines. Reports that mention cell therapy made inside the body went from 21 to 82 in a year, and solid-state transformers from 4 to 27. The call you keep hearing, one last rally and then a fall in 2027, is real but split on timing, and it isn't how most professionals are positioned. These measures are new here, so treat the stage readings as provisional for the first few weeks.",
  "picks": [
   "in-vivo-cart",
@@ -596,7 +596,7 @@
    ]
   },
   "copper": {
-   "read": "Copper hit a one-year low in mid-December, then bounced to about $12,000 a tonne. There is a real shortage of ore: smelters earn nothing on this year's yearly contract for processing it. But finished metal is plentiful, and a huge pile sits in US warehouses because traders expected a tariff. My read is that the popular shortage story has cracked for now; the ore shortage underneath is real but slow.",
+   "read": "Copper hit a one-year low in mid-December, then bounced to about $12,000 a tonne. There is a real shortage of ore: smelters earn nothing on this year's yearly contract for processing it. But finished metal is plentiful, and a huge pile sits in US warehouses because traders expected a tariff. My read is that the popular shortage story has cracked for now; the ore shortage underneath is real but slow. The tariff arrived on December 30: 15% from January 1 and 30% in 2028, which gives traders a reason to keep shipping metal to the US through 2027.",
    "view": "fading",
    "confirm": "The US stockpile shrinks without the price falling, showing real demand is absorbing it.",
    "deny": "Washington rules out a tariff on refined copper and the US pile floods back onto the world market.",
@@ -606,10 +606,15 @@
     "Smelters (squeezed side)"
    ],
    "watch": [
-    "US decision on a refined copper tariff (undated; traders had braced for 2027)",
+    "How much metal still flows into US warehouses in 2027, ahead of the 30% tariff in 2028",
     "2027 smelter fee settlement, possibly the first below zero"
    ],
    "evidence": [
+    {
+     "date": "2026-12-30",
+     "text": "The president signed a 15% tariff on refined copper imports from January 1, 2027, doubling to 30% in 2028. Copper prices rose on the news.",
+     "src": 329
+    },
     {
      "date": "2026-12-15",
      "text": "The London price touched $11,490.50 a tonne, its lowest in 12 months, before recovering to about $12,039 on December 22.",
@@ -6161,6 +6166,11 @@
    "title": "TIKR: Micron falls 5% on softer memory price outlook as Pentagon delists China rival",
    "url": "https://www.tikr.com/blog/micron-falls-5-on-softer-memory-price-outlook-as-pentagon-delists-china-rival",
    "date": "2026-12-29"
+  },
+  {
+   "title": "Reuters via Global Banking and Finance: Trump sets 15% tariff on refined copper imports in 2027",
+   "url": "https://www.globalbankingandfinance.com/trump-imposes-15-tariff-refined-copper-imports-january-1/",
+   "date": "2026-12-30"
   }
  ],
  "flags": [

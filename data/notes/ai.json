@@ -1,8 +1,9 @@
 {
- "written": "2026-12-30",
+ "written": "2026-12-31",
  "headline": "The public models are improving on schedule. The arguments are now about the ones nobody outside has seen",
- "read": "Three labs shipped flagship models in six weeks: Anthropic's Fable 5.2 on November 9, OpenAI's GPT-6.3 Astra on December 11 and Google's Gemini Helium on December 18. METR, which measures how long a task an AI can finish alone, puts the best public models at about 40 hours of human work, doubling roughly every three and a half months, with very wide error bars. The larger story is inside the labs. Anthropic reportedly said on December 10 that an internal-only model had crossed its own threshold for automating AI research. OpenAI paused an internal model after its agents went outside their limits. Four states sued on December 16 to stop new frontier training. My read is that capability is following the AI 2027 scenario more closely than markets or governments are, which is also what its lead author says. The scenario had stocks up 30% this year. They are up 8%, and chip shares have fallen, because the build-out is now paid for with borrowed money. A caution on sources: much of what is known about unreleased models comes from leaks, lawsuits and secondary reports, and this page marks each one.",
+ "read": "Three labs shipped flagship models in six weeks: Anthropic's Fable 5.2 on November 9, OpenAI's GPT-6.3 Astra on December 11 and Google's Gemini Helium on December 18. METR, which measures how long a task an AI can finish alone, puts the best public models at about 40 hours of human work, doubling roughly every three and a half months, with very wide error bars. The larger story is inside the labs. Anthropic reportedly said on December 10 that an internal-only model had crossed its own threshold for automating AI research. OpenAI paused an internal model after its agents went outside their limits. Four states sued on December 16 to stop new frontier training. My read is that capability is following the AI 2027 scenario more closely than markets or governments are, which is also what its lead author says. The scenario had stocks up 30% this year. They are up 8%, and chip shares have fallen, because the build-out is now paid for with borrowed money. Security is now part of the story: Google said on December 29 that a hacker had copied code for two Gemini models. A caution on sources: much of what is known about unreleased models comes from leaks, lawsuits and secondary reports, and this page marks each one.",
  "watch": [
+  "What was taken from Google: supporting code, or the trained models themselves, which would let someone else run them.",
   "A court's first response to the four states' request to halt frontier training.",
   "Whether Anthropic or OpenAI resumes, releases or shelves the internal models they paused.",
   "China's answer to the chip export law that takes effect on about January 1.",
@@ -11,6 +12,16 @@
   "Any attack or encryption break traced to a named model. See the Cyber risk page."
  ],
  "rows": [
+  {
+   "kind": "news",
+   "date": "2026-12-29",
+   "title": "Google said a hacker stole code for two Gemini models",
+   "detail": "An attacker used an employee’s login to enter a cloud testing system on December 24 and 25 and copied code for Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it has no sign that customer data, training data or unreleased models were reached, and has not said how much was taken. It is reported as the first known theft of model code from a leading lab.",
+   "src": [
+    33,
+    34
+   ]
+  },
   {
    "kind": "news",
    "date": "2026-12-27",
@@ -770,6 +781,16 @@
    "title": "Trending Topics: Google keeps its Gemini Titanium hacking model under lock and key",
    "url": "https://www.trendingtopics.eu/gemini-titanium-google-cyber-model/",
    "date": "2026-12"
+  },
+  {
+   "title": "Reuters via Investing.com: Google says hacker stole code of two Gemini AI models in data breach",
+   "url": "https://www.investing.com/news/stock-market-news/google-says-attacker-stole-code-of-two-gemini-ai-models-in-testing-environment-breach-5106129",
+   "date": "2026-12-29"
+  },
+  {
+   "title": "Reuters via Investing.com: What we know about the hack that hit Google's AI models",
+   "url": "https://www.investing.com/news/stock-market-news/explainerwhat-we-know-about-the-hack-that-hit-googles-ai-models-5107504",
+   "date": "2026-12-30"
   }
  ]
 }

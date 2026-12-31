@@ -1,6 +1,6 @@
 {
  "id": "tech",
- "written": "2026-12-30",
+ "written": "2026-12-31",
  "headline": "Record chip profits, but prices, funding and export rules cloud the outlook",
  "read": "Chip companies are reporting the best numbers in their history, while their shares say the best part is ending. Semiconductor stocks are 33% below their June 22 high and chip equipment is 55% below its June 30 high, although both are still up over 12 months. My read is that three worries explain the gap, and none of them shows up in last quarter's results: day-to-day memory prices have started to fall, the big cloud companies together now spend more on capital projects than their operations bring in, and a bill that would limit equipment sales to China is about to become law. The results are not in dispute; how long they last is. Software has gone the other way, up 24% in six months, because its problem (fear that AI replaces it) has eased while its sales growth held steady.",
  "doing": "Nvidia's sales rose 103% to $115.8 billion in the quarter to October 25, and it guided to about $130 billion next, with gross margin (sales left after production costs) falling to 71-72% from 74.8%. Micron's sales rose 366% to $63.6 billion with an 83% operating margin, and it guided to about $68 billion for the quarter ending around early March. Broadcom's sales rose 97% to $35.4 billion, and it raised its AI revenue target for fiscal 2027 to $125 billion from $115 billion. Applied Materials' sales rose 53% to $10.4 billion and Lam Research's rose 54% to $8.2 billion, with both guiding higher. Microsoft's sales rose 19% to $92.3 billion with its Azure cloud unit up 48%, while Oracle's rose 38% to $22.1 billion. Apple's sales rose 12% to $114.5 billion, but it warned that costlier memory chips will pull its margin down this quarter.",
@@ -69,11 +69,12 @@
  ],
  "watch": [
   {
-   "text": "China's response once the export bill becomes law, on about January 1; then the list of restricted equipment and factories, which Commerce and State would owe by about March 2027; Lam got 35% of its September-quarter sales from China.",
+   "text": "China's response once the export bill becomes law, on about January 1: government advisers told Bloomberg to expect small steps first, such as limits on rare earth exports or farm purchases, with larger ones held back; then the list of restricted equipment and factories, which Commerce and State would owe by about March 2027; Lam got 35% of its September-quarter sales from China.",
    "src": [
     8,
     78,
-    81
+    81,
+    95
    ]
   },
   {
@@ -1035,6 +1036,11 @@
    "title": "The Motley Fool: Why Micron stock keeps falling",
    "url": "https://www.fool.com/investing/2026/12/29/why-micron-stock-keeps-falling/",
    "date": "2026-12-29"
+  },
+  {
+   "title": "Bloomberg: China set to start with measured retaliation to US chip move",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs",
+   "date": "2026-12-30"
   }
  ]
 }

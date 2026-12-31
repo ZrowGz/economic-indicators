@@ -1,5 +1,5 @@
 {
- "written": "2026-12-30",
+ "written": "2026-12-31",
  "read": "These are ideas to test, not instructions. The two-key rule on the page before this one sets how much stock to hold. Today it says stay invested: recession risk is low even though the market's trend has slipped. So these ideas are about what to own. Each card now carries a plan (where to add, trim, take profit and get out), several ways to put the trade on, and a calculator for sizes. Three of the nine are pairs, a long side against a short side, which is the cleaner way to act when prices have moved further than results in one place and less in another. Two are hedges, meant to lose a little when nothing goes wrong. Levels are set on the index, rate or yield each idea follows, because this site has no fund or option prices; enter your own price on a card and it works out the rest.",
  "ideas": [
   {
@@ -495,7 +495,7 @@
    ],
    "title": "The yen: a cheap hedge that few still hold",
    "trade": "A small long position in the yen against the dollar, through a fund such as FXY or currency futures. It is insurance against a rush out of bets funded with borrowed yen, not a view on Japan.",
-   "why": "The yen touched 162.91 to the dollar on December 28, a five-month low, and was near 162.7 on December 30, around the levels where Japan stepped in last July with an estimated $87 billion. No new intervention has been confirmed, and strategists quoted this week think Tokyo may wait for 165, which is where this idea’s stop sits. The Bank of Japan raised its rate to 1.5% in December, and Japan's 10-year yield is about 2.77% and rising. Traders who had bet on a stronger yen have mostly given up: futures positions were close to flat in mid-December. When few people hold a position, a sharp move in its favor hurts everyone else the most.",
+   "why": "The yen touched 162.91 to the dollar on December 28, a five-month low, and was near 162.7 on December 30, around the levels where Japan stepped in last July with an estimated $87 billion. Japan’s finance ministry reported no intervention between November 27 and December 28, a sharp move on December 30 is unexplained, and strategists quoted this week think Tokyo may wait for 165, which is where this idea’s stop sits. The Bank of Japan raised its rate to 1.5% in December, and Japan's 10-year yield is about 2.77% and rising. Traders who had bet on a stronger yen have mostly given up: futures positions were close to flat in mid-December. When few people hold a position, a sharp move in its favor hurts everyone else the most.",
    "test": "January 27: the Fed. Any day: action by Japan to support the yen",
    "confirm": "Japan steps in, or US rate expectations turn down, and the dollar falls back below 155 yen.",
    "wrong": "The Fed keeps raising rates and the dollar passes 165 yen with no response from Tokyo.",
@@ -507,7 +507,8 @@
     30,
     31,
     32,
-    38
+    38,
+    39
    ],
    "kind": "currency",
    "follow": "yen:USD",
@@ -864,6 +865,11 @@
    "title": "FXStreet: Japanese yen hovers near a five-month low at 162.91",
    "url": "https://www.fxstreet.com/analysis/japanese-yen-hovers-near-a-five-month-low-at-16291-and-164-is-next-202612291343",
    "date": "2026-12-29"
+  },
+  {
+   "title": "FX Leaders: Dollar holds 162.26 yen as traders watch for intervention",
+   "url": "https://www.fxleaders.com/news/2026/12/31/usd-jpy-forecast-162-26-japan-intervention-risk/",
+   "date": "2026-12-31"
   }
  ]
 }
