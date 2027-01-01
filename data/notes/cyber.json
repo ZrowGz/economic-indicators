@@ -1,9 +1,9 @@
 {
- "written": "2026-12-31",
+ "written": "2027-01-01",
  "headline": "AI tools have made break-ins faster and more common; the big outages mostly had other causes",
  "read": "Two different things are happening, and they are easy to mix up. The first is a real rise in break-ins run by AI tools. CrowdStrike reports a nearly 100-fold jump in AI-assisted intrusions since July, and dozens of US government systems were breached in December with a free tool that directs AI agents. The second is a run of large outages at the FAA, Microsoft and Schwab. Where a cause has been given, it was a fault in the system's own equipment or software and not an attack. Schwab is the exception: it took its trading app offline after a security alert and hasn't said what it found. My read is that the outages show how brittle these systems are, and the attack figures show that someone can now probe them at machine speed. The labs are targets too: Google said on December 29 that code for two of its AI models had been stolen. On encryption, nothing in everyday use has been publicly broken. But the NSA said on December 2 that AI labs had privately shared findings that affect some encryption in use today, and that is why the move to quantum-safe methods has suddenly sped up.",
  "watch": [
-  "December 31: weekly jobless claims. The attacks on state unemployment systems mean some states\u2019 figures may be estimates.",
+  "Weekly jobless claims: they were 188,000 in the week to December 26, and should rise as states hit by the attacks on unemployment systems work through their backlogs.",
   "Google: how much model code was taken, and whether copies appear elsewhere.",
   "Schwab: any statement on what its security review found, and whether customers were affected.",
   "January 1: quantum-resistant methods become mandatory in new US national security purchases.",
@@ -54,12 +54,13 @@
    "date": "2026-12-24",
    "who": "Google",
    "title": "Code for two Gemini AI models stolen",
-   "detail": "An attacker used an employee\u2019s login to enter a cloud testing system on December 24 and 25. Google disclosed it on December 29 and says customer data, training data and unreleased models were not reached. Shares of security companies rose the next day.",
+   "detail": "An attacker used an employee\u2019s login to enter a cloud testing system on December 24 and 25. Google disclosed it on December 29 and says customer data, training data and unreleased models were not reached. It told the SEC the breach was material, and the FBI is reported to be investigating. Shares of security companies rose the next day.",
    "tag": "Confirmed attack",
    "tone": "bad",
    "src": [
     39,
-    40
+    40,
+    43
    ]
   },
   {
@@ -707,6 +708,11 @@
    "title": "BleepingComputer: US Justice Department confirms cyberattack amid AI hacking wave",
    "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
    "date": "2026-12-17"
+  },
+  {
+   "title": "CNBC: Google says the Gemini hack was material. It hasn't said why",
+   "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+   "date": "2026-12-30"
   }
  ]
 }

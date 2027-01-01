@@ -1,6 +1,6 @@
 {
  "id": "disc",
- "written": "2026-12-28",
+ "written": "2027-01-01",
  "headline": "Shoppers keep spending, housing is frozen, and airlines got cheaper fuel",
  "read": "Consumers feel gloomy but are still spending. November retail sales excluding gas stations were 5.1% higher than a year earlier, and retail stocks are 1% below their high. The money is going to large, low-price and online sellers rather than to homes, cars or sneakers. Homebuilders are the clear weak spot, and I see no convincing sign of a turn: orders, permits and profit margins are all still getting worse. Airlines are where price and facts disagree most, because fuel has dropped well below what the companies assumed when they cut their forecasts in October.",
  "doing": "Amazon's third-quarter revenue rose 12% to $201.9 billion with a record 14% operating margin, and it guided to $240 to $247 billion for the holiday quarter. Home Depot's sales rose 5%, but shoppers made 0.5% fewer purchases, and it expects earnings per share to grow only about 2% this year. Lennar's quarter, reported December 16, was poor: orders fell 20%, and it expects an 11% gross margin next quarter. Nike, reported December 17, had an 11% drop in revenue and a 32% fall in Greater China not counting currency moves. Delta and United grew revenue 21% and 17%, largely by raising fares, but both cut their profit forecasts because of fuel. GM's adjusted profit rose 22% to $4.1 billion, while Tesla's revenue was flat and its operating profit fell 56%.",
@@ -181,11 +181,12 @@
    "exact": false,
    "ticker": "GM",
    "type": "policy",
-   "title": "Threatened 50% US tariff on Canada-built cars",
-   "detail": "Would hit GM and Ford trucks built in Ontario. Canada's prime minister says a deal is close, but there was no deal and no published order as of December 28.",
+   "title": "US tariff on Canada-built cars raised to 35%",
+   "detail": "Signed on December 31: the duty on Canadian passenger vehicles and core parts rises to 35% from 25%, short of the 50% threatened, and applies to the non-US content of cars that meet the trade pact\u2019s rules. Reports differ on the start date; one says within a week. It hits GM and Ford vehicles built in Ontario.",
    "src": [
     8,
-    52
+    52,
+    54
    ]
   },
   {
@@ -598,6 +599,11 @@
    "title": "Admiral Markets: Tesla Q4 2026 deliveries, 477,000 consensus to beat",
    "url": "https://admiralmarkets.com/analytics/traders-blog/tesla-q4-2026-deliveries",
    "date": "2026-12"
+  },
+  {
+   "title": "CBS News: Trump raises U.S. tariffs on Canadian cars and auto parts to 35%",
+   "url": "https://www.cbsnews.com/news/trump-canada-auto-steel-tariffs-jan-1/",
+   "date": "2026-12-31"
   }
  ]
 }

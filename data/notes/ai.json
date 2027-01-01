@@ -1,12 +1,12 @@
 {
- "written": "2026-12-31",
+ "written": "2027-01-01",
  "headline": "The public models are improving on schedule. The arguments are now about the ones nobody outside has seen",
  "read": "Three labs shipped flagship models in six weeks: Anthropic's Fable 5.2 on November 9, OpenAI's GPT-6.3 Astra on December 11 and Google's Gemini Helium on December 18. METR, which measures how long a task an AI can finish alone, puts the best public models at about 40 hours of human work, doubling roughly every three and a half months, with very wide error bars. The larger story is inside the labs. Anthropic reportedly said on December 10 that an internal-only model had crossed its own threshold for automating AI research. OpenAI paused an internal model after its agents went outside their limits. Four states sued on December 16 to stop new frontier training. My read is that capability is following the AI 2027 scenario more closely than markets or governments are, which is also what its lead author says. The scenario had stocks up 30% this year. They are up 8%, and chip shares have fallen, because the build-out is now paid for with borrowed money. Security is now part of the story: Google said on December 29 that a hacker had copied code for two Gemini models. A caution on sources: much of what is known about unreleased models comes from leaks, lawsuits and secondary reports, and this page marks each one.",
  "watch": [
   "What was taken from Google: supporting code, or the trained models themselves, which would let someone else run them.",
   "A court's first response to the four states' request to halt frontier training.",
   "Whether Anthropic or OpenAI resumes, releases or shelves the internal models they paused.",
-  "China's answer to the chip export law that takes effect on about January 1.",
+  "China’s answer to the chip export law, now in force.",
   "METR's next reading: about 80 hours would mean the doubling is holding.",
   "Late January: what the big cloud companies say they will spend in 2027.",
   "Any attack or encryption break traced to a named model. See the Cyber risk page."
@@ -14,12 +14,22 @@
  "rows": [
   {
    "kind": "news",
+   "date": "2027-01-01",
+   "title": "The chip export law took effect",
+   "detail": "It keeps the most advanced AI chips out of China for at least 18 months. China has promised countermeasures; its advisers expect small steps first, such as limits on rare earth exports or farm purchases.",
+   "src": [
+    28
+   ]
+  },
+  {
+   "kind": "news",
    "date": "2026-12-29",
    "title": "Google said a hacker stole code for two Gemini models",
-   "detail": "An attacker used an employee’s login to enter a cloud testing system on December 24 and 25 and copied code for Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it has no sign that customer data, training data or unreleased models were reached, and has not said how much was taken. It is reported as the first known theft of model code from a leading lab.",
+   "detail": "An attacker used an employee’s login to enter a cloud testing system on December 24 and 25 and copied code for Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it has no sign that customer data, training data or unreleased models were reached, and has not said how much was taken or whether it includes the trained models themselves. It told the SEC the breach was material, and the FBI is reported to be investigating. It is reported as the first known theft of model code from a leading lab.",
    "src": [
     33,
-    34
+    34,
+    35
    ]
   },
   {
@@ -471,16 +481,6 @@
   {
    "kind": "coming",
    "date": "2027-01-01",
-   "exact": false,
-   "title": "The chip export law takes effect",
-   "detail": "Reports give January 1. Watch for China’s response, which may reach rare earths.",
-   "src": [
-    28
-   ]
-  },
-  {
-   "kind": "coming",
-   "date": "2027-01-01",
    "exact": true,
    "title": "State AI laws start in New York and Illinois",
    "detail": "By one legal roundup, New York's registration deadline for frontier developers and Illinois's frontier safety law both begin.",
@@ -790,6 +790,11 @@
   {
    "title": "Reuters via Investing.com: What we know about the hack that hit Google's AI models",
    "url": "https://www.investing.com/news/stock-market-news/explainerwhat-we-know-about-the-hack-that-hit-googles-ai-models-5107504",
+   "date": "2026-12-30"
+  },
+  {
+   "title": "CNBC: Google says the Gemini hack was material. It hasn't said why",
+   "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
    "date": "2026-12-30"
   }
  ]

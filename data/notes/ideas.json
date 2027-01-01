@@ -1,5 +1,5 @@
 {
- "written": "2026-12-31",
+ "written": "2027-01-01",
  "read": "These are ideas to test, not instructions. The two-key rule on the page before this one sets how much stock to hold. Today it says stay invested: recession risk is low even though the market's trend has slipped. So these ideas are about what to own. Each card now carries a plan (where to add, trim, take profit and get out), several ways to put the trade on, and a calculator for sizes. Three of the nine are pairs, a long side against a short side, which is the cleaner way to act when prices have moved further than results in one place and less in another. Two are hedges, meant to lose a little when nothing goes wrong. Levels are set on the index, rate or yield each idea follows, because this site has no fund or option prices; enter your own price on a card and it works out the rest.",
  "ideas": [
   {
@@ -16,7 +16,7 @@
    ],
    "title": "Airlines into January results: fuel is far cheaper than their forecasts assume",
    "trade": "Airline shares such as Delta (DAL) and United (UAL), or a fund of them such as JETS. Hold through the first results and outlooks.",
-   "why": "United set its fourth-quarter forecast with jet fuel at $4.80 a gallon. Gulf Coast jet fuel has averaged about $3.82 this quarter and $2.95 in December. By my arithmetic a 70-cent saving is worth roughly $1.75 a share, against a forecast of $0.50 to $1.50. Airline shares are still 17.5% below their high and down about 3% in a month, so little of this looks to be in the price.",
+   "why": "United set its fourth-quarter forecast with jet fuel at $4.80 a gallon. Gulf Coast jet fuel has averaged about $3.82 this quarter and $2.95 in December. By my arithmetic a 70-cent saving is worth roughly $1.75 a share, against a forecast of $0.50 to $1.50. Airline shares are still 17.5% below their high and down about 3% in a month, so little of this looks to be in the price. A caution since this was written: oil rose about 6% on December 31 on talk of new strikes on Iran, and airline shares fell. A lasting rise in fuel is what would undo this idea.",
    "test": "January 12: Delta's results and 2027 outlook",
    "confirm": "Delta beats its own range and guides for 2027 without giving the fuel saving back in lower fares.",
    "wrong": "Airlines say fares fell as fast as fuel did, or jet fuel climbs back above $4 a gallon. I would close it after the first two airlines report if the shares haven't moved.",
@@ -25,7 +25,8 @@
     0,
     1,
     2,
-    3
+    3,
+    41
    ],
    "kind": "single",
    "follow": "Airlines",
@@ -284,7 +285,7 @@
    ],
    "title": "Ten-year Treasuries at 5%: paid well to wait",
    "trade": "Ten-year Treasury notes, or a fund of 7 to 10 year Treasuries such as IEF. Inflation-protected Treasuries (TIPS) are the version that doesn't depend on inflation falling.",
-   "why": "The 10-year Treasury yielded 5.07% on December 29, up from 5.04% at entry, after the year’s last auctions drew weak demand: the 7-year note sold at 4.985% with the thinnest bidding since December 2021. That is a small move against this idea, still short of the 5.20% level where the plan adds. Bond prices imply inflation of about 2.2% a year over the next decade, so the yield after inflation is close to 3%. Economists surveyed by the Philadelphia Fed expect the 10-year to average 4.88% in 2027, and Fed officials project a lower policy rate than bond prices imply. Hiring has slowed to a crawl, so the next surprise on growth is more likely to be down than up.",
+   "why": "The 10-year Treasury ended 2026 at about 5.21% by market reports, up from 5.07% at entry on December 29, as oil jumped and the year’s last auctions drew weak demand. That is through the 5.20% level where the plan adds; the page will mark it once the Federal Reserve’s daily figure is in. The plan gets out on a close above 5.32%. Bond prices imply inflation of about 2.2% a year over the next decade, so the yield after inflation is close to 3%. Economists surveyed by the Philadelphia Fed expect the 10-year to average 4.88% in 2027, and Fed officials project a lower policy rate than bond prices imply. Hiring has slowed to a crawl, so the next surprise on growth is more likely to be down than up.",
    "test": "January 13: December consumer prices. January 27: the Fed",
    "confirm": "Core inflation stops rising and the 10-year yield drifts below 5%.",
    "wrong": "The 10-year yield closes above its October 5 high of 5.31%, or expected inflation over ten years climbs past 2.5%.",
@@ -295,7 +296,8 @@
     15,
     12,
     36,
-    37
+    37,
+    40
    ],
    "kind": "single",
    "follow": "fred:DGS10",
@@ -869,6 +871,16 @@
   {
    "title": "FX Leaders: Dollar holds 162.26 yen as traders watch for intervention",
    "url": "https://www.fxleaders.com/news/2026/12/31/usd-jpy-forecast-162-26-japan-intervention-risk/",
+   "date": "2026-12-31"
+  },
+  {
+   "title": "AP via 2 News: Markets slide, oil prices soar and Treasury yields tick higher to close out a turbulent 2026",
+   "url": "https://www.2news.com/news/national/markets-slides-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent/article_07559c60-9986-5b6d-bdf9-c2bfc67e5196.html",
+   "date": "2026-12-31"
+  },
+  {
+   "title": "CNBC: Oil prices post biggest annual gain in 5 years as Trump weighs renewed Iran strikes",
+   "url": "https://cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
    "date": "2026-12-31"
   }
  ]
